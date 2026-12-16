@@ -416,327 +416,31 @@ fn exr_test_try(f : () -> Unit) -> String {
 
 ///|
 #cfg(target = "native")
-fn gltf_to_lower_case(s : String) -> String {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_spot_defaults(light_def : JsValue) -> Unit {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_object_assign_copy(o : JsValue) -> JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_js_key_order_fixed( keys : FixedArray[String], ) -> FixedArray[String] {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_is_float32_array(v : @core.JsValue) -> Bool {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_at(array : JsValue, index : Int32) -> JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_length(array : JsValue) -> Int32 {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_truthy(value : JsValue) -> Bool {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_keys_fixed(object : JsValue) -> FixedArray[String] {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_is_array(value : JsValue) -> Bool {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_or(a : JsValue, b : JsValue) -> JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_equals_number(value : JsValue, n : Double) -> Bool {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_equals_string(value : JsValue, s : String) -> Bool {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_is_true(value : JsValue) -> Bool {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_string(value : JsValue) -> String {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_is_string(value : JsValue) -> Bool {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_is_array_buffer(value : JsValue) -> Bool {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_json_parse(text : JsValue) -> JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_decode_text( buffer : JsValue, offset : Int32, length : Int32, ) -> String {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_decode_all(buffer : JsValue) -> String {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_decode_magic(buffer : JsValue) -> String {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_get_uint32( buffer : JsValue, offset : Int32, index : Int32, ) -> Double {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_slice( buffer : JsValue, begin : Int32, end : Int32, ) -> JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_unsupported_asset(json : JsValue) -> Bool {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_assign_extras(user_data : JsValue, def : JsValue) -> Unit {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_add_user_extension( user_data : JsValue, name : String, value : JsValue, ) -> Unit {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_delete(object : JsValue, key : String) -> Unit {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_concat_key(a : JsValue, b : JsValue) -> String {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_sorted_keys_fixed(object : JsValue) -> FixedArray[String] {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_image_uri_mime_type(uri : JsValue) -> String {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_use_texture_loader() -> Bool {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
 fn gltf_create_object_url( buffer : JsValue, mime_type : JsValue, ) -> String {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
-///|
-#cfg(target = "native")
-fn gltf_revoke_object_url(url : JsValue) -> Unit {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn gltf_console_error2(message : String, value : JsValue) -> Unit {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn gltf_console_error(value : JsValue) -> Unit {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn gltf_console_warn(message : String) -> Unit {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn gltf_console_warn2(message : String, value : JsValue) -> Unit {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn gltf_js_string(value : String) -> JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn gltf_js_number(value : Double) -> JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn gltf_floor(value : Double) -> Double {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn gltf_max(a : Double, b : Double) -> Double {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn gltf_abs(a : Double) -> Double {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn gltf_cos(a : Double) -> Double {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn gltf_sin(a : Double) -> Double {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn GltfJsMap::new() -> GltfJsMap {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn GltfJsMap::get(self : GltfJsMap, key : JsValue) -> JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn GltfJsMap::set( self : GltfJsMap, key : JsValue, value : JsValue, ) -> Unit {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn GltfJsMap::has(self : GltfJsMap, key : JsValue) -> Bool {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn GltfJsMap::size(self : GltfJsMap) -> Int32 {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn GltfJsMap::values_fixed(self : GltfJsMap) -> FixedArray[JsValue] {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn gltf_in(object : JsValue, key : String) -> Bool {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn gltf_pre_increment(object : JsValue, key : String) -> JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn gltf_meshopt_unsupported(decoder : JsValue) -> Bool {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn gltf_meshopt_has_async(decoder : JsValue) -> Bool {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
 ///|
 #cfg(target = "native")
@@ -753,54 +457,6 @@ fn gltf_meshopt_ready(decoder : JsValue) -> AddonPromise {
 ///|
 #cfg(target = "native")
 fn gltf_meshopt_decode_sync( decoder : JsValue, count : JsValue, stride : JsValue, source : JsValue, mode : JsValue, filter : JsValue, ) -> JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_uint8_view( buffer : JsValue, offset : Int32, length : Int32, ) -> JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_buffer_of(value : JsValue) -> JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_index_of(array : @core.JsValue, value : String) -> Int32 {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_byte_length(buffer : JsValue) -> Int32 {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_test_glb(json : String, version : Int32) -> JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_error_message(e : JsValue) -> JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_index_any(object : JsValue, key : JsValue) -> JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_greater_than_zero(v : JsValue) -> Bool {
   abort("three: this JS-interop helper has no native twin yet")
 }
 

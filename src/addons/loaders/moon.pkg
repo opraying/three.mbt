@@ -1,4 +1,6 @@
 import {
+  "moonbitlang/core/json",
+  "moonbitlang/core/math" @cmath,
   "moonbit-community/three/core",
   "moonbit-community/three/math",
   "moonbit-community/three/renderers/webgl",
