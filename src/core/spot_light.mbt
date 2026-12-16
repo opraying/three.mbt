@@ -2,7 +2,13 @@
 // returns the `Object3D` that holds it. `dispose` is in light.mbt.
 
 ///|
+#cfg(target = "js")
 extern "js" fn _spot_light_math_pi() -> Double = "() => Math.PI"
+
+#cfg(target = "native")
+fn _spot_light_math_pi() -> Double {
+  3.141592653589793
+}
 
 ///|
 /// `Math.PI / 3`.

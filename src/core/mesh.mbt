@@ -37,7 +37,13 @@ let _mesh_intersection_point_world : @math.Vector3 = @math.Vector3::new(
 )
 
 ///|
+#cfg(target = "js")
 extern "js" fn mesh_squared(x : Double) -> Double = "(x) => x ** 2"
+
+#cfg(target = "native")
+fn mesh_squared(x : Double) -> Double {
+  x * x
+}
 
 ///|
 /// Builds a `Mesh`-kind object; subclass constructors pass their `kind` and `type_`.

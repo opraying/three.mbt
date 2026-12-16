@@ -21,7 +21,13 @@ fn approx(a : Double, b : Double, eps~ : Double = 0.0001) -> Bool {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn test_pi() -> Double = "() => Math.PI"
+
+#cfg(target = "native")
+fn test_pi() -> Double {
+  3.141592653589793
+}
 
 ///|
 fn matrix_equals4(a : @math.Matrix4, b : @math.Matrix4) -> Bool {

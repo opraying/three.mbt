@@ -299,7 +299,7 @@ fn js_to_lower_case(string : String) -> String {
   let b = StringBuilder()
   for c in string.iter() {
     if c >= 'A' && c <= 'Z' {
-      b.write_char(Char::from_int(c.to_int() + 32))
+      b.write_char(Int::unsafe_to_char(c.to_int() + 32))
     } else {
       b.write_char(c)
     }

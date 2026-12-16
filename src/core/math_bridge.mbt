@@ -3,10 +3,22 @@
 // `toArray` and `fromArray`, which math only has for `Array[Double]`.
 
 ///|
+#cfg(target = "js")
 extern "js" fn objects_math_min(a : Double, b : Double) -> Double = "Math.min"
 
+#cfg(target = "native")
+fn objects_math_min(a : Double, b : Double) -> Double {
+  @math.js_min_semantics(a, b)
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn objects_nan() -> Double = "() => NaN"
+
+#cfg(target = "native")
+fn objects_nan() -> Double {
+  0.0 / 0.0
+}
 
 ///|
 fn objects_max_int(a : Int32, b : Int32) -> Int32 {
@@ -18,15 +30,32 @@ fn objects_max_int(a : Int32, b : Int32) -> Int32 {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn objects_array_sort(array : JsValue, compare : JsValue) -> Unit = "(a, f) => { a.sort(f); }"
 
 ///|
 /// `array.sort( compare )`. Core's sorts are unstable or differ on NaN comparisons.
+#cfg(target = "js")
 fn[T] objects_stable_sort(array : Array[T], compare : (T, T) -> Double) -> Unit {
   let sorted = FixedArray::from_array(array)
   objects_array_sort(JsValue::of(sorted), JsValue::of(compare))
   for i, value in sorted {
     array[i] = value
+  }
+}
+
+#cfg(target = "native")
+fn[T] objects_stable_sort(array : Array[T], compare : (T, T) -> Double) -> Unit {
+  // Stable insertion sort (core sorts are small); a NaN
+  // comparator result counts as equality, matching JS sort.
+  for i in 1..<array.length() {
+    let key = array[i]
+    let mut j = i - 1
+    while j >= 0 && compare(array[j], key) > 0.0 {
+      array[j + 1] = array[j]
+      j -= 1
+    }
+    array[j + 1] = key
   }
 }
 

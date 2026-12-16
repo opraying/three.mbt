@@ -34,6 +34,7 @@ test "Timer update reads performance.now" {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn test_mock_document(hidden : Bool) -> @core.JsValue =
   #|(hidden) => ({
   #|  hidden,
@@ -45,16 +46,49 @@ extern "js" fn test_mock_document(hidden : Bool) -> @core.JsValue =
   #|})
 
 ///|
+#cfg(target = "js")
 extern "js" fn test_document_fire(document : @core.JsValue) -> Unit = "(d) => d.fire()"
 
-///|
-extern "js" fn test_document_count(document : @core.JsValue) -> Int32 = "(d) => d.count()"
+#cfg(target = "native")
+fn test_document_fire(document : @core.JsValue) -> Unit {
+  match document.get("handlers") {
+    @core.JsValue::ArrV(handlers) =>
+      for h in handlers {
+        match h {
+          @core.JsValue::UnitFnV(f) => f()
+          _ => ()
+        }
+      }
+    _ => ()
+  }
+}
 
 ///|
+#cfg(target = "js")
+extern "js" fn test_document_count(document : @core.JsValue) -> Int32 = "(d) => d.count()"
+
+#cfg(target = "native")
+fn test_document_count(document : @core.JsValue) -> Int32 {
+  match document.get("handlers") {
+    @core.JsValue::ArrV(handlers) => handlers.length()
+    _ => 0
+  }
+}
+
+///|
+#cfg(target = "js")
 extern "js" fn test_document_set_hidden(
   document : @core.JsValue,
   hidden : Bool,
 ) -> Unit = "(d, h) => { d.hidden = h; }"
+
+#cfg(target = "native")
+fn test_document_set_hidden(document : @core.JsValue, hidden : Bool) -> Unit {
+  match document {
+    @core.JsValue::ObjV(m) => m["hidden"] = @core.JsValue::BoolV(hidden)
+    _ => ()
+  }
+}
 
 ///|
 test "Timer connect and page visibility" {
@@ -79,4 +113,13 @@ test "Timer connect and page visibility" {
   assert_eq(test_document_count(document), 0)
   assert_true(timer._document is None)
   test_mock_restore(mock)
+}
+
+///|
+#cfg(target = "native")
+fn test_mock_document(hidden : Bool) -> @core.JsValue {
+  let doc : Map[String, @core.JsValue] = Map([])
+  doc["hidden"] = @core.JsValue::BoolV(hidden)
+  doc["handlers"] = @core.JsValue::ArrV([])
+  @core.JsValue::ObjV(doc)
 }

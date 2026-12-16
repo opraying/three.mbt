@@ -13,10 +13,22 @@ let _camera_quaternion : @math.Quaternion = @math.Quaternion::new(
 let _camera_scale : @math.Vector3 = @math.Vector3::new(0.0, 0.0, 0.0)
 
 ///|
+#cfg(target = "js")
 extern "js" fn _camera_math_tan(x : Double) -> Double = "Math.tan"
 
+#cfg(target = "native")
+fn _camera_math_tan(x : Double) -> Double {
+  @libm.tan(x)
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn _camera_math_atan(x : Double) -> Double = "Math.atan"
+
+#cfg(target = "native")
+fn _camera_math_atan(x : Double) -> Double {
+  @libm.atan(x)
+}
 
 ///|
 /// The `Camera` fields with upstream's defaults.

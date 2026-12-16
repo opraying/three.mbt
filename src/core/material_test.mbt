@@ -484,3 +484,42 @@ test "Material extension reaches every override" {
   object.dispose()
   assert_eq(extension.log, ["copy", "dispose"])
 }
+
+///|
+#cfg(target = "native")
+let _material_test_extension_store : Array[MaterialTestExtension] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for MaterialTestExtension with fn js_box(
+  self : MaterialTestExtension,
+) -> @core.JsValue {
+  for i in 0..<_material_test_extension_store.length() {
+    if physical_equal(_material_test_extension_store[i], self) {
+      let m : Map[String, @core.JsValue] = Map([])
+      m["$tb"] = @core.JsValue::NumV(i.to_double())
+      return @core.JsValue::ObjV(m)
+    }
+  }
+  _material_test_extension_store.push(self)
+  let m : Map[String, @core.JsValue] = Map([])
+  m["$tb"] = @core.JsValue::NumV(
+    (_material_test_extension_store.length() - 1).to_double(),
+  )
+  @core.JsValue::ObjV(m)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for MaterialTestExtension with fn js_unbox(
+  v : @core.JsValue,
+) -> MaterialTestExtension {
+  match v {
+    @core.JsValue::ObjV(m) =>
+      match m.get("$tb") {
+        Some(@core.JsValue::NumV(n)) => _material_test_extension_store[n.to_int()]
+        _ => abort("MaterialTestExtension cast: missing $tb id")
+      }
+    _ => abort("MaterialTestExtension cast: expected object")
+  }
+}

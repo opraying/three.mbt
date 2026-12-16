@@ -1,4 +1,9 @@
 import {
-  "moonbit-community/three/math",
+  "moonbit-community/three/math" @math,
   "moonbitlang/core/json",
+  "moonbitlang/core/math" @libm,
 }
+
+options(
+  "native-stub" : [ "perf_clock.c" ],
+)

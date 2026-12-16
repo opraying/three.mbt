@@ -1,8 +1,17 @@
 // Upstream src/renderers/shaders/UniformsUtils.js.
 
 ///|
+#cfg(target = "js")
 extern "js" fn uniforms_slice_array(value : JsValue) -> JsValue =
   #|(v) => Array.isArray( v ) ? v.slice() : v
+
+#cfg(target = "native")
+fn uniforms_slice_array(value : JsValue) -> JsValue {
+  match value {
+    ArrV(a) => ArrV(a.copy())
+    _ => value
+  }
+}
 
 ///|
 /// `isThreeObject`. `Plane` is deliberately absent, as upstream.

@@ -162,3 +162,111 @@ test "an event source above core" {
   @core.EventSource::dispatch_event(controls, @core.Event::new("change"))
   assert_eq(name, "same")
 }
+
+///|
+/// Native identity boxing for the test stand-ins above
+/// (`JsValue::of(self)` in default `payload()` impls round-trips
+/// through a per-type identity store).
+#cfg(target = "native")
+let _test_helper_store : Array[TestHelper] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for TestHelper with fn js_box(self : TestHelper) -> @core.JsValue {
+  for i in 0..<_test_helper_store.length() {
+    if physical_equal(_test_helper_store[i], self) {
+      let m : Map[String, @core.JsValue] = Map([])
+      m["$tb"] = @core.JsValue::NumV(i.to_double())
+      return @core.JsValue::ObjV(m)
+    }
+  }
+  _test_helper_store.push(self)
+  let m : Map[String, @core.JsValue] = Map([])
+  m["$tb"] = @core.JsValue::NumV((_test_helper_store.length() - 1).to_double())
+  @core.JsValue::ObjV(m)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for TestHelper with fn js_unbox(
+  v : @core.JsValue,
+) -> TestHelper {
+  match v {
+    @core.JsValue::ObjV(m) =>
+      match m.get("$tb") {
+        Some(@core.JsValue::NumV(n)) => _test_helper_store[n.to_int()]
+        _ => abort("TestHelper cast: missing $tb id")
+      }
+    _ => abort("TestHelper cast: expected object")
+  }
+}
+
+///|
+#cfg(target = "native")
+let _test_clip_store : Array[TestClip] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for TestClip with fn js_box(self : TestClip) -> @core.JsValue {
+  for i in 0..<_test_clip_store.length() {
+    if physical_equal(_test_clip_store[i], self) {
+      let m : Map[String, @core.JsValue] = Map([])
+      m["$tb"] = @core.JsValue::NumV(i.to_double())
+      return @core.JsValue::ObjV(m)
+    }
+  }
+  _test_clip_store.push(self)
+  let m : Map[String, @core.JsValue] = Map([])
+  m["$tb"] = @core.JsValue::NumV((_test_clip_store.length() - 1).to_double())
+  @core.JsValue::ObjV(m)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for TestClip with fn js_unbox(v : @core.JsValue) -> TestClip {
+  match v {
+    @core.JsValue::ObjV(m) =>
+      match m.get("$tb") {
+        Some(@core.JsValue::NumV(n)) => _test_clip_store[n.to_int()]
+        _ => abort("TestClip cast: missing $tb id")
+      }
+    _ => abort("TestClip cast: expected object")
+  }
+}
+
+///|
+#cfg(target = "native")
+let _test_controls_store : Array[TestControls] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for TestControls with fn js_box(
+  self : TestControls,
+) -> @core.JsValue {
+  for i in 0..<_test_controls_store.length() {
+    if physical_equal(_test_controls_store[i], self) {
+      let m : Map[String, @core.JsValue] = Map([])
+      m["$tb"] = @core.JsValue::NumV(i.to_double())
+      return @core.JsValue::ObjV(m)
+    }
+  }
+  _test_controls_store.push(self)
+  let m : Map[String, @core.JsValue] = Map([])
+  m["$tb"] = @core.JsValue::NumV((_test_controls_store.length() - 1).to_double())
+  @core.JsValue::ObjV(m)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for TestControls with fn js_unbox(
+  v : @core.JsValue,
+) -> TestControls {
+  match v {
+    @core.JsValue::ObjV(m) =>
+      match m.get("$tb") {
+        Some(@core.JsValue::NumV(n)) => _test_controls_store[n.to_int()]
+        _ => abort("TestControls cast: missing $tb id")
+      }
+    _ => abort("TestControls cast: expected object")
+  }
+}

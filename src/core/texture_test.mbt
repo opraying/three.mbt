@@ -253,3 +253,23 @@ test "Texture extension" {
   guard c.to_json() is Object(json) else { fail("not an object") }
   assert_eq(json["storage"], Json::boolean(true))
 }
+
+///|
+#cfg(target = "native")
+let _storage_texture_store : Array[StorageTexture] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for StorageTexture with fn js_box(
+  self : StorageTexture,
+) -> @core.JsValue {
+  @core.jsbox_wrap_value(_storage_texture_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for StorageTexture with fn js_unbox(
+  v : @core.JsValue,
+) -> StorageTexture {
+  @core.jsbox_unwrap_value(_storage_texture_store, v)
+}

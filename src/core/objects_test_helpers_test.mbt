@@ -70,10 +70,22 @@ fn test_box_geometry() -> @core.BufferGeometry {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn test_cos(x : Double) -> Double = "Math.cos"
 
+#cfg(target = "native")
+fn test_cos(x : Double) -> Double {
+  @libm.cos(x)
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn test_sin(x : Double) -> Double = "Math.sin"
+
+#cfg(target = "native")
+fn test_sin(x : Double) -> Double {
+  @libm.sin(x)
+}
 
 ///|
 /// A unit sphere like `new SphereGeometry( 1, segments, segments )`.

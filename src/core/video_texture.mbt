@@ -5,23 +5,73 @@
 pub type VideoTexture
 
 ///|
+#cfg(target = "js")
 extern "js" fn video_texture_has_frame_callback(video : JsValue) -> Bool =
   #|(video) => 'requestVideoFrameCallback' in video
 
+#cfg(target = "native")
+fn video_texture_has_frame_callback(video : JsValue) -> Bool {
+  match video {
+    ObjV(m) => m.contains("requestVideoFrameCallback")
+    _ => false
+  }
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn video_texture_request_frame(
   video : JsValue,
   callback : () -> Unit,
 ) -> Int32 =
   #|(video, callback) => video.requestVideoFrameCallback(() => { callback(); })
 
+#cfg(target = "native")
+fn video_texture_request_frame(video : JsValue, callback : () -> Unit) -> Int32 {
+  match video {
+    ObjV(m) => {
+      let requests = match m.get("requests") {
+        Some(NumV(n)) => n.to_int()
+        _ => 0
+      }
+      let id = requests + 1
+      m["requests"] = NumV(id.to_double())
+      m["callback"] = UnitFnV(callback)
+      id
+    }
+    _ => 0
+  }
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn video_texture_cancel_frame(video : JsValue, id : Int32) -> Unit =
   #|(video, id) => { video.cancelVideoFrameCallback(id); }
 
+#cfg(target = "native")
+fn video_texture_cancel_frame(video : JsValue, id : Int32) -> Unit {
+  match video {
+    ObjV(m) => m["cancelled"] = NumV(id.to_double())
+    _ => ()
+  }
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn video_texture_has_current_data(video : JsValue) -> Bool =
   #|(video) => video.readyState >= video.HAVE_CURRENT_DATA
+
+#cfg(target = "native")
+fn video_texture_has_current_data(video : JsValue) -> Bool {
+  match video {
+    ObjV(m) =>
+      match (m.get("readyState"), m.get("HAVE_CURRENT_DATA")) {
+        (Some(NumV(state)), Some(NumV(threshold))) => state >= threshold
+        (Some(NumV(state)), _) => state >= 2.0
+        _ => false
+      }
+    _ => false
+  }
+}
 
 ///|
 /// The constructor, for any image: `clone` passes `this.image` to it.

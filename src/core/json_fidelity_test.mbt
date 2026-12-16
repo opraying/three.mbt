@@ -3,7 +3,13 @@
 // json_uuid_diff harness; these are the in-repo guards.
 
 ///|
+#cfg(target = "js")
 extern "js" fn json_fidelity_infinity() -> Double = "() => Infinity"
+
+#cfg(target = "native")
+fn json_fidelity_infinity() -> Double {
+  1.0 / 0.0
+}
 
 ///|
 fn json_fidelity_key(json : Json, key : String) -> String {
@@ -94,10 +100,22 @@ test "lights draw ids in upstream's order: light, target, shadow camera" {
 
 ///|
 /// Replaces `Math.random` with a seeded generator; `json_fidelity_unseed` restores it.
+#cfg(target = "js")
 extern "js" fn json_fidelity_seed(seed : Int32) -> Unit = "(s) => { if (globalThis.__jf_random === undefined) globalThis.__jf_random = Math.random; let x = s >>> 0; Math.random = () => { x = (Math.imul(x, 1103515245) + 12345) >>> 0; return x / 4294967296; }; }"
 
+#cfg(target = "native")
+fn json_fidelity_seed(seed : Int32) -> Unit {
+  @math.math_utils_seed_random(seed.reinterpret_as_uint())
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn json_fidelity_unseed() -> Unit = "() => { if (globalThis.__jf_random !== undefined) Math.random = globalThis.__jf_random; }"
+
+#cfg(target = "native")
+fn json_fidelity_unseed() -> Unit {
+  @math.math_utils_seed_random(0U)
+}
 
 ///|
 test "constructors draw uuids in upstream's order" {

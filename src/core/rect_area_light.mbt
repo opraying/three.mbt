@@ -2,7 +2,13 @@
 // `RectAreaLight::new` returns the `Object3D` that holds it. `toJSON` is in light.mbt.
 
 ///|
+#cfg(target = "js")
 extern "js" fn _rect_area_light_math_pi() -> Double = "() => Math.PI"
+
+#cfg(target = "native")
+fn _rect_area_light_math_pi() -> Double {
+  3.141592653589793
+}
 
 ///|
 /// `new RectAreaLight( color, intensity, width, height )`.

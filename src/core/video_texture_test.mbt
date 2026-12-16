@@ -1,4 +1,5 @@
 ///|
+#cfg(target = "js")
 extern "js" fn video_mock(with_callback : Bool) -> @core.JsValue =
   #|(withCallback) => {
   #|  const video = { readyState: 2, HAVE_CURRENT_DATA: 2, requests: 0, cancelled: 0 };
@@ -10,8 +11,30 @@ extern "js" fn video_mock(with_callback : Bool) -> @core.JsValue =
   #|}
 
 ///|
+#cfg(target = "js")
 extern "js" fn video_mock_frame(video : @core.JsValue) -> Unit =
   #|(video) => { video.callback(1, {}); }
+
+#cfg(target = "native")
+fn video_mock(with_callback : Bool) -> @core.JsValue {
+  let video : Map[String, @core.JsValue] = Map([])
+  video["readyState"] = @core.JsValue::NumV(2.0)
+  video["HAVE_CURRENT_DATA"] = @core.JsValue::NumV(2.0)
+  video["requests"] = @core.JsValue::NumV(0.0)
+  video["cancelled"] = @core.JsValue::NumV(0.0)
+  if with_callback {
+    video["requestVideoFrameCallback"] = @core.JsValue::UnitFnV(fn() {})
+  }
+  @core.JsValue::ObjV(video)
+}
+
+#cfg(target = "native")
+fn video_mock_frame(video : @core.JsValue) -> Unit {
+  match video.get("callback") {
+    @core.JsValue::UnitFnV(f) => f()
+    _ => ()
+  }
+}
 
 ///|
 test "VideoTexture Instancing" {

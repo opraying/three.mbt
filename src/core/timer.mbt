@@ -1,19 +1,68 @@
 // Upstream src/core/Timer.js.
 
 ///|
+#cfg(target = "js")
 extern "js" fn timer_add_visibility_listener(
   document : JsValue,
   handler : JsValue,
 ) -> Unit = "(d, h) => d.addEventListener( 'visibilitychange', h, false )"
 
+#cfg(target = "native")
+fn timer_add_visibility_listener(document : JsValue, handler : JsValue) -> Unit {
+  // Native stand-in: handlers accumulate on the document object's
+  // `handlers` array (fired by the host/test via test helpers).
+  match document {
+    ObjV(m) =>
+      match m.get("handlers") {
+        Some(ArrV(handlers)) => handlers.push(handler)
+        _ => ()
+      }
+    _ => ()
+  }
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn timer_remove_visibility_listener(
   document : JsValue,
   handler : JsValue,
 ) -> Unit = "(d, h) => d.removeEventListener( 'visibilitychange', h )"
 
+#cfg(target = "native")
+fn timer_remove_visibility_listener(document : JsValue, handler : JsValue) -> Unit {
+  match document {
+    ObjV(m) =>
+      match m.get("handlers") {
+        Some(ArrV(handlers)) => {
+          let kept : Array[JsValue] = []
+          for h in handlers {
+            if !h.strict_equal(handler) {
+              kept.push(h)
+            }
+          }
+          m["handlers"] = ArrV(kept)
+        }
+        _ => ()
+      }
+    _ => ()
+  }
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn timer_document_hidden(document : JsValue) -> JsValue = "(d) => d.hidden"
+
+#cfg(target = "native")
+fn timer_document_hidden(document : JsValue) -> JsValue {
+  match document {
+    ObjV(m) =>
+      match m.get("hidden") {
+        Some(v) => v
+        None => BoolV(false)
+      }
+    _ => BoolV(false)
+  }
+}
 
 ///|
 pub fn Timer::new() -> Timer {
@@ -40,8 +89,9 @@ pub fn Timer::connect(self : Timer, document : JsValue) -> Unit {
         ignore(self.reset())
       }
     }
-    self._page_visibility_handler = Some(JsValue::of(handler))
-    timer_add_visibility_listener(document, JsValue::of(handler))
+    let handler_value = timer_handler_value(handler)
+    self._page_visibility_handler = Some(handler_value)
+    timer_add_visibility_listener(document, handler_value)
   }
 }
 
@@ -105,4 +155,16 @@ pub fn Timer::update(self : Timer, timestamp? : Double) -> Timer {
     self._elapsed += self._delta // _elapsed is the accumulation of all previous deltas
   }
   self
+}
+
+///|
+#cfg(target = "js")
+fn timer_handler_value(handler : () -> Unit) -> JsValue {
+  JsValue::of(handler)
+}
+
+///|
+#cfg(target = "native")
+fn timer_handler_value(handler : () -> Unit) -> JsValue {
+  UnitFnV(handler)
 }

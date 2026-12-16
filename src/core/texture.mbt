@@ -20,13 +20,31 @@ pub let texture_default_mapping : Ref[Int32] = Ref(UVMapping)
 pub let texture_default_anisotropy : Ref[Int32] = Ref(1)
 
 ///|
+#cfg(target = "js")
 extern "js" fn texture_math_floor(a : Double) -> Double = "Math.floor"
 
-///|
-extern "js" fn texture_math_ceil(a : Double) -> Double = "Math.ceil"
+#cfg(target = "native")
+fn texture_math_floor(a : Double) -> Double {
+  a.floor()
+}
 
 ///|
+#cfg(target = "js")
+extern "js" fn texture_math_ceil(a : Double) -> Double = "Math.ceil"
+
+#cfg(target = "native")
+fn texture_math_ceil(a : Double) -> Double {
+  -(-a).floor()
+}
+
+///|
+#cfg(target = "js")
 extern "js" fn texture_math_abs(a : Double) -> Double = "Math.abs"
+
+#cfg(target = "native")
+fn texture_math_abs(a : Double) -> Double {
+  a.abs()
+}
 
 ///|
 pub fn Texture::new(

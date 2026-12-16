@@ -1,4 +1,5 @@
 ///|
+#cfg(target = "js")
 extern "js" fn html_mock_element() -> @core.JsValue =
   #|() => {
   #|  const parent = { painted: 0, requestPaint() { this.painted ++; } };
@@ -6,8 +7,30 @@ extern "js" fn html_mock_element() -> @core.JsValue =
   #|}
 
 ///|
+#cfg(target = "js")
 extern "js" fn html_mock_paint(element : @core.JsValue) -> Unit =
   #|(element) => { element.parentNode.onpaint(); }
+
+#cfg(target = "native")
+fn html_mock_element() -> @core.JsValue {
+  let parent : Map[String, @core.JsValue] = Map([])
+  parent["painted"] = @core.JsValue::NumV(0.0)
+  let element : Map[String, @core.JsValue] = Map([])
+  element["parentNode"] = @core.JsValue::ObjV(parent)
+  @core.JsValue::ObjV(element)
+}
+
+#cfg(target = "native")
+fn html_mock_paint(element : @core.JsValue) -> Unit {
+  match element.get("parentNode") {
+    @core.JsValue::ObjV(pm) =>
+      match pm.get("onpaint") {
+        Some(@core.JsValue::UnitFnV(f)) => f()
+        _ => abort("html_mock_paint: no onpaint handler registered")
+      }
+    _ => abort("html_mock_paint: element has no parentNode object")
+  }
+}
 
 ///|
 test "HTMLTexture without a parent element" {

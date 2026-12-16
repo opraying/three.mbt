@@ -418,3 +418,13 @@ pub fn native_random() -> Double {
   let r = x * 0x2545F4914F6CDD1DUL
   (r >> 11).to_double() / 9007199254740992.0
 }
+
+///|
+/// Seed the native `Math.random` stand-in (test support: the JS
+/// tests replace `Math.random` with a seeded LCG; native tests
+/// seed the xorshift state instead — determinism is what the
+/// callers assert, not the exact sequence).
+#cfg(target = "native")
+pub fn math_utils_seed_random(seed : UInt32) -> Unit {
+  native_rand_state.val = seed.to_uint64() * 0x9E3779B97F4A7C15UL + 1UL
+}

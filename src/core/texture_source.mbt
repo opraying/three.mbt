@@ -6,23 +6,56 @@
 let _texture_source_id : Ref[Int32] = Ref(0)
 
 ///|
+#cfg(target = "js")
 extern "js" fn texture_source_is_video(data : JsValue) -> Bool =
   #|(data) => (typeof HTMLVideoElement !== 'undefined') && (data instanceof HTMLVideoElement)
 
+#cfg(target = "native")
+fn texture_source_is_video(_data : JsValue) -> Bool {
+  // No DOM video elements on native (documented stub).
+  false
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn texture_source_is_video_frame(data : JsValue) -> Bool =
   #|(data) => (typeof VideoFrame !== 'undefined') && (data instanceof VideoFrame)
 
+#cfg(target = "native")
+fn texture_source_is_video_frame(_data : JsValue) -> Bool {
+  false
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn texture_source_is_default_image(image : JsValue) -> Bool =
   #|(image) => (typeof HTMLImageElement !== 'undefined' && image instanceof HTMLImageElement) ||
   #|  (typeof HTMLCanvasElement !== 'undefined' && image instanceof HTMLCanvasElement) ||
   #|  (typeof ImageBitmap !== 'undefined' && image instanceof ImageBitmap)
 
-///|
-extern "js" fn texture_source_has_data(image : JsValue) -> Bool = "(image) => image.data ? true : false"
+#cfg(target = "native")
+fn texture_source_is_default_image(_image : JsValue) -> Bool {
+  false
+}
 
 ///|
+#cfg(target = "js")
+extern "js" fn texture_source_has_data(image : JsValue) -> Bool = "(image) => image.data ? true : false"
+
+#cfg(target = "native")
+fn texture_source_has_data(image : JsValue) -> Bool {
+  match image {
+    ObjV(m) =>
+      match m.get("data") {
+        Some(Null) | Some(Undefined) | Some(BoolV(false)) | None => false
+        _ => true
+      }
+    _ => false
+  }
+}
+
+///|
+#cfg(target = "js")
 extern "js" fn texture_source_serialize_data(image : JsValue) -> JsValue =
   #|(image) => ({
   #|  data: Array.from(image.data),
@@ -32,9 +65,11 @@ extern "js" fn texture_source_serialize_data(image : JsValue) -> JsValue =
   #|})
 
 ///|
+#cfg(target = "js")
 extern "js" fn texture_image_or_zero(value : JsValue, key : String) -> Double = "(o, k) => o[k] || 0"
 
 ///|
+#cfg(target = "js")
 extern "js" fn texture_image_object_assign(value : JsValue) -> JsValue = "(v) => Object.assign({}, v)"
 
 ///|
@@ -61,6 +96,7 @@ pub fn TextureImage::from_js(value : JsValue) -> TextureImage {
 
 ///|
 /// The value as JS sees it, with `NoImage` as `null`.
+#cfg(target = "js")
 pub fn TextureImage::to_js(self : TextureImage) -> JsValue {
   match self {
     NoImage => JsValue::null()
@@ -68,6 +104,34 @@ pub fn TextureImage::to_js(self : TextureImage) -> JsValue {
     DataImage(image) => JsValue::of(image)
     TextureImage(texture) => JsValue::of(texture)
     ImageArray(images) => JsValue::of(images)
+  }
+}
+
+#cfg(target = "native")
+pub fn TextureImage::to_js(self : TextureImage) -> JsValue {
+  match self {
+    NoImage => JsValue::null()
+    DomImage(value) => value
+    DataImage(image) => {
+      let obj : Map[String, JsValue] = Map([])
+      match image.data {
+        Some(data) => obj["data"] = ArrV(data.to_array().map(v => NumV(v)))
+        None => ()
+      }
+      obj["width"] = NumV(image.width.to_double())
+      obj["height"] = NumV(image.height.to_double())
+      obj["type"] = StrV("")
+      ObjV(obj)
+    }
+    TextureImage(texture) => {
+      // Native GPU uploads pass `Texture` values natively; the
+      // JsValue form is a descriptive placeholder.
+      let obj : Map[String, JsValue] = Map([])
+      obj["width"] = NumV(texture.width())
+      obj["height"] = NumV(texture.height())
+      ObjV(obj)
+    }
+    ImageArray(images) => texture_image_array_js(images)
   }
 }
 
@@ -241,6 +305,7 @@ fn texture_source_serialize_image(image : TextureImage) -> Json {
 pub type ImageUtils
 
 ///|
+#cfg(target = "js")
 extern "js" fn image_utils_get_data_url(
   image : JsValue,
   type_ : String,
@@ -279,4 +344,106 @@ pub fn ImageUtils::get_data_url(
   type_~ : String = "image/png",
 ) -> String {
   image_utils_get_data_url(image, type_)
+}
+
+///|
+#cfg(target = "native")
+fn texture_source_serialize_data(image : JsValue) -> JsValue {
+  let obj : Map[String, JsValue] = Map([])
+  match image {
+    ObjV(m) => {
+      match m.get("data") {
+        Some(ArrV(a)) => obj["data"] = ArrV(a.copy())
+        Some(other) => obj["data"] = other
+        None => ()
+      }
+      match m.get("width") {
+        Some(w) => obj["width"] = w
+        None => ()
+      }
+      match m.get("height") {
+        Some(h) => obj["height"] = h
+        None => ()
+      }
+      obj["type"] = StrV("")
+    }
+    _ => abort("texture_source_serialize_data: image is not an object")
+  }
+  ObjV(obj)
+}
+
+///|
+#cfg(target = "native")
+fn texture_image_or_zero(value : JsValue, key : String) -> Double {
+  match value.get(key) {
+    NumV(n) => n
+    _ => 0.0
+  }
+}
+
+///|
+#cfg(target = "native")
+fn texture_image_object_assign(value : JsValue) -> JsValue {
+  match value {
+    ObjV(m) => {
+      let copy : Map[String, JsValue] = Map([])
+      for k, v in m {
+        copy[k] = v
+      }
+      ObjV(copy)
+    }
+    ArrV(a) => {
+      let obj : Map[String, JsValue] = Map([])
+      for i in 0..<a.length() {
+        obj[i.to_string()] = a[i]
+      }
+      ObjV(obj)
+    }
+    _ => ObjV(Map([]))
+  }
+}
+
+///|
+#cfg(target = "native")
+fn image_utils_get_data_url(image : JsValue, _type_ : String) -> String {
+  // Upstream's first branch: an existing data: URL passes
+  // through. Canvas re-encoding is DOM-bound and unsupported
+  // on native (returns "").
+  match image.get("src") {
+    StrV(src) =>
+      if src.length() >= 5 && src[0].to_lower() == 'd' &&
+        src[1].to_lower() == 'a' && src[2].to_lower() == 't' &&
+        src[3].to_lower() == 'a' && src[4] == ':' {
+        src
+      } else {
+        ""
+      }
+    _ => ""
+  }
+}
+
+///|
+/// Native stable JsValue for an image array: JS arrays carry
+/// extra properties (width/height/depth set by `set_size`), so
+/// the same array must always box to the same object. Keyed by
+/// the backing array's identity in a side registry.
+#cfg(target = "native")
+let _image_array_js_store : Array[(Array[TextureImage], JsValue)] = []
+
+///|
+#cfg(target = "native")
+fn texture_image_array_js(images : Array[TextureImage]) -> JsValue {
+  for (stored, boxed) in _image_array_js_store {
+    if physical_equal(stored, images) {
+      return boxed
+    }
+  }
+  let obj : Map[String, JsValue] = Map([])
+  for i in 0..<images.length() {
+    obj[i.to_string()] = images[i].to_js()
+  }
+  obj["length"] = NumV(images.length().to_double())
+  let boxed = ObjV(obj)
+  _image_array_js_store.push((images, boxed))
+  boxed
 }

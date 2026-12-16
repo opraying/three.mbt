@@ -1,10 +1,17 @@
 // Upstream src/textures/HTMLTexture.js. `dispose` dispatches from texture.mbt.
 
 ///|
+#cfg(target = "js")
 #external
 pub type HTMLTexture
 
+#cfg(target = "native")
+pub struct HTMLTexture {
+  dummy : Int32
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn html_texture_request_paint(
   element : JsValue,
   on_paint : () -> Unit,
@@ -20,6 +27,29 @@ extern "js" fn html_texture_request_paint(
   #|}
 
 ///|
+#cfg(target = "native")
+fn html_texture_request_paint(element : JsValue, on_paint : () -> Unit) -> Unit {
+  // Native stand-in for the DOM `requestPaint` walk: the element
+  // is a JsValue object graph; record the handler on its
+  // `parentNode` and bump the `painted` counter like the mock.
+  match element {
+    ObjV(m) =>
+      match m.get("parentNode") {
+        Some(ObjV(pm)) => {
+          pm["onpaint"] = UnitFnV(on_paint)
+          let painted = match pm.get("painted") {
+            Some(NumV(n)) => n
+            _ => 0.0
+          }
+          pm["painted"] = NumV(painted + 1.0)
+        }
+        _ => ()
+      }
+    _ => ()
+  }
+}
+
+#cfg(target = "js")
 extern "js" fn html_texture_clear_paint(image : JsValue) -> Unit =
   #|(image) => {
   #|  const parent = image ? image.parentNode : null;
@@ -63,4 +93,17 @@ pub fn HTMLTexture::new(
 ///|
 fn html_texture_dispose(texture : Texture) -> Unit {
   html_texture_clear_paint(texture.image().to_js())
+}
+
+///|
+#cfg(target = "native")
+fn html_texture_clear_paint(image : JsValue) -> Unit {
+  match image {
+    ObjV(m) =>
+      match m.get("parentNode") {
+        Some(ObjV(pm)) => pm["onpaint"] = Null
+        _ => ()
+      }
+    _ => ()
+  }
 }

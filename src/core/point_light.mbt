@@ -3,7 +3,13 @@
 // are in light.mbt.
 
 ///|
+#cfg(target = "js")
 extern "js" fn _point_light_math_pi() -> Double = "() => Math.PI"
+
+#cfg(target = "native")
+fn _point_light_math_pi() -> Double {
+  3.141592653589793
+}
 
 ///|
 /// `new PointLight( color, intensity, distance, decay )`.

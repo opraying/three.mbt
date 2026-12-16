@@ -15,10 +15,22 @@ let _perspective_camera_max_target : @math.Vector2 = @math.Vector2::new(
 )
 
 ///|
+#cfg(target = "js")
 extern "js" fn _perspective_camera_math_min(a : Double, b : Double) -> Double = "Math.min"
 
+#cfg(target = "native")
+fn _perspective_camera_math_min(a : Double, b : Double) -> Double {
+  @math.js_min_semantics(a, b)
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn _perspective_camera_math_max(a : Double, b : Double) -> Double = "Math.max"
+
+#cfg(target = "native")
+fn _perspective_camera_math_max(a : Double, b : Double) -> Double {
+  @math.js_max_semantics(a, b)
+}
 
 ///|
 /// The `PerspectiveCamera` fields with upstream's defaults.

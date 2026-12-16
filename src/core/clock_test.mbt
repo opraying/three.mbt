@@ -1,4 +1,5 @@
 ///|
+#cfg(target = "js")
 extern "js" fn test_mock_performance() -> @core.JsValue =
   #|() => {
   #|  const saved = Object.getOwnPropertyDescriptor( globalThis, 'performance' );
@@ -12,9 +13,11 @@ extern "js" fn test_mock_performance() -> @core.JsValue =
   #|}
 
 ///|
+#cfg(target = "js")
 extern "js" fn test_mock_next(mock : @core.JsValue, delta : Double) -> Unit = "(m, d) => m.mock.next( d )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn test_mock_restore(mock : @core.JsValue) -> Unit = "(m) => m.restore()"
 
 ///|
@@ -49,4 +52,23 @@ test "Clock autoStart" {
   test_mock_next(mock, 500)
   assert_true(approx(clock.get_delta(), 0.5))
   test_mock_restore(mock)
+}
+
+///|
+#cfg(target = "native")
+fn test_mock_performance() -> @core.JsValue {
+  utils_performance_set_mock(Some(0.0))
+  @core.JsValue::object()
+}
+
+///|
+#cfg(target = "native")
+fn test_mock_next(_mock : @core.JsValue, delta : Double) -> Unit {
+  utils_performance_advance_mock(delta)
+}
+
+///|
+#cfg(target = "native")
+fn test_mock_restore(_mock : @core.JsValue) -> Unit {
+  utils_performance_set_mock(None)
 }

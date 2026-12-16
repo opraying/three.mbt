@@ -102,6 +102,15 @@ fn data_utils_generate_tables() -> HalfFloatTables {
 }
 
 ///|
+///|
+#cfg(target = "native")
+fn data_utils_u32_of_double(x : Double) -> UInt64 {
+  let t = x.trunc()
+  let m = t % 4294967296.0
+  if m < 0.0 { (m + 4294967296.0).to_uint64() } else { m.to_uint64() }
+}
+
+#cfg(target = "js")
 extern "js" fn data_utils_half_from_bits(
   f : Double,
   base_table : TypedArray,
@@ -112,7 +121,20 @@ extern "js" fn data_utils_half_from_bits(
   #|  return base[ e ] + ( ( f & 0x007fffff ) >> shift[ e ] );
   #|}
 
+#cfg(target = "native")
+fn data_utils_half_from_bits(
+  f : Double,
+  base_table : TypedArray,
+  shift_table : TypedArray,
+) -> Double {
+  let bits = data_utils_u32_of_double(f)
+  let e = ((bits >> 23) & 0x1FFUL).to_int()
+  base_table.get(e) +
+  (((bits & 0x7FFFFFUL) >> shift_table.get(e).to_int()).to_double())
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn data_utils_bits_from_half(
   val : Double,
   mantissa_table : TypedArray,
@@ -123,6 +145,19 @@ extern "js" fn data_utils_bits_from_half(
   #|  const m = val >> 10;
   #|  return mantissa[ offset[ m ] + ( val & 0x3ff ) ] + exponent[ m ];
   #|}
+
+#cfg(target = "native")
+fn data_utils_bits_from_half(
+  val : Double,
+  mantissa_table : TypedArray,
+  offset_table : TypedArray,
+  exponent_table : TypedArray,
+) -> Double {
+  let v = val.to_int()
+  let m = v >> 10
+  mantissa_table.get(offset_table.get(m).to_int() + (v & 0x3FF)) +
+  exponent_table.get(m)
+}
 
 ///|
 /// Returns the half float bits of `val`.

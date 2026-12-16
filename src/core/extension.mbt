@@ -18,7 +18,15 @@ pub(all) enum FrustumRef {
 ///|
 /// A value core stores and serializes without knowing its class: `AnimationClip`,
 /// `Shape`.
+#cfg(target = "js")
 pub(open) trait SerializableResource {
+  fn uuid(Self) -> String
+  fn to_json(Self) -> Json
+  fn payload(Self) -> JsValue = _
+}
+
+#cfg(target = "native")
+pub(open) trait SerializableResource: JsBox {
   fn uuid(Self) -> String
   fn to_json(Self) -> Json
   fn payload(Self) -> JsValue = _
@@ -31,7 +39,29 @@ impl SerializableResource with fn payload(self) {
 
 ///|
 /// Upstream subclasses of `Object3D` and its subclasses that live above core.
+#cfg(target = "js")
 pub(open) trait Object3DExtension {
+  /// Upstream's `type`.
+  fn type_name(Self) -> String
+  /// `new this.constructor()`; the first half of `clone`.
+  fn construct(Self) -> Object3D
+  fn payload(Self) -> JsValue = _
+  /// Answers upstream `isFoo` checks: `has_flag("isAudio")`.
+  fn has_flag(Self, String) -> Bool = _
+  fn raycast(Self, Object3D, Raycaster, Array[Intersection]) -> Unit = _
+  /// `target.copy( source, recursive )`.
+  fn copy_from(Self, Object3D, Object3D, Bool) -> Unit = _
+  /// Adds to `data.object` after the standard fields.
+  fn to_json(Self, Object3D, ToJsonMeta, Map[String, Json]) -> Unit = _
+  fn update_matrix_world(Self, Object3D, Bool) -> Unit = _
+  fn update_world_matrix(Self, Object3D, Bool, Bool, Bool) -> Unit = _
+  fn intersects_frustum(Self, Object3D, FrustumRef) -> Bool = _
+  fn get_world_direction(Self, Object3D, @math.Vector3) -> @math.Vector3 = _
+  fn dispose(Self, Object3D) -> Unit = _
+}
+
+#cfg(target = "native")
+pub(open) trait Object3DExtension: JsBox {
   /// Upstream's `type`.
   fn type_name(Self) -> String
   /// `new this.constructor()`; the first half of `clone`.
@@ -109,7 +139,26 @@ impl Object3DExtension with fn dispose(_, object) {
 
 ///|
 /// Upstream subclasses of `Material` that live above core, such as `NodeMaterial`.
+#cfg(target = "js")
 pub(open) trait MaterialExtension {
+  /// Upstream's `type`.
+  fn type_name(Self) -> String
+  /// `new this.constructor()`.
+  fn construct(Self) -> Material
+  fn payload(Self) -> JsValue = _
+  /// Answers upstream `isFoo` checks: `has_flag("isNodeMaterial")`.
+  fn has_flag(Self, String) -> Bool = _
+  /// Runs after `Material::copy` has copied the flat fields; arguments are target, source.
+  fn copy_from(Self, Material, Material) -> Unit = _
+  /// Adds to the serialized material after the standard fields.
+  fn to_json(Self, Material, ToJsonMeta?, Map[String, Json]) -> Unit = _
+  /// Overrides `customProgramCacheKey`; `None` falls back to the standard key.
+  fn custom_program_cache_key(Self, Material) -> String? = _
+  fn dispose(Self, Material) -> Unit = _
+}
+
+#cfg(target = "native")
+pub(open) trait MaterialExtension: JsBox {
   /// Upstream's `type`.
   fn type_name(Self) -> String
   /// `new this.constructor()`.
@@ -158,7 +207,23 @@ impl MaterialExtension with fn dispose(_, _) {
 
 ///|
 /// Upstream subclasses of `Texture` that live above core, such as `StorageTexture`.
+#cfg(target = "js")
 pub(open) trait TextureExtension {
+  /// The class name, for diagnostics; `Texture` has no `type` upstream.
+  fn type_name(Self) -> String
+  /// `new this.constructor()`.
+  fn construct(Self) -> Texture
+  fn payload(Self) -> JsValue = _
+  /// Answers upstream `isFoo` checks: `has_flag("isStorageTexture")`.
+  fn has_flag(Self, String) -> Bool = _
+  /// Runs after `Texture::copy` has copied the flat fields; arguments are target, source.
+  fn copy_from(Self, Texture, Texture) -> Unit = _
+  /// Adds to the serialized texture after the standard fields.
+  fn to_json(Self, Texture, ToJsonMeta?, Map[String, Json]) -> Unit = _
+}
+
+#cfg(target = "native")
+pub(open) trait TextureExtension: JsBox {
   /// The class name, for diagnostics; `Texture` has no `type` upstream.
   fn type_name(Self) -> String
   /// `new this.constructor()`.
@@ -195,7 +260,19 @@ impl TextureExtension with fn to_json(_, _, _, _) {
 ///|
 /// Upstream subclasses of `RenderTarget` that live above core, such as
 /// `WebGLRenderTarget`.
+#cfg(target = "js")
 pub(open) trait RenderTargetExtension {
+  /// `new this.constructor()`.
+  fn construct(Self) -> RenderTarget
+  fn payload(Self) -> JsValue = _
+  /// Answers upstream `isFoo` checks: `has_flag("isXRRenderTarget")`.
+  fn has_flag(Self, String) -> Bool = _
+  /// Runs after `RenderTarget::copy` has copied the fields; arguments are target, source.
+  fn copy_from(Self, RenderTarget, RenderTarget) -> Unit = _
+}
+
+#cfg(target = "native")
+pub(open) trait RenderTargetExtension: JsBox {
   /// `new this.constructor()`.
   fn construct(Self) -> RenderTarget
   fn payload(Self) -> JsValue = _

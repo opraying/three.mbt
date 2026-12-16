@@ -67,8 +67,19 @@ fn top_level_listener(_event : @core.Event) -> Unit {
 }
 
 ///|
+#cfg(target = "js")
 fn make_listener() -> (@core.Event) -> Unit {
   fn(_event) { () }
+}
+
+#cfg(target = "native")
+fn make_listener() -> (@core.Event) -> Unit {
+  // Capturing form: each evaluation is a distinct closure
+  // identity, matching JS function-object identity semantics.
+  let counter : Ref[Int32] = Ref(0)
+  fn(_event) {
+    counter.val += 1
+  }
 }
 
 ///|

@@ -111,12 +111,49 @@ let _batched_mesh_mesh : Object3D = Mesh::new()
 let _batched_mesh_intersects : Array[Intersection] = []
 
 ///|
+#cfg(target = "js")
 extern "js" fn batched_mesh_copy_within(
   array : TypedArray,
   target : Int32,
   start : Int32,
   end : Int32,
 ) -> Unit = "(a, t, s, e) => { a.copyWithin(t, s, e); }"
+
+///|
+/// Native `TypedArray.prototype.copyWithin`: snapshot the source
+/// range first (overlap-safe, like the JS builtin).
+#cfg(target = "native")
+fn batched_mesh_copy_within(
+  array : TypedArray,
+  target : Int32,
+  start : Int32,
+  end : Int32,
+) -> Unit {
+  let len = array.length()
+  let rel = fn(index : Int32) -> Int32 {
+    if index < 0 {
+      let r = len + index
+      if r < 0 { 0 } else { r }
+    } else if index > len {
+      len
+    } else {
+      index
+    }
+  }
+  let t = rel(target)
+  let s = rel(start)
+  let e = rel(end)
+  let count = e - s
+  if count <= 0 {
+    return
+  }
+  let snapshot : Array[Double] = Array::makei(count, i => array.get(s + i))
+  for i in 0..<count {
+    if t + i < len {
+      array.set(t + i, snapshot[i])
+    }
+  }
+}
 
 ///|
 /// The attributes of a batch geometry are always plain `BufferAttribute`s.
