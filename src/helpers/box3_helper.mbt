@@ -95,3 +95,19 @@ pub fn Box3Helper::new(
 pub fn Box3Helper::of(object : @core.Object3D) -> Box3Helper? {
   helper_payload(object, "Box3Helper")
 }
+
+///|
+#cfg(target = "native")
+let _box3_helper_box_store : Array[Box3Helper] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for Box3Helper with fn js_box(self : Box3Helper) -> @core.JsValue {
+  @core.jsbox_wrap_value(_box3_helper_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for Box3Helper with fn js_unbox(v : @core.JsValue) -> Box3Helper {
+  @core.jsbox_unwrap_value(_box3_helper_box_store, v)
+}

@@ -403,3 +403,19 @@ pub fn SkyMesh::new() -> @core.Object3D {
   node_material.color_node = Some(color_node)
   object
 }
+
+///|
+#cfg(target = "native")
+let _sky_mesh_box_store : Array[SkyMesh] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for SkyMesh with fn js_box(self : SkyMesh) -> @core.JsValue {
+  @core.jsbox_wrap_value(_sky_mesh_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for SkyMesh with fn js_unbox(v : @core.JsValue) -> SkyMesh {
+  @core.jsbox_unwrap_value(_sky_mesh_box_store, v)
+}

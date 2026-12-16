@@ -33,20 +33,60 @@ fn EarcutNode::next(self : EarcutNode) -> EarcutNode {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn earcut_math_min2(a : Double, b : Double) -> Double = "Math.min"
 
+#cfg(target = "native")
+fn earcut_math_min2(a : Double, b : Double) -> Double {
+  @math.js_min_semantics(a, b)
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn earcut_math_max2(a : Double, b : Double) -> Double = "Math.max"
 
-///|
-extern "js" fn earcut_math_min3(a : Double, b : Double, c : Double) -> Double = "Math.min"
+#cfg(target = "native")
+fn earcut_math_max2(a : Double, b : Double) -> Double {
+  @math.js_max_semantics(a, b)
+}
 
 ///|
+#cfg(target = "js")
+extern "js" fn earcut_math_min3(a : Double, b : Double, c : Double) -> Double = "Math.min"
+
+#cfg(target = "native")
+fn earcut_math_min3(a : Double, b : Double, c : Double) -> Double {
+  @math.js_min_semantics(@math.js_min_semantics(a, b), c)
+}
+
+///|
+#cfg(target = "js")
 extern "js" fn earcut_math_max3(a : Double, b : Double, c : Double) -> Double = "Math.max"
+
+#cfg(target = "native")
+fn earcut_math_max3(a : Double, b : Double, c : Double) -> Double {
+  @math.js_max_semantics(@math.js_max_semantics(a, b), c)
+}
 
 ///|
 /// JS `x | 0`.
+#cfg(target = "js")
 extern "js" fn earcut_to_int32(x : Double) -> Int32 = "(x) => x | 0"
+
+#cfg(target = "native")
+fn earcut_to_int32(x : Double) -> Int32 {
+  if x != x || x == 1.0 / 0.0 || x == -1.0 / 0.0 {
+    return 0
+  }
+  let t = x.trunc()
+  let m = t % 4294967296.0
+  let u = if m < 0.0 { m + 4294967296.0 } else { m }
+  if u >= 2147483648.0 {
+    (u - 4294967296.0).to_int()
+  } else {
+    u.to_int()
+  }
+}
 
 ///|
 /// JS truthiness of a number.

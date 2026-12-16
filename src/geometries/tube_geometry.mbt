@@ -1,34 +1,96 @@
 // Upstream src/geometries/TubeGeometry.js.
 
 ///|
+#cfg(target = "js")
 #external
 pub type TubeGeometry
 
+#cfg(target = "native")
+pub struct TubeGeometry {
+  dummy : Int32
+}
+
 ///|
+#cfg(target = "js")
 #external
 priv type TubeFramesTable
 
-///|
-extern "js" fn TubeFramesTable::new() -> TubeFramesTable = "() => new WeakMap()"
+#cfg(target = "native")
+priv struct TubeFramesTable {
+  entries : Array[(@core.BufferGeometry, @extras.FrenetFrames)]
+}
 
 ///|
+#cfg(target = "js")
+extern "js" fn TubeFramesTable::new() -> TubeFramesTable = "() => new WeakMap()"
+
+#cfg(target = "native")
+fn TubeFramesTable::new() -> TubeFramesTable {
+  { entries: [], }
+}
+
+///|
+#cfg(target = "js")
 extern "js" fn TubeFramesTable::set(
   self : TubeFramesTable,
   geometry : @core.BufferGeometry,
   frames : @extras.FrenetFrames,
 ) -> Unit = "(table, geometry, frames) => { table.set(geometry, frames); }"
 
+#cfg(target = "native")
+fn TubeFramesTable::set(
+  self : TubeFramesTable,
+  geometry : @core.BufferGeometry,
+  frames : @extras.FrenetFrames,
+) -> Unit {
+  for i in 0..<self.entries.length() {
+    if physical_equal(self.entries[i].0, geometry) {
+      self.entries[i] = (geometry, frames)
+      return
+    }
+  }
+  self.entries.push((geometry, frames))
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn TubeFramesTable::has(
   self : TubeFramesTable,
   geometry : @core.BufferGeometry,
 ) -> Bool = "(table, geometry) => table.has(geometry)"
 
+#cfg(target = "native")
+fn TubeFramesTable::has(
+  self : TubeFramesTable,
+  geometry : @core.BufferGeometry,
+) -> Bool {
+  for (g, _) in self.entries {
+    if physical_equal(g, geometry) {
+      return true
+    }
+  }
+  false
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn TubeFramesTable::get(
   self : TubeFramesTable,
   geometry : @core.BufferGeometry,
 ) -> @extras.FrenetFrames = "(table, geometry) => table.get(geometry)"
+
+#cfg(target = "native")
+fn TubeFramesTable::get(
+  self : TubeFramesTable,
+  geometry : @core.BufferGeometry,
+) -> @extras.FrenetFrames {
+  for (g, frames) in self.entries {
+    if physical_equal(g, geometry) {
+      return frames
+    }
+  }
+  abort("TubeFramesTable: no frames for geometry")
+}
 
 ///|
 /// Upstream's `tangents`, `normals` and `binormals` fields, which `BufferGeometry` has no

@@ -779,3 +779,19 @@ pub fn TileShadowNode::new(
 pub fn TileShadowNode::of(node : @nodes.Node) -> TileShadowNode? {
   addon_class_of(node, "TileShadowNode")
 }
+
+///|
+#cfg(target = "native")
+let _tile_shadow_node_lw_light_box_store : Array[TileShadowNodeLwLight] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for TileShadowNodeLwLight with fn js_box(self : TileShadowNodeLwLight) -> @core.JsValue {
+  @core.jsbox_wrap_value(_tile_shadow_node_lw_light_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for TileShadowNodeLwLight with fn js_unbox(v : @core.JsValue) -> TileShadowNodeLwLight {
+  @core.jsbox_unwrap_value(_tile_shadow_node_lw_light_box_store, v)
+}

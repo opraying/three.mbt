@@ -229,3 +229,19 @@ pub fn TileShadowNodeHelper::debug_meshes(
 ) -> Array[@core.Object3D] {
   TileShadowNodeHelper::of(object).unwrap()._debug_meshes
 }
+
+///|
+#cfg(target = "native")
+let _tile_shadow_node_helper_box_store : Array[TileShadowNodeHelper] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for TileShadowNodeHelper with fn js_box(self : TileShadowNodeHelper) -> @core.JsValue {
+  @core.jsbox_wrap_value(_tile_shadow_node_helper_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for TileShadowNodeHelper with fn js_unbox(v : @core.JsValue) -> TileShadowNodeHelper {
+  @core.jsbox_unwrap_value(_tile_shadow_node_helper_box_store, v)
+}

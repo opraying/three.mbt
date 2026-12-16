@@ -160,3 +160,19 @@ pub fn BoxHelper::set_from_object(
   BoxHelper::update(helper)
   helper
 }
+
+///|
+#cfg(target = "native")
+let _box_helper_box_store : Array[BoxHelper] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for BoxHelper with fn js_box(self : BoxHelper) -> @core.JsValue {
+  @core.jsbox_wrap_value(_box_helper_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for BoxHelper with fn js_unbox(v : @core.JsValue) -> BoxHelper {
+  @core.jsbox_unwrap_value(_box_helper_box_store, v)
+}

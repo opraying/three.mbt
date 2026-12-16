@@ -1,8 +1,25 @@
 // Upstream src/extras/TextureUtils.js.
 
 ///|
+#cfg(target = "js")
 extern "js" fn texture_utils_dom_aspect(image : @core.JsValue) -> Double =
   #|(image) => ( image && image.width ) ? image.width / image.height : 1
+
+#cfg(target = "native")
+fn texture_utils_dom_aspect(image : @core.JsValue) -> Double {
+  match image.get("width") {
+    @core.JsValue::NumV(w) =>
+      if w != 0.0 {
+        match image.get("height") {
+          @core.JsValue::NumV(h) => w / h
+          _ => 0.0 / 0.0
+        }
+      } else {
+        1.0
+      }
+    _ => 1.0
+  }
+}
 
 ///|
 /// `( texture.image && texture.image.width ) ? width / height : 1`.
@@ -66,10 +83,22 @@ pub fn fill(texture : @core.Texture) -> @core.Texture {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn texture_utils_ceil(x : Double) -> Double = "Math.ceil"
 
+#cfg(target = "native")
+fn texture_utils_ceil(x : Double) -> Double {
+  -(-x).floor()
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn texture_utils_max(a : Double, b : Double) -> Double = "Math.max"
+
+#cfg(target = "native")
+fn texture_utils_max(a : Double, b : Double) -> Double {
+  @math.js_max_semantics(a, b)
+}
 
 ///|
 /// Upstream `getTextureTypeByteLength`: `(byteLength, components)`.

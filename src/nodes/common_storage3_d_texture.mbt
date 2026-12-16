@@ -57,3 +57,19 @@ pub fn Storage3DTexture::set_size(
 ) -> Unit {
   _storage_array_texture_set_size3(texture, width, height, depth)
 }
+
+///|
+#cfg(target = "native")
+let _storage3_d_texture_box_store : Array[Storage3DTexture] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for Storage3DTexture with fn js_box(self : Storage3DTexture) -> @core.JsValue {
+  @core.jsbox_wrap_value(_storage3_d_texture_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for Storage3DTexture with fn js_unbox(v : @core.JsValue) -> Storage3DTexture {
+  @core.jsbox_unwrap_value(_storage3_d_texture_box_store, v)
+}

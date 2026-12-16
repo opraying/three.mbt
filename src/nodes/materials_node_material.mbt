@@ -2344,3 +2344,19 @@ pub let node_material_optional_fields : Array[String] = [
   "specular_color_map", "_anisotropy", "_clearcoat", "_diffuse_roughness", "_dispersion",
   "_iridescence", "_retroreflectivity", "_sheen", "_transmission",
 ]
+
+///|
+#cfg(target = "native")
+let _node_material_box_store : Array[NodeMaterial] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for NodeMaterial with fn js_box(self : NodeMaterial) -> @core.JsValue {
+  @core.jsbox_wrap_value(_node_material_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for NodeMaterial with fn js_unbox(v : @core.JsValue) -> NodeMaterial {
+  @core.jsbox_unwrap_value(_node_material_box_store, v)
+}

@@ -51,3 +51,19 @@ pub fn BundleGroup::set_needs_update(
     None => abort("BundleGroup::set_needs_update: not a BundleGroup")
   }
 }
+
+///|
+#cfg(target = "native")
+let _bundle_group_box_store : Array[BundleGroup] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for BundleGroup with fn js_box(self : BundleGroup) -> @core.JsValue {
+  @core.jsbox_wrap_value(_bundle_group_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for BundleGroup with fn js_unbox(v : @core.JsValue) -> BundleGroup {
+  @core.jsbox_unwrap_value(_bundle_group_box_store, v)
+}

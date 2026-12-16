@@ -253,3 +253,19 @@ pub fn WaterNode::update_flow(self : WaterNode, delta : Double) -> Unit {
   }
   config.z = self._half_cycle
 }
+
+///|
+#cfg(target = "native")
+let _water2_mesh_box_store : Array[Water2Mesh] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for Water2Mesh with fn js_box(self : Water2Mesh) -> @core.JsValue {
+  @core.jsbox_wrap_value(_water2_mesh_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for Water2Mesh with fn js_unbox(v : @core.JsValue) -> Water2Mesh {
+  @core.jsbox_unwrap_value(_water2_mesh_box_store, v)
+}

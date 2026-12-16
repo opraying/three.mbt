@@ -207,3 +207,19 @@ impl @core.Object3DExtension for AudioListener with fn update_matrix_world(
 ) {
   self.update_matrix_world_override(object, force)
 }
+
+///|
+#cfg(target = "native")
+let _audio_listener_box_store : Array[AudioListener] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for AudioListener with fn js_box(self : AudioListener) -> @core.JsValue {
+  @core.jsbox_wrap_value(_audio_listener_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for AudioListener with fn js_unbox(v : @core.JsValue) -> AudioListener {
+  @core.jsbox_unwrap_value(_audio_listener_box_store, v)
+}

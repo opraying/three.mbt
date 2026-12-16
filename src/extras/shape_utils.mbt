@@ -70,6 +70,7 @@ fn shape_utils_add_contour(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn extras_js_sort(
   array : @core.JsValue,
   compare : @core.JsValue,
@@ -77,10 +78,26 @@ extern "js" fn extras_js_sort(
 
 ///|
 /// JS `Array.prototype.sort`, which fixes the order an inconsistent comparator gives.
+#cfg(target = "js")
 fn[T] extras_sort_by(array : Array[T], compare : (T, T) -> Double) -> Unit {
   let sorted = FixedArray::from_array(array)
   extras_js_sort(@core.JsValue::of(sorted), @core.JsValue::of(compare))
   for i, value in sorted {
     array[i] = value
+  }
+}
+
+#cfg(target = "native")
+fn[T] extras_sort_by(array : Array[T], compare : (T, T) -> Double) -> Unit {
+  // Stable insertion sort matching JS Array.prototype.sort
+  // ordering for consistent comparators (NaN counts as equal).
+  for i in 1..<array.length() {
+    let key = array[i]
+    let mut j = i - 1
+    while j >= 0 && compare(array[j], key) > 0.0 {
+      array[j + 1] = array[j]
+      j -= 1
+    }
+    array[j + 1] = key
   }
 }

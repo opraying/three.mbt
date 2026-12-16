@@ -108,3 +108,19 @@ pub fn ShadowMesh::update(
   )
   |> ignore
 }
+
+///|
+#cfg(target = "native")
+let _shadow_mesh_box_store : Array[ShadowMesh] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for ShadowMesh with fn js_box(self : ShadowMesh) -> @core.JsValue {
+  @core.jsbox_wrap_value(_shadow_mesh_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for ShadowMesh with fn js_unbox(v : @core.JsValue) -> ShadowMesh {
+  @core.jsbox_unwrap_value(_shadow_mesh_box_store, v)
+}

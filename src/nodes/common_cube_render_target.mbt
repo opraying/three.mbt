@@ -134,3 +134,19 @@ pub fn CubeRenderTarget::clear(
   }
   renderer.set_render_target(current_render_target)
 }
+
+///|
+#cfg(target = "native")
+let _cube_render_target_extension_box_store : Array[CubeRenderTargetExtension] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for CubeRenderTargetExtension with fn js_box(self : CubeRenderTargetExtension) -> @core.JsValue {
+  @core.jsbox_wrap_value(_cube_render_target_extension_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for CubeRenderTargetExtension with fn js_unbox(v : @core.JsValue) -> CubeRenderTargetExtension {
+  @core.jsbox_unwrap_value(_cube_render_target_extension_box_store, v)
+}

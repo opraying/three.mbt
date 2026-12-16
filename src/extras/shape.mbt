@@ -352,3 +352,19 @@ pub fn Shape::from_json(self : Shape, json : Json) -> Shape {
   ignore(self.curve.from_json(json))
   self
 }
+
+///|
+#cfg(target = "native")
+let _shape_box_store : Array[Shape] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for Shape with fn js_box(self : Shape) -> @core.JsValue {
+  @core.jsbox_wrap_value(_shape_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for Shape with fn js_unbox(v : @core.JsValue) -> Shape {
+  @core.jsbox_unwrap_value(_shape_box_store, v)
+}

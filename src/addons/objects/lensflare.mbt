@@ -517,3 +517,19 @@ let _lensflare_element_fragment_shader : String =
   #|			gl_FragColor.rgb *= color;
   #|
   #|		}
+
+///|
+#cfg(target = "native")
+let _lensflare_box_store : Array[Lensflare] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for Lensflare with fn js_box(self : Lensflare) -> @core.JsValue {
+  @core.jsbox_wrap_value(_lensflare_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for Lensflare with fn js_unbox(v : @core.JsValue) -> Lensflare {
+  @core.jsbox_unwrap_value(_lensflare_box_store, v)
+}

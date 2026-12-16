@@ -147,3 +147,23 @@ fn EllipseCurveData::from_json(self : EllipseCurveData, json : Json) -> Unit {
   self.a_clockwise = curve_json_bool(json, "aClockwise")
   self.a_rotation = curve_json_double_of(self, json, "aRotation")
 }
+
+///|
+#cfg(target = "native")
+let _ellipse_curve_data_store : Array[EllipseCurveData] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for EllipseCurveData with fn js_box(
+  self : EllipseCurveData,
+) -> @core.JsValue {
+  @core.jsbox_wrap_value(_ellipse_curve_data_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for EllipseCurveData with fn js_unbox(
+  v : @core.JsValue,
+) -> EllipseCurveData {
+  @core.jsbox_unwrap_value(_ellipse_curve_data_store, v)
+}

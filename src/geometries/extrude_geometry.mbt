@@ -22,11 +22,25 @@ pub(all) struct ExtrudeUVGenerator {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_undefined() -> Double = "() => undefined"
+
+#cfg(target = "native")
+fn js_undefined() -> Double {
+  // Sentinel for missing values: NaN flows through arithmetic
+  // exactly like JS `undefined` numeric coercion.
+  0.0 / 0.0
+}
 
 ///|
 /// `new Vector2( x, y )` where `x` may be undefined, which takes the default 0. NaN stays.
+#cfg(target = "js")
 extern "js" fn vector2_default(x : Double) -> Double = "(x) => x === undefined ? 0 : x"
+
+#cfg(target = "native")
+fn vector2_default(x : Double) -> Double {
+  if x != x { 0.0 } else { x }
+}
 
 ///|
 /// `placeholder[ index ]`. It is undefined for a fractional `steps` or `bevelSegments`,

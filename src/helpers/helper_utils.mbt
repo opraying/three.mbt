@@ -3,7 +3,13 @@
 
 ///|
 /// `Math.max`, which propagates NaN.
+#cfg(target = "js")
 extern "js" fn helpers_math_max(a : Double, b : Double) -> Double = "Math.max"
+
+#cfg(target = "native")
+fn helpers_math_max(a : Double, b : Double) -> Double {
+  @math.js_max_semantics(a, b)
+}
 
 ///|
 /// `object.geometry`.
@@ -34,7 +40,21 @@ fn color_of(material : @core.Material) -> @math.Color {
 
 ///|
 /// The payload of a helper whose `type` is `type_name`.
+#cfg(target = "js")
 fn[T] helper_payload(object : @core.Object3D, type_name : String) -> T? {
+  match object.extension {
+    Some(extension) =>
+      if extension.type_name() == type_name {
+        Some(extension.payload().cast())
+      } else {
+        None
+      }
+    None => None
+  }
+}
+
+#cfg(target = "native")
+fn[T: @core.JsUnbox] helper_payload(object : @core.Object3D, type_name : String) -> T? {
   match object.extension {
     Some(extension) =>
       if extension.type_name() == type_name {
@@ -48,6 +68,7 @@ fn[T] helper_payload(object : @core.Object3D, type_name : String) -> T? {
 
 ///|
 /// The payload of a helper, aborting with `type_name` when `object` is not one.
+#cfg(target = "js")
 fn[T] require_payload(object : @core.Object3D, type_name : String) -> T {
   match helper_payload(object, type_name) {
     Some(payload) => payload
@@ -62,4 +83,13 @@ fn line_basic_material(color : @math.Color) -> @core.Material {
   ignore(color_of(material).copy(color))
   material.tone_mapped = false
   material
+}
+
+///|
+#cfg(target = "native")
+fn[T: @core.JsUnbox] require_payload(object : @core.Object3D, type_name : String) -> T {
+  match helper_payload(object, type_name) {
+    Some(payload) => payload
+    None => abort("\{object.type_} is not a \{type_name}")
+  }
 }

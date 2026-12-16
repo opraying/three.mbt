@@ -134,3 +134,19 @@ priv enum EnvironmentResource {
   Material(@core.Material)
   Materials(Array[@core.Material])
 }
+
+///|
+#cfg(target = "native")
+let _debug_environment_box_store : Array[DebugEnvironment] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for DebugEnvironment with fn js_box(self : DebugEnvironment) -> @core.JsValue {
+  @core.jsbox_wrap_value(_debug_environment_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for DebugEnvironment with fn js_unbox(v : @core.JsValue) -> DebugEnvironment {
+  @core.jsbox_unwrap_value(_debug_environment_box_store, v)
+}

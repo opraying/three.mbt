@@ -98,3 +98,19 @@ pub extend AxesHelper with @core.Object3DExtension::{
   get_world_direction,
   dispose,
 }
+
+///|
+#cfg(target = "native")
+let _axes_helper_box_store : Array[AxesHelper] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for AxesHelper with fn js_box(self : AxesHelper) -> @core.JsValue {
+  @core.jsbox_wrap_value(_axes_helper_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for AxesHelper with fn js_unbox(v : @core.JsValue) -> AxesHelper {
+  @core.jsbox_unwrap_value(_axes_helper_box_store, v)
+}

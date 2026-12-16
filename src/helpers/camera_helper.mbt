@@ -274,3 +274,19 @@ pub fn CameraHelper::update(helper : @core.Object3D) -> Unit {
   }
   position.set_needs_update(true)
 }
+
+///|
+#cfg(target = "native")
+let _camera_helper_box_store : Array[CameraHelper] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for CameraHelper with fn js_box(self : CameraHelper) -> @core.JsValue {
+  @core.jsbox_wrap_value(_camera_helper_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for CameraHelper with fn js_unbox(v : @core.JsValue) -> CameraHelper {
+  @core.jsbox_unwrap_value(_camera_helper_box_store, v)
+}

@@ -111,3 +111,19 @@ pub extend PlaneHelper with @core.Object3DExtension::{
   get_world_direction,
   dispose,
 }
+
+///|
+#cfg(target = "native")
+let _plane_helper_box_store : Array[PlaneHelper] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for PlaneHelper with fn js_box(self : PlaneHelper) -> @core.JsValue {
+  @core.jsbox_wrap_value(_plane_helper_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for PlaneHelper with fn js_unbox(v : @core.JsValue) -> PlaneHelper {
+  @core.jsbox_unwrap_value(_plane_helper_box_store, v)
+}

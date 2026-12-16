@@ -85,3 +85,19 @@ pub extend PointLightHelper with @core.Object3DExtension::{
   get_world_direction,
   dispose,
 }
+
+///|
+#cfg(target = "native")
+let _point_light_helper_box_store : Array[PointLightHelper] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for PointLightHelper with fn js_box(self : PointLightHelper) -> @core.JsValue {
+  @core.jsbox_wrap_value(_point_light_helper_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for PointLightHelper with fn js_unbox(v : @core.JsValue) -> PointLightHelper {
+  @core.jsbox_unwrap_value(_point_light_helper_box_store, v)
+}

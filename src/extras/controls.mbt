@@ -132,3 +132,19 @@ pub fn Controls::update(self : Controls, delta? : Double) -> Unit {
     extension.update(self, delta)
   }
 }
+
+///|
+#cfg(target = "native")
+let _controls_store : Array[Controls] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for Controls with fn js_box(self : Controls) -> @core.JsValue {
+  @core.jsbox_wrap_value(_controls_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for Controls with fn js_unbox(v : @core.JsValue) -> Controls {
+  @core.jsbox_unwrap_value(_controls_store, v)
+}

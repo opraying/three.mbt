@@ -387,3 +387,19 @@ let _refractor_fragment_shader : String =
   #|			#include <colorspace_fragment>
   #|
   #|		}
+
+///|
+#cfg(target = "native")
+let _refractor_box_store : Array[Refractor] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for Refractor with fn js_box(self : Refractor) -> @core.JsValue {
+  @core.jsbox_wrap_value(_refractor_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for Refractor with fn js_unbox(v : @core.JsValue) -> Refractor {
+  @core.jsbox_unwrap_value(_refractor_box_store, v)
+}

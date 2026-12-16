@@ -71,3 +71,19 @@ fn _storage_array_texture_set_size3(
     _ => abort("set_size: image is not a { width, height, depth } object")
   }
 }
+
+///|
+#cfg(target = "native")
+let _storage_array_texture_box_store : Array[StorageArrayTexture] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for StorageArrayTexture with fn js_box(self : StorageArrayTexture) -> @core.JsValue {
+  @core.jsbox_wrap_value(_storage_array_texture_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for StorageArrayTexture with fn js_unbox(v : @core.JsValue) -> StorageArrayTexture {
+  @core.jsbox_unwrap_value(_storage_array_texture_box_store, v)
+}

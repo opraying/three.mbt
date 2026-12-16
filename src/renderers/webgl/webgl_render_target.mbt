@@ -537,3 +537,19 @@ pub fn WebGLCubeRenderTarget::clear(
   }
   renderer.set_render_target(current_render_target)
 }
+
+///|
+#cfg(target = "native")
+let _web_g_l_render_target_extension_box_store : Array[WebGLRenderTargetExtension] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for WebGLRenderTargetExtension with fn js_box(self : WebGLRenderTargetExtension) -> @core.JsValue {
+  @core.jsbox_wrap_value(_web_g_l_render_target_extension_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for WebGLRenderTargetExtension with fn js_unbox(v : @core.JsValue) -> WebGLRenderTargetExtension {
+  @core.jsbox_unwrap_value(_web_g_l_render_target_extension_box_store, v)
+}

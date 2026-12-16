@@ -169,8 +169,25 @@ fn shape_path_get_interior_point(
 
 ///|
 /// `( userData.style && userData.style.fillRule ) || 'nonzero'`.
+#cfg(target = "js")
 extern "js" fn shape_path_fill_rule(user_data : @core.JsValue) -> String =
   #|(userData) => String( ( userData.style && userData.style.fillRule ) || 'nonzero' )
+
+#cfg(target = "native")
+fn shape_path_fill_rule(user_data : @core.JsValue) -> String {
+  let style = user_data.get("style")
+  let rule = match style {
+    @core.JsValue::ObjV(_) => style.get("fillRule")
+    _ => @core.JsValue::Undefined
+  }
+  match rule {
+    @core.JsValue::StrV(s) => if s == "" { "nonzero" } else { s }
+    @core.JsValue::NumV(n) => n.to_string()
+    @core.JsValue::BoolV(true) => "true"
+    @core.JsValue::BoolV(false) => "nonzero"
+    _ => "nonzero"
+  }
+}
 
 ///|
 /// Converts the paths into an array of shapes.

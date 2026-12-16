@@ -63,3 +63,19 @@ pub fn ColorEnvironment::dispose(object : @core.Object3D) -> Unit {
     _ => abort("ColorEnvironment.dispose: the child has no single material")
   }
 }
+
+///|
+#cfg(target = "native")
+let _color_environment_box_store : Array[ColorEnvironment] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for ColorEnvironment with fn js_box(self : ColorEnvironment) -> @core.JsValue {
+  @core.jsbox_wrap_value(_color_environment_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for ColorEnvironment with fn js_unbox(v : @core.JsValue) -> ColorEnvironment {
+  @core.jsbox_unwrap_value(_color_environment_box_store, v)
+}

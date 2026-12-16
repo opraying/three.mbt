@@ -486,3 +486,19 @@ impl @core.Object3DExtension for Audio with fn update_matrix_world(
     self.update_panner(object, panner)
   }
 }
+
+///|
+#cfg(target = "native")
+let _audio_box_store : Array[Audio] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for Audio with fn js_box(self : Audio) -> @core.JsValue {
+  @core.jsbox_wrap_value(_audio_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for Audio with fn js_unbox(v : @core.JsValue) -> Audio {
+  @core.jsbox_unwrap_value(_audio_box_store, v)
+}

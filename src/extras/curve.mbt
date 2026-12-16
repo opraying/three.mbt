@@ -9,7 +9,36 @@
 
 ///|
 /// The vector operations curves need, implemented by `@math.Vector2` and `@math.Vector3`.
+#cfg(target = "js")
 pub trait CurveVector {
+  /// `new Vector2()` or `new Vector3()`.
+  fn zero() -> Self
+  fn clone(Self) -> Self
+  fn copy(Self, Self) -> Self
+  fn add(Self, Self) -> Self
+  fn sub(Self, Self) -> Self
+  fn sub_vectors(Self, Self, Self) -> Self
+  fn multiply_scalar(Self, Double) -> Self
+  fn normalize(Self) -> Self
+  fn distance_to(Self, Self) -> Double
+  fn equals(Self, Self) -> Bool
+  fn component(Self, Int32) -> Double
+  /// `point.set( x, y )`: a `Vector3` keeps its `z`.
+  fn set_xy(Self, Double, Double) -> Self
+  /// Sets every component from its axis index.
+  fn set_by_axis(Self, (Int32) -> Double) -> Self
+  fn to_array(Self) -> Array[Double]
+  fn from_array(Self, Array[Double]) -> Self
+  /// `LineCurve` or `LineCurve3`, for `CurvePath::close_path`.
+  fn line_curve(Self, Self) -> Curve[Self]
+  /// `new Curves[ type ]()`, for `CurvePath::from_json`.
+  fn curve_from_type(String) -> Curve[Self]
+  /// `curve.getTangentAt( u, new Vector3() )`, as `compute_frenet_frames` calls it.
+  fn frenet_tangent_at(Curve[Self], Double) -> @math.Vector3
+}
+
+#cfg(target = "native")
+pub trait CurveVector: @core.JsBox {
   /// `new Vector2()` or `new Vector3()`.
   fn zero() -> Self
   fn clone(Self) -> Self
@@ -306,7 +335,13 @@ let curve_epsilon : Double = 2.220446049250313e-16
 let curve_two_pi : Double = 3.141592653589793 * 2.0
 
 ///|
+#cfg(target = "js")
 extern "js" fn curve_math_floor(x : Double) -> Double = "Math.floor"
+
+#cfg(target = "native")
+fn curve_math_floor(x : Double) -> Double {
+  x.floor()
+}
 
 ///|
 /// `array[ index ]` for a numeric index, `None` where JS gives `undefined`.

@@ -411,9 +411,11 @@ fn image_utils_get_data_url(image : JsValue, _type_ : String) -> String {
   // on native (returns "").
   match image.get("src") {
     StrV(src) =>
-      if src.length() >= 5 && src[0].to_lower() == 'd' &&
-        src[1].to_lower() == 'a' && src[2].to_lower() == 't' &&
-        src[3].to_lower() == 'a' && src[4] == ':' {
+      if src.length() >= 5 &&
+        (src[0] == 'd' || src[0] == 'D') &&
+        (src[1] == 'a' || src[1] == 'A') &&
+        (src[2] == 't' || src[2] == 'T') &&
+        (src[3] == 'a' || src[3] == 'A') && src[4] == ':' {
         src
       } else {
         ""

@@ -1097,3 +1097,19 @@ pub let tri_table : FixedArray[Int32] = [
   -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
   -1, -1, -1, -1, -1, -1, -1,
 ]
+
+///|
+#cfg(target = "native")
+let _marching_cubes_box_store : Array[MarchingCubes] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for MarchingCubes with fn js_box(self : MarchingCubes) -> @core.JsValue {
+  @core.jsbox_wrap_value(_marching_cubes_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for MarchingCubes with fn js_unbox(v : @core.JsValue) -> MarchingCubes {
+  @core.jsbox_unwrap_value(_marching_cubes_box_store, v)
+}

@@ -520,3 +520,33 @@ pub fn[T] jsbox_unwrap_value(store : Array[T], v : JsValue) -> T {
     _ => abort("JsValue cast: expected boxed object, got " + v.kind_name())
   }
 }
+
+///|
+#cfg(target = "native")
+pub impl JsBox for @math.Vector2 with fn js_box(self : @math.Vector2) -> JsValue {
+  ArrV(self.to_array().map(v => NumV(v)))
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for @math.Vector2 with fn js_unbox(v : JsValue) -> @math.Vector2 {
+  match v {
+    ArrV(a) => @math.Vector2::new(JsUnbox::js_unbox(a[0]), JsUnbox::js_unbox(a[1]))
+    _ => abort("JsValue cast: expected Vector2 array, got " + v.kind_name())
+  }
+}
+
+///|
+#cfg(target = "native")
+pub impl JsBox for @math.Vector3 with fn js_box(self : @math.Vector3) -> JsValue {
+  ArrV(self.to_array().map(v => NumV(v)))
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for @math.Vector3 with fn js_unbox(v : JsValue) -> @math.Vector3 {
+  match v {
+    ArrV(a) => @math.Vector3::new(JsUnbox::js_unbox(a[0]), JsUnbox::js_unbox(a[1]), JsUnbox::js_unbox(a[2]))
+    _ => abort("JsValue cast: expected Vector3 array, got " + v.kind_name())
+  }
+}

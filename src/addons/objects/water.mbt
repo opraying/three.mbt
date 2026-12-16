@@ -388,3 +388,19 @@ let _water_fragment_shader : String = (
   (
     #|				}
   )
+
+///|
+#cfg(target = "native")
+let _water_box_store : Array[Water] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for Water with fn js_box(self : Water) -> @core.JsValue {
+  @core.jsbox_wrap_value(_water_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for Water with fn js_unbox(v : @core.JsValue) -> Water {
+  @core.jsbox_unwrap_value(_water_box_store, v)
+}

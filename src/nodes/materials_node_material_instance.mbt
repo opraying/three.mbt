@@ -133,3 +133,19 @@ pub fn NodeMaterialInstance::of(
     None => None
   }
 }
+
+///|
+#cfg(target = "native")
+let _node_material_instance_box_store : Array[NodeMaterialInstance] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for NodeMaterialInstance with fn js_box(self : NodeMaterialInstance) -> @core.JsValue {
+  @core.jsbox_wrap_value(_node_material_instance_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for NodeMaterialInstance with fn js_unbox(v : @core.JsValue) -> NodeMaterialInstance {
+  @core.jsbox_unwrap_value(_node_material_instance_box_store, v)
+}

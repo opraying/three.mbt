@@ -1091,3 +1091,19 @@ pub fn WebXRManager::set_animation_loop(
 pub fn WebXRManager::dispose(_self : WebXRManager) -> Unit {
 
 }
+
+///|
+#cfg(target = "native")
+let _web_x_r_render_target_extension_box_store : Array[WebXRRenderTargetExtension] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for WebXRRenderTargetExtension with fn js_box(self : WebXRRenderTargetExtension) -> @core.JsValue {
+  @core.jsbox_wrap_value(_web_x_r_render_target_extension_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for WebXRRenderTargetExtension with fn js_unbox(v : @core.JsValue) -> WebXRRenderTargetExtension {
+  @core.jsbox_unwrap_value(_web_x_r_render_target_extension_box_store, v)
+}

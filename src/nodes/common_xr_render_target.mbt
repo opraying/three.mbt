@@ -142,3 +142,19 @@ pub fn XRRenderTarget::new(
   props._is_opaque_framebuffer = Some(false)
   target
 }
+
+///|
+#cfg(target = "native")
+let _x_r_render_target_extension_box_store : Array[XRRenderTargetExtension] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for XRRenderTargetExtension with fn js_box(self : XRRenderTargetExtension) -> @core.JsValue {
+  @core.jsbox_wrap_value(_x_r_render_target_extension_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for XRRenderTargetExtension with fn js_unbox(v : @core.JsValue) -> XRRenderTargetExtension {
+  @core.jsbox_unwrap_value(_x_r_render_target_extension_box_store, v)
+}
