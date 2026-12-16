@@ -1,4 +1,5 @@
 ///|
+#cfg(target = "js")
 test "WGSLNodeFunction parses a declaration" {
   let f = @webgpu.WGSLNodeFunction::new(
     "// comment\nfn scale( a : f32, b : vec3<f32>, t : texture_2d<f32>, p : ptr<function, f32> ) -> vec3f { return b * a; }",
@@ -18,6 +19,7 @@ test "WGSLNodeFunction parses a declaration" {
 }
 
 ///|
+#cfg(target = "js")
 test "WGSLNodeFunction without a return type" {
   let f = @webgpu.WGSLNodeFunction::new("fn run( x : u32 ) -> void { }")
   inspect(f.type_, content="void")
@@ -25,6 +27,7 @@ test "WGSLNodeFunction without a return type" {
 }
 
 ///|
+#cfg(target = "js")
 test "WGSLNodeParser" {
   let parser = @webgpu.WGSLNodeParser::new()
   let f = parser
@@ -35,6 +38,7 @@ test "WGSLNodeParser" {
 }
 
 ///|
+#cfg(target = "js")
 test "WGSLNodeBuilder types and methods" {
   let b = @webgpu.WGSLNodeBuilder::new(
     NoObject,
@@ -62,6 +66,7 @@ test "WGSLNodeBuilder types and methods" {
 }
 
 ///|
+#cfg(target = "js")
 test "libraries" {
   let basic = @webgpu.BasicNodeLibrary::new()
   inspect(

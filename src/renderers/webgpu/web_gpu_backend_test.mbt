@@ -2,14 +2,17 @@
 // GPU is checked against upstream by the mock-GPU harness, diff/core/g9).
 
 ///|
+#cfg(target = "js")
 extern "js" fn web_gpu_test_canvas() -> @core.JsValue = "() => ( { width: 4, height: 4, style: {} } )"
 
 ///|
+#cfg(target = "js")
 fn web_gpu_test_format(texture : @core.Texture) -> String {
   @webgpu.wgpu_get_format_device(texture, None).unwrap_or("undefined")
 }
 
 ///|
+#cfg(target = "js")
 test "getFormat maps texture formats and types" {
   let t = @core.DataTexture::new(
     data=@core.TypedArray::uint8(16),
@@ -43,6 +46,7 @@ test "getFormat maps texture formats and types" {
 }
 
 ///|
+#cfg(target = "js")
 test "WebGPUConstants" {
   inspect(@webgpu.gpu_feature_names.length(), content="20")
   inspect(@webgpu.gpu_feature_names[0], content="core-features-and-limits")
@@ -59,6 +63,7 @@ test "WebGPUConstants" {
 }
 
 ///|
+#cfg(target = "js")
 test "WebGPUBackend defaults" {
   let parameters = @core.JsValue::object()
   parameters.set("canvas", web_gpu_test_canvas())
@@ -81,6 +86,7 @@ test "WebGPUBackend defaults" {
 }
 
 ///|
+#cfg(target = "js")
 test "WebGPURenderer" {
   let renderer = @webgpu.WebGPURenderer::new(
     canvas=web_gpu_test_canvas(),

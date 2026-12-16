@@ -183,6 +183,7 @@ let _wgsl_reserved_keywords : Map[String, Bool] = Map::from_array(
 ///|
 /// `diagnostics`: `diagnostic( off, derivative_uniformity );` except in Firefox and Deno
 /// (decided at module load from `navigator.userAgent`).
+#cfg(target = "js")
 extern "js" fn _wgsl_diagnostics_js() -> String =
   #|() => {
   #|  let diagnostics = '';

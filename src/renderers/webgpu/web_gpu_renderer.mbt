@@ -5,8 +5,14 @@
 
 ///|
 /// `WebGPURenderer` (the constructors return the common `Renderer`).
+#cfg(target = "js")
 #external
 pub type WebGPURenderer
+
+#cfg(target = "native")
+pub struct WebGPURenderer {
+  handle : @core.JsValue
+}
 
 ///|
 /// The renderers built by `WebGPURenderer` (`isWebGPURenderer`).
@@ -27,6 +33,7 @@ fn _web_gpu_renderer_webgl_backend(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn wgpu_parameter_or(
   parameters : @core.JsValue,
   key : String,

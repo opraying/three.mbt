@@ -14,6 +14,7 @@ pub(all) struct WGSLNodeFunction {
 /// `[ type, [ [ type, name ] ], name, inputsCode, blockCode, outputType ]`, or `null`
 /// when the source is not a WGSL function. An input type upstream maps to `undefined`
 /// is the string `'undefined'`.
+#cfg(target = "js")
 extern "js" fn _wgsl_node_function_parse(source : String) -> @core.JsValue =
   #|( source ) => {
   #|  const declarationRegexp = /^[fn]*\s*([a-z_0-9]+)?\s*\(([\s\S]*?)\)\s*[\-\>]*\s*([a-z_0-9]+(?:<[\s\S]+?>)?)/i;
@@ -73,15 +74,18 @@ extern "js" fn _wgsl_node_function_parse(source : String) -> @core.JsValue =
   #|}
 
 ///|
+#cfg(target = "js")
 extern "js" fn _wgsl_node_function_get(
   value : @core.JsValue,
   i : Int32,
 ) -> @core.JsValue = "(a, i) => a[ i ]"
 
 ///|
+#cfg(target = "js")
 extern "js" fn _wgsl_node_function_length(value : @core.JsValue) -> Int32 = "(a) => a.length"
 
 ///|
+#cfg(target = "js")
 extern "js" fn _wgsl_node_function_trim(s : String) -> String = "(s) => s.trim()"
 
 ///|

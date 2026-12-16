@@ -76,9 +76,11 @@ fn _wgl_descriptor_cache_key(d : WebGLFramebufferDescriptor) -> Double {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn _wgl_get_num(o : @core.JsValue, key : Double) -> @core.JsValue = "(o, k) => o[ k ]"
 
 ///|
+#cfg(target = "js")
 extern "js" fn _wgl_set_num(
   o : @core.JsValue,
   key : Double,

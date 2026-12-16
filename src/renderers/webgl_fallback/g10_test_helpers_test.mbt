@@ -5,9 +5,11 @@
 // StandardNodeLibrary.js.
 
 ///|
+#cfg(target = "js")
 let g10_mock_module : @core.JsValue = g10_ffi_mock_gl_module(())
 
 ///|
+#cfg(target = "js")
 extern "js" fn g10_ffi_mock_create(
   module_ : @core.JsValue,
   options : String,
@@ -15,15 +17,18 @@ extern "js" fn g10_ffi_mock_create(
 
 ///|
 /// A mock context; `options` is the JSON options object of `createMockGL`.
+#cfg(target = "js")
 fn g10_mock_gl(options~ : String = "{}") -> @webgl.WebGL2RenderingContext {
   g10_ffi_mock_create(g10_mock_module, options)
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn g10_ffi_log_json(gl : @webgl.WebGL2RenderingContext) -> String = "(gl) => JSON.stringify(gl.__log)"
 
 ///|
 /// Records `# label <JSON of value>`, for results that are not GL calls.
+#cfg(target = "js")
 extern "js" fn g10_note(
   gl : @webgl.WebGL2RenderingContext,
   label : String,
@@ -31,10 +36,12 @@ extern "js" fn g10_note(
 ) -> Unit = "(gl, l, v) => gl.__note(l, v)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g10_diff_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.G10_DIFF === '1'"
 
 ///|
 /// Prints the log for the g10_diff harness when `G10_DIFF=1`.
+#cfg(target = "js")
 fn g10_emit_log(name : String, gl : @webgl.WebGL2RenderingContext) -> Unit {
   if g10_diff_enabled() {
     println("@@G10_LOG " + name + " " + g10_ffi_log_json(gl))
@@ -43,11 +50,13 @@ fn g10_emit_log(name : String, gl : @webgl.WebGL2RenderingContext) -> Unit {
 
 ///|
 /// The stub canvas of the harnesses (`{ style, width, height, addEventListener, ... }`).
+#cfg(target = "js")
 extern "js" fn g10_stub_canvas() -> @core.JsValue = "() => ({ style: {}, width: 300, height: 150, addEventListener() {}, removeEventListener() {}, getContext() { return null; } })"
 
 ///|
 /// `PointLight.registerNode( PointLightNode )` etc., as BasicNodeLibrary.js and
 /// StandardNodeLibrary.js do at module load.
+#cfg(target = "js")
 fn init {
   @core.Light::register_node("PointLight", @nodes.PointLightNode::node_class())
   @core.Light::register_node(
@@ -80,6 +89,7 @@ fn init {
 
 ///|
 /// `new StandardNodeLibrary()` (renderers/webgpu/nodes/StandardNodeLibrary.js).
+#cfg(target = "js")
 fn g10_standard_node_library() -> @nodes.NodeLibrary {
   let library = @nodes.NodeLibrary::new()
   library.add_material(@nodes.MeshPhongNodeMaterial::new, "MeshPhongMaterial")
@@ -124,6 +134,7 @@ fn g10_standard_node_library() -> @nodes.NodeLibrary {
 
 ///|
 /// The mock's default extensions (`DEFAULT_EXTENSIONS` of mock_gl_body.js).
+#cfg(target = "js")
 let g10_default_extensions : Array[String] = [
   "EXT_color_buffer_float", "EXT_color_buffer_half_float", "OES_texture_float_linear",
   "EXT_texture_filter_anisotropic", "WEBGL_multi_draw", "KHR_parallel_shader_compile",
@@ -135,6 +146,7 @@ let g10_default_extensions : Array[String] = [
 /// The shader harness renderer: `new WebGPURenderer( { canvas, forceWebGL: true } )` with
 /// `_bindings = undefined`, initialized, whose backend has a mock `gl` with `extensions`
 /// and a `WebGLExtensions` over it.
+#cfg(target = "js")
 fn g10_shader_renderer(extensions : Array[String]) -> @nodes.Renderer {
   let parameters = @core.JsValue::object()
   parameters.set("canvas", g10_stub_canvas())

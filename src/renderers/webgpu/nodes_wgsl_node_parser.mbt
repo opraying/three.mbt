@@ -3,8 +3,14 @@
 ///|
 /// `new WGSLNodeParser()`: a `NodeParser` whose `parseFunction` returns a
 /// `WGSLNodeFunction`.
+#cfg(target = "js")
 #external
 pub type WGSLNodeParser
+
+#cfg(target = "native")
+pub struct WGSLNodeParser {
+  handle : @core.JsValue
+}
 
 ///|
 /// `new WGSLNodeParser()`.

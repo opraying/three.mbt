@@ -465,9 +465,11 @@ fn WebGPUTextureUtils::_create_texture(
 
 ///|
 /// `try { f() } catch { }`: `None` when `f` throws.
+#cfg(target = "js")
 extern "js" fn wgpu_try_js(f : () -> @core.JsValue) -> @core.JsValue = "(f) => { try { return f(); } catch ( e ) { return undefined; } }"
 
 ///|
+#cfg(target = "js")
 fn[T] wgpu_try(f : () -> T) -> T? {
   let v = wgpu_try_js(fn() { @core.JsValue::of(f()) })
   if v.is_undefined() {
@@ -862,14 +864,17 @@ pub fn WebGPUTextureUtils::update_texture(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn wgpu_request_paint(canvas : @core.JsValue) -> Unit = "(c) => { c.requestPaint(); }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn wgpu_element_image_source(
   image : @core.JsValue,
 ) -> @core.JsValue = "(i) => ( { source: i } )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn wgpu_element_image_destination(
   texture : @gpu.GPUTexture,
   width : Int32,
@@ -877,6 +882,7 @@ extern "js" fn wgpu_element_image_destination(
 ) -> @core.JsValue = "(t, w, h) => ( { destination: { texture: t }, width: w, height: h } )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn wgpu_texture_destination(
   texture : @gpu.GPUTexture,
 ) -> @core.JsValue = "(t) => ( { texture: t } )"
@@ -1919,4 +1925,25 @@ fn _web_gpu_texture_utils_has_wrap_r(texture : @core.Texture) -> Bool {
   texture.texture_type
   is (Data3DTexture | DataArrayTexture | CompressedArrayTexture) ||
   texture.has_extension_flag("is3DTexture")
+}
+
+///|
+#cfg(target = "native")
+fn wgpu_try_js(f : () -> @core.JsValue) -> @core.JsValue {
+  try {
+    f()
+  } catch {
+    _ => @core.JsValue::undefined()
+  }
+}
+
+///|
+#cfg(target = "native")
+fn[T : @core.JsBox + @core.JsUnbox] wgpu_try(f : () -> T) -> T? {
+  let v = wgpu_try_js(fn() { @core.JsValue::of(f()) })
+  if v.is_undefined() {
+    None
+  } else {
+    Some(v.cast())
+  }
 }

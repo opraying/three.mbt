@@ -15,6 +15,7 @@ pub(all) struct WebGLExtensions {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn _webgl_extensions_names(
   list : @core.JsValue,
 ) -> FixedArray[String] = "(l) => l === null || l === undefined ? [] : Array.from( l )"

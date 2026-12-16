@@ -431,6 +431,7 @@ pub fn glsl_attribute_pbo_node(
 
 ///|
 /// `Math.pow( 2, Math.ceil( Math.log2( Math.sqrt( numElements / itemSize ) ) ) )`.
+#cfg(target = "js")
 extern "js" fn _glsl_pbo_width(
   num_elements : Int32,
   item_size : Int32,
@@ -438,6 +439,7 @@ extern "js" fn _glsl_pbo_width(
 
 ///|
 /// `Math.ceil( ( numElements / itemSize ) / width )`.
+#cfg(target = "js")
 extern "js" fn _glsl_pbo_height(
   num_elements : Int32,
   item_size : Int32,

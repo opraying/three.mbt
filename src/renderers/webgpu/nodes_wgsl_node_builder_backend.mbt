@@ -85,9 +85,11 @@ pub(all) struct WGSLTextureSampleData {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn _wgsl_js_sample_count(record : @core.JsValue) -> @core.JsValue = "(d) => d.texture === undefined ? undefined : d.texture.sampleCount"
 
 ///|
+#cfg(target = "js")
 extern "js" fn _wgsl_js_int(value : @core.JsValue) -> Int32 = "(v) => v || 0"
 
 ///|

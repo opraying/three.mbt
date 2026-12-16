@@ -13,6 +13,7 @@ let _web_gpu_attribute_utils_tail : @core.TypedArray = @core.TypedArray::uint8(
 )
 
 ///|
+#cfg(target = "js")
 extern "js" fn wgpu_array_buffer_slice(
   buffer : @core.ArrayBuffer,
 ) -> @core.ArrayBuffer = "(b) => b.slice()"

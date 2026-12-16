@@ -3,8 +3,14 @@
 
 ///|
 /// `WebGPURenderer` of WebGPURenderer.Nodes.js.
+#cfg(target = "js")
 #external
 pub type WebGPURendererNodes
+
+#cfg(target = "native")
+pub struct WebGPURendererNodes {
+  handle : @core.JsValue
+}
 
 ///|
 /// `new WebGPURenderer( parameters = {} )` of WebGPURenderer.Nodes.js.
