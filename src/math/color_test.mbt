@@ -31,8 +31,41 @@ fn color_test_enable_management() -> Unit {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn color_test_to_fixed3(x : Double) -> String =
   #|(x) => x.toFixed(3)
+
+#cfg(target = "native")
+fn color_test_to_fixed3(x : Double) -> String {
+  if x != x {
+    return "NaN"
+  }
+  if x == 1.0 / 0.0 {
+    return "Infinity"
+  }
+  if x == -1.0 / 0.0 {
+    return "-Infinity"
+  }
+  let neg = x < 0.0
+  let ax = if neg { -x } else { x }
+  if ax >= 1.0e21 {
+    return x.to_string()
+  }
+  let scaled = (ax * 1000.0 + 0.5).floor()
+  let int_part = (scaled / 1000.0).floor()
+  let frac = (scaled - int_part * 1000.0).to_int()
+  let frac_str = if frac < 10 {
+    "00" + frac.to_string()
+  } else if frac < 100 {
+    "0" + frac.to_string()
+  } else {
+    frac.to_string()
+  }
+  (if neg { "-" } else { "" }) +
+  int_part.to_int64().to_string() +
+  "." +
+  frac_str
+}
 
 ///|
 test "Color: Instancing" {

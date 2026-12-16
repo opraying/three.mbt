@@ -200,55 +200,175 @@ fn hue2rgb(p : Double, q : Double, t : Double) -> Double {
 // `Math.max`/`Math.min` semantics (NaN, signed zero) differ from `@cmp`.
 
 ///|
+#cfg(target = "js")
 fn js_max(a : Double, b : Double) -> Double = "Math" "max"
 
+#cfg(target = "native")
+fn js_max(a : Double, b : Double) -> Double {
+  js_max_semantics(a, b)
+}
+
 ///|
+#cfg(target = "js")
 fn js_min(a : Double, b : Double) -> Double = "Math" "min"
 
+#cfg(target = "native")
+fn js_min(a : Double, b : Double) -> Double {
+  js_min_semantics(a, b)
+}
+
 ///|
+#cfg(target = "js")
 fn js_max3(a : Double, b : Double, c : Double) -> Double = "Math" "max"
 
-///|
-fn js_min3(a : Double, b : Double, c : Double) -> Double = "Math" "min"
+#cfg(target = "native")
+fn js_max3(a : Double, b : Double, c : Double) -> Double {
+  js_max_semantics(js_max_semantics(a, b), c)
+}
 
 ///|
+#cfg(target = "js")
+fn js_min3(a : Double, b : Double, c : Double) -> Double = "Math" "min"
+
+#cfg(target = "native")
+fn js_min3(a : Double, b : Double, c : Double) -> Double {
+  js_min_semantics(js_min_semantics(a, b), c)
+}
+
+///|
+#cfg(target = "js")
 extern "js" fn js_parse_int(string : String, radix : Int32) -> Double =
   #|(string, radix) => parseInt(string, radix)
 
+#cfg(target = "native")
+fn js_parse_int(string : String, radix : Int32) -> Double {
+  native_parse_int(string, radix)
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn js_parse_float(string : String) -> Double =
   #|(string) => parseFloat(string)
 
+#cfg(target = "native")
+fn js_parse_float(string : String) -> Double {
+  native_parse_float(string)
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn js_parse_hex_digit(hex : String, index : Int32) -> Double =
   #|(hex, index) => parseInt(hex.charAt(index), 16)
 
+#cfg(target = "native")
+fn js_parse_hex_digit(hex : String, index : Int32) -> Double {
+  let cs : Array[Char] = hex.iter().collect()
+  if index < 0 || index >= cs.length() {
+    return 0.0 / 0.0
+  }
+  native_parse_int(cs[index].to_string(), 16)
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn js_number_to_string(x : Double) -> String =
   #|(x) => String(x)
 
+#cfg(target = "native")
+fn js_number_to_string(x : Double) -> String {
+  x.to_string()
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn js_to_fixed3(x : Double) -> String =
   #|(x) => x.toFixed(3)
 
+#cfg(target = "native")
+fn js_to_fixed3(x : Double) -> String {
+  native_to_fixed3(x)
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn js_to_lower_case(string : String) -> String =
   #|(string) => string.toLowerCase()
 
+#cfg(target = "native")
+fn js_to_lower_case(string : String) -> String {
+  let b = StringBuilder()
+  for c in string.iter() {
+    if c >= 'A' && c <= 'Z' {
+      b.write_char(Char::from_int(c.to_int() + 32))
+    } else {
+      b.write_char(c)
+    }
+  }
+  b.to_string()
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn js_hex_string(hex : Int32) -> String =
   #|(hex) => ('000000' + hex.toString(16)).slice(-6)
 
+#cfg(target = "native")
+fn js_hex_string(hex : Int32) -> String {
+  let mut v = hex & 0xFFFFFF
+  let digits = "0123456789abcdef"
+  let dc : Array[Char] = digits.iter().collect()
+  let b = StringBuilder()
+  for _ in 0..<6 {
+    b.write_char(dc[v & 15])
+    v = v >> 4
+  }
+  // b currently holds digits least-significant first; reverse.
+  let rev = StringBuilder()
+  let cs : Array[Char] = b.to_string().iter().collect()
+  let mut j = cs.length() - 1
+  while j >= 0 {
+    rev.write_char(cs[j])
+    j -= 1
+  }
+  rev.to_string()
+}
+
 ///|
+#cfg(target = "js")
 #external
 priv type ColorRegExp
 
+#cfg(target = "native")
+priv struct ColorRegExp {
+  kind : Int32
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn ColorRegExp::new(source : String) -> ColorRegExp =
   #|(source) => new RegExp(source)
 
+#cfg(target = "native")
+fn ColorRegExp::new(source : String) -> ColorRegExp {
+  // Classify the handful of patterns this package compiles by
+  // their distinguishing markers (see the `let _style_*` below).
+  let kind = if source.contains("\\#") {
+    4
+  } else if source.contains("\\w+") {
+    0
+  } else if source.contains("[+-]?") {
+    3
+  } else if source.contains("%") {
+    2
+  } else {
+    1
+  }
+  { kind, }
+}
+
 ///|
 /// All groups of a match with unmatched ones as `""`, or `[]` on no match.
+#cfg(target = "js")
 extern "js" fn ColorRegExp::exec(
   self : ColorRegExp,
   string : String,
@@ -257,6 +377,14 @@ extern "js" fn ColorRegExp::exec(
   #|  const m = regexp.exec(string);
   #|  return m === null ? [] : Array.from(m, (group) => group === undefined ? "" : group);
   #|}
+
+#cfg(target = "native")
+fn ColorRegExp::exec(
+  self : ColorRegExp,
+  string : String,
+) -> FixedArray[String] {
+  native_regexp_exec(self.kind, string)
+}
 
 ///|
 let _style_function_regexp : ColorRegExp = ColorRegExp::new(
@@ -787,4 +915,381 @@ pub fn[A : BufferAttributeLike] Color::from_buffer_attribute(
 ///|
 pub fn Color::to_json(self : Color) -> Int32 {
   self.get_hex()
+}
+
+///|
+/// Native-target parsing/formatting stand-ins for the JS
+/// `parseInt`/`parseFloat`/`Number.prototype.toFixed` shims
+/// above. Prefix semantics follow ECMAScript: leading whitespace
+/// and sign are skipped, the longest valid numeric prefix wins,
+/// and no digit at all yields NaN.
+#cfg(target = "native")
+fn digit_val_of(c : Char) -> Int32 {
+  match c {
+    '0' => 0
+    '1' => 1
+    '2' => 2
+    '3' => 3
+    '4' => 4
+    '5' => 5
+    '6' => 6
+    '7' => 7
+    '8' => 8
+    '9' => 9
+    'a' | 'A' => 10
+    'b' | 'B' => 11
+    'c' | 'C' => 12
+    'd' | 'D' => 13
+    'e' | 'E' => 14
+    'f' | 'F' => 15
+    _ => -1
+  }
+}
+
+///|
+#cfg(target = "native")
+fn native_parse_int(string : String, radix : Int32) -> Double {
+  let cs : Array[Char] = string.iter().collect()
+  let mut i = 0
+  while i < cs.length() &&
+    (cs[i] == ' ' || cs[i] == '\t' || cs[i] == '\n' || cs[i] == '\r') {
+    i += 1
+  }
+  let mut neg = false
+  if i < cs.length() && (cs[i] == '+' || cs[i] == '-') {
+    neg = cs[i] == '-'
+    i += 1
+  }
+  if radix == 16 && i + 1 < cs.length() && cs[i] == '0' &&
+    (cs[i + 1] == 'x' || cs[i + 1] == 'X') {
+    i += 2
+  }
+  let mut v = 0.0
+  let mut any = false
+  while i < cs.length() {
+    let d = digit_val_of(cs[i])
+    if d < 0 || d >= radix {
+      break
+    }
+    v = v * radix.to_double() + d.to_double()
+    any = true
+    i += 1
+  }
+  if !any {
+    0.0 / 0.0
+  } else if neg {
+    -v
+  } else {
+    v
+  }
+}
+
+///|
+#cfg(target = "native")
+fn native_parse_float(string : String) -> Double {
+  let cs : Array[Char] = string.iter().collect()
+  let mut i = 0
+  while i < cs.length() &&
+    (cs[i] == ' ' || cs[i] == '\t' || cs[i] == '\n' || cs[i] == '\r') {
+    i += 1
+  }
+  let start = i
+  let mut neg = false
+  if i < cs.length() && (cs[i] == '+' || cs[i] == '-') {
+    neg = cs[i] == '-'
+    i += 1
+  }
+  let rest = cs.length() - i
+  if rest >= 8 &&
+    cs[i] == 'I' && cs[i + 1] == 'n' && cs[i + 2] == 'f' &&
+    cs[i + 3] == 'i' && cs[i + 4] == 'n' && cs[i + 5] == 'i' &&
+    cs[i + 6] == 't' && cs[i + 7] == 'y' {
+    return if neg { -1.0 / 0.0 } else { 1.0 / 0.0 }
+  }
+  let mut value = 0.0
+  let mut divisions = 0
+  let mut any = false
+  while i < cs.length() && cs[i] >= '0' && cs[i] <= '9' {
+    value = value * 10.0 + digit_val_of(cs[i]).to_double()
+    any = true
+    i += 1
+  }
+  if i < cs.length() && cs[i] == '.' {
+    i += 1
+    while i < cs.length() && cs[i] >= '0' && cs[i] <= '9' {
+      value = value * 10.0 + digit_val_of(cs[i]).to_double()
+      divisions += 1
+      any = true
+      i += 1
+    }
+  }
+  if !any {
+    return 0.0 / 0.0
+  }
+  for _ in 0..<divisions {
+    value /= 10.0
+  }
+  if i < cs.length() && (cs[i] == 'e' || cs[i] == 'E') {
+    let mut j = i + 1
+    let mut eneg = false
+    if j < cs.length() && (cs[j] == '+' || cs[j] == '-') {
+      eneg = cs[j] == '-'
+      j += 1
+    }
+    let exp_start = j
+    let mut exp = 0
+    while j < cs.length() && cs[j] >= '0' && cs[j] <= '9' {
+      exp = exp * 10 + (cs[j].to_int() - '0'.to_int())
+      j += 1
+    }
+    if j > exp_start {
+      if eneg {
+        for _ in 0..<exp {
+          value /= 10.0
+        }
+      } else {
+        for _ in 0..<exp {
+          value *= 10.0
+        }
+      }
+    }
+  }
+  ignore(start)
+  if neg { -value } else { value }
+}
+
+///|
+#cfg(target = "native")
+fn native_to_fixed3(x : Double) -> String {
+  if x != x {
+    return "NaN"
+  }
+  if x == 1.0 / 0.0 {
+    return "Infinity"
+  }
+  if x == -1.0 / 0.0 {
+    return "-Infinity"
+  }
+  let neg = x < 0.0
+  let ax = if neg { -x } else { x }
+  if ax >= 1.0e21 {
+    return x.to_string()
+  }
+  let scaled = (ax * 1000.0 + 0.5).floor()
+  let int_part = (scaled / 1000.0).floor()
+  let frac = (scaled - int_part * 1000.0).to_int()
+  let frac_str = if frac < 10 {
+    "00" + frac.to_string()
+  } else if frac < 100 {
+    "0" + frac.to_string()
+  } else {
+    frac.to_string()
+  }
+  (if neg { "-" } else { "" }) +
+  int_part.to_int64().to_string() +
+  "." +
+  frac_str
+}
+
+// ---------------------------------------------------------------------------
+// Native ColorRegExp scanners for the five style patterns this
+// package compiles (see the `_style_*_regexp` lets). Each returns
+// the full match followed by capture groups ("" for unmatched),
+// or an empty array on no-match — the JS `exec` contract.
+// ---------------------------------------------------------------------------
+
+///|
+#cfg(target = "native")
+fn rx_sub(cs : Array[Char], lo : Int32, hi : Int32) -> String {
+  let b = StringBuilder()
+  for i in lo..<hi {
+    b.write_char(cs[i])
+  }
+  b.to_string()
+}
+
+///|
+#cfg(target = "native")
+fn rx_ws(cs : Array[Char], pos : Ref[Int32]) -> Unit {
+  while pos.val < cs.length() {
+    let c = cs[pos.val]
+    if c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '\u{000C}' {
+      pos.val += 1
+    } else {
+      break
+    }
+  }
+}
+
+///|
+#cfg(target = "native")
+fn rx_digits(cs : Array[Char], pos : Ref[Int32]) -> String? {
+  let lo = pos.val
+  while pos.val < cs.length() && cs[pos.val] >= '0' && cs[pos.val] <= '9' {
+    pos.val += 1
+  }
+  if pos.val == lo { None } else { Some(rx_sub(cs, lo, pos.val)) }
+}
+
+///|
+#cfg(target = "native")
+fn rx_float(cs : Array[Char], pos : Ref[Int32]) -> String? {
+  let lo = pos.val
+  let mut any = false
+  while pos.val < cs.length() && cs[pos.val] >= '0' && cs[pos.val] <= '9' {
+    any = true
+    pos.val += 1
+  }
+  if pos.val < cs.length() && cs[pos.val] == '.' {
+    pos.val += 1
+    while pos.val < cs.length() && cs[pos.val] >= '0' && cs[pos.val] <= '9' {
+      any = true
+      pos.val += 1
+    }
+  }
+  if any { Some(rx_sub(cs, lo, pos.val)) } else { None }
+}
+
+///|
+#cfg(target = "native")
+fn rx_signed_float(cs : Array[Char], pos : Ref[Int32]) -> String? {
+  let lo = pos.val
+  if pos.val < cs.length() && (cs[pos.val] == '+' || cs[pos.val] == '-') {
+    pos.val += 1
+  }
+  match rx_float(cs, pos) {
+    Some(_) => Some(rx_sub(cs, lo, pos.val))
+    None => None
+  }
+}
+
+///|
+#cfg(target = "native")
+fn rx_expect(cs : Array[Char], pos : Ref[Int32], c : Char) -> Bool {
+  if pos.val < cs.length() && cs[pos.val] == c {
+    pos.val += 1
+    true
+  } else {
+    false
+  }
+}
+
+///|
+#cfg(target = "native")
+fn rx_done(groups : Array[String]) -> FixedArray[String] {
+  FixedArray::makei(groups.length(), i => groups[i])
+}
+
+///|
+#cfg(target = "native")
+fn rx_none() -> FixedArray[String] {
+  FixedArray::makei(0, _ => "")
+}
+
+///|
+#cfg(target = "native")
+fn native_regexp_exec(kind : Int32, string : String) -> FixedArray[String] {
+  let cs : Array[Char] = string.iter().collect()
+  let pos : Ref[Int32] = Ref(0)
+  if kind == 0 {
+    // ^(\w+)\(([^\)]*)\)
+    let lo = pos.val
+    while pos.val < cs.length() {
+      let c = cs[pos.val]
+      if (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+        (c >= '0' && c <= '9') || c == '_' {
+        pos.val += 1
+      } else {
+        break
+      }
+    }
+    if pos.val == lo || !rx_expect(cs, pos, '(') {
+      return rx_none()
+    }
+    let name = rx_sub(cs, lo, pos.val - 1)
+    let alo = pos.val
+    while pos.val < cs.length() && cs[pos.val] != ')' {
+      pos.val += 1
+    }
+    if pos.val >= cs.length() {
+      return rx_none()
+    }
+    let args = rx_sub(cs, alo, pos.val)
+    pos.val += 1
+    return rx_done([rx_sub(cs, 0, pos.val), name, args])
+  }
+  if kind == 4 {
+    // ^\#([A-Fa-f\d]+)$
+    if !rx_expect(cs, pos, '#') {
+      return rx_none()
+    }
+    let lo = pos.val
+    while pos.val < cs.length() && digit_val_of(cs[pos.val]) >= 0 {
+      pos.val += 1
+    }
+    if pos.val == lo || pos.val != cs.length() {
+      return rx_none()
+    }
+    return rx_done([string, rx_sub(cs, lo, pos.val)])
+  }
+  // Shared numeric triple shapes (kinds 1..3).
+  rx_ws(cs, pos)
+  let g1 = if kind == 3 {
+    rx_signed_float(cs, pos)
+  } else if kind == 1 {
+    rx_digits(cs, pos)
+  } else {
+    rx_float(cs, pos)
+  }
+  match g1 {
+    None => return rx_none()
+    Some(v1) => {
+      if kind == 2 && !rx_expect(cs, pos, '%') {
+        return rx_none()
+      }
+      rx_ws(cs, pos)
+      if !rx_expect(cs, pos, ',') {
+        return rx_none()
+      }
+      rx_ws(cs, pos)
+      let g2 = if kind == 1 { rx_digits(cs, pos) } else { rx_float(cs, pos) }
+      match g2 {
+        None => return rx_none()
+        Some(v2) => {
+          if kind != 1 && !rx_expect(cs, pos, '%') {
+            return rx_none()
+          }
+          rx_ws(cs, pos)
+          if !rx_expect(cs, pos, ',') {
+            return rx_none()
+          }
+          rx_ws(cs, pos)
+          let g3 = if kind == 1 { rx_digits(cs, pos) } else { rx_float(cs, pos) }
+          match g3 {
+            None => return rx_none()
+            Some(v3) => {
+              if kind != 1 && !rx_expect(cs, pos, '%') {
+                return rx_none()
+              }
+              rx_ws(cs, pos)
+              let mut alpha = ""
+              if pos.val < cs.length() && cs[pos.val] == ',' {
+                pos.val += 1
+                rx_ws(cs, pos)
+                match rx_float(cs, pos) {
+                  Some(av) => alpha = av
+                  None => return rx_none()
+                }
+                rx_ws(cs, pos)
+              }
+              if pos.val != cs.length() {
+                return rx_none()
+              }
+              return rx_done([string, v1, v2, v3, alpha])
+            }
+          }
+        }
+      }
+    }
+  }
 }

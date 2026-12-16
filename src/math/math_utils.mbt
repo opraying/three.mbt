@@ -38,20 +38,54 @@ let _ln2 : Double = 0.6931471805599453
 
 ///|
 /// `Math.random`.
+#cfg(target = "js")
 fn math_utils_random() -> Double = "Math" "random"
+
+#cfg(target = "native")
+fn math_utils_random() -> Double {
+  native_random()
+}
 
 ///|
 /// `Math.max`: unlike `Double::max`, a NaN argument gives NaN.
+#cfg(target = "js")
 fn math_utils_max(a : Double, b : Double) -> Double = "Math" "max"
+
+#cfg(target = "native")
+fn math_utils_max(a : Double, b : Double) -> Double {
+  js_max_semantics(a, b)
+}
 
 ///|
 /// `Math.min`: unlike `Double::min`, a NaN argument gives NaN.
+#cfg(target = "js")
 fn math_utils_min(a : Double, b : Double) -> Double = "Math" "min"
+
+#cfg(target = "native")
+fn math_utils_min(a : Double, b : Double) -> Double {
+  js_min_semantics(a, b)
+}
 
 ///|
 /// ECMAScript ToInt32 (`x | 0`): wraps, where `Double::to_int` saturates.
+#cfg(target = "js")
 extern "js" fn math_utils_to_int32(x : Double) -> Int32 =
   #|(x) => x | 0
+
+#cfg(target = "native")
+fn math_utils_to_int32(x : Double) -> Int32 {
+  if x != x || x == 1.0 / 0.0 || x == -1.0 / 0.0 {
+    return 0
+  }
+  let t = x.trunc()
+  let m = t % 4294967296.0
+  let u = if m < 0.0 { m + 4294967296.0 } else { m }
+  if u >= 2147483648.0 {
+    (u - 4294967296.0).to_int()
+  } else {
+    u.to_int()
+  }
+}
 
 ///|
 /// JS `t >>> n` on a 32-bit value, reinterpreted as `Int`.
@@ -326,4 +360,61 @@ pub fn normalize(value : Double, array : TypedArrayKind) -> Double {
     abort("THREE.MathUtils: Invalid component type.")
   }
   (value * scale).round()
+}
+
+///|
+/// JS `Math.max` semantics for the native target: NaN propagates,
+/// +0 wins over -0. (Shared by the math package's native shims;
+/// the JS target keeps the real `Math.max` externs.)
+#cfg(target = "native")
+pub fn js_max_semantics(a : Double, b : Double) -> Double {
+  if a != a || b != b {
+    return 0.0 / 0.0
+  }
+  if a > b {
+    a
+  } else if b > a {
+    b
+  } else if a == 0.0 && b == 0.0 {
+    if (1.0 / a) > 0.0 { a } else if (1.0 / b) > 0.0 { b } else { a }
+  } else {
+    a
+  }
+}
+
+///|
+/// JS `Math.min` semantics for the native target: NaN propagates,
+/// -0 wins over +0.
+#cfg(target = "native")
+pub fn js_min_semantics(a : Double, b : Double) -> Double {
+  if a != a || b != b {
+    return 0.0 / 0.0
+  }
+  if a < b {
+    a
+  } else if b < a {
+    b
+  } else if a == 0.0 && b == 0.0 {
+    if (1.0 / a) < 0.0 { a } else if (1.0 / b) < 0.0 { b } else { a }
+  } else {
+    a
+  }
+}
+
+///|
+#cfg(target = "native")
+let native_rand_state : Ref[UInt64] = Ref(0x9E3779B97F4A7C15UL)
+
+///|
+/// Deterministic xorshift64* stand-in for `Math.random` on the
+/// native target (range [0, 1), like JS).
+#cfg(target = "native")
+pub fn native_random() -> Double {
+  let mut x = native_rand_state.val
+  x = x ^ (x >> 12)
+  x = x ^ (x << 25)
+  x = x ^ (x >> 27)
+  native_rand_state.val = x
+  let r = x * 0x2545F4914F6CDD1DUL
+  (r >> 11).to_double() / 9007199254740992.0
 }
