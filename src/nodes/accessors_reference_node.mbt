@@ -348,12 +348,21 @@ pub fn reference_object_value(
     Object3D(o) => reference_object3d_value(o, path)
     Shadow(s) => reference_shadow_value(s, path)
     Fog(f) => reference_fog_value(f, path)
-    // Renderer fields keep upstream's names in snake_case.
+    // Renderer fields keep upstream's names in snake_case. The
+    // `toneMappingExposure` reference (the default exposure node of
+    // `ToneMappingNode`, hence of every `RenderOutputNode`/render
+    // pipeline) is read directly: on the native target `@core.JsValue::of(r)`
+    // is a boxed value whose property lookup yields `Undefined`, which
+    // zeroed the exposure uniform and rendered pipeline output black.
     Renderer(r) =>
-      reference_js_path(
-        @core.JsValue::of(r),
-        path.iter().map(reference_snake_case).collect()[:],
-      )
+      match path {
+        ["toneMappingExposure"] => Number(r.tone_mapping_exposure)
+        _ =>
+          reference_js_path(
+            @core.JsValue::of(r),
+            path.iter().map(reference_snake_case).collect()[:],
+          )
+      }
     Js(v) => reference_js_path(v, path)
     Custom(c) =>
       match path {
