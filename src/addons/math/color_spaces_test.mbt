@@ -2,10 +2,12 @@
 // Reference: https://apps.colorjs.io/convert/
 
 ///|
+#cfg(target = "js")
 extern "js" fn color_spaces_test_to_fixed3(x : Double) -> String =
   #|(x) => x.toFixed(3)
 
 ///|
+#cfg(target = "js")
 fn color_spaces_test_define() -> Unit {
   @three_math.color_management.define_(
     Map::from_array([
@@ -23,6 +25,7 @@ fn color_spaces_test_define() -> Unit {
 }
 
 ///|
+#cfg(target = "js")
 fn color_spaces_test_rgb(c : @three_math.Color) -> (String, String, String) {
   (
     color_spaces_test_to_fixed3(c.r),
@@ -32,6 +35,7 @@ fn color_spaces_test_rgb(c : @three_math.Color) -> (String, String, String) {
 }
 
 ///|
+#cfg(target = "js")
 test "DisplayP3ColorSpace" {
   color_spaces_test_define()
   let c = @three_math.Color::new(0.0, 0.0, 0.0).set_rgb(0.3, 0.5, 0.7)
@@ -54,6 +58,7 @@ test "DisplayP3ColorSpace" {
 }
 
 ///|
+#cfg(target = "js")
 test "LinearDisplayP3ColorSpace" {
   color_spaces_test_define()
   let c = @three_math.Color::new(0.0, 0.0, 0.0).set_rgb(0.3, 0.5, 0.7)
@@ -78,6 +83,7 @@ test "LinearDisplayP3ColorSpace" {
 }
 
 ///|
+#cfg(target = "js")
 test "LinearRec2020ColorSpace" {
   color_spaces_test_define()
   let c = @three_math.Color::new(0.0, 0.0, 0.0).set_rgb(0.3, 0.5, 0.7)
@@ -102,6 +108,7 @@ test "LinearRec2020ColorSpace" {
 }
 
 ///|
+#cfg(target = "js")
 test "ExtendedSRGBColorSpace" {
   let srgb = @three_math.color_management.spaces
     .get(@three_math.SRGBColorSpace)

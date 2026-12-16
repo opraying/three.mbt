@@ -1,9 +1,11 @@
 // Tests of `unzlib_sync` against fflate's results.
 
 ///|
+#cfg(target = "js")
 extern "js" fn fflate_test_try(f : () -> Unit) -> String = "(f) => { try { f(); return 'ok'; } catch (e) { return e.message + ' code=' + e.code; } }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn fflate_test_text(a : @core.TypedArray) -> String = "(a) => new TextDecoder().decode(a)"
 
 ///|

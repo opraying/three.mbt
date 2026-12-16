@@ -1,4 +1,5 @@
 import {
+  "moonbit-community/three/core",
   "moonbit-community/three/math",
 }
 
