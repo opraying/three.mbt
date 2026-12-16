@@ -237,6 +237,7 @@ pub fn WebGPUTexturePassUtils::flip_y(
   texture_gpu : @gpu.GPUTexture,
   texture_gpu_descriptor : @gpu.GPUTextureDescriptor,
   base_array_layer~ : Int32 = 0,
+  binding_dimension? : String,
 ) -> Unit {
   let format = texture_gpu_descriptor.format.unwrap()
   let width = texture_gpu_descriptor.size.width
@@ -251,9 +252,16 @@ pub fn WebGPUTexturePassUtils::flip_y(
   )
   let temp_texture = self.device.create_texture(td)
   td.reset()
+  // The native GPUTexture reports its dimension ("2d") instead of the
+  // descriptor's textureBindingViewDimension ("cube" for cube textures), so
+  // callers that know the texture pass the binding dimension explicitly.
+  let copy_dimension = match binding_dimension {
+    Some(d) => Some(d)
+    None => texture_gpu.texture_binding_view_dimension()
+  }
   let copy_transfer_pipeline = self.get_transfer_pipeline(
     format,
-    texture_gpu.texture_binding_view_dimension(),
+    copy_dimension,
   )
   let flip_transfer_pipeline = self.get_transfer_pipeline(
     format,
@@ -265,6 +273,7 @@ pub fn WebGPUTexturePassUtils::flip_y(
   let pass = fn(
     pipeline : @gpu.GPURenderPipeline,
     source_texture : @gpu.GPUTexture,
+    source_dimension : String?,
     source_array_layer : Int32,
     destination_texture : @gpu.GPUTexture,
     destination_array_layer : Int32,
@@ -273,9 +282,13 @@ pub fn WebGPUTexturePassUtils::flip_y(
     let bind_group_layout = pipeline.get_bind_group_layout(0) // @TODO: Consider making this static.
     let vd = _web_gpu_texture_pass_utils_view_descriptor
     vd.dimension = Some(
-      match source_texture.texture_binding_view_dimension() {
+      match source_dimension {
         Some(d) if d != "" => d
-        _ => "2d-array"
+        _ =>
+          match source_texture.texture_binding_view_dimension() {
+            Some(d) if d != "" => d
+            _ => "2d-array"
+          }
       },
     )
     vd.mip_level_count = Some(1)
@@ -334,10 +347,22 @@ pub fn WebGPUTexturePassUtils::flip_y(
     pass_encoder.end()
   }
   pass(
-    copy_transfer_pipeline, texture_gpu, base_array_layer, temp_texture, 0, false,
+    copy_transfer_pipeline,
+    texture_gpu,
+    copy_dimension,
+    base_array_layer,
+    temp_texture,
+    0,
+    false,
   )
   pass(
-    flip_transfer_pipeline, temp_texture, 0, texture_gpu, base_array_layer, true,
+    flip_transfer_pipeline,
+    temp_texture,
+    temp_texture.texture_binding_view_dimension(),
+    0,
+    texture_gpu,
+    base_array_layer,
+    true,
   )
   wgpu_submit(self.device, command_encoder.finish())
   temp_texture.destroy()
@@ -349,11 +374,12 @@ pub fn WebGPUTexturePassUtils::generate_mipmaps(
   self : WebGPUTexturePassUtils,
   texture_gpu : @gpu.GPUTexture,
   encoder? : @gpu.GPUCommandEncoder,
+  binding_dimension? : String,
 ) -> Unit {
   let texture_data = self.get(texture_gpu)
   let passes = match texture_data.layers {
     Some(layers) => layers
-    None => self._mipmap_create_bundles(texture_gpu)
+    None => self._mipmap_create_bundles(texture_gpu, binding_dimension?)
   }
   let command_encoder = match encoder {
     Some(e) => e
@@ -377,11 +403,17 @@ pub fn WebGPUTexturePassUtils::generate_mipmaps(
 fn WebGPUTexturePassUtils::_mipmap_create_bundles(
   self : WebGPUTexturePassUtils,
   texture_gpu : @gpu.GPUTexture,
+  binding_dimension? : String,
 ) -> Array[WebGPUMipmapPass] {
-  let texture_binding_view_dimension = match
-    texture_gpu.texture_binding_view_dimension() {
+  // See `flip_y`: the binding dimension may be overridden by the caller
+  // (the native texture reports "2d" for cube textures).
+  let texture_binding_view_dimension = match binding_dimension {
     Some(d) if d != "" => d
-    _ => "2d-array"
+    _ =>
+      match texture_gpu.texture_binding_view_dimension() {
+        Some(d) if d != "" => d
+        _ => "2d-array"
+      }
   }
   let pipeline = self.get_transfer_pipeline(
     texture_gpu.format(),

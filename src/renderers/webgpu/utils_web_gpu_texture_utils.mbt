@@ -520,7 +520,20 @@ pub fn WebGPUTextureUtils::generate_mipmaps(
   encoder? : @gpu.GPUCommandEncoder,
 ) -> Unit {
   let texture_data = self.backend().get(@core.JsValue::of(texture))
-  self._generate_mipmaps(texture_data.get("texture").cast(), encoder?)
+  // Cube textures bind as "cube" (see `_create_texture`); the native
+  // GPUTexture loses that (`textureBindingViewDimension` reads "2d"), so
+  // pass it explicitly to keep mipmap generation per-face.
+  let binding_dimension = if texture.is_cube_texture() {
+    Some("cube")
+  } else {
+    None
+  }
+  self
+  ._generate_mipmaps(
+    texture_data.get("texture").cast(),
+    encoder?,
+    binding_dimension?,
+  )
 }
 
 ///|
@@ -1164,8 +1177,9 @@ fn WebGPUTextureUtils::_generate_mipmaps(
   self : WebGPUTextureUtils,
   texture_gpu : @gpu.GPUTexture,
   encoder? : @gpu.GPUCommandEncoder,
+  binding_dimension? : String,
 ) -> Unit {
-  self._get_pass_utils().generate_mipmaps(texture_gpu, encoder?)
+  self._get_pass_utils().generate_mipmaps(texture_gpu, encoder?, binding_dimension?)
 }
 
 ///|
@@ -1178,7 +1192,12 @@ fn WebGPUTextureUtils::_flip_y(
 ) -> Unit {
   self
   ._get_pass_utils()
-  .flip_y(texture_gpu, texture_descriptor_gpu, base_array_layer=origin_depth)
+  .flip_y(
+    texture_gpu,
+    texture_descriptor_gpu,
+    base_array_layer=origin_depth,
+    binding_dimension?=texture_descriptor_gpu.texture_binding_view_dimension,
+  )
 }
 
 ///|

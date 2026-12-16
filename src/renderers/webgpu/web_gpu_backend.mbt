@@ -2314,3 +2314,44 @@ fn wgpu_await(
 ) -> Unit {
   @loaders.promise_then_value(p, ok, Some(err))
 }
+
+///|
+#cfg(target = "native")
+fn wgpu_uncaptured_error_info(
+  event : @gpu.GPUUncapturedErrorEvent,
+) -> @core.JsValue {
+  let gpu_error = event.error()
+  let obj : Map[String, @core.JsValue] = Map([])
+  obj["api"] = @core.JsValue::StrV("WebGPU")
+  obj["type"] = @core.JsValue::StrV(gpu_error.type_name())
+  let message = gpu_error.message()
+  obj["message"] =
+    @core.JsValue::StrV(
+      if message == "" { "Unknown uncaptured GPU error" } else { message },
+    )
+  obj["originalEvent"] = @core.JsValue::of(event)
+  @core.JsValue::ObjV(obj)
+}
+
+///|
+#cfg(target = "native")
+fn wgpu_device_loss_info(
+  info : @gpu.GPUDeviceLostInfo,
+) -> @core.JsValue {
+  let obj : Map[String, @core.JsValue] = Map([])
+  obj["api"] = @core.JsValue::StrV("WebGPU")
+  let message = info.message()
+  obj["message"] =
+    @core.JsValue::StrV(
+      if message == "" { "Unknown reason" } else { message },
+    )
+  let reason = info.reason()
+  obj["reason"] =
+    if reason == "" {
+      @core.JsValue::Null
+    } else {
+      @core.JsValue::StrV(reason)
+    }
+  obj["originalEvent"] = @core.JsValue::of(info)
+  @core.JsValue::ObjV(obj)
+}

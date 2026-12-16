@@ -64,17 +64,7 @@ fn wgpu_texture_destination( texture : @gpu.GPUTexture, ) -> @core.JsValue {
 
 
 
-///|
-#cfg(target = "native")
-fn wgpu_device_loss_info( info : @gpu.GPUDeviceLostInfo, ) -> @core.JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn wgpu_uncaptured_error_info( event : @gpu.GPUUncapturedErrorEvent, ) -> @core.JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
 ///|
 #cfg(target = "native")

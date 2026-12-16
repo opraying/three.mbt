@@ -4226,10 +4226,17 @@ pub fn NodeBuilder::get_codes(
   shader_stage : String,
 ) -> String {
   let mut code = ""
+  let seen_codes : Array[String] = []
   match self.codes.get(shader_stage) {
     Some(codes) =>
       for node_code in codes {
-        code += node_code.code + "\n"
+        // Identical function definitions from distinct node instances
+        // (e.g. PMREM helpers rebuilt per bake) must emit once, as the
+        // JS builder's per-node cache guarantees upstream.
+        if !seen_codes.contains(node_code.code) {
+          seen_codes.push(node_code.code)
+          code += node_code.code + "\n"
+        }
       }
     None => ()
   }
