@@ -522,6 +522,13 @@ extern "js" fn js_is_blob_url(key : String) -> Bool =
 extern "js" fn js_create_image() -> JsValue = "() => document.createElementNS('http://www.w3.org/1999/xhtml', 'img')"
 
 ///|
+/// `image.src = url`. On native the twin (below) fetches and decodes
+/// synchronously, then fires `load`/`error` on the element.
+#cfg(target = "js")
+extern "js" fn js_set_image_src(image : JsValue, url : String) -> Unit =
+  "(i, u) => { i.src = u; }"
+
+///|
 #cfg(target = "js")
 extern "js" fn js_add_event_listener(
   target : JsValue,
@@ -1703,6 +1710,305 @@ fn native_sniff_image_size(bytes : Array[Double]) -> (Int32, Int32)? {
 }
 
 ///|
+/// Paeth predictor for PNG scanline unfiltering.
+#cfg(target = "native")
+fn native_png_paeth(a : Int32, b : Int32, c : Int32) -> Int32 {
+  let p = a + b - c
+  let pa = (p - a).abs()
+  let pb = (p - b).abs()
+  let pc = (p - c).abs()
+  if pa <= pb && pa <= pc {
+    a
+  } else if pb <= pc {
+    b
+  } else {
+    c
+  }
+}
+
+///|
+/// Reverses one PNG scanline filter (0 None, 1 Sub, 2 Up, 3 Average,
+/// 4 Paeth). `bpp` is the filter bytes-per-pixel (at least 1).
+#cfg(target = "native")
+fn native_png_unfilter(
+  filter : Int32,
+  cur : Array[Int32],
+  prev : Array[Int32],
+  bpp : Int32,
+) -> Array[Int32] {
+  let out = Array::makei(cur.length(), _ => 0)
+  for i in 0..<cur.length() {
+    let a = if i >= bpp { out[i - bpp] } else { 0 }
+    let b = if i < prev.length() { prev[i] } else { 0 }
+    let c = if i >= bpp && i - bpp < prev.length() { prev[i - bpp] } else { 0 }
+    let pred = match filter {
+      0 => 0
+      1 => a
+      2 => b
+      3 => (a + b) / 2
+      4 => native_png_paeth(a, b, c)
+      _ => 0
+    }
+    out[i] = (cur[i] + pred) & 0xFF
+  }
+  out
+}
+
+///|
+/// One decoded pixel as `(r, g, b, a)` bytes (0-255) from an
+/// unfiltered scanline row.
+#cfg(target = "native")
+fn native_png_pixel(
+  row : Array[Int32],
+  px : Int32,
+  bit_depth : Int32,
+  color_type : Int32,
+  channels : Int32,
+  palette : Array[Int32],
+  trns : Array[Int32],
+) -> (Int32, Int32, Int32, Int32) {
+  if bit_depth < 8 {
+    let bit_pos = px * bit_depth
+    let byte = row[bit_pos / 8]
+    let shift = 8 - bit_depth - (bit_pos % 8)
+    let sample = (byte >> shift) & ((1 << bit_depth) - 1)
+    if color_type == 3 {
+      let alpha = if sample < trns.length() { trns[sample] } else { 255 }
+      if sample * 3 + 2 < palette.length() {
+        (palette[sample * 3], palette[sample * 3 + 1], palette[sample * 3 + 2], alpha)
+      } else {
+        (255, 0, 255, 255)
+      }
+    } else {
+      let gray = sample * 255 / ((1 << bit_depth) - 1)
+      (gray, gray, gray, 255)
+    }
+  } else if bit_depth == 8 {
+    let base = px * channels
+    match color_type {
+      0 => (row[base], row[base], row[base], 255)
+      2 => (row[base], row[base + 1], row[base + 2], 255)
+      3 => {
+        let sample = row[base]
+        let alpha = if sample < trns.length() { trns[sample] } else { 255 }
+        if sample * 3 + 2 < palette.length() {
+          (palette[sample * 3], palette[sample * 3 + 1], palette[sample * 3 + 2], alpha)
+        } else {
+          (255, 0, 255, 255)
+        }
+      }
+      4 => (row[base], row[base], row[base], row[base + 1])
+      _ => (row[base], row[base + 1], row[base + 2], row[base + 3])
+    }
+  } else {
+    // 16-bit: keep the high byte.
+    let base = px * channels * 2
+    match color_type {
+      0 => (row[base], row[base], row[base], 255)
+      2 => (row[base], row[base + 2], row[base + 4], 255)
+      4 => (row[base], row[base], row[base], row[base + 2])
+      _ => (row[base], row[base + 2], row[base + 4], row[base + 6])
+    }
+  }
+}
+
+///|
+/// Decodes a PNG byte stream (values are byte numbers in an f64
+/// array) to RGBA8 pixels. Supports color types 0 (gray), 2 (RGB),
+/// 3 (palette, incl. tRNS alpha), 4 (gray+alpha) and 6 (RGBA) at bit
+/// depths 1/2/4 (packed gray/palette), 8 and 16 (high byte kept), and
+/// Adam7 interlacing. `tRNS` transparency for gray/RGB is ignored.
+/// Returns `None` for non-PNG or unsupported/corrupt data; JPEG and
+/// other formats are not decoded on native (documented gap).
+#cfg(target = "native")
+fn native_decode_png_rgba(
+  bytes : Array[Double],
+) -> (Int32, Int32, Array[Double])? {
+  let byte_at = fn(i : Int32) -> Int32 {
+    if i >= 0 && i < bytes.length() {
+      bytes[i].to_int() & 0xFF
+    } else {
+      0
+    }
+  }
+  if bytes.length() < 8 ||
+    byte_at(0) != 0x89 ||
+    byte_at(1) != 0x50 ||
+    byte_at(2) != 0x4E ||
+    byte_at(3) != 0x47 ||
+    byte_at(4) != 0x0D ||
+    byte_at(5) != 0x0A ||
+    byte_at(6) != 0x1A ||
+    byte_at(7) != 0x0A {
+    return None
+  }
+  let be32_at = fn(at : Int32) -> Int32 {
+    (byte_at(at) << 24) | (byte_at(at + 1) << 16) |
+    (byte_at(at + 2) << 8) | byte_at(at + 3)
+  }
+  let mut width = 0
+  let mut height = 0
+  let mut bit_depth = 0
+  let mut color_type = -1
+  let mut interlace = 0
+  let mut seen_ihdr = false
+  let palette : Array[Int32] = []
+  let trns : Array[Int32] = []
+  let idat : Array[Int32] = []
+  let mut pos = 8
+  let mut done = false
+  while pos + 8 <= bytes.length() && !done {
+    let chunk_len = be32_at(pos)
+    if chunk_len < 0 || pos + 12 + chunk_len > bytes.length() {
+      return None
+    }
+    let data_at = pos + 8
+    let t0 = byte_at(pos + 4)
+    let t1 = byte_at(pos + 5)
+    let t2 = byte_at(pos + 6)
+    let t3 = byte_at(pos + 7)
+    if t0 == 0x49 && t1 == 0x48 && t2 == 0x44 && t3 == 0x52 {
+      // IHDR
+      if chunk_len != 13 {
+        return None
+      }
+      width = be32_at(data_at)
+      height = be32_at(data_at + 4)
+      bit_depth = byte_at(data_at + 8)
+      color_type = byte_at(data_at + 9)
+      if byte_at(data_at + 10) != 0 || byte_at(data_at + 11) != 0 {
+        return None // compression/filter methods other than 0
+      }
+      interlace = byte_at(data_at + 12)
+      if interlace != 0 && interlace != 1 {
+        return None
+      }
+      seen_ihdr = true
+    } else if t0 == 0x50 && t1 == 0x4C && t2 == 0x54 && t3 == 0x45 {
+      // PLTE
+      for i in 0..<chunk_len {
+        palette.push(byte_at(data_at + i))
+      }
+    } else if t0 == 0x74 && t1 == 0x52 && t2 == 0x4E && t3 == 0x53 {
+      // tRNS: palette alpha entries (gray/RGB transparency ignored)
+      for i in 0..<chunk_len {
+        trns.push(byte_at(data_at + i))
+      }
+    } else if t0 == 0x49 && t1 == 0x44 && t2 == 0x41 && t3 == 0x54 {
+      // IDAT
+      for i in 0..<chunk_len {
+        idat.push(byte_at(data_at + i))
+      }
+    } else if t0 == 0x49 && t1 == 0x45 && t2 == 0x4E && t3 == 0x44 {
+      done = true
+    }
+    pos += 12 + chunk_len
+  }
+  if !seen_ihdr || width <= 0 || height <= 0 {
+    return None
+  }
+  let channels = match color_type {
+    0 => 1
+    2 => 3
+    3 => 1
+    4 => 2
+    6 => 4
+    _ => return None
+  }
+  let depth_ok = match color_type {
+    0 =>
+      bit_depth == 1 ||
+      bit_depth == 2 ||
+      bit_depth == 4 ||
+      bit_depth == 8 ||
+      bit_depth == 16
+    2 => bit_depth == 8 || bit_depth == 16
+    3 =>
+      bit_depth == 1 || bit_depth == 2 || bit_depth == 4 || bit_depth == 8
+    4 => bit_depth == 8 || bit_depth == 16
+    _ => bit_depth == 8 || bit_depth == 16
+  }
+  if !depth_ok {
+    return None
+  }
+  // Inflate the concatenated IDAT zlib stream with fflate. Validate
+  // the zlib header first (as fflate's `zls` does) so corrupt streams
+  // reject here instead of aborting inside the inflate.
+  if idat.length() < 2 ||
+    (idat[0] & 15) != 8 ||
+    idat[0] >> 4 > 7 ||
+    ((idat[0] << 8) | idat[1]) % 31 != 0 ||
+    ((idat[1] >> 5) & 1) != 0 {
+    return None
+  }
+  let inflate_failed = Ref(false)
+  let inflated = @libs.unzlib_sync(@core.TypedArray::uint8(idat)) catch {
+    _ => {
+      inflate_failed.val = true
+      @core.TypedArray::uint8(0)
+    }
+  }
+  if inflate_failed.val {
+    return None
+  }
+  let raw : Array[Int32] =
+    inflated.to_array().map(v => v.to_int() & 0xFF)
+  let bits_per_pixel = channels * bit_depth
+  let filter_bpp = if bits_per_pixel < 8 { 1 } else { (bits_per_pixel + 7) / 8 }
+  let rgba : Array[Double] = Array::makei(width * height * 4, _ => 0.0)
+  let passes : Array[(Int32, Int32, Int32, Int32)] = if interlace == 1 {
+    [
+      (0, 0, 8, 8),
+      (4, 0, 8, 8),
+      (0, 4, 4, 8),
+      (2, 0, 4, 4),
+      (0, 2, 2, 4),
+      (1, 0, 2, 2),
+      (0, 1, 1, 2),
+    ]
+  } else {
+    [(0, 0, 1, 1)]
+  }
+  let mut stream_pos = 0
+  for (x0, y0, dx, dy) in passes {
+    if width <= x0 || height <= y0 {
+      continue
+    }
+    let pass_w = (width - x0 + dx - 1) / dx
+    let pass_h = (height - y0 + dy - 1) / dy
+    let row_bytes = (pass_w * bits_per_pixel + 7) / 8
+    let mut prev : Array[Int32] = []
+    for py in 0..<pass_h {
+      if stream_pos + 1 + row_bytes > raw.length() {
+        return None
+      }
+      let filter = raw[stream_pos]
+      if filter > 4 {
+        return None
+      }
+      let cur : Array[Int32] =
+        Array::makei(row_bytes, i => raw[stream_pos + 1 + i])
+      stream_pos += 1 + row_bytes
+      let row = native_png_unfilter(filter, cur, prev, filter_bpp)
+      prev = row
+      let y = y0 + py * dy
+      for px in 0..<pass_w {
+        let x = x0 + px * dx
+        let (r, g, b, a) = native_png_pixel(
+          row, px, bit_depth, color_type, channels, palette, trns,
+        )
+        let off = (y * width + x) * 4
+        rgba[off] = r.to_double()
+        rgba[off + 1] = g.to_double()
+        rgba[off + 2] = b.to_double()
+        rgba[off + 3] = a.to_double()
+      }
+    }
+  }
+  Some((width, height, rgba))
+}
+
+///|
 #cfg(target = "native")
 fn native_js_value_to_string(value : JsValue) -> String {
   match value {
@@ -2429,32 +2735,75 @@ fn js_create_image_bitmap(blob : JsValue, _options : JsValue) -> JsValue {
   match blob {
     JsValue::ObjV(m) =>
       match m.get("__bytes") {
-        Some(JsValue::ArrV(bytes)) =>
-          match native_sniff_image_size(
-            bytes.map(v =>
-              match v {
-                JsValue::NumV(n) => n
-                _ => 0.0
-              }
-            ),
-          ) {
-            Some((w, h)) => {
+        Some(JsValue::ArrV(bytes)) => {
+          let byte_values : Array[Double] = bytes.map(v =>
+            match v {
+              JsValue::NumV(n) => n
+              _ => 0.0
+            }
+          )
+          let is_png = byte_values.length() >= 8 &&
+            byte_values[0].to_int() == 0x89 &&
+            byte_values[1].to_int() == 0x50 &&
+            byte_values[2].to_int() == 0x4E &&
+            byte_values[3].to_int() == 0x47
+          match native_decode_png_rgba(byte_values) {
+            Some((w, h, rgba)) => {
+              // Decoded PNG: `data` is RGBA8 bytes, flagged so the
+              // WebGPU upload can use the DataTexture write path.
               let img : Map[String, JsValue] = Map([])
               img["width"] = JsValue::NumV(w.to_double())
               img["height"] = JsValue::NumV(h.to_double())
-              img["data"] = JsValue::ArrV(bytes)
+              img["data"] =
+                JsValue::ArrV(rgba.map(b => JsValue::NumV(b)))
+              img["__rgba8"] = JsValue::BoolV(true)
+              img["__native_image"] = JsValue::BoolV(true)
               img["complete"] = JsValue::BoolV(true)
               promise_box({
                 state: Ref(Fulfilled(JsValue::ObjV(img))),
               })
             }
             None =>
-              promise_box({
-                state: Ref(
-                  Rejected(js_new_error("createImageBitmap: unsupported image data")),
-                ),
-              })
+              if is_png {
+                promise_box({
+                  state: Ref(
+                    Rejected(
+                      js_new_error(
+                        "createImageBitmap: PNG decode failed (corrupt or unsupported PNG)",
+                      ),
+                    ),
+                  ),
+                })
+              } else {
+                match native_sniff_image_size(byte_values) {
+                  Some((w, h)) => {
+                    // Sniff-only placeholder (e.g. JPEG): size is
+                    // known but pixels are not decoded on native;
+                    // GPU upload aborts with a clear message.
+                    let img : Map[String, JsValue] = Map([])
+                    img["width"] = JsValue::NumV(w.to_double())
+                    img["height"] = JsValue::NumV(h.to_double())
+                    img["data"] = JsValue::ArrV(bytes)
+                    img["__native_image"] = JsValue::BoolV(true)
+                    img["complete"] = JsValue::BoolV(true)
+                    promise_box({
+                      state: Ref(Fulfilled(JsValue::ObjV(img))),
+                    })
+                  }
+                  None =>
+                    promise_box({
+                      state: Ref(
+                        Rejected(
+                          js_new_error(
+                            "createImageBitmap: unsupported image data (native decodes PNG only; JPEG is unsupported)",
+                          ),
+                        ),
+                      ),
+                    })
+                }
+              }
           }
+        }
         _ =>
           match (m.get("width"), m.get("height")) {
             (Some(_), Some(_)) =>
@@ -2477,7 +2826,9 @@ fn js_create_image_bitmap(blob : JsValue, _options : JsValue) -> JsValue {
 ///|
 #cfg(target = "native")
 fn js_has_create_image_bitmap() -> Bool {
-  false
+  // Native provides a PNG-only `createImageBitmap` (see above);
+  // JPEG and other formats reject / stay sniff-only placeholders.
+  true
 }
 
 ///|
@@ -2516,6 +2867,79 @@ fn js_create_image() -> JsValue {
   obj["height"] = JsValue::NumV(0.0)
   obj["src"] = JsValue::StrV("")
   JsValue::ObjV(obj)
+}
+
+///|
+/// Native `image.src = url`: resolves the URL synchronously through
+/// the native fetch model (data: URLs and local files), sniffs the
+/// size and, for PNG, fills `data` with decoded RGBA8 bytes flagged
+/// `__rgba8` (mirroring `js_create_image_bitmap`). `load` fires on
+/// success (also for sniff-only formats such as JPEG, whose pixels
+/// stay undecoded) and `error` on failure.
+#cfg(target = "native")
+fn js_set_image_src(image : JsValue, url : String) -> Unit {
+  image.set("src", js_from_string(url))
+  let signal_obj : Map[String, JsValue] = Map([])
+  signal_obj["aborted"] = JsValue::BoolV(false)
+  let promise = native_do_fetch(url, JsValue::ObjV(signal_obj))
+  match promise.state.val {
+    Fulfilled(response) => {
+      let bytes = native_response_bytes(response)
+      let is_png = bytes.length() >= 8 &&
+        bytes[0].to_int() == 0x89 &&
+        bytes[1].to_int() == 0x50 &&
+        bytes[2].to_int() == 0x4E &&
+        bytes[3].to_int() == 0x47
+      match native_decode_png_rgba(bytes) {
+        Some((w, h, rgba)) => {
+          image.set("width", JsValue::NumV(w.to_double()))
+          image.set("height", JsValue::NumV(h.to_double()))
+          image.set(
+            "data",
+            JsValue::ArrV(rgba.map(b => JsValue::NumV(b))),
+          )
+          image.set("__rgba8", JsValue::BoolV(true))
+          image.set("__native_image", JsValue::BoolV(true))
+          image.set("complete", JsValue::BoolV(true))
+          js_fire_event(image, "load", image)
+        }
+        None =>
+          if is_png {
+            js_fire_event(
+              image,
+              "error",
+              js_new_error(
+                "ImageLoader: PNG decode failed (corrupt or unsupported PNG)",
+              ),
+            )
+          } else {
+            match native_sniff_image_size(bytes) {
+              Some((w, h)) => {
+                image.set("width", JsValue::NumV(w.to_double()))
+                image.set("height", JsValue::NumV(h.to_double()))
+                image.set(
+                  "data",
+                  JsValue::ArrV(bytes.map(b => JsValue::NumV(b))),
+                )
+                image.set("__native_image", JsValue::BoolV(true))
+                image.set("complete", JsValue::BoolV(true))
+                js_fire_event(image, "load", image)
+              }
+              None =>
+                js_fire_event(
+                  image,
+                  "error",
+                  js_new_error(
+                    "ImageLoader: unsupported image data (native decodes PNG only; JPEG is unsupported)",
+                  ),
+                )
+            }
+          }
+      }
+    }
+    Rejected(err) => js_fire_event(image, "error", err)
+    Pending => js_fire_event(image, "error", js_new_error("Failed to fetch"))
+  }
 }
 
 

@@ -901,6 +901,19 @@ extern "js" fn wgpu_texture_destination(
 ) -> @core.JsValue = "(t) => ( { texture: t } )"
 
 ///|
+/// Native twin of the `{ source: image }` wrapper above (the WebGPU
+/// `copyElementImageToTexture` source info). Native has no element
+/// images (`has_copy_element_image_to_texture` is false, so the
+/// HTMLTexture branch never reaches the copy), but the wrapper is
+/// well-defined for decoded image objects.
+#cfg(target = "native")
+fn wgpu_element_image_source(image : @core.JsValue) -> @core.JsValue {
+  let obj = @core.JsValue::object()
+  obj.set("source", image)
+  obj
+}
+
+///|
 /// `async copyTextureToBuffer( texture, x, y, width, height, faceIndex )`: calls back
 /// with the tightly packed pixels.
 pub fn WebGPUTextureUtils::copy_texture_to_buffer(
@@ -1107,6 +1120,87 @@ fn WebGPUTextureUtils::_copy_cube_map_to_texture(
 }
 
 ///|
+/// On native, an image object carrying decoded RGBA8 pixels (from the
+/// loaders' PNG decoder, flagged `__rgba8`, or a hand-built
+/// `{ data, width, height }` object whose data is exactly
+/// `width * height * 4` bytes) as a `DataImage`, for the
+/// `writeTexture` upload path. Images the loaders sniffed but did not
+/// decode (`__native_image` without `__rgba8`, e.g. JPEG) abort with
+/// a clear message instead of reaching `copyExternalImageToTexture`.
+/// JS targets always return `None` (element images upload natively).
+#cfg(target = "js")
+fn wgpu_decoded_image_data(
+  _image : @core.TextureImage,
+  _premultiply_alpha : Bool,
+) -> @core.DataImage? {
+  None
+}
+
+///|
+#cfg(target = "native")
+fn wgpu_decoded_rgba_bytes(
+  data : @core.JsValue,
+  premultiply_alpha : Bool,
+) -> @core.TypedArray? {
+  let bytes : Array[Double] = match data {
+    @core.JsValue::ArrV(a) =>
+      a.map(v =>
+        match v {
+          @core.JsValue::NumV(n) => n
+          _ => 0.0
+        }
+      )
+    @core.JsValue::TaV(ta) => ta.to_array()
+    _ => return None
+  }
+  if premultiply_alpha {
+    for i in 0..<bytes.length() {
+      if i % 4 != 3 {
+        let a = bytes[(i / 4) * 4 + 3]
+        bytes[i] = (bytes[i] * a / 255.0).round()
+      }
+    }
+  }
+  Some(@core.TypedArray::uint8(bytes.mapi((_, b) => b.to_int())))
+}
+
+///|
+#cfg(target = "native")
+fn wgpu_decoded_image_data(
+  image : @core.TextureImage,
+  premultiply_alpha : Bool,
+) -> @core.DataImage? {
+  match image {
+    @core.TextureImage::TextureImage(texture) =>
+      wgpu_decoded_image_data(texture.image(), premultiply_alpha)
+    @core.TextureImage::DomImage(js) => {
+      let width : Int32 = js.get("width").cast()
+      let height : Int32 = js.get("height").cast()
+      let marked_decoded = match js.get("__rgba8") {
+        @core.JsValue::BoolV(true) => true
+        _ => false
+      }
+      let marked_native = match js.get("__native_image") {
+        @core.JsValue::BoolV(true) => true
+        _ => false
+      }
+      if marked_native && !marked_decoded {
+        abort(
+          "three: native image texture upload: image is not decoded on the native target (only PNG is decoded; JPEG and other formats are unsupported - use PNG or a DataTexture)",
+        )
+      }
+      match wgpu_decoded_rgba_bytes(js.get("data"), premultiply_alpha) {
+        Some(data) if width > 0 && height > 0 &&
+          data.length() == width * height * 4 =>
+          Some(@core.DataImage::new(data~, width~, height~))
+        _ => None
+      }
+    }
+    _ => None
+  }
+}
+
+///|
 /// `_copyImageToTexture( image, textureGPU, textureDescriptorGPU, originDepth, flipY,
 /// premultiplyAlpha, mipLevel = 0 )`.
 fn WebGPUTextureUtils::_copy_image_to_texture(
@@ -1129,6 +1223,32 @@ fn WebGPUTextureUtils::_copy_image_to_texture(
     image.height().to_int()
   } else {
     texture_descriptor_gpu.size.height.unwrap_or(1)
+  }
+  // Native decoded-image path: RGBA8 bytes upload via `writeTexture`
+  // (the `DataTexture` route in `_copy_buffer_to_texture`, flipY
+  // included) because `copyExternalImageToTexture` has no native
+  // element-image source. Always `None` on JS targets.
+  match wgpu_decoded_image_data(image, premultiply_alpha) {
+    Some(data_image) => {
+      let format = texture_descriptor_gpu.format.unwrap_or("")
+      if self._get_bytes_per_texel(format) != Some(4) {
+        abort(
+          "three: native decoded RGBA8 image texture requires a 4-bytes-per-texel format, got '" +
+          format +
+          "'",
+        )
+      }
+      self._copy_buffer_to_texture(
+        data_image,
+        texture_gpu,
+        texture_descriptor_gpu,
+        origin_depth,
+        flip_y,
+        mip_level~,
+      )
+      return
+    }
+    None => ()
   }
   let source = _web_gpu_texture_utils_copy_external_image_source_info
   source.source = Some(image.to_js())

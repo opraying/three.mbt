@@ -3,6 +3,7 @@ import {
   "moonbit-community/three/audio",
   "moonbit-community/three/core",
   "moonbit-community/three/extras",
+  "moonbit-community/three/addons/libs" @libs,
   "moonbit-community/three/geometries",
   "moonbit-community/three/math",
   "moonbitlang/core/async/js_async",

@@ -132,7 +132,7 @@ pub fn ImageLoader::load(
   Cache::add("image:\{url}", image)
   manager.item_start(url)
   image.set("fetchPriority", js_from_string(base.priority))
-  image.set("src", js_from_string(url))
+  js_set_image_src(image, url)
   image
 }
 

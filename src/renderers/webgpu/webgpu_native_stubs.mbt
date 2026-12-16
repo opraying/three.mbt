@@ -38,12 +38,6 @@ fn wgpu_request_paint(canvas : @core.JsValue) -> Unit {
 
 ///|
 #cfg(target = "native")
-fn wgpu_element_image_source( image : @core.JsValue, ) -> @core.JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
 fn wgpu_element_image_destination( texture : @gpu.GPUTexture, width : Int32, height : Int32, ) -> @core.JsValue {
   abort("three: this JS-interop helper has no native twin yet")
 }
