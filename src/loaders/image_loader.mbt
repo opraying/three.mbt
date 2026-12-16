@@ -147,3 +147,23 @@ pub async fn ImageLoader::load_async(
     self.load(url, on_load=resolve, on_progress?, on_error=reject) |> ignore
   })
 }
+
+///|
+#cfg(target = "native")
+let _image_loader_callbacks_store : Array[ImageLoaderCallbacks] = []
+
+///|
+#cfg(target = "native")
+impl @core.JsBox for ImageLoaderCallbacks with fn js_box(
+  self : ImageLoaderCallbacks,
+) -> @core.JsValue {
+  @core.jsbox_wrap_value(_image_loader_callbacks_store, self)
+}
+
+///|
+#cfg(target = "native")
+impl @core.JsUnbox for ImageLoaderCallbacks with fn js_unbox(
+  v : @core.JsValue,
+) -> ImageLoaderCallbacks {
+  @core.jsbox_unwrap_value(_image_loader_callbacks_store, v)
+}

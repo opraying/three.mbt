@@ -3,6 +3,7 @@
 // harness/run_diff.mjs compares the two logs entry by entry.
 
 ///|
+#cfg(target = "js")
 fn opt_node(node : @audio.AudioNode?) -> @core.JsValue {
   match node {
     Some(node) => node.to_js()
@@ -11,6 +12,7 @@ fn opt_node(node : @audio.AudioNode?) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 fn null_node(node : @audio.AudioNode?) -> @core.JsValue {
   match node {
     Some(node) => node.to_js()
@@ -19,6 +21,7 @@ fn null_node(node : @audio.AudioNode?) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 test "diff: context_lazy" {
   let ctx = mock_audio()
   @audio.AudioContext::set_context(
@@ -49,6 +52,7 @@ test "diff: context_lazy" {
 }
 
 ///|
+#cfg(target = "js")
 test "diff: listener_params" {
   let ctx = mock_audio()
   let listener = @audio.AudioListener::new()
@@ -90,6 +94,7 @@ test "diff: listener_params" {
 }
 
 ///|
+#cfg(target = "js")
 test "diff: listener_legacy" {
   let ctx = mock_audio(options="{\"listenerParams\":false}")
   let listener = @audio.AudioListener::new()
@@ -110,6 +115,7 @@ test "diff: listener_legacy" {
 }
 
 ///|
+#cfg(target = "js")
 test "diff: audio_playback" {
   let ctx = mock_audio()
   let listener = @audio.AudioListener::new()
@@ -182,6 +188,7 @@ test "diff: audio_playback" {
 }
 
 ///|
+#cfg(target = "js")
 test "diff: audio_no_detune" {
   let ctx = mock_audio(options="{\"detune\":false}")
   let listener = @audio.AudioListener::new()
@@ -197,6 +204,7 @@ test "diff: audio_no_detune" {
 }
 
 ///|
+#cfg(target = "js")
 test "diff: audio_filters" {
   let ctx = mock_audio()
   let listener = @audio.AudioListener::new()
@@ -234,6 +242,7 @@ test "diff: audio_filters" {
 }
 
 ///|
+#cfg(target = "js")
 test "diff: audio_node_sources" {
   let ctx = mock_audio()
   let listener = @audio.AudioListener::new()
@@ -267,6 +276,7 @@ test "diff: audio_node_sources" {
 }
 
 ///|
+#cfg(target = "js")
 test "diff: positional_params" {
   let ctx = mock_audio()
   let listener = @audio.AudioListener::new()
@@ -324,6 +334,7 @@ test "diff: positional_params" {
 }
 
 ///|
+#cfg(target = "js")
 test "diff: positional_legacy" {
   let ctx = mock_audio(
     options="{\"listenerParams\":false,\"pannerParams\":false}",
@@ -347,6 +358,7 @@ test "diff: positional_legacy" {
 }
 
 ///|
+#cfg(target = "js")
 test "diff: analyser" {
   let ctx = mock_audio()
   let listener = @audio.AudioListener::new()
@@ -366,6 +378,7 @@ test "diff: analyser" {
 }
 
 ///|
+#cfg(target = "js")
 fn note_fields(
   ctx : @audio.AudioContext,
   label : String,
@@ -405,6 +418,7 @@ fn note_fields(
 }
 
 ///|
+#cfg(target = "js")
 test "diff: copy_clone" {
   let ctx = mock_audio()
   let listener = @audio.AudioListener::new()

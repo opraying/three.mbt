@@ -2,6 +2,7 @@
 
 ///|
 /// `context.decodeAudioData( buffer, onSuccess ).catch( onError )`.
+#cfg(target = "js")
 extern "js" fn js_decode_audio_data(
   context : JsValue,
   buffer : JsValue,
@@ -116,4 +117,22 @@ pub async fn AudioLoader::load_async(
   loader_promise((resolve, reject) => {
     self.load(url, on_load=resolve, on_progress?, on_error=reject)
   })
+}
+
+///|
+#cfg(target = "native")
+fn js_decode_audio_data(
+  _context : JsValue,
+  _buffer : JsValue,
+  on_success : (JsValue) -> Unit,
+  _on_error : (JsValue) -> Unit,
+) -> Unit {
+  // No native audio decoding in this phase: succeed with an
+  // empty stub buffer (documented degradation).
+  let buf : Map[String, JsValue] = Map([])
+  buf["duration"] = JsValue::NumV(0.0)
+  buf["length"] = JsValue::NumV(0.0)
+  buf["sampleRate"] = JsValue::NumV(44100.0)
+  buf["numberOfChannels"] = JsValue::NumV(1.0)
+  on_success(JsValue::ObjV(buf))
 }

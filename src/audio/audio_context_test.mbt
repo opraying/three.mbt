@@ -1,6 +1,7 @@
 // Upstream test/unit/src/audio/AudioContext.tests.js, with `window` mocked as upstream does.
 
 ///|
+#cfg(target = "js")
 test "AudioContext: getContext" {
   let ctx = mock_audio()
   @audio.AudioContext::set_context(
@@ -15,6 +16,7 @@ test "AudioContext: getContext" {
 }
 
 ///|
+#cfg(target = "js")
 test "AudioContext: setContext" {
   let first = mock_audio()
   ignore(finish_log(first))

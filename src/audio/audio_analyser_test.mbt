@@ -2,6 +2,7 @@
 // audio_differential_test.mbt compares it with upstream.
 
 ///|
+#cfg(target = "js")
 test "AudioAnalyser: frequency data" {
   let ctx = mock_audio()
   let sound = @audio.Audio::new(@audio.AudioListener::new())

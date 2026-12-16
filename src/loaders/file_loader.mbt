@@ -113,6 +113,8 @@ pub fn FileLoader::load(
   let mime_type = self.mime_type
   let response_type = self.response_type
 
+  manager.item_start(url)
+
   // start the fetch
   js_fetch(req)
   .then_(response => {
@@ -220,7 +222,6 @@ pub fn FileLoader::load(
   })
   .finally_(() => manager.item_end(url))
   |> ignore
-  manager.item_start(url)
 }
 
 ///|

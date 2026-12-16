@@ -2,7 +2,13 @@
 // class only has statics, so they live on the native `AudioContext` type.
 
 ///|
+#cfg(target = "js")
 extern "js" fn audio_context_undefined() -> AudioContext = "() => undefined"
+
+#cfg(target = "native")
+fn audio_context_undefined() -> AudioContext {
+  { handle: @core.JsValue::Undefined, }
+}
 
 ///|
 /// Upstream's module-level `_context`; `undefined` until first use or `set_context`.

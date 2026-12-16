@@ -144,6 +144,7 @@ pub extend LoaderError with Show::{to_string, output}
 ///|
 /// Upstream `loadAsync`: `new Promise( ( resolve, reject ) => load( url, resolve, onProgress, reject ) )`.
 /// Public so loaders in other packages (the add-ons) can inherit `loadAsync` the same way.
+#cfg(target = "js")
 pub async fn[T] loader_promise(
   start : ((T) -> Unit, (JsValue) -> Unit) -> Unit,
 ) -> T raise LoaderError {
@@ -156,5 +157,26 @@ pub async fn[T] loader_promise(
     result.value().cast()
   } else {
     raise LoaderError(result.error())
+  }
+}
+
+#cfg(target = "native")
+pub async fn[T] loader_promise(
+  start : ((T) -> Unit, (JsValue) -> Unit) -> Unit,
+) -> T raise LoaderError {
+  // Synchronous native loads settle inline.
+  let slot : Ref[T?] = Ref(None)
+  let err_slot : Ref[JsValue?] = Ref(None)
+  start(
+    value => slot.val = Some(value),
+    e => err_slot.val = Some(e),
+  )
+  match err_slot.val {
+    Some(e) => raise LoaderError(e)
+    None =>
+      match slot.val {
+        Some(v) => v
+        None => raise LoaderError(js_new_error("loader_promise: load did not settle"))
+      }
   }
 }
