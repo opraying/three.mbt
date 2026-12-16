@@ -1,5 +1,7 @@
 import {
   "moonbit-community/three/core",
+  "moonbit-community/three/loaders" @loaders,
+  "moonbitlang/core/math" @cmath,
   "moonbit-community/three/geometries",
   "moonbit-community/three/math",
   "moonbit-community/three/renderers/webgl",

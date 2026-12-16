@@ -1103,7 +1103,7 @@ let _web_x_r_render_target_extension_box_store : Array[WebXRRenderTargetExtensio
 ///|
 #cfg(target = "native")
 impl @core.JsBox for WebXRRenderTargetExtension with fn js_box(self : WebXRRenderTargetExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_web_x_r_render_target_extension_box_store, self)
+  @core.jsbox_wrap_tagged(_web_x_r_render_target_extension_box_store, self, "WebXRRenderTargetExtension")
 }
 
 ///|

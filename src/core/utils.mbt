@@ -115,3 +115,10 @@ fn json_numbers(values : Array[Double]) -> Json {
 fn json_int(value : Int32) -> Json {
   Json::number(value.to_double())
 }
+
+///|
+/// Monotonic clock in milliseconds (the `performance.now()` twin shared
+/// by packages that measure time on native targets).
+pub fn performance_now() -> Double {
+  utils_performance_now()
+}

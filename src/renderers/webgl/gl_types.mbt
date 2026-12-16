@@ -929,7 +929,7 @@ let _webGLRenderer_box_store : Array[WebGLRenderer] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for WebGLRenderer with fn js_box(self : WebGLRenderer) -> @core.JsValue {
-  @core.jsbox_wrap_value(_webGLRenderer_box_store, self)
+  @core.jsbox_wrap_tagged(_webGLRenderer_box_store, self, "WebGLRenderer")
 }
 
 ///|
@@ -945,7 +945,7 @@ let _webXRManager_box_store : Array[WebXRManager] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for WebXRManager with fn js_box(self : WebXRManager) -> @core.JsValue {
-  @core.jsbox_wrap_value(_webXRManager_box_store, self)
+  @core.jsbox_wrap_tagged(_webXRManager_box_store, self, "WebXRManager")
 }
 
 ///|

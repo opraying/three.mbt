@@ -267,3 +267,50 @@ fn CanvasTarget::_dispatch_resize(self : CanvasTarget) -> Unit {
 pub fn CanvasTarget::dispose(self : CanvasTarget) -> Unit {
   self.dispatch_event(@core.Event::new("dispose"))
 }
+
+///|
+#cfg(target = "native")
+fn canvas_target_dom_width(dom_element : @core.JsValue) -> Double {
+  match dom_element.get("width") {
+    @core.JsValue::NumV(v) => v
+    _ => 300.0
+  }
+}
+
+///|
+#cfg(target = "native")
+fn canvas_target_dom_height(dom_element : @core.JsValue) -> Double {
+  match dom_element.get("height") {
+    @core.JsValue::NumV(v) => v
+    _ => 150.0
+  }
+}
+
+///|
+#cfg(target = "native")
+fn canvas_target_dom_set_size(
+  dom_element : @core.JsValue,
+  width : Double,
+  height : Double,
+) -> Unit {
+  dom_element.set("width", @core.JsValue::NumV(width))
+  dom_element.set("height", @core.JsValue::NumV(height))
+}
+
+///|
+#cfg(target = "native")
+fn canvas_target_dom_set_style_size(
+  dom_element : @core.JsValue,
+  width : Double,
+  height : Double,
+) -> Unit {
+  let style = dom_element.get("style")
+  style.set("width", @core.JsValue::StrV(width.to_string() + "px"))
+  style.set("height", @core.JsValue::StrV(height.to_string() + "px"))
+}
+
+///|
+#cfg(target = "native")
+fn canvas_target_math_floor(x : Double) -> Double {
+  x.floor()
+}

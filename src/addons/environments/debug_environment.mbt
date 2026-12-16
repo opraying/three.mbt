@@ -142,7 +142,7 @@ let _debug_environment_box_store : Array[DebugEnvironment] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for DebugEnvironment with fn js_box(self : DebugEnvironment) -> @core.JsValue {
-  @core.jsbox_wrap_value(_debug_environment_box_store, self)
+  @core.jsbox_wrap_tagged(_debug_environment_box_store, self, "DebugEnvironment")
 }
 
 ///|

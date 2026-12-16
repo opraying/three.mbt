@@ -93,7 +93,7 @@ let _point_light_helper_box_store : Array[PointLightHelper] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for PointLightHelper with fn js_box(self : PointLightHelper) -> @core.JsValue {
-  @core.jsbox_wrap_value(_point_light_helper_box_store, self)
+  @core.jsbox_wrap_tagged(_point_light_helper_box_store, self, "PointLightHelper")
 }
 
 ///|

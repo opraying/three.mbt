@@ -395,7 +395,7 @@ let _refractor_box_store : Array[Refractor] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for Refractor with fn js_box(self : Refractor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_refractor_box_store, self)
+  @core.jsbox_wrap_tagged(_refractor_box_store, self, "Refractor")
 }
 
 ///|

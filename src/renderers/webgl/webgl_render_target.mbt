@@ -569,7 +569,7 @@ let _web_g_l_render_target_extension_box_store : Array[WebGLRenderTargetExtensio
 ///|
 #cfg(target = "native")
 impl @core.JsBox for WebGLRenderTargetExtension with fn js_box(self : WebGLRenderTargetExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_web_g_l_render_target_extension_box_store, self)
+  @core.jsbox_wrap_tagged(_web_g_l_render_target_extension_box_store, self, "WebGLRenderTargetExtension")
 }
 
 ///|

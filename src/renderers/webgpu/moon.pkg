@@ -1,5 +1,6 @@
 import {
   "moonbit-community/three/core",
+  "moonbit-community/three/loaders" @loaders,
   "moonbit-community/three/math",
   "moonbit-community/three/nodes",
   "moonbit-community/three/renderers/gpu",
@@ -8,3 +9,4 @@ import {
 }
 
 warnings = "-79"
+

@@ -172,7 +172,7 @@ pub(all) struct XRManager {
   mut enabled : Bool
   mut is_presenting : Bool
   mut camera_auto_update : Bool
-  _renderer : Renderer
+  _renderer : Renderer?
   _camera_l : @core.Object3D
   _camera_r : @core.Object3D
   _cameras : Array[@core.Object3D]
@@ -257,7 +257,7 @@ pub fn XRManager::new(
     enabled: false,
     is_presenting: false,
     camera_auto_update: true,
-    _renderer: renderer,
+    _renderer: Some(renderer),
     _camera_l: camera_l,
     _camera_r: camera_r,
     _cameras: [camera_l, camera_r],
@@ -464,14 +464,14 @@ pub fn XRManager::foveate_bound_texture(
   if self._gl_proj_layer is None {
     return
   }
-  let backend = self._renderer.backend
+  let backend = self._renderer.unwrap().backend
   if !backend.has_flag("isWebGLBackend") {
     return
   }
   if !backend.class_.has_state(backend) {
     return
   }
-  match self._renderer.get_output_render_target() {
+  match self._renderer.unwrap().get_output_render_target() {
     Some(o) if is_xr_render_target(o) => ()
     _ => return
   }
@@ -479,7 +479,7 @@ pub fn XRManager::foveate_bound_texture(
     Some(b) if xr_has_function(b, "foveateBoundTexture") => b
     _ => return
   }
-  self._renderer._textures().update_render_target(render_target)
+  self._renderer.unwrap()._textures().update_render_target(render_target)
   let data = backend.get(@core.JsValue::of(render_target.texture()))
   let texture_gpu = data.get("textureGPU")
   let gl_texture_type = data.get("glTextureType")
@@ -522,7 +522,7 @@ pub fn XRManager::get_webgpu_binding(self : XRManager) -> @core.JsValue? {
     self._webgpu_binding = Some(
       xr_new_gpu_binding(
         self._session.unwrap_or(@core.JsValue::null()),
-        self._renderer.backend.device(),
+        self._renderer.unwrap().backend.device(),
       ),
     )
   }
@@ -531,7 +531,7 @@ pub fn XRManager::get_webgpu_binding(self : XRManager) -> @core.JsValue? {
 
 ///|
 fn XRManager::_is_webgpu_session(self : XRManager) -> Bool {
-  self._renderer.backend.has_flag("isWebGPUBackend") &&
+  self._renderer.unwrap().backend.has_flag("isWebGPUBackend") &&
   (match self._session {
     Some(session) => xr_array_includes(session.get("enabledFeatures"), "webgpu")
     None => false
@@ -540,7 +540,7 @@ fn XRManager::_is_webgpu_session(self : XRManager) -> Bool {
 
 ///|
 fn XRManager::_validate_webgpu_session(self : XRManager) -> Unit {
-  if !self._renderer.backend.has_flag("isWebGPUBackend") {
+  if !self._renderer.unwrap().backend.has_flag("isWebGPUBackend") {
     return
   }
   let session = self._session.unwrap()
@@ -585,7 +585,7 @@ fn XRManager::_init_webgpu_session(
         store_multisampled_color_buffer=false,
         store_multisampled_depth_buffer=false,
         store_multisampled_stencil_buffer=false,
-        samples=self._renderer.samples(),
+        samples=self._renderer.unwrap().samples(),
       )
       target.texture().is_array_texture = true
       self._xr_render_target = Some(target)
@@ -602,7 +602,7 @@ fn XRManager::_init_webgpu_session(
 
 ///|
 fn XRManager::_dispose_webgpu_session(self : XRManager) -> Unit {
-  let renderer = self._renderer
+  let renderer = self._renderer.unwrap()
   let backend = renderer.backend
   guard self._xr_render_target is Some(xr_render_target) else { return }
   if !backend.has_flag("isWebGPUBackend") {
@@ -781,7 +781,7 @@ pub fn XRManager::create_quad_layer(
     pixelwidth,
     pixelheight,
     stencil,
-    samples.unwrap_or(self._renderer.samples()),
+    samples.unwrap_or(self._renderer.unwrap().samples()),
   )
   let material = xr_manager_layer_material(@core.FrontSide, render_target)
   let plane = @core.Mesh::new(geometry~, material=Single(material))
@@ -839,7 +839,7 @@ pub fn XRManager::create_cylinder_layer(
     pixelwidth,
     pixelheight,
     stencil,
-    samples.unwrap_or(self._renderer.samples()),
+    samples.unwrap_or(self._renderer.unwrap().samples()),
   )
   let material = xr_manager_layer_material(@core.BackSide, render_target)
   let plane = @core.Mesh::new(geometry~, material=Single(material))
@@ -872,7 +872,7 @@ pub fn XRManager::create_cylinder_layer(
 pub fn XRManager::render_layers(self : XRManager) -> Unit {
   let translation_object = @math.Vector3::new(0.0, 0.0, 0.0)
   let quaternion_object = @math.Quaternion::new(0.0, 0.0, 0.0, 1.0)
-  let renderer = self._renderer
+  let renderer = self._renderer.unwrap()
   let was_presenting = self.is_presenting
   self.is_presenting = false
   let renderer_size = @math.Vector2::new(0.0, 0.0)
@@ -967,7 +967,7 @@ pub fn XRManager::set_session(
   session : @core.JsValue?,
   on_done~ : () -> Unit = fn() {  },
 ) -> Unit {
-  let renderer = self._renderer
+  let renderer = self._renderer.unwrap()
   fn start() -> Unit {
     self._gl = Some(renderer.get_context())
     let gl = self._gl.unwrap()
@@ -1389,7 +1389,7 @@ fn XRManager::_handle_session_event(
 /// `onSessionEnd()`: restores the renderer when the session ends.
 fn XRManager::_handle_session_end(self : XRManager) -> Unit {
   let session = xr_session(self._session.unwrap())
-  let renderer = self._renderer
+  let renderer = self._renderer.unwrap()
   for
     type_ in [
       "select", "selectstart", "selectend", "squeeze", "squeezestart", "squeezeend",
@@ -1579,7 +1579,7 @@ fn XRManager::_handle_animation_frame(
     return
   }
   let camera_xr = self._camera_xr
-  let renderer = self._renderer
+  let renderer = self._renderer.unwrap()
   let backend = renderer.backend
   let gl_base_layer = self._gl_base_layer
   let reference_space = self.get_reference_space()
@@ -1781,4 +1781,22 @@ extern "js" fn xr_number_array_fixed(
 ///|
 fn xr_number_array(array : @core.JsValue) -> Array[Double] {
   Array::from_fixed_array(xr_number_array_fixed(array))
+}
+
+///|
+#cfg(target = "native")
+fn xr_supports_gl_binding() -> Bool {
+  false
+}
+
+///|
+#cfg(target = "native")
+fn xr_supports_webgpu_binding() -> Bool {
+  false
+}
+
+///|
+#cfg(target = "native")
+fn xr_supports_layers() -> Bool {
+  false
 }

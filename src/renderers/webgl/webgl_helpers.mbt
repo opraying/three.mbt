@@ -117,3 +117,32 @@ pub fn js_try(f : () -> Unit) -> String? {
 pub fn[T] uninitialized() -> T {
   abort("three: uninitialized() has no native inhabitant; WebGLRenderer is JS-only on native")
 }
+
+///|
+#cfg(target = "native")
+fn ffi_js_try(f : () -> Unit) -> @core.JsValue {
+  try {
+    f()
+    @core.JsValue::Undefined
+  } catch {
+    _ => @core.JsValue::StrV("error")
+  }
+}
+
+///|
+#cfg(target = "native")
+pub fn js_math_min(a : Double, b : Double) -> Double {
+  if a != a || b != b {
+    return 0.0 / 0.0
+  }
+  if a < b { a } else { b }
+}
+
+///|
+#cfg(target = "native")
+pub fn js_math_max(a : Double, b : Double) -> Double {
+  if a != a || b != b {
+    return 0.0 / 0.0
+  }
+  if a > b { a } else { b }
+}

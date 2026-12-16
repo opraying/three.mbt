@@ -2199,3 +2199,118 @@ fn[T : @core.JsBox] wgpu_set_opt(
     None => o.set(key, @core.JsValue::undefined())
   }
 }
+
+///|
+#cfg(target = "native")
+fn wgpu_truthy(v : @core.JsValue) -> Bool {
+  match v {
+    @core.JsValue::Undefined | @core.JsValue::Null => false
+    @core.JsValue::BoolV(b) => b
+    @core.JsValue::NumV(n) => n != 0.0 && n == n
+    @core.JsValue::StrV(s) => s != ""
+    _ => true
+  }
+}
+
+///|
+#cfg(target = "native")
+fn wgpu_compatibility_texture_compare() -> Bool {
+  true
+}
+
+///|
+#cfg(target = "native")
+fn wgpu_number_string(v : Double) -> String {
+  if v != v {
+    return "NaN"
+  }
+  if v == 1.0 / 0.0 {
+    return "Infinity"
+  }
+  if v == -1.0 / 0.0 {
+    return "-Infinity"
+  }
+  if v == v.trunc() && v.abs() < 1.0e21 {
+    v.to_int64().to_string()
+  } else {
+    v.to_string()
+  }
+}
+
+///|
+#cfg(target = "native")
+fn wgpu_js_string(v : @core.JsValue) -> String {
+  match v {
+    @core.JsValue::Null | @core.JsValue::Undefined => ""
+    @core.JsValue::BoolV(true) => "true"
+    @core.JsValue::BoolV(false) => "false"
+    @core.JsValue::NumV(n) => wgpu_number_string(n)
+    @core.JsValue::StrV(s) => s
+    @core.JsValue::ArrV(items) =>
+      items.map(item => wgpu_js_string(item)).join(",")
+    _ => "[object Object]"
+  }
+}
+
+///|
+#cfg(target = "native")
+fn wgpu_join_js(a : @core.JsValue) -> String {
+  match a {
+    @core.JsValue::ArrV(items) =>
+      items.map(item => wgpu_js_string(item)).join(",")
+    _ => ""
+  }
+}
+
+///|
+#cfg(target = "native")
+fn wgpu_new_weak_set() -> @core.JsValue {
+  let obj : Map[String, @core.JsValue] = Map([])
+  obj["__entries"] = @core.JsValue::ArrV([])
+  @core.JsValue::ObjV(obj)
+}
+
+///|
+#cfg(target = "native")
+fn wgpu_weak_set_add(set : @core.JsValue, v : @core.JsValue) -> Unit {
+  match set.get("__entries") {
+    @core.JsValue::ArrV(items) => {
+      for existing in items {
+        if existing.strict_equal(v) {
+          return
+        }
+      }
+      items.push(v)
+    }
+    _ => ()
+  }
+}
+
+///|
+#cfg(target = "native")
+fn wgpu_weak_set_has(set : @core.JsValue, v : @core.JsValue) -> Bool {
+  match set.get("__entries") {
+    @core.JsValue::ArrV(items) =>
+      items.any(item => item.strict_equal(v))
+    _ => false
+  }
+}
+
+///|
+#cfg(target = "native")
+fn wgpu_set_data_engine(dom_element : @core.JsValue, value : String) -> Unit {
+  match dom_element {
+    @core.JsValue::ObjV(m) => m["data-engine"] = @core.JsValue::StrV(value)
+    _ => ()
+  }
+}
+
+///|
+#cfg(target = "native")
+fn wgpu_await(
+  p : @core.JsValue,
+  ok : (@core.JsValue) -> Unit,
+  err : (@core.JsValue) -> Unit,
+) -> Unit {
+  @loaders.promise_then_value(p, ok, Some(err))
+}

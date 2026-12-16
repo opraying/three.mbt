@@ -2356,7 +2356,7 @@ let _node_material_box_store : Array[NodeMaterial] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for NodeMaterial with fn js_box(self : NodeMaterial) -> @core.JsValue {
-  @core.jsbox_wrap_value(_node_material_box_store, self)
+  @core.jsbox_wrap_tagged(_node_material_box_store, self, "NodeMaterial")
 }
 
 ///|

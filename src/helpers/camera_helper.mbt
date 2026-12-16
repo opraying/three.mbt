@@ -282,7 +282,7 @@ let _camera_helper_box_store : Array[CameraHelper] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for CameraHelper with fn js_box(self : CameraHelper) -> @core.JsValue {
-  @core.jsbox_wrap_value(_camera_helper_box_store, self)
+  @core.jsbox_wrap_tagged(_camera_helper_box_store, self, "CameraHelper")
 }
 
 ///|

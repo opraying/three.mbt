@@ -18,23 +18,8 @@ fn _glsl_js_slice(s : String, start : Int32, end : Int32) -> String {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
-///|
-#cfg(target = "native")
-fn _webgl_dual_attribute_data_define() -> @core.JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn _webgl_dual_attribute_data_new( class_ : @core.JsValue, attribute_data : @core.JsValue, dual_buffer : @core.JsValue, ) -> @core.JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-pub fn DualAttributeData::switch_buffers( data : @core.JsValue, ) -> Unit {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
 ///|
 #cfg(target = "native")

@@ -7,7 +7,7 @@ let _gLSLUniformGPU_box_store : Array[GLSLUniformGPU] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLSLUniformGPU with fn js_box(self : GLSLUniformGPU) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLSLUniformGPU_box_store, self)
+  @core.jsbox_wrap_tagged(_gLSLUniformGPU_box_store, self, "GLSLUniformGPU")
 }
 
 ///|
@@ -35,7 +35,7 @@ let _gLSLExtension_box_store : Array[GLSLExtension] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLSLExtension with fn js_box(self : GLSLExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLSLExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLSLExtension_box_store, self, "GLSLExtension")
 }
 
 ///|
@@ -63,7 +63,7 @@ let _gLSLNodeBuilder_box_store : Array[GLSLNodeBuilder] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLSLNodeBuilder with fn js_box(self : GLSLNodeBuilder) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLSLNodeBuilder_box_store, self)
+  @core.jsbox_wrap_tagged(_gLSLNodeBuilder_box_store, self, "GLSLNodeBuilder")
 }
 
 ///|
@@ -91,7 +91,7 @@ let _gLSLAttributePBO_box_store : Array[GLSLAttributePBO] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for GLSLAttributePBO with fn js_box(self : GLSLAttributePBO) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLSLAttributePBO_box_store, self)
+  @core.jsbox_wrap_tagged(_gLSLAttributePBO_box_store, self, "GLSLAttributePBO")
 }
 
 ///|
@@ -119,7 +119,7 @@ let _gLSLStageData_box_store : Array[GLSLStageData] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for GLSLStageData with fn js_box(self : GLSLStageData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLSLStageData_box_store, self)
+  @core.jsbox_wrap_tagged(_gLSLStageData_box_store, self, "GLSLStageData")
 }
 
 ///|
@@ -147,7 +147,7 @@ let _webGLAttributeUtils_box_store : Array[WebGLAttributeUtils] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for WebGLAttributeUtils with fn js_box(self : WebGLAttributeUtils) -> @core.JsValue {
-  @core.jsbox_wrap_value(_webGLAttributeUtils_box_store, self)
+  @core.jsbox_wrap_tagged(_webGLAttributeUtils_box_store, self, "WebGLAttributeUtils")
 }
 
 ///|
@@ -175,7 +175,7 @@ let _webGLCapabilities_box_store : Array[WebGLCapabilities] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for WebGLCapabilities with fn js_box(self : WebGLCapabilities) -> @core.JsValue {
-  @core.jsbox_wrap_value(_webGLCapabilities_box_store, self)
+  @core.jsbox_wrap_tagged(_webGLCapabilities_box_store, self, "WebGLCapabilities")
 }
 
 ///|
@@ -203,7 +203,7 @@ let _webGLExtensions_box_store : Array[WebGLExtensions] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for WebGLExtensions with fn js_box(self : WebGLExtensions) -> @core.JsValue {
-  @core.jsbox_wrap_value(_webGLExtensions_box_store, self)
+  @core.jsbox_wrap_tagged(_webGLExtensions_box_store, self, "WebGLExtensions")
 }
 
 ///|
@@ -231,7 +231,7 @@ let _webGLState_box_store : Array[WebGLState] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for WebGLState with fn js_box(self : WebGLState) -> @core.JsValue {
-  @core.jsbox_wrap_value(_webGLState_box_store, self)
+  @core.jsbox_wrap_tagged(_webGLState_box_store, self, "WebGLState")
 }
 
 ///|
@@ -259,7 +259,7 @@ let _webGLStateBoundTexture_box_store : Array[WebGLStateBoundTexture] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for WebGLStateBoundTexture with fn js_box(self : WebGLStateBoundTexture) -> @core.JsValue {
-  @core.jsbox_wrap_value(_webGLStateBoundTexture_box_store, self)
+  @core.jsbox_wrap_tagged(_webGLStateBoundTexture_box_store, self, "WebGLStateBoundTexture")
 }
 
 ///|
@@ -287,7 +287,7 @@ let _webGLStateBlending_box_store : Array[WebGLStateBlending] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for WebGLStateBlending with fn js_box(self : WebGLStateBlending) -> @core.JsValue {
-  @core.jsbox_wrap_value(_webGLStateBlending_box_store, self)
+  @core.jsbox_wrap_tagged(_webGLStateBlending_box_store, self, "WebGLStateBlending")
 }
 
 ///|
@@ -315,7 +315,7 @@ let _webGLTextureUtils_box_store : Array[WebGLTextureUtils] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for WebGLTextureUtils with fn js_box(self : WebGLTextureUtils) -> @core.JsValue {
-  @core.jsbox_wrap_value(_webGLTextureUtils_box_store, self)
+  @core.jsbox_wrap_tagged(_webGLTextureUtils_box_store, self, "WebGLTextureUtils")
 }
 
 ///|
@@ -343,7 +343,7 @@ let _webGLQueryState_box_store : Array[WebGLQueryState] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for WebGLQueryState with fn js_box(self : WebGLQueryState) -> @core.JsValue {
-  @core.jsbox_wrap_value(_webGLQueryState_box_store, self)
+  @core.jsbox_wrap_tagged(_webGLQueryState_box_store, self, "WebGLQueryState")
 }
 
 ///|
@@ -371,7 +371,7 @@ let _webGLTimestampQueryPool_box_store : Array[WebGLTimestampQueryPool] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for WebGLTimestampQueryPool with fn js_box(self : WebGLTimestampQueryPool) -> @core.JsValue {
-  @core.jsbox_wrap_value(_webGLTimestampQueryPool_box_store, self)
+  @core.jsbox_wrap_tagged(_webGLTimestampQueryPool_box_store, self, "WebGLTimestampQueryPool")
 }
 
 ///|
@@ -399,7 +399,7 @@ let _webGLTimestampQueryPoolUnset_box_store : Array[WebGLTimestampQueryPoolUnset
 ///|
 #cfg(target = "native")
 impl @core.JsBox for WebGLTimestampQueryPoolUnset with fn js_box(self : WebGLTimestampQueryPoolUnset) -> @core.JsValue {
-  @core.jsbox_wrap_value(_webGLTimestampQueryPoolUnset_box_store, self)
+  @core.jsbox_wrap_tagged(_webGLTimestampQueryPoolUnset_box_store, self, "WebGLTimestampQueryPoolUnset")
 }
 
 ///|
@@ -427,7 +427,7 @@ let _webGLQueryFuture_box_store : Array[WebGLQueryFuture] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for WebGLQueryFuture with fn js_box(self : WebGLQueryFuture) -> @core.JsValue {
-  @core.jsbox_wrap_value(_webGLQueryFuture_box_store, self)
+  @core.jsbox_wrap_tagged(_webGLQueryFuture_box_store, self, "WebGLQueryFuture")
 }
 
 ///|
@@ -455,7 +455,7 @@ let _webGLUtils_box_store : Array[WebGLUtils] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for WebGLUtils with fn js_box(self : WebGLUtils) -> @core.JsValue {
-  @core.jsbox_wrap_value(_webGLUtils_box_store, self)
+  @core.jsbox_wrap_tagged(_webGLUtils_box_store, self, "WebGLUtils")
 }
 
 ///|
@@ -483,7 +483,7 @@ let _webGLVAOEntry_box_store : Array[WebGLVAOEntry] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for WebGLVAOEntry with fn js_box(self : WebGLVAOEntry) -> @core.JsValue {
-  @core.jsbox_wrap_value(_webGLVAOEntry_box_store, self)
+  @core.jsbox_wrap_tagged(_webGLVAOEntry_box_store, self, "WebGLVAOEntry")
 }
 
 ///|
@@ -511,7 +511,7 @@ let _webGLVertexArrayUtils_box_store : Array[WebGLVertexArrayUtils] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for WebGLVertexArrayUtils with fn js_box(self : WebGLVertexArrayUtils) -> @core.JsValue {
-  @core.jsbox_wrap_value(_webGLVertexArrayUtils_box_store, self)
+  @core.jsbox_wrap_tagged(_webGLVertexArrayUtils_box_store, self, "WebGLVertexArrayUtils")
 }
 
 ///|
@@ -539,7 +539,7 @@ let _webGLBackend_box_store : Array[WebGLBackend] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for WebGLBackend with fn js_box(self : WebGLBackend) -> @core.JsValue {
-  @core.jsbox_wrap_value(_webGLBackend_box_store, self)
+  @core.jsbox_wrap_tagged(_webGLBackend_box_store, self, "WebGLBackend")
 }
 
 ///|
@@ -567,7 +567,7 @@ let _webGLBackendUnset_box_store : Array[WebGLBackendUnset] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for WebGLBackendUnset with fn js_box(self : WebGLBackendUnset) -> @core.JsValue {
-  @core.jsbox_wrap_value(_webGLBackendUnset_box_store, self)
+  @core.jsbox_wrap_tagged(_webGLBackendUnset_box_store, self, "WebGLBackendUnset")
 }
 
 ///|
@@ -595,7 +595,7 @@ let _webGLComputeFragmentProgram_box_store : Array[WebGLComputeFragmentProgram] 
 ///|
 #cfg(target = "native")
 impl @core.JsBox for WebGLComputeFragmentProgram with fn js_box(self : WebGLComputeFragmentProgram) -> @core.JsValue {
-  @core.jsbox_wrap_value(_webGLComputeFragmentProgram_box_store, self)
+  @core.jsbox_wrap_tagged(_webGLComputeFragmentProgram_box_store, self, "WebGLComputeFragmentProgram")
 }
 
 ///|
@@ -623,7 +623,7 @@ let _webGLFramebufferDescriptor_box_store : Array[WebGLFramebufferDescriptor] = 
 ///|
 #cfg(target = "native")
 impl @core.JsBox for WebGLFramebufferDescriptor with fn js_box(self : WebGLFramebufferDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_webGLFramebufferDescriptor_box_store, self)
+  @core.jsbox_wrap_tagged(_webGLFramebufferDescriptor_box_store, self, "WebGLFramebufferDescriptor")
 }
 
 ///|
@@ -651,7 +651,7 @@ let _webGLBufferRenderer_box_store : Array[WebGLBufferRenderer] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for WebGLBufferRenderer with fn js_box(self : WebGLBufferRenderer) -> @core.JsValue {
-  @core.jsbox_wrap_value(_webGLBufferRenderer_box_store, self)
+  @core.jsbox_wrap_tagged(_webGLBufferRenderer_box_store, self, "WebGLBufferRenderer")
 }
 
 ///|

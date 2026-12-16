@@ -370,7 +370,7 @@ let _water2_box_store : Array[Water2] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for Water2 with fn js_box(self : Water2) -> @core.JsValue {
-  @core.jsbox_wrap_value(_water2_box_store, self)
+  @core.jsbox_wrap_tagged(_water2_box_store, self, "Water2")
 }
 
 ///|

@@ -341,7 +341,7 @@ let _sky_box_store : Array[Sky] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for Sky with fn js_box(self : Sky) -> @core.JsValue {
-  @core.jsbox_wrap_value(_sky_box_store, self)
+  @core.jsbox_wrap_tagged(_sky_box_store, self, "Sky")
 }
 
 ///|

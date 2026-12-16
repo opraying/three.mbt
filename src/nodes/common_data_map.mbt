@@ -220,7 +220,7 @@ fn ref_set_key_equal(a : @core.JsValue, b : @core.JsValue) -> Bool {
   }
   match (a, b) {
     (@core.JsValue::ObjV(ma), @core.JsValue::ObjV(mb)) => {
-      for id_key in ["$oid", "$tb", "$weakref", "$finreg", "$mid", "$tid"] {
+      for id_key in ["$oid", "$weakref", "$finreg", "$mid", "$tid"] {
         match (ma.get(id_key), mb.get(id_key)) {
           (Some(@core.JsValue::NumV(x)), Some(@core.JsValue::NumV(y))) =>
             if x == y {
@@ -228,6 +228,20 @@ fn ref_set_key_equal(a : @core.JsValue, b : @core.JsValue) -> Bool {
             }
           _ => ()
         }
+      }
+      match (ma.get("$tb"), mb.get("$tb")) {
+        (Some(@core.JsValue::NumV(x)), Some(@core.JsValue::NumV(y))) =>
+          if x == y {
+            match (ma.get("$tt"), mb.get("$tt")) {
+              (Some(@core.JsValue::StrV(ta)), Some(@core.JsValue::StrV(tb))) =>
+                if ta == tb {
+                  return true
+                }
+              (None, None) => return true
+              _ => ()
+            }
+          }
+        _ => ()
       }
       false
     }

@@ -160,7 +160,7 @@ let _quad_mesh_extension_box_store : Array[QuadMeshExtension] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for QuadMeshExtension with fn js_box(self : QuadMeshExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_quad_mesh_extension_box_store, self)
+  @core.jsbox_wrap_tagged(_quad_mesh_extension_box_store, self, "QuadMeshExtension")
 }
 
 ///|

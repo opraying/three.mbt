@@ -143,7 +143,7 @@ let _node_material_instance_box_store : Array[NodeMaterialInstance] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for NodeMaterialInstance with fn js_box(self : NodeMaterialInstance) -> @core.JsValue {
-  @core.jsbox_wrap_value(_node_material_instance_box_store, self)
+  @core.jsbox_wrap_tagged(_node_material_instance_box_store, self, "NodeMaterialInstance")
 }
 
 ///|

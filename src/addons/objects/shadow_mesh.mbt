@@ -116,7 +116,7 @@ let _shadow_mesh_box_store : Array[ShadowMesh] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ShadowMesh with fn js_box(self : ShadowMesh) -> @core.JsValue {
-  @core.jsbox_wrap_value(_shadow_mesh_box_store, self)
+  @core.jsbox_wrap_tagged(_shadow_mesh_box_store, self, "ShadowMesh")
 }
 
 ///|

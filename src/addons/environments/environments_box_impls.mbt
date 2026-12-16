@@ -7,7 +7,7 @@ let _environmentResource_box_store : Array[EnvironmentResource] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for EnvironmentResource with fn js_box(self : EnvironmentResource) -> @core.JsValue {
-  @core.jsbox_wrap_value(_environmentResource_box_store, self)
+  @core.jsbox_wrap_tagged(_environmentResource_box_store, self, "EnvironmentResource")
 }
 
 ///|

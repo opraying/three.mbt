@@ -206,7 +206,7 @@ let _skeleton_helper_box_store : Array[SkeletonHelper] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for SkeletonHelper with fn js_box(self : SkeletonHelper) -> @core.JsValue {
-  @core.jsbox_wrap_value(_skeleton_helper_box_store, self)
+  @core.jsbox_wrap_tagged(_skeleton_helper_box_store, self, "SkeletonHelper")
 }
 
 ///|

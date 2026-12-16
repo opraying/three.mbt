@@ -1,0 +1,8 @@
+import {
+  "moonbit-community/three/core",
+  "moonbit-community/three/math",
+  "moonbit-community/three/renderers/gpu" @gpu,
+  "moonbit-community/three/renderers/webgpu" @webgpu,
+  "opraying/webgpu/WebGPU" @webgpu_api,
+  "opraying/webgpu/WebGPUNative",
+}

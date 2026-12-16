@@ -238,7 +238,7 @@ let _tile_shadow_node_helper_box_store : Array[TileShadowNodeHelper] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for TileShadowNodeHelper with fn js_box(self : TileShadowNodeHelper) -> @core.JsValue {
-  @core.jsbox_wrap_value(_tile_shadow_node_helper_box_store, self)
+  @core.jsbox_wrap_tagged(_tile_shadow_node_helper_box_store, self, "TileShadowNodeHelper")
 }
 
 ///|

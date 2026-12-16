@@ -7,7 +7,7 @@ let _simplexNoise_box_store : Array[SimplexNoise] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for SimplexNoise with fn js_box(self : SimplexNoise) -> @core.JsValue {
-  @core.jsbox_wrap_value(_simplexNoise_box_store, self)
+  @core.jsbox_wrap_tagged(_simplexNoise_box_store, self, "SimplexNoise")
 }
 
 ///|

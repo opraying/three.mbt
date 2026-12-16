@@ -258,3 +258,38 @@ pub extern "js" fn js_has_key(value : @core.JsValue, key : String) -> Bool = "(v
 /// devtools hook is installed.
 #cfg(target = "js")
 pub extern "js" fn three_devtools_observe(detail : @core.JsValue) -> Unit = "(d) => { if (typeof __THREE_DEVTOOLS__ !== 'undefined') __THREE_DEVTOOLS__.dispatchEvent(new CustomEvent('observe', { detail: d })); }"
+
+///|
+#cfg(target = "native")
+pub fn create_canvas_element() -> HTMLCanvasElement {
+  let canvas : Map[String, @core.JsValue] = Map([])
+  canvas["width"] = @core.JsValue::NumV(300.0)
+  canvas["height"] = @core.JsValue::NumV(150.0)
+  canvas["style"] = @core.JsValue::ObjV(Map([]))
+  { handle: @core.JsValue::ObjV(canvas), }
+}
+
+///|
+#cfg(target = "native")
+fn ffi_global_self() -> @core.JsValue {
+  @core.JsValue::ObjV(Map([]))
+}
+
+///|
+#cfg(target = "native")
+pub fn AnimationFrameProvider::request_animation_frame(
+  self : AnimationFrameProvider,
+  _callback : (Double, @core.JsValue) -> Unit,
+) -> @core.JsValue {
+  ignore(self)
+  @core.JsValue::NumV(0.0)
+}
+
+///|
+#cfg(target = "native")
+pub fn AnimationFrameProvider::cancel_animation_frame(
+  self : AnimationFrameProvider,
+  _id : @core.JsValue,
+) -> Unit {
+  ignore(self)
+}

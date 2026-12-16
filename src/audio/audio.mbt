@@ -494,7 +494,7 @@ let _audio_box_store : Array[Audio] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for Audio with fn js_box(self : Audio) -> @core.JsValue {
-  @core.jsbox_wrap_value(_audio_box_store, self)
+  @core.jsbox_wrap_tagged(_audio_box_store, self, "Audio")
 }
 
 ///|

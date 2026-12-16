@@ -9,7 +9,14 @@
 ///|
 #cfg(target = "native")
 fn nget(o : @core.JsValue, key : String) -> @core.JsValue {
-  o.get(key)
+  match o {
+    @core.JsValue::ObjV(m) =>
+      match m.get(key) {
+        Some(v) => v
+        None => @core.JsValue::Undefined
+      }
+    _ => @core.JsValue::Undefined
+  }
 }
 
 ///|
@@ -776,11 +783,20 @@ fn ffi_gpu_device_create_buffer(
   } catch {
     e => abort("three gpu createBuffer: " + e.message())
   }
-  let mapped_size = match nget(descriptor, "mappedAtCreation") {
-    @core.JsValue::BoolV(true) => Some(buffer.size)
-    _ => None
+  match nget(descriptor, "mappedAtCreation") {
+    @core.JsValue::BoolV(true) => {
+      let zeros : Array[Byte] = []
+      let mut i = 0
+      while i < buffer.size.to_int() {
+        zeros.push((0U).to_byte())
+        i += 1
+      }
+      let zero_fixed = FixedArray::from_array(zeros)
+      _mapped_buffers[buffer.handle] = Ref(zero_fixed)
+      _mapped_write_buffers[buffer.handle] = _mapped_buffers[buffer.handle]
+    }
+    _ => ()
   }
-  ignore(mapped_size)
   { buffer, }
 }
 
@@ -987,6 +1003,29 @@ fn nbind_group_layout_entry(
     layout,
     has_dynamic_offset,
     min_binding_size,
+  }
+}
+
+
+///|
+#cfg(target = "native")
+fn ndebug_value(v : @core.JsValue) -> String {
+  match v {
+    @core.JsValue::Null => "null"
+    @core.JsValue::Undefined => "undefined"
+    @core.JsValue::BoolV(b) => b.to_string()
+    @core.JsValue::NumV(n) => n.to_string()
+    @core.JsValue::StrV(s) => s
+    @core.JsValue::ArrV(items) =>
+      "[" + items.map(x => ndebug_value(x)).join(", ") + "]"
+    @core.JsValue::ObjV(m) => {
+      let parts : Array[String] = []
+      for k, val in m {
+        parts.push(k + "=" + ndebug_value(val))
+      }
+      "{" + parts.join(", ") + "}"
+    }
+    _ => "?"
   }
 }
 
@@ -1497,6 +1536,42 @@ fn n_slice_bytes(
   Bytes::from_array(out)
 }
 
+
+///|
+#cfg(target = "native")
+fn nbuffer_source_bytes(
+  data : @core.JsValue,
+  data_offset : @core.JsValue,
+  size : @core.JsValue,
+) -> Bytes {
+  let off_elems = match nopt_num(data_offset) {
+    Some(v) => v.to_int()
+    None => 0
+  }
+  let size_elems = nopt_num(size).map(v => v.to_int())
+  match data {
+    @core.JsValue::TaV(ta) => {
+      let elem = ta.bytes_per_element()
+      let start = off_elems * elem
+      let len = match size_elems {
+        Some(n) => n * elem
+        None => ta.byte_length() - off_elems * elem
+      }
+      let size_value = @core.JsValue::NumV(len.to_double())
+      let start_value = @core.JsValue::NumV(start.to_double())
+      n_slice_bytes(nbytes(data), start_value, size_value)
+    }
+    _ => {
+      let size_value = match size_elems {
+        Some(n) => @core.JsValue::NumV(n.to_double())
+        None => @core.JsValue::Undefined
+      }
+      let start_value = @core.JsValue::NumV(off_elems.to_double())
+      n_slice_bytes(nbytes(data), start_value, size_value)
+    }
+  }
+}
+
 ///|
 #cfg(target = "native")
 fn ffi_gpu_queue_write_buffer(
@@ -1507,7 +1582,7 @@ fn ffi_gpu_queue_write_buffer(
   data_offset : @core.JsValue,
   size : @core.JsValue,
 ) -> Unit {
-  let bytes = n_slice_bytes(nbytes(data), data_offset, size)
+  let bytes = nbuffer_source_bytes(data, data_offset, size)
   try {
     o.device.write_buffer(
       buffer.buffer,
@@ -1605,11 +1680,11 @@ fn ffi_gpu_queue_write_texture(
 
 ///|
 #cfg(target = "native")
-let _mapped_buffers : Map[UInt32, Bytes] = Map([])
+let _mapped_buffers : Map[UInt32, Ref[FixedArray[Byte]]] = Map([])
 
 ///|
 #cfg(target = "native")
-let _mapped_write_buffers : Map[UInt32, Bytes] = Map([])
+let _mapped_write_buffers : Map[UInt32, Ref[FixedArray[Byte]]] = Map([])
 
 ///|
 #cfg(target = "native")
@@ -1632,9 +1707,14 @@ fn ffi_gpu_buffer_map_async(
   } catch {
     e => abort("three gpu buffer.mapAsync: " + e.message())
   }
-  _mapped_buffers[o.buffer.handle] = bytes
+  let snapshot : Array[Byte] = []
+  for byte in bytes {
+    snapshot.push(byte)
+  }
+  let shared = Ref(FixedArray::from_array(snapshot))
+  _mapped_buffers[o.buffer.handle] = shared
   if mode == 2 {
-    _mapped_write_buffers[o.buffer.handle] = bytes
+    _mapped_write_buffers[o.buffer.handle] = shared
   }
   @loaders.promise_fulfilled_value(@core.JsValue::undefined())
 }
@@ -1646,21 +1726,27 @@ fn ffi_gpu_buffer_get_mapped_range(
   offset : @core.JsValue,
   size : @core.JsValue,
 ) -> @core.ArrayBuffer {
-  let bytes = match _mapped_buffers.get(o.buffer.handle) {
+  let shared = match _mapped_buffers.get(o.buffer.handle) {
     Some(b) => b
     None =>
       abort("three gpu native: getMappedRange on an unmapped buffer")
   }
-  let sliced = n_slice_bytes(bytes, offset, size)
-  @core.TypedArray::uint8(sliced.iter().map(b => b.to_double()).collect()).buffer()
+  ignore(offset)
+  ignore(size)
+  @core.ArrayBuffer::from_shared_ref(shared)
 }
 
 ///|
 #cfg(target = "native")
 pub fn GPUBuffer::unmap(self : GPUBuffer) -> Unit {
   match _mapped_write_buffers.get(self.buffer.handle) {
-    Some(bytes) => {
+    Some(shared) => {
       ignore(_mapped_write_buffers.remove(self.buffer.handle))
+      let current : Array[Byte] = []
+      for byte in shared.val {
+        current.push(byte)
+      }
+      let bytes = Bytes::from_array(current)
       try {
         self.buffer.device.write_buffer(self.buffer, bytes.view())
       } catch {
@@ -2092,9 +2178,9 @@ fn ndepth_stencil_attachment(
       match wrapped_view {
         @core.JsValue::ObjV(_) => {
           let view : GPUTextureView = wrapped_view.cast()
-          let depth : @gpu.DepthOps? = if nbool(value, "depthReadOnly", false) &&
-            nget(value, "depthLoadOp").is_undefined() &&
-            nget(value, "depthStoreOp").is_undefined() {
+          let depth : @gpu.DepthOps? = if nget(value, "depthLoadOp").is_undefined() &&
+            nget(value, "depthStoreOp").is_undefined() &&
+            nget(value, "depthClearValue").is_undefined() {
             None
           } else {
             Some({
@@ -2108,8 +2194,7 @@ fn ndepth_stencil_attachment(
               ),
             })
           }
-          let stencil : @gpu.StencilOps? = if nbool(value, "stencilReadOnly", false) &&
-            nget(value, "stencilLoadOp").is_undefined() &&
+          let stencil : @gpu.StencilOps? = if nget(value, "stencilLoadOp").is_undefined() &&
             nget(value, "stencilStoreOp").is_undefined() {
             None
           } else {
@@ -2141,14 +2226,16 @@ fn ntimestamp_writes(value : @core.JsValue) -> @gpu.TimestampWrites? {
   match value {
     @core.JsValue::ObjV(_) => {
       let wrapped : GPUQuerySet = nget(value, "querySet").cast()
+      let begin_index = nopt_num(nget(value, "beginningOfPassWriteIndex")).map(
+        v => v.to_uint(),
+      )
+      let end_index = nopt_num(nget(value, "endOfPassWriteIndex")).map(
+        v => v.to_uint(),
+      )
       let writes : @gpu.TimestampWrites = {
         query_set: wrapped.set.handle,
-        beginning_of_pass_write_index: nopt_num(
-          nget(value, "beginningOfPassWriteIndex"),
-        ).map(v => v.to_uint()),
-        end_of_pass_write_index: nopt_num(
-          nget(value, "endOfPassWriteIndex"),
-        ).map(v => v.to_uint()),
+        beginning_of_pass_write_index: begin_index,
+        end_of_pass_write_index: end_index,
       }
       Some(writes)
     }
@@ -2247,7 +2334,7 @@ fn nbuffer_copy(
     wrapped.buffer,
     nu64(value, "offset", 0UL),
     nopt_num(nget(value, "bytesPerRow")).map(v => v.to_uint()),
-    nopt_num(nget(value, "rowsPerImage")).map(v => v.to_uint())
+    nopt_num(nget(value, "rowsPerImage")).map(v => v.to_uint()),
   )
 }
 

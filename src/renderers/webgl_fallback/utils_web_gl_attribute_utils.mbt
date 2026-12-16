@@ -413,3 +413,46 @@ fn[T : @core.JsUnbox] _webgl_record_handle(
     Some(v.cast())
   }
 }
+
+///|
+#cfg(target = "native")
+fn _webgl_dual_attribute_data_define() -> @core.JsValue {
+  @core.JsValue::object()
+}
+
+///|
+#cfg(target = "native")
+fn _webgl_dual_attribute_data_new(
+  _class_ : @core.JsValue,
+  attribute_data : @core.JsValue,
+  dual_buffer : @core.JsValue,
+) -> @core.JsValue {
+  let obj = @core.JsValue::object()
+  obj.set(
+    "buffers",
+    @core.JsValue::ArrV([attribute_data.get("bufferGPU"), dual_buffer]),
+  )
+  obj.set("type", attribute_data.get("type"))
+  obj.set("bufferType", attribute_data.get("bufferType"))
+  obj.set("pbo", attribute_data.get("pbo"))
+  obj.set("byteLength", attribute_data.get("byteLength"))
+  obj.set("bytesPerElement", attribute_data.get("BYTES_PER_ELEMENT"))
+  obj.set("version", attribute_data.get("version"))
+  obj.set("isInteger", attribute_data.get("isInteger"))
+  obj.set("activeBufferIndex", @core.JsValue::NumV(0.0))
+  obj.set("id", attribute_data.get("id"))
+  obj
+}
+
+///|
+#cfg(target = "native")
+pub fn DualAttributeData::switch_buffers(data : @core.JsValue) -> Unit {
+  let current = match data.get("activeBufferIndex") {
+    @core.JsValue::NumV(v) => v.to_int()
+    _ => 0
+  }
+  data.set(
+    "activeBufferIndex",
+    @core.JsValue::NumV((current ^ 1).to_double()),
+  )
+}

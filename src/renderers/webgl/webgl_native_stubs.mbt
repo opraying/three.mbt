@@ -7,11 +7,6 @@
 // Utility externs with real native semantics live beside their JS
 // declarations instead (js_collections, webgl_helpers, gl_types).
 
-///|
-#cfg(target = "native")
-pub fn create_canvas_element() -> HTMLCanvasElement {
-  abort("three: WebGL backend is not available on the native target; use WebGPURenderer")
-}
 
 ///|
 #cfg(target = "native")
@@ -103,23 +98,8 @@ pub fn CanvasRenderingContext2D::draw_image( self : CanvasRenderingContext2D, im
   abort("three: WebGL backend is not available on the native target; use WebGPURenderer")
 }
 
-///|
-#cfg(target = "native")
-fn ffi_global_self() -> @core.JsValue {
-  abort("three: WebGL backend is not available on the native target; use WebGPURenderer")
-}
 
-///|
-#cfg(target = "native")
-pub fn AnimationFrameProvider::request_animation_frame( self : AnimationFrameProvider, callback : (Double, @core.JsValue) -> Unit, ) -> @core.JsValue {
-  abort("three: WebGL backend is not available on the native target; use WebGPURenderer")
-}
 
-///|
-#cfg(target = "native")
-pub fn AnimationFrameProvider::cancel_animation_frame( self : AnimationFrameProvider, request_id : @core.JsValue, ) -> Unit {
-  abort("three: WebGL backend is not available on the native target; use WebGPURenderer")
-}
 
 ///|
 #cfg(target = "native")
@@ -1367,23 +1347,8 @@ fn webgl_environments_dom_has_index( image : @core.JsValue, i : Int32, ) -> Bool
   abort("three: WebGL backend is not available on the native target; use WebGPURenderer")
 }
 
-///|
-#cfg(target = "native")
-pub fn js_math_min(a : Double, b : Double) -> Double {
-  abort("three: WebGL backend is not available on the native target; use WebGPURenderer")
-}
 
-///|
-#cfg(target = "native")
-pub fn js_math_max(a : Double, b : Double) -> Double {
-  abort("three: WebGL backend is not available on the native target; use WebGPURenderer")
-}
 
-///|
-#cfg(target = "native")
-fn ffi_js_try(f : () -> Unit) -> @core.JsValue {
-  abort("three: WebGL backend is not available on the native target; use WebGPURenderer")
-}
 
 ///|
 #cfg(target = "native")

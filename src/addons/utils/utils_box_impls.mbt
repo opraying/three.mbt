@@ -7,7 +7,7 @@ let _morphedAttributes_box_store : Array[MorphedAttributes] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for MorphedAttributes with fn js_box(self : MorphedAttributes) -> @core.JsValue {
-  @core.jsbox_wrap_value(_morphedAttributes_box_store, self)
+  @core.jsbox_wrap_tagged(_morphedAttributes_box_store, self, "MorphedAttributes")
 }
 
 ///|
@@ -35,7 +35,7 @@ let _remapBuffers_box_store : Array[RemapBuffers] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RemapBuffers with fn js_box(self : RemapBuffers) -> @core.JsValue {
-  @core.jsbox_wrap_value(_remapBuffers_box_store, self)
+  @core.jsbox_wrap_tagged(_remapBuffers_box_store, self, "RemapBuffers")
 }
 
 ///|
@@ -63,7 +63,7 @@ let _bguMorphScratch_box_store : Array[BguMorphScratch] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for BguMorphScratch with fn js_box(self : BguMorphScratch) -> @core.JsValue {
-  @core.jsbox_wrap_value(_bguMorphScratch_box_store, self)
+  @core.jsbox_wrap_tagged(_bguMorphScratch_box_store, self, "BguMorphScratch")
 }
 
 ///|
@@ -91,7 +91,7 @@ let _sceneUtilsFrame_box_store : Array[SceneUtilsFrame] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for SceneUtilsFrame with fn js_box(self : SceneUtilsFrame) -> @core.JsValue {
-  @core.jsbox_wrap_value(_sceneUtilsFrame_box_store, self)
+  @core.jsbox_wrap_tagged(_sceneUtilsFrame_box_store, self, "SceneUtilsFrame")
 }
 
 ///|
@@ -119,7 +119,7 @@ let _skeletonRef_box_store : Array[SkeletonRef] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for SkeletonRef with fn js_box(self : SkeletonRef) -> @core.JsValue {
-  @core.jsbox_wrap_value(_skeletonRef_box_store, self)
+  @core.jsbox_wrap_tagged(_skeletonRef_box_store, self, "SkeletonRef")
 }
 
 ///|
@@ -147,7 +147,7 @@ let _retargetOptions_box_store : Array[RetargetOptions] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RetargetOptions with fn js_box(self : RetargetOptions) -> @core.JsValue {
-  @core.jsbox_wrap_value(_retargetOptions_box_store, self)
+  @core.jsbox_wrap_tagged(_retargetOptions_box_store, self, "RetargetOptions")
 }
 
 ///|
@@ -175,7 +175,7 @@ let _skuTrackData_box_store : Array[SkuTrackData] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for SkuTrackData with fn js_box(self : SkuTrackData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_skuTrackData_box_store, self)
+  @core.jsbox_wrap_tagged(_skuTrackData_box_store, self, "SkuTrackData")
 }
 
 ///|
@@ -203,7 +203,7 @@ let _skuBoneData_box_store : Array[SkuBoneData] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for SkuBoneData with fn js_box(self : SkuBoneData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_skuBoneData_box_store, self)
+  @core.jsbox_wrap_tagged(_skuBoneData_box_store, self, "SkuBoneData")
 }
 
 ///|
@@ -231,7 +231,7 @@ let _webGPUTextureUtilsRenderer_box_store : Array[WebGPUTextureUtilsRenderer] = 
 ///|
 #cfg(target = "native")
 impl @core.JsBox for WebGPUTextureUtilsRenderer with fn js_box(self : WebGPUTextureUtilsRenderer) -> @core.JsValue {
-  @core.jsbox_wrap_value(_webGPUTextureUtilsRenderer_box_store, self)
+  @core.jsbox_wrap_tagged(_webGPUTextureUtilsRenderer_box_store, self, "WebGPUTextureUtilsRenderer")
 }
 
 ///|
@@ -259,7 +259,7 @@ let _workerPoolMessage_box_store : Array[WorkerPoolMessage] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for WorkerPoolMessage with fn js_box(self : WorkerPoolMessage) -> @core.JsValue {
-  @core.jsbox_wrap_value(_workerPoolMessage_box_store, self)
+  @core.jsbox_wrap_tagged(_workerPoolMessage_box_store, self, "WorkerPoolMessage")
 }
 
 ///|
@@ -287,7 +287,7 @@ let _workerPool_box_store : Array[WorkerPool] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for WorkerPool with fn js_box(self : WorkerPool) -> @core.JsValue {
-  @core.jsbox_wrap_value(_workerPool_box_store, self)
+  @core.jsbox_wrap_tagged(_workerPool_box_store, self, "WorkerPool")
 }
 
 ///|

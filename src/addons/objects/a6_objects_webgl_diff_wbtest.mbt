@@ -739,3 +739,4 @@ test "diff a6_misc_objects" {
   ignore(a6_j)
   emit_log("a6_misc_objects", gl) |> ignore
 }
+

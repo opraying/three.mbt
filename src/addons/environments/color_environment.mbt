@@ -71,7 +71,7 @@ let _color_environment_box_store : Array[ColorEnvironment] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ColorEnvironment with fn js_box(self : ColorEnvironment) -> @core.JsValue {
-  @core.jsbox_wrap_value(_color_environment_box_store, self)
+  @core.jsbox_wrap_tagged(_color_environment_box_store, self, "ColorEnvironment")
 }
 
 ///|

@@ -215,7 +215,7 @@ let _audio_listener_box_store : Array[AudioListener] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for AudioListener with fn js_box(self : AudioListener) -> @core.JsValue {
-  @core.jsbox_wrap_value(_audio_listener_box_store, self)
+  @core.jsbox_wrap_tagged(_audio_listener_box_store, self, "AudioListener")
 }
 
 ///|

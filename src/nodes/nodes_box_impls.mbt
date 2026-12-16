@@ -7,7 +7,7 @@ let _bufferAttributeNode_box_store : Array[BufferAttributeNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BufferAttributeNode with fn js_box(self : BufferAttributeNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_bufferAttributeNode_box_store, self)
+  @core.jsbox_wrap_tagged(_bufferAttributeNode_box_store, self, "BufferAttributeNode")
 }
 
 ///|
@@ -23,7 +23,7 @@ let _bufferNode_box_store : Array[BufferNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BufferNode with fn js_box(self : BufferNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_bufferNode_box_store, self)
+  @core.jsbox_wrap_tagged(_bufferNode_box_store, self, "BufferNode")
 }
 
 ///|
@@ -39,7 +39,7 @@ let _builtinNode_box_store : Array[BuiltinNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BuiltinNode with fn js_box(self : BuiltinNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_builtinNode_box_store, self)
+  @core.jsbox_wrap_tagged(_builtinNode_box_store, self, "BuiltinNode")
 }
 
 ///|
@@ -55,7 +55,7 @@ let _clippingNode_box_store : Array[ClippingNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ClippingNode with fn js_box(self : ClippingNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_clippingNode_box_store, self)
+  @core.jsbox_wrap_tagged(_clippingNode_box_store, self, "ClippingNode")
 }
 
 ///|
@@ -71,7 +71,7 @@ let _cubeTextureNode_box_store : Array[CubeTextureNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for CubeTextureNode with fn js_box(self : CubeTextureNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_cubeTextureNode_box_store, self)
+  @core.jsbox_wrap_tagged(_cubeTextureNode_box_store, self, "CubeTextureNode")
 }
 
 ///|
@@ -87,7 +87,7 @@ let _previousInstanceMatrixNode_box_store : Array[PreviousInstanceMatrixNode] = 
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for PreviousInstanceMatrixNode with fn js_box(self : PreviousInstanceMatrixNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_previousInstanceMatrixNode_box_store, self)
+  @core.jsbox_wrap_tagged(_previousInstanceMatrixNode_box_store, self, "PreviousInstanceMatrixNode")
 }
 
 ///|
@@ -103,7 +103,7 @@ let _materialNode_box_store : Array[MaterialNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for MaterialNode with fn js_box(self : MaterialNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_materialNode_box_store, self)
+  @core.jsbox_wrap_tagged(_materialNode_box_store, self, "MaterialNode")
 }
 
 ///|
@@ -119,7 +119,7 @@ let _materialReferenceNode_box_store : Array[MaterialReferenceNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for MaterialReferenceNode with fn js_box(self : MaterialReferenceNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_materialReferenceNode_box_store, self)
+  @core.jsbox_wrap_tagged(_materialReferenceNode_box_store, self, "MaterialReferenceNode")
 }
 
 ///|
@@ -135,7 +135,7 @@ let _modelNode_box_store : Array[ModelNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ModelNode with fn js_box(self : ModelNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_modelNode_box_store, self)
+  @core.jsbox_wrap_tagged(_modelNode_box_store, self, "ModelNode")
 }
 
 ///|
@@ -151,7 +151,7 @@ let _object3DNode_box_store : Array[Object3DNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Object3DNode with fn js_box(self : Object3DNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_object3DNode_box_store, self)
+  @core.jsbox_wrap_tagged(_object3DNode_box_store, self, "Object3DNode")
 }
 
 ///|
@@ -167,7 +167,7 @@ let _pointUVNode_box_store : Array[PointUVNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for PointUVNode with fn js_box(self : PointUVNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_pointUVNode_box_store, self)
+  @core.jsbox_wrap_tagged(_pointUVNode_box_store, self, "PointUVNode")
 }
 
 ///|
@@ -183,7 +183,7 @@ let _contextSetup_box_store : Array[ContextSetup] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ContextSetup with fn js_box(self : ContextSetup) -> @core.JsValue {
-  @core.jsbox_wrap_value(_contextSetup_box_store, self)
+  @core.jsbox_wrap_tagged(_contextSetup_box_store, self, "ContextSetup")
 }
 
 ///|
@@ -199,7 +199,7 @@ let _referenceAttributeNode_box_store : Array[ReferenceAttributeNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ReferenceAttributeNode with fn js_box(self : ReferenceAttributeNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_referenceAttributeNode_box_store, self)
+  @core.jsbox_wrap_tagged(_referenceAttributeNode_box_store, self, "ReferenceAttributeNode")
 }
 
 ///|
@@ -215,7 +215,7 @@ let _referenceBufferAttributeNode_box_store : Array[ReferenceBufferAttributeNode
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ReferenceBufferAttributeNode with fn js_box(self : ReferenceBufferAttributeNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_referenceBufferAttributeNode_box_store, self)
+  @core.jsbox_wrap_tagged(_referenceBufferAttributeNode_box_store, self, "ReferenceBufferAttributeNode")
 }
 
 ///|
@@ -231,7 +231,7 @@ let _referenceBaseNode_box_store : Array[ReferenceBaseNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ReferenceBaseNode with fn js_box(self : ReferenceBaseNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_referenceBaseNode_box_store, self)
+  @core.jsbox_wrap_tagged(_referenceBaseNode_box_store, self, "ReferenceBaseNode")
 }
 
 ///|
@@ -247,7 +247,7 @@ let _referenceElementNode_box_store : Array[ReferenceElementNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ReferenceElementNode with fn js_box(self : ReferenceElementNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_referenceElementNode_box_store, self)
+  @core.jsbox_wrap_tagged(_referenceElementNode_box_store, self, "ReferenceElementNode")
 }
 
 ///|
@@ -263,7 +263,7 @@ let _referenceNode_box_store : Array[ReferenceNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ReferenceNode with fn js_box(self : ReferenceNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_referenceNode_box_store, self)
+  @core.jsbox_wrap_tagged(_referenceNode_box_store, self, "ReferenceNode")
 }
 
 ///|
@@ -279,7 +279,7 @@ let _rendererReferenceNode_box_store : Array[RendererReferenceNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RendererReferenceNode with fn js_box(self : RendererReferenceNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_rendererReferenceNode_box_store, self)
+  @core.jsbox_wrap_tagged(_rendererReferenceNode_box_store, self, "RendererReferenceNode")
 }
 
 ///|
@@ -295,7 +295,7 @@ let _storageBufferNode_box_store : Array[StorageBufferNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for StorageBufferNode with fn js_box(self : StorageBufferNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_storageBufferNode_box_store, self)
+  @core.jsbox_wrap_tagged(_storageBufferNode_box_store, self, "StorageBufferNode")
 }
 
 ///|
@@ -311,7 +311,7 @@ let _storageTexture3DNode_box_store : Array[StorageTexture3DNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for StorageTexture3DNode with fn js_box(self : StorageTexture3DNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_storageTexture3DNode_box_store, self)
+  @core.jsbox_wrap_tagged(_storageTexture3DNode_box_store, self, "StorageTexture3DNode")
 }
 
 ///|
@@ -327,7 +327,7 @@ let _storageTextureNode_box_store : Array[StorageTextureNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for StorageTextureNode with fn js_box(self : StorageTextureNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_storageTextureNode_box_store, self)
+  @core.jsbox_wrap_tagged(_storageTextureNode_box_store, self, "StorageTextureNode")
 }
 
 ///|
@@ -343,7 +343,7 @@ let _texture3DNode_box_store : Array[Texture3DNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Texture3DNode with fn js_box(self : Texture3DNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_texture3DNode_box_store, self)
+  @core.jsbox_wrap_tagged(_texture3DNode_box_store, self, "Texture3DNode")
 }
 
 ///|
@@ -359,7 +359,7 @@ let _textureNode_box_store : Array[TextureNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for TextureNode with fn js_box(self : TextureNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_textureNode_box_store, self)
+  @core.jsbox_wrap_tagged(_textureNode_box_store, self, "TextureNode")
 }
 
 ///|
@@ -375,7 +375,7 @@ let _contextGetTextureLevel_box_store : Array[ContextGetTextureLevel] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ContextGetTextureLevel with fn js_box(self : ContextGetTextureLevel) -> @core.JsValue {
-  @core.jsbox_wrap_value(_contextGetTextureLevel_box_store, self)
+  @core.jsbox_wrap_tagged(_contextGetTextureLevel_box_store, self, "ContextGetTextureLevel")
 }
 
 ///|
@@ -391,7 +391,7 @@ let _contextGetTextureGradient_box_store : Array[ContextGetTextureGradient] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ContextGetTextureGradient with fn js_box(self : ContextGetTextureGradient) -> @core.JsValue {
-  @core.jsbox_wrap_value(_contextGetTextureGradient_box_store, self)
+  @core.jsbox_wrap_tagged(_contextGetTextureGradient_box_store, self, "ContextGetTextureGradient")
 }
 
 ///|
@@ -407,7 +407,7 @@ let _textureSizeNode_box_store : Array[TextureSizeNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for TextureSizeNode with fn js_box(self : TextureSizeNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_textureSizeNode_box_store, self)
+  @core.jsbox_wrap_tagged(_textureSizeNode_box_store, self, "TextureSizeNode")
 }
 
 ///|
@@ -423,7 +423,7 @@ let _uniformArrayElementNode_box_store : Array[UniformArrayElementNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for UniformArrayElementNode with fn js_box(self : UniformArrayElementNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_uniformArrayElementNode_box_store, self)
+  @core.jsbox_wrap_tagged(_uniformArrayElementNode_box_store, self, "UniformArrayElementNode")
 }
 
 ///|
@@ -439,7 +439,7 @@ let _uniformArrayNode_box_store : Array[UniformArrayNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for UniformArrayNode with fn js_box(self : UniformArrayNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_uniformArrayNode_box_store, self)
+  @core.jsbox_wrap_tagged(_uniformArrayNode_box_store, self, "UniformArrayNode")
 }
 
 ///|
@@ -455,7 +455,7 @@ let _userDataNode_box_store : Array[UserDataNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for UserDataNode with fn js_box(self : UserDataNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_userDataNode_box_store, self)
+  @core.jsbox_wrap_tagged(_userDataNode_box_store, self, "UserDataNode")
 }
 
 ///|
@@ -471,7 +471,7 @@ let _velocityNode_box_store : Array[VelocityNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for VelocityNode with fn js_box(self : VelocityNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_velocityNode_box_store, self)
+  @core.jsbox_wrap_tagged(_velocityNode_box_store, self, "VelocityNode")
 }
 
 ///|
@@ -487,7 +487,7 @@ let _vertexColorNode_box_store : Array[VertexColorNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for VertexColorNode with fn js_box(self : VertexColorNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_vertexColorNode_box_store, self)
+  @core.jsbox_wrap_tagged(_vertexColorNode_box_store, self, "VertexColorNode")
 }
 
 ///|
@@ -503,7 +503,7 @@ let _codeNode_box_store : Array[CodeNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for CodeNode with fn js_box(self : CodeNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_codeNode_box_store, self)
+  @core.jsbox_wrap_tagged(_codeNode_box_store, self, "CodeNode")
 }
 
 ///|
@@ -519,7 +519,7 @@ let _expressionNode_box_store : Array[ExpressionNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ExpressionNode with fn js_box(self : ExpressionNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_expressionNode_box_store, self)
+  @core.jsbox_wrap_tagged(_expressionNode_box_store, self, "ExpressionNode")
 }
 
 ///|
@@ -535,7 +535,7 @@ let _functionCallNode_box_store : Array[FunctionCallNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for FunctionCallNode with fn js_box(self : FunctionCallNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_functionCallNode_box_store, self)
+  @core.jsbox_wrap_tagged(_functionCallNode_box_store, self, "FunctionCallNode")
 }
 
 ///|
@@ -551,7 +551,7 @@ let _functionNode_box_store : Array[FunctionNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for FunctionNode with fn js_box(self : FunctionNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_functionNode_box_store, self)
+  @core.jsbox_wrap_tagged(_functionNode_box_store, self, "FunctionNode")
 }
 
 ///|
@@ -567,7 +567,7 @@ let _animation_box_store : Array[Animation] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Animation with fn js_box(self : Animation) -> @core.JsValue {
-  @core.jsbox_wrap_value(_animation_box_store, self)
+  @core.jsbox_wrap_tagged(_animation_box_store, self, "Animation")
 }
 
 ///|
@@ -583,7 +583,7 @@ let _attributeData_box_store : Array[AttributeData] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for AttributeData with fn js_box(self : AttributeData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_attributeData_box_store, self)
+  @core.jsbox_wrap_tagged(_attributeData_box_store, self, "AttributeData")
 }
 
 ///|
@@ -599,7 +599,7 @@ let _attributes_box_store : Array[Attributes] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Attributes with fn js_box(self : Attributes) -> @core.JsValue {
-  @core.jsbox_wrap_value(_attributes_box_store, self)
+  @core.jsbox_wrap_tagged(_attributes_box_store, self, "Attributes")
 }
 
 ///|
@@ -615,7 +615,7 @@ let _backend_box_store : Array[Backend] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Backend with fn js_box(self : Backend) -> @core.JsValue {
-  @core.jsbox_wrap_value(_backend_box_store, self)
+  @core.jsbox_wrap_tagged(_backend_box_store, self, "Backend")
 }
 
 ///|
@@ -631,7 +631,7 @@ let _backgroundSceneData_box_store : Array[BackgroundSceneData] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BackgroundSceneData with fn js_box(self : BackgroundSceneData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_backgroundSceneData_box_store, self)
+  @core.jsbox_wrap_tagged(_backgroundSceneData_box_store, self, "BackgroundSceneData")
 }
 
 ///|
@@ -647,7 +647,7 @@ let _background_box_store : Array[Background] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Background with fn js_box(self : Background) -> @core.JsValue {
-  @core.jsbox_wrap_value(_background_box_store, self)
+  @core.jsbox_wrap_tagged(_background_box_store, self, "Background")
 }
 
 ///|
@@ -663,7 +663,7 @@ let _bindGroup_box_store : Array[BindGroup] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BindGroup with fn js_box(self : BindGroup) -> @core.JsValue {
-  @core.jsbox_wrap_value(_bindGroup_box_store, self)
+  @core.jsbox_wrap_tagged(_bindGroup_box_store, self, "BindGroup")
 }
 
 ///|
@@ -679,7 +679,7 @@ let _baseBinding_box_store : Array[BaseBinding] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BaseBinding with fn js_box(self : BaseBinding) -> @core.JsValue {
-  @core.jsbox_wrap_value(_baseBinding_box_store, self)
+  @core.jsbox_wrap_tagged(_baseBinding_box_store, self, "BaseBinding")
 }
 
 ///|
@@ -695,7 +695,7 @@ let _binding_box_store : Array[Binding] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Binding with fn js_box(self : Binding) -> @core.JsValue {
-  @core.jsbox_wrap_value(_binding_box_store, self)
+  @core.jsbox_wrap_tagged(_binding_box_store, self, "Binding")
 }
 
 ///|
@@ -711,7 +711,7 @@ let _bindingsRenderObjectData_box_store : Array[BindingsRenderObjectData] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BindingsRenderObjectData with fn js_box(self : BindingsRenderObjectData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_bindingsRenderObjectData_box_store, self)
+  @core.jsbox_wrap_tagged(_bindingsRenderObjectData_box_store, self, "BindingsRenderObjectData")
 }
 
 ///|
@@ -727,7 +727,7 @@ let _bindingsComputeData_box_store : Array[BindingsComputeData] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BindingsComputeData with fn js_box(self : BindingsComputeData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_bindingsComputeData_box_store, self)
+  @core.jsbox_wrap_tagged(_bindingsComputeData_box_store, self, "BindingsComputeData")
 }
 
 ///|
@@ -743,7 +743,7 @@ let _bindingsGroupData_box_store : Array[BindingsGroupData] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BindingsGroupData with fn js_box(self : BindingsGroupData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_bindingsGroupData_box_store, self)
+  @core.jsbox_wrap_tagged(_bindingsGroupData_box_store, self, "BindingsGroupData")
 }
 
 ///|
@@ -759,7 +759,7 @@ let _bindingsTextureData_box_store : Array[BindingsTextureData] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BindingsTextureData with fn js_box(self : BindingsTextureData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_bindingsTextureData_box_store, self)
+  @core.jsbox_wrap_tagged(_bindingsTextureData_box_store, self, "BindingsTextureData")
 }
 
 ///|
@@ -775,7 +775,7 @@ let _bindings_box_store : Array[Bindings] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Bindings with fn js_box(self : Bindings) -> @core.JsValue {
-  @core.jsbox_wrap_value(_bindings_box_store, self)
+  @core.jsbox_wrap_tagged(_bindings_box_store, self, "Bindings")
 }
 
 ///|
@@ -791,7 +791,7 @@ let _blendMode_box_store : Array[BlendMode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BlendMode with fn js_box(self : BlendMode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_blendMode_box_store, self)
+  @core.jsbox_wrap_tagged(_blendMode_box_store, self, "BlendMode")
 }
 
 ///|
@@ -807,7 +807,7 @@ let _buffer_box_store : Array[Buffer] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Buffer with fn js_box(self : Buffer) -> @core.JsValue {
-  @core.jsbox_wrap_value(_buffer_box_store, self)
+  @core.jsbox_wrap_tagged(_buffer_box_store, self, "Buffer")
 }
 
 ///|
@@ -823,7 +823,7 @@ let _canvasTarget_box_store : Array[CanvasTarget] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for CanvasTarget with fn js_box(self : CanvasTarget) -> @core.JsValue {
-  @core.jsbox_wrap_value(_canvasTarget_box_store, self)
+  @core.jsbox_wrap_tagged(_canvasTarget_box_store, self, "CanvasTarget")
 }
 
 ///|
@@ -839,7 +839,7 @@ let _clippingContext_box_store : Array[ClippingContext] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ClippingContext with fn js_box(self : ClippingContext) -> @core.JsValue {
-  @core.jsbox_wrap_value(_clippingContext_box_store, self)
+  @core.jsbox_wrap_tagged(_clippingContext_box_store, self, "ClippingContext")
 }
 
 ///|
@@ -855,7 +855,7 @@ let _color4_box_store : Array[Color4] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Color4 with fn js_box(self : Color4) -> @core.JsValue {
-  @core.jsbox_wrap_value(_color4_box_store, self)
+  @core.jsbox_wrap_tagged(_color4_box_store, self, "Color4")
 }
 
 ///|
@@ -871,7 +871,7 @@ let _cubeRenderTarget_box_store : Array[CubeRenderTarget] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for CubeRenderTarget with fn js_box(self : CubeRenderTarget) -> @core.JsValue {
-  @core.jsbox_wrap_value(_cubeRenderTarget_box_store, self)
+  @core.jsbox_wrap_tagged(_cubeRenderTarget_box_store, self, "CubeRenderTarget")
 }
 
 ///|
@@ -887,7 +887,7 @@ let _directRenderPipeline_box_store : Array[DirectRenderPipeline] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for DirectRenderPipeline with fn js_box(self : DirectRenderPipeline) -> @core.JsValue {
-  @core.jsbox_wrap_value(_directRenderPipeline_box_store, self)
+  @core.jsbox_wrap_tagged(_directRenderPipeline_box_store, self, "DirectRenderPipeline")
 }
 
 ///|
@@ -903,7 +903,7 @@ let _pMREMUniforms_box_store : Array[PMREMUniforms] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for PMREMUniforms with fn js_box(self : PMREMUniforms) -> @core.JsValue {
-  @core.jsbox_wrap_value(_pMREMUniforms_box_store, self)
+  @core.jsbox_wrap_tagged(_pMREMUniforms_box_store, self, "PMREMUniforms")
 }
 
 ///|
@@ -919,7 +919,7 @@ let _pMREMGenerator_box_store : Array[PMREMGenerator] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for PMREMGenerator with fn js_box(self : PMREMGenerator) -> @core.JsValue {
-  @core.jsbox_wrap_value(_pMREMGenerator_box_store, self)
+  @core.jsbox_wrap_tagged(_pMREMGenerator_box_store, self, "PMREMGenerator")
 }
 
 ///|
@@ -935,7 +935,7 @@ let _geometryData_box_store : Array[GeometryData] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GeometryData with fn js_box(self : GeometryData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_geometryData_box_store, self)
+  @core.jsbox_wrap_tagged(_geometryData_box_store, self, "GeometryData")
 }
 
 ///|
@@ -951,7 +951,7 @@ let _geometries_box_store : Array[Geometries] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Geometries with fn js_box(self : Geometries) -> @core.JsValue {
-  @core.jsbox_wrap_value(_geometries_box_store, self)
+  @core.jsbox_wrap_tagged(_geometries_box_store, self, "Geometries")
 }
 
 ///|
@@ -967,7 +967,7 @@ let _infoRender_box_store : Array[InfoRender] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for InfoRender with fn js_box(self : InfoRender) -> @core.JsValue {
-  @core.jsbox_wrap_value(_infoRender_box_store, self)
+  @core.jsbox_wrap_tagged(_infoRender_box_store, self, "InfoRender")
 }
 
 ///|
@@ -983,7 +983,7 @@ let _infoCompute_box_store : Array[InfoCompute] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for InfoCompute with fn js_box(self : InfoCompute) -> @core.JsValue {
-  @core.jsbox_wrap_value(_infoCompute_box_store, self)
+  @core.jsbox_wrap_tagged(_infoCompute_box_store, self, "InfoCompute")
 }
 
 ///|
@@ -999,7 +999,7 @@ let _infoMemory_box_store : Array[InfoMemory] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for InfoMemory with fn js_box(self : InfoMemory) -> @core.JsValue {
-  @core.jsbox_wrap_value(_infoMemory_box_store, self)
+  @core.jsbox_wrap_tagged(_infoMemory_box_store, self, "InfoMemory")
 }
 
 ///|
@@ -1015,7 +1015,7 @@ let _info_box_store : Array[Info] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Info with fn js_box(self : Info) -> @core.JsValue {
-  @core.jsbox_wrap_value(_info_box_store, self)
+  @core.jsbox_wrap_tagged(_info_box_store, self, "Info")
 }
 
 ///|
@@ -1031,7 +1031,7 @@ let _baseInspector_box_store : Array[BaseInspector] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BaseInspector with fn js_box(self : BaseInspector) -> @core.JsValue {
-  @core.jsbox_wrap_value(_baseInspector_box_store, self)
+  @core.jsbox_wrap_tagged(_baseInspector_box_store, self, "BaseInspector")
 }
 
 ///|
@@ -1047,7 +1047,7 @@ let _inspectorBase_box_store : Array[InspectorBase] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for InspectorBase with fn js_box(self : InspectorBase) -> @core.JsValue {
-  @core.jsbox_wrap_value(_inspectorBase_box_store, self)
+  @core.jsbox_wrap_tagged(_inspectorBase_box_store, self, "InspectorBase")
 }
 
 ///|
@@ -1063,7 +1063,7 @@ let _lighting_box_store : Array[Lighting] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Lighting with fn js_box(self : Lighting) -> @core.JsValue {
-  @core.jsbox_wrap_value(_lighting_box_store, self)
+  @core.jsbox_wrap_tagged(_lighting_box_store, self, "Lighting")
 }
 
 ///|
@@ -1079,7 +1079,7 @@ let _nodeTransform_box_store : Array[NodeTransform] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeTransform with fn js_box(self : NodeTransform) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeTransform_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeTransform_box_store, self, "NodeTransform")
 }
 
 ///|
@@ -1095,7 +1095,7 @@ let _nodeBuilderState_box_store : Array[NodeBuilderState] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeBuilderState with fn js_box(self : NodeBuilderState) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeBuilderState_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeBuilderState_box_store, self, "NodeBuilderState")
 }
 
 ///|
@@ -1111,7 +1111,7 @@ let _nodeLibrary_box_store : Array[NodeLibrary] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeLibrary with fn js_box(self : NodeLibrary) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeLibrary_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeLibrary_box_store, self, "NodeLibrary")
 }
 
 ///|
@@ -1127,7 +1127,7 @@ let _nodeManagerRenderObjectData_box_store : Array[NodeManagerRenderObjectData] 
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeManagerRenderObjectData with fn js_box(self : NodeManagerRenderObjectData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeManagerRenderObjectData_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeManagerRenderObjectData_box_store, self, "NodeManagerRenderObjectData")
 }
 
 ///|
@@ -1143,7 +1143,7 @@ let _nodeManagerComputeData_box_store : Array[NodeManagerComputeData] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeManagerComputeData with fn js_box(self : NodeManagerComputeData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeManagerComputeData_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeManagerComputeData_box_store, self, "NodeManagerComputeData")
 }
 
 ///|
@@ -1159,7 +1159,7 @@ let _nodeManagerSceneData_box_store : Array[NodeManagerSceneData] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeManagerSceneData with fn js_box(self : NodeManagerSceneData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeManagerSceneData_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeManagerSceneData_box_store, self, "NodeManagerSceneData")
 }
 
 ///|
@@ -1175,7 +1175,7 @@ let _nodeManagerMaterialData_box_store : Array[NodeManagerMaterialData] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeManagerMaterialData with fn js_box(self : NodeManagerMaterialData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeManagerMaterialData_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeManagerMaterialData_box_store, self, "NodeManagerMaterialData")
 }
 
 ///|
@@ -1191,7 +1191,7 @@ let _nodeManager_box_store : Array[NodeManager] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeManager with fn js_box(self : NodeManager) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeManager_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeManager_box_store, self, "NodeManager")
 }
 
 ///|
@@ -1207,7 +1207,7 @@ let _nodeSampledTexture_box_store : Array[NodeSampledTexture] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeSampledTexture with fn js_box(self : NodeSampledTexture) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeSampledTexture_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeSampledTexture_box_store, self, "NodeSampledTexture")
 }
 
 ///|
@@ -1223,7 +1223,7 @@ let _nodeSampledCubeTexture_box_store : Array[NodeSampledCubeTexture] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeSampledCubeTexture with fn js_box(self : NodeSampledCubeTexture) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeSampledCubeTexture_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeSampledCubeTexture_box_store, self, "NodeSampledCubeTexture")
 }
 
 ///|
@@ -1239,7 +1239,7 @@ let _nodeSampledTexture3D_box_store : Array[NodeSampledTexture3D] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeSampledTexture3D with fn js_box(self : NodeSampledTexture3D) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeSampledTexture3D_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeSampledTexture3D_box_store, self, "NodeSampledTexture3D")
 }
 
 ///|
@@ -1255,7 +1255,7 @@ let _nodeSampler_box_store : Array[NodeSampler] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeSampler with fn js_box(self : NodeSampler) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeSampler_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeSampler_box_store, self, "NodeSampler")
 }
 
 ///|
@@ -1271,7 +1271,7 @@ let _nodeStorageBuffer_box_store : Array[NodeStorageBuffer] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeStorageBuffer with fn js_box(self : NodeStorageBuffer) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeStorageBuffer_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeStorageBuffer_box_store, self, "NodeStorageBuffer")
 }
 
 ///|
@@ -1287,7 +1287,7 @@ let _numberNodeUniform_box_store : Array[NumberNodeUniform] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NumberNodeUniform with fn js_box(self : NumberNodeUniform) -> @core.JsValue {
-  @core.jsbox_wrap_value(_numberNodeUniform_box_store, self)
+  @core.jsbox_wrap_tagged(_numberNodeUniform_box_store, self, "NumberNodeUniform")
 }
 
 ///|
@@ -1303,7 +1303,7 @@ let _vector2NodeUniform_box_store : Array[Vector2NodeUniform] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Vector2NodeUniform with fn js_box(self : Vector2NodeUniform) -> @core.JsValue {
-  @core.jsbox_wrap_value(_vector2NodeUniform_box_store, self)
+  @core.jsbox_wrap_tagged(_vector2NodeUniform_box_store, self, "Vector2NodeUniform")
 }
 
 ///|
@@ -1319,7 +1319,7 @@ let _vector3NodeUniform_box_store : Array[Vector3NodeUniform] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Vector3NodeUniform with fn js_box(self : Vector3NodeUniform) -> @core.JsValue {
-  @core.jsbox_wrap_value(_vector3NodeUniform_box_store, self)
+  @core.jsbox_wrap_tagged(_vector3NodeUniform_box_store, self, "Vector3NodeUniform")
 }
 
 ///|
@@ -1335,7 +1335,7 @@ let _vector4NodeUniform_box_store : Array[Vector4NodeUniform] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Vector4NodeUniform with fn js_box(self : Vector4NodeUniform) -> @core.JsValue {
-  @core.jsbox_wrap_value(_vector4NodeUniform_box_store, self)
+  @core.jsbox_wrap_tagged(_vector4NodeUniform_box_store, self, "Vector4NodeUniform")
 }
 
 ///|
@@ -1351,7 +1351,7 @@ let _colorNodeUniform_box_store : Array[ColorNodeUniform] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ColorNodeUniform with fn js_box(self : ColorNodeUniform) -> @core.JsValue {
-  @core.jsbox_wrap_value(_colorNodeUniform_box_store, self)
+  @core.jsbox_wrap_tagged(_colorNodeUniform_box_store, self, "ColorNodeUniform")
 }
 
 ///|
@@ -1367,7 +1367,7 @@ let _matrix2NodeUniform_box_store : Array[Matrix2NodeUniform] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Matrix2NodeUniform with fn js_box(self : Matrix2NodeUniform) -> @core.JsValue {
-  @core.jsbox_wrap_value(_matrix2NodeUniform_box_store, self)
+  @core.jsbox_wrap_tagged(_matrix2NodeUniform_box_store, self, "Matrix2NodeUniform")
 }
 
 ///|
@@ -1383,7 +1383,7 @@ let _matrix3NodeUniform_box_store : Array[Matrix3NodeUniform] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Matrix3NodeUniform with fn js_box(self : Matrix3NodeUniform) -> @core.JsValue {
-  @core.jsbox_wrap_value(_matrix3NodeUniform_box_store, self)
+  @core.jsbox_wrap_tagged(_matrix3NodeUniform_box_store, self, "Matrix3NodeUniform")
 }
 
 ///|
@@ -1399,7 +1399,7 @@ let _matrix4NodeUniform_box_store : Array[Matrix4NodeUniform] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Matrix4NodeUniform with fn js_box(self : Matrix4NodeUniform) -> @core.JsValue {
-  @core.jsbox_wrap_value(_matrix4NodeUniform_box_store, self)
+  @core.jsbox_wrap_tagged(_matrix4NodeUniform_box_store, self, "Matrix4NodeUniform")
 }
 
 ///|
@@ -1415,7 +1415,7 @@ let _nodeUniformBuffer_box_store : Array[NodeUniformBuffer] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeUniformBuffer with fn js_box(self : NodeUniformBuffer) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeUniformBuffer_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeUniformBuffer_box_store, self, "NodeUniformBuffer")
 }
 
 ///|
@@ -1431,7 +1431,7 @@ let _nodeUniformsGroup_box_store : Array[NodeUniformsGroup] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeUniformsGroup with fn js_box(self : NodeUniformsGroup) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeUniformsGroup_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeUniformsGroup_box_store, self, "NodeUniformsGroup")
 }
 
 ///|
@@ -1447,7 +1447,7 @@ let _pipeline_box_store : Array[Pipeline] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Pipeline with fn js_box(self : Pipeline) -> @core.JsValue {
-  @core.jsbox_wrap_value(_pipeline_box_store, self)
+  @core.jsbox_wrap_tagged(_pipeline_box_store, self, "Pipeline")
 }
 
 ///|
@@ -1463,7 +1463,7 @@ let _pipelineData_box_store : Array[PipelineData] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for PipelineData with fn js_box(self : PipelineData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_pipelineData_box_store, self)
+  @core.jsbox_wrap_tagged(_pipelineData_box_store, self, "PipelineData")
 }
 
 ///|
@@ -1479,7 +1479,7 @@ let _pipelinePrograms_box_store : Array[PipelinePrograms] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for PipelinePrograms with fn js_box(self : PipelinePrograms) -> @core.JsValue {
-  @core.jsbox_wrap_value(_pipelinePrograms_box_store, self)
+  @core.jsbox_wrap_tagged(_pipelinePrograms_box_store, self, "PipelinePrograms")
 }
 
 ///|
@@ -1495,7 +1495,7 @@ let _pipelines_box_store : Array[Pipelines] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Pipelines with fn js_box(self : Pipelines) -> @core.JsValue {
-  @core.jsbox_wrap_value(_pipelines_box_store, self)
+  @core.jsbox_wrap_tagged(_pipelines_box_store, self, "Pipelines")
 }
 
 ///|
@@ -1511,7 +1511,7 @@ let _postProcessing_box_store : Array[PostProcessing] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for PostProcessing with fn js_box(self : PostProcessing) -> @core.JsValue {
-  @core.jsbox_wrap_value(_postProcessing_box_store, self)
+  @core.jsbox_wrap_tagged(_postProcessing_box_store, self, "PostProcessing")
 }
 
 ///|
@@ -1527,7 +1527,7 @@ let _programmableStage_box_store : Array[ProgrammableStage] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ProgrammableStage with fn js_box(self : ProgrammableStage) -> @core.JsValue {
-  @core.jsbox_wrap_value(_programmableStage_box_store, self)
+  @core.jsbox_wrap_tagged(_programmableStage_box_store, self, "ProgrammableStage")
 }
 
 ///|
@@ -1543,7 +1543,7 @@ let _quadMesh_box_store : Array[QuadMesh] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for QuadMesh with fn js_box(self : QuadMesh) -> @core.JsValue {
-  @core.jsbox_wrap_value(_quadMesh_box_store, self)
+  @core.jsbox_wrap_tagged(_quadMesh_box_store, self, "QuadMesh")
 }
 
 ///|
@@ -1559,7 +1559,7 @@ let _readbackBuffer_box_store : Array[ReadbackBuffer] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ReadbackBuffer with fn js_box(self : ReadbackBuffer) -> @core.JsValue {
-  @core.jsbox_wrap_value(_readbackBuffer_box_store, self)
+  @core.jsbox_wrap_tagged(_readbackBuffer_box_store, self, "ReadbackBuffer")
 }
 
 ///|
@@ -1575,7 +1575,7 @@ let _renderBundle_box_store : Array[RenderBundle] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RenderBundle with fn js_box(self : RenderBundle) -> @core.JsValue {
-  @core.jsbox_wrap_value(_renderBundle_box_store, self)
+  @core.jsbox_wrap_tagged(_renderBundle_box_store, self, "RenderBundle")
 }
 
 ///|
@@ -1591,7 +1591,7 @@ let _renderBundles_box_store : Array[RenderBundles] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RenderBundles with fn js_box(self : RenderBundles) -> @core.JsValue {
-  @core.jsbox_wrap_value(_renderBundles_box_store, self)
+  @core.jsbox_wrap_tagged(_renderBundles_box_store, self, "RenderBundles")
 }
 
 ///|
@@ -1607,7 +1607,7 @@ let _renderContextClearColor_box_store : Array[RenderContextClearColor] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RenderContextClearColor with fn js_box(self : RenderContextClearColor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_renderContextClearColor_box_store, self)
+  @core.jsbox_wrap_tagged(_renderContextClearColor_box_store, self, "RenderContextClearColor")
 }
 
 ///|
@@ -1623,7 +1623,7 @@ let _renderContext_box_store : Array[RenderContext] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RenderContext with fn js_box(self : RenderContext) -> @core.JsValue {
-  @core.jsbox_wrap_value(_renderContext_box_store, self)
+  @core.jsbox_wrap_tagged(_renderContext_box_store, self, "RenderContext")
 }
 
 ///|
@@ -1639,7 +1639,7 @@ let _renderContexts_box_store : Array[RenderContexts] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RenderContexts with fn js_box(self : RenderContexts) -> @core.JsValue {
-  @core.jsbox_wrap_value(_renderContexts_box_store, self)
+  @core.jsbox_wrap_tagged(_renderContexts_box_store, self, "RenderContexts")
 }
 
 ///|
@@ -1655,7 +1655,7 @@ let _renderItem_box_store : Array[RenderItem] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RenderItem with fn js_box(self : RenderItem) -> @core.JsValue {
-  @core.jsbox_wrap_value(_renderItem_box_store, self)
+  @core.jsbox_wrap_tagged(_renderItem_box_store, self, "RenderItem")
 }
 
 ///|
@@ -1671,7 +1671,7 @@ let _renderList_box_store : Array[RenderList] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RenderList with fn js_box(self : RenderList) -> @core.JsValue {
-  @core.jsbox_wrap_value(_renderList_box_store, self)
+  @core.jsbox_wrap_tagged(_renderList_box_store, self, "RenderList")
 }
 
 ///|
@@ -1687,7 +1687,7 @@ let _renderListBundle_box_store : Array[RenderListBundle] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RenderListBundle with fn js_box(self : RenderListBundle) -> @core.JsValue {
-  @core.jsbox_wrap_value(_renderListBundle_box_store, self)
+  @core.jsbox_wrap_tagged(_renderListBundle_box_store, self, "RenderListBundle")
 }
 
 ///|
@@ -1703,7 +1703,7 @@ let _renderLists_box_store : Array[RenderLists] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RenderLists with fn js_box(self : RenderLists) -> @core.JsValue {
-  @core.jsbox_wrap_value(_renderLists_box_store, self)
+  @core.jsbox_wrap_tagged(_renderLists_box_store, self, "RenderLists")
 }
 
 ///|
@@ -1719,7 +1719,7 @@ let _drawParameters_box_store : Array[DrawParameters] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for DrawParameters with fn js_box(self : DrawParameters) -> @core.JsValue {
-  @core.jsbox_wrap_value(_drawParameters_box_store, self)
+  @core.jsbox_wrap_tagged(_drawParameters_box_store, self, "DrawParameters")
 }
 
 ///|
@@ -1735,7 +1735,7 @@ let _renderObject_box_store : Array[RenderObject] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RenderObject with fn js_box(self : RenderObject) -> @core.JsValue {
-  @core.jsbox_wrap_value(_renderObject_box_store, self)
+  @core.jsbox_wrap_tagged(_renderObject_box_store, self, "RenderObject")
 }
 
 ///|
@@ -1751,7 +1751,7 @@ let _renderObjects_box_store : Array[RenderObjects] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RenderObjects with fn js_box(self : RenderObjects) -> @core.JsValue {
-  @core.jsbox_wrap_value(_renderObjects_box_store, self)
+  @core.jsbox_wrap_tagged(_renderObjects_box_store, self, "RenderObjects")
 }
 
 ///|
@@ -1767,7 +1767,7 @@ let _renderPipelineState_box_store : Array[RenderPipelineState] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RenderPipelineState with fn js_box(self : RenderPipelineState) -> @core.JsValue {
-  @core.jsbox_wrap_value(_renderPipelineState_box_store, self)
+  @core.jsbox_wrap_tagged(_renderPipelineState_box_store, self, "RenderPipelineState")
 }
 
 ///|
@@ -1783,7 +1783,7 @@ let _renderPipelineContextData_box_store : Array[RenderPipelineContextData] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RenderPipelineContextData with fn js_box(self : RenderPipelineContextData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_renderPipelineContextData_box_store, self)
+  @core.jsbox_wrap_tagged(_renderPipelineContextData_box_store, self, "RenderPipelineContextData")
 }
 
 ///|
@@ -1799,7 +1799,7 @@ let _renderPipeline_box_store : Array[RenderPipeline] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RenderPipeline with fn js_box(self : RenderPipeline) -> @core.JsValue {
-  @core.jsbox_wrap_value(_renderPipeline_box_store, self)
+  @core.jsbox_wrap_tagged(_renderPipeline_box_store, self, "RenderPipeline")
 }
 
 ///|
@@ -1815,7 +1815,7 @@ let _rendererDiagnostics_box_store : Array[RendererDiagnostics] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RendererDiagnostics with fn js_box(self : RendererDiagnostics) -> @core.JsValue {
-  @core.jsbox_wrap_value(_rendererDiagnostics_box_store, self)
+  @core.jsbox_wrap_tagged(_rendererDiagnostics_box_store, self, "RendererDiagnostics")
 }
 
 ///|
@@ -1831,7 +1831,7 @@ let _rendererDebug_box_store : Array[RendererDebug] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RendererDebug with fn js_box(self : RendererDebug) -> @core.JsValue {
-  @core.jsbox_wrap_value(_rendererDebug_box_store, self)
+  @core.jsbox_wrap_tagged(_rendererDebug_box_store, self, "RendererDebug")
 }
 
 ///|
@@ -1847,7 +1847,7 @@ let _rendererShadowMap_box_store : Array[RendererShadowMap] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RendererShadowMap with fn js_box(self : RendererShadowMap) -> @core.JsValue {
-  @core.jsbox_wrap_value(_rendererShadowMap_box_store, self)
+  @core.jsbox_wrap_tagged(_rendererShadowMap_box_store, self, "RendererShadowMap")
 }
 
 ///|
@@ -1863,7 +1863,7 @@ let _renderObjectFunction_box_store : Array[RenderObjectFunction] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RenderObjectFunction with fn js_box(self : RenderObjectFunction) -> @core.JsValue {
-  @core.jsbox_wrap_value(_renderObjectFunction_box_store, self)
+  @core.jsbox_wrap_tagged(_renderObjectFunction_box_store, self, "RenderObjectFunction")
 }
 
 ///|
@@ -1879,7 +1879,7 @@ let _compileObjectItem_box_store : Array[CompileObjectItem] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for CompileObjectItem with fn js_box(self : CompileObjectItem) -> @core.JsValue {
-  @core.jsbox_wrap_value(_compileObjectItem_box_store, self)
+  @core.jsbox_wrap_tagged(_compileObjectItem_box_store, self, "CompileObjectItem")
 }
 
 ///|
@@ -1895,7 +1895,7 @@ let _precompilationState_box_store : Array[PrecompilationState] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for PrecompilationState with fn js_box(self : PrecompilationState) -> @core.JsValue {
-  @core.jsbox_wrap_value(_precompilationState_box_store, self)
+  @core.jsbox_wrap_tagged(_precompilationState_box_store, self, "PrecompilationState")
 }
 
 ///|
@@ -1911,7 +1911,7 @@ let _rendererShadowNodes_box_store : Array[RendererShadowNodes] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RendererShadowNodes with fn js_box(self : RendererShadowNodes) -> @core.JsValue {
-  @core.jsbox_wrap_value(_rendererShadowNodes_box_store, self)
+  @core.jsbox_wrap_tagged(_rendererShadowNodes_box_store, self, "RendererShadowNodes")
 }
 
 ///|
@@ -1927,7 +1927,7 @@ let _renderer_box_store : Array[Renderer] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Renderer with fn js_box(self : Renderer) -> @core.JsValue {
-  @core.jsbox_wrap_value(_renderer_box_store, self)
+  @core.jsbox_wrap_tagged(_renderer_box_store, self, "Renderer")
 }
 
 ///|
@@ -1943,7 +1943,7 @@ let _rendererState_box_store : Array[RendererState] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RendererState with fn js_box(self : RendererState) -> @core.JsValue {
-  @core.jsbox_wrap_value(_rendererState_box_store, self)
+  @core.jsbox_wrap_tagged(_rendererState_box_store, self, "RendererState")
 }
 
 ///|
@@ -1959,7 +1959,7 @@ let _sampledTexture_box_store : Array[SampledTexture] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for SampledTexture with fn js_box(self : SampledTexture) -> @core.JsValue {
-  @core.jsbox_wrap_value(_sampledTexture_box_store, self)
+  @core.jsbox_wrap_tagged(_sampledTexture_box_store, self, "SampledTexture")
 }
 
 ///|
@@ -1975,7 +1975,7 @@ let _sampledArrayTexture_box_store : Array[SampledArrayTexture] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for SampledArrayTexture with fn js_box(self : SampledArrayTexture) -> @core.JsValue {
-  @core.jsbox_wrap_value(_sampledArrayTexture_box_store, self)
+  @core.jsbox_wrap_tagged(_sampledArrayTexture_box_store, self, "SampledArrayTexture")
 }
 
 ///|
@@ -1991,7 +1991,7 @@ let _sampled3DTexture_box_store : Array[Sampled3DTexture] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Sampled3DTexture with fn js_box(self : Sampled3DTexture) -> @core.JsValue {
-  @core.jsbox_wrap_value(_sampled3DTexture_box_store, self)
+  @core.jsbox_wrap_tagged(_sampled3DTexture_box_store, self, "Sampled3DTexture")
 }
 
 ///|
@@ -2007,7 +2007,7 @@ let _sampledCubeTexture_box_store : Array[SampledCubeTexture] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for SampledCubeTexture with fn js_box(self : SampledCubeTexture) -> @core.JsValue {
-  @core.jsbox_wrap_value(_sampledCubeTexture_box_store, self)
+  @core.jsbox_wrap_tagged(_sampledCubeTexture_box_store, self, "SampledCubeTexture")
 }
 
 ///|
@@ -2023,7 +2023,7 @@ let _sampler_box_store : Array[Sampler] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Sampler with fn js_box(self : Sampler) -> @core.JsValue {
-  @core.jsbox_wrap_value(_sampler_box_store, self)
+  @core.jsbox_wrap_tagged(_sampler_box_store, self, "Sampler")
 }
 
 ///|
@@ -2039,7 +2039,7 @@ let _standardDrawingPipeline_box_store : Array[StandardDrawingPipeline] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for StandardDrawingPipeline with fn js_box(self : StandardDrawingPipeline) -> @core.JsValue {
-  @core.jsbox_wrap_value(_standardDrawingPipeline_box_store, self)
+  @core.jsbox_wrap_tagged(_standardDrawingPipeline_box_store, self, "StandardDrawingPipeline")
 }
 
 ///|
@@ -2055,7 +2055,7 @@ let _storageBuffer_box_store : Array[StorageBuffer] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for StorageBuffer with fn js_box(self : StorageBuffer) -> @core.JsValue {
-  @core.jsbox_wrap_value(_storageBuffer_box_store, self)
+  @core.jsbox_wrap_tagged(_storageBuffer_box_store, self, "StorageBuffer")
 }
 
 ///|
@@ -2071,7 +2071,7 @@ let _storageTexture_box_store : Array[StorageTexture] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for StorageTexture with fn js_box(self : StorageTexture) -> @core.JsValue {
-  @core.jsbox_wrap_value(_storageTexture_box_store, self)
+  @core.jsbox_wrap_tagged(_storageTexture_box_store, self, "StorageTexture")
 }
 
 ///|
@@ -2087,7 +2087,7 @@ let _textureSize_box_store : Array[TextureSize] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for TextureSize with fn js_box(self : TextureSize) -> @core.JsValue {
-  @core.jsbox_wrap_value(_textureSize_box_store, self)
+  @core.jsbox_wrap_tagged(_textureSize_box_store, self, "TextureSize")
 }
 
 ///|
@@ -2103,7 +2103,7 @@ let _textureOptions_box_store : Array[TextureOptions] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for TextureOptions with fn js_box(self : TextureOptions) -> @core.JsValue {
-  @core.jsbox_wrap_value(_textureOptions_box_store, self)
+  @core.jsbox_wrap_tagged(_textureOptions_box_store, self, "TextureOptions")
 }
 
 ///|
@@ -2119,7 +2119,7 @@ let _textureData_box_store : Array[TextureData] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for TextureData with fn js_box(self : TextureData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_textureData_box_store, self)
+  @core.jsbox_wrap_tagged(_textureData_box_store, self, "TextureData")
 }
 
 ///|
@@ -2135,7 +2135,7 @@ let _renderTargetData_box_store : Array[RenderTargetData] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RenderTargetData with fn js_box(self : RenderTargetData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_renderTargetData_box_store, self)
+  @core.jsbox_wrap_tagged(_renderTargetData_box_store, self, "RenderTargetData")
 }
 
 ///|
@@ -2151,7 +2151,7 @@ let _textures_box_store : Array[Textures] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Textures with fn js_box(self : Textures) -> @core.JsValue {
-  @core.jsbox_wrap_value(_textures_box_store, self)
+  @core.jsbox_wrap_tagged(_textures_box_store, self, "Textures")
 }
 
 ///|
@@ -2167,7 +2167,7 @@ let _timestampQueryPool_box_store : Array[TimestampQueryPool] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for TimestampQueryPool with fn js_box(self : TimestampQueryPool) -> @core.JsValue {
-  @core.jsbox_wrap_value(_timestampQueryPool_box_store, self)
+  @core.jsbox_wrap_tagged(_timestampQueryPool_box_store, self, "TimestampQueryPool")
 }
 
 ///|
@@ -2183,7 +2183,7 @@ let _baseUniform_box_store : Array[BaseUniform] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BaseUniform with fn js_box(self : BaseUniform) -> @core.JsValue {
-  @core.jsbox_wrap_value(_baseUniform_box_store, self)
+  @core.jsbox_wrap_tagged(_baseUniform_box_store, self, "BaseUniform")
 }
 
 ///|
@@ -2199,7 +2199,7 @@ let _uniform_box_store : Array[Uniform] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Uniform with fn js_box(self : Uniform) -> @core.JsValue {
-  @core.jsbox_wrap_value(_uniform_box_store, self)
+  @core.jsbox_wrap_tagged(_uniform_box_store, self, "Uniform")
 }
 
 ///|
@@ -2215,7 +2215,7 @@ let _numberUniform_box_store : Array[NumberUniform] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NumberUniform with fn js_box(self : NumberUniform) -> @core.JsValue {
-  @core.jsbox_wrap_value(_numberUniform_box_store, self)
+  @core.jsbox_wrap_tagged(_numberUniform_box_store, self, "NumberUniform")
 }
 
 ///|
@@ -2231,7 +2231,7 @@ let _vector2Uniform_box_store : Array[Vector2Uniform] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Vector2Uniform with fn js_box(self : Vector2Uniform) -> @core.JsValue {
-  @core.jsbox_wrap_value(_vector2Uniform_box_store, self)
+  @core.jsbox_wrap_tagged(_vector2Uniform_box_store, self, "Vector2Uniform")
 }
 
 ///|
@@ -2247,7 +2247,7 @@ let _vector3Uniform_box_store : Array[Vector3Uniform] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Vector3Uniform with fn js_box(self : Vector3Uniform) -> @core.JsValue {
-  @core.jsbox_wrap_value(_vector3Uniform_box_store, self)
+  @core.jsbox_wrap_tagged(_vector3Uniform_box_store, self, "Vector3Uniform")
 }
 
 ///|
@@ -2263,7 +2263,7 @@ let _vector4Uniform_box_store : Array[Vector4Uniform] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Vector4Uniform with fn js_box(self : Vector4Uniform) -> @core.JsValue {
-  @core.jsbox_wrap_value(_vector4Uniform_box_store, self)
+  @core.jsbox_wrap_tagged(_vector4Uniform_box_store, self, "Vector4Uniform")
 }
 
 ///|
@@ -2279,7 +2279,7 @@ let _colorUniform_box_store : Array[ColorUniform] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ColorUniform with fn js_box(self : ColorUniform) -> @core.JsValue {
-  @core.jsbox_wrap_value(_colorUniform_box_store, self)
+  @core.jsbox_wrap_tagged(_colorUniform_box_store, self, "ColorUniform")
 }
 
 ///|
@@ -2295,7 +2295,7 @@ let _matrix2Uniform_box_store : Array[Matrix2Uniform] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Matrix2Uniform with fn js_box(self : Matrix2Uniform) -> @core.JsValue {
-  @core.jsbox_wrap_value(_matrix2Uniform_box_store, self)
+  @core.jsbox_wrap_tagged(_matrix2Uniform_box_store, self, "Matrix2Uniform")
 }
 
 ///|
@@ -2311,7 +2311,7 @@ let _matrix3Uniform_box_store : Array[Matrix3Uniform] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Matrix3Uniform with fn js_box(self : Matrix3Uniform) -> @core.JsValue {
-  @core.jsbox_wrap_value(_matrix3Uniform_box_store, self)
+  @core.jsbox_wrap_tagged(_matrix3Uniform_box_store, self, "Matrix3Uniform")
 }
 
 ///|
@@ -2327,7 +2327,7 @@ let _matrix4Uniform_box_store : Array[Matrix4Uniform] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Matrix4Uniform with fn js_box(self : Matrix4Uniform) -> @core.JsValue {
-  @core.jsbox_wrap_value(_matrix4Uniform_box_store, self)
+  @core.jsbox_wrap_tagged(_matrix4Uniform_box_store, self, "Matrix4Uniform")
 }
 
 ///|
@@ -2343,7 +2343,7 @@ let _uniformBuffer_box_store : Array[UniformBuffer] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for UniformBuffer with fn js_box(self : UniformBuffer) -> @core.JsValue {
-  @core.jsbox_wrap_value(_uniformBuffer_box_store, self)
+  @core.jsbox_wrap_tagged(_uniformBuffer_box_store, self, "UniformBuffer")
 }
 
 ///|
@@ -2359,7 +2359,7 @@ let _uniformsGroup_box_store : Array[UniformsGroup] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for UniformsGroup with fn js_box(self : UniformsGroup) -> @core.JsValue {
-  @core.jsbox_wrap_value(_uniformsGroup_box_store, self)
+  @core.jsbox_wrap_tagged(_uniformsGroup_box_store, self, "UniformsGroup")
 }
 
 ///|
@@ -2375,7 +2375,7 @@ let _xRLayer_box_store : Array[XRLayer] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for XRLayer with fn js_box(self : XRLayer) -> @core.JsValue {
-  @core.jsbox_wrap_value(_xRLayer_box_store, self)
+  @core.jsbox_wrap_tagged(_xRLayer_box_store, self, "XRLayer")
 }
 
 ///|
@@ -2391,7 +2391,7 @@ let _xRManager_box_store : Array[XRManager] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for XRManager with fn js_box(self : XRManager) -> @core.JsValue {
-  @core.jsbox_wrap_value(_xRManager_box_store, self)
+  @core.jsbox_wrap_tagged(_xRManager_box_store, self, "XRManager")
 }
 
 ///|
@@ -2407,7 +2407,7 @@ let _renderTargetProps_box_store : Array[RenderTargetProps] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RenderTargetProps with fn js_box(self : RenderTargetProps) -> @core.JsValue {
-  @core.jsbox_wrap_value(_renderTargetProps_box_store, self)
+  @core.jsbox_wrap_tagged(_renderTargetProps_box_store, self, "RenderTargetProps")
 }
 
 ///|
@@ -2423,7 +2423,7 @@ let _xRRenderTarget_box_store : Array[XRRenderTarget] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for XRRenderTarget with fn js_box(self : XRRenderTarget) -> @core.JsValue {
-  @core.jsbox_wrap_value(_xRRenderTarget_box_store, self)
+  @core.jsbox_wrap_tagged(_xRRenderTarget_box_store, self, "XRRenderTarget")
 }
 
 ///|
@@ -2439,7 +2439,7 @@ let _arrayNode_box_store : Array[ArrayNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ArrayNode with fn js_box(self : ArrayNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_arrayNode_box_store, self)
+  @core.jsbox_wrap_tagged(_arrayNode_box_store, self, "ArrayNode")
 }
 
 ///|
@@ -2455,7 +2455,7 @@ let _assignNode_box_store : Array[AssignNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for AssignNode with fn js_box(self : AssignNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_assignNode_box_store, self)
+  @core.jsbox_wrap_tagged(_assignNode_box_store, self, "AssignNode")
 }
 
 ///|
@@ -2471,7 +2471,7 @@ let _attributeNode_box_store : Array[AttributeNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for AttributeNode with fn js_box(self : AttributeNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_attributeNode_box_store, self)
+  @core.jsbox_wrap_tagged(_attributeNode_box_store, self, "AttributeNode")
 }
 
 ///|
@@ -2487,7 +2487,7 @@ let _contextGetAttribute_box_store : Array[ContextGetAttribute] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ContextGetAttribute with fn js_box(self : ContextGetAttribute) -> @core.JsValue {
-  @core.jsbox_wrap_value(_contextGetAttribute_box_store, self)
+  @core.jsbox_wrap_tagged(_contextGetAttribute_box_store, self, "ContextGetAttribute")
 }
 
 ///|
@@ -2503,7 +2503,7 @@ let _bypassNode_box_store : Array[BypassNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BypassNode with fn js_box(self : BypassNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_bypassNode_box_store, self)
+  @core.jsbox_wrap_tagged(_bypassNode_box_store, self, "BypassNode")
 }
 
 ///|
@@ -2519,7 +2519,7 @@ let _constNode_box_store : Array[ConstNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ConstNode with fn js_box(self : ConstNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_constNode_box_store, self)
+  @core.jsbox_wrap_tagged(_constNode_box_store, self, "ConstNode")
 }
 
 ///|
@@ -2535,7 +2535,7 @@ let _nodeShaderStage_box_store : Array[NodeShaderStage] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeShaderStage with fn js_box(self : NodeShaderStage) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeShaderStage_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeShaderStage_box_store, self, "NodeShaderStage")
 }
 
 ///|
@@ -2551,7 +2551,7 @@ let _nodeUpdateType_box_store : Array[NodeUpdateType] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeUpdateType with fn js_box(self : NodeUpdateType) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeUpdateType_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeUpdateType_box_store, self, "NodeUpdateType")
 }
 
 ///|
@@ -2567,7 +2567,7 @@ let _contextNode_box_store : Array[ContextNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ContextNode with fn js_box(self : ContextNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_contextNode_box_store, self)
+  @core.jsbox_wrap_tagged(_contextNode_box_store, self, "ContextNode")
 }
 
 ///|
@@ -2583,7 +2583,7 @@ let _contextGetShadow_box_store : Array[ContextGetShadow] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ContextGetShadow with fn js_box(self : ContextGetShadow) -> @core.JsValue {
-  @core.jsbox_wrap_value(_contextGetShadow_box_store, self)
+  @core.jsbox_wrap_tagged(_contextGetShadow_box_store, self, "ContextGetShadow")
 }
 
 ///|
@@ -2599,7 +2599,7 @@ let _contextGetLayer_box_store : Array[ContextGetLayer] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ContextGetLayer with fn js_box(self : ContextGetLayer) -> @core.JsValue {
-  @core.jsbox_wrap_value(_contextGetLayer_box_store, self)
+  @core.jsbox_wrap_tagged(_contextGetLayer_box_store, self, "ContextGetLayer")
 }
 
 ///|
@@ -2615,7 +2615,7 @@ let _indexNode_box_store : Array[IndexNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for IndexNode with fn js_box(self : IndexNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_indexNode_box_store, self)
+  @core.jsbox_wrap_tagged(_indexNode_box_store, self, "IndexNode")
 }
 
 ///|
@@ -2631,7 +2631,7 @@ let _inputNode_box_store : Array[InputNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for InputNode with fn js_box(self : InputNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_inputNode_box_store, self)
+  @core.jsbox_wrap_tagged(_inputNode_box_store, self, "InputNode")
 }
 
 ///|
@@ -2647,7 +2647,7 @@ let _inspectorNode_box_store : Array[InspectorNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for InspectorNode with fn js_box(self : InspectorNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_inspectorNode_box_store, self)
+  @core.jsbox_wrap_tagged(_inspectorNode_box_store, self, "InspectorNode")
 }
 
 ///|
@@ -2663,7 +2663,7 @@ let _isolateNode_box_store : Array[IsolateNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for IsolateNode with fn js_box(self : IsolateNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_isolateNode_box_store, self)
+  @core.jsbox_wrap_tagged(_isolateNode_box_store, self, "IsolateNode")
 }
 
 ///|
@@ -2679,7 +2679,7 @@ let _baseLightingModel_box_store : Array[BaseLightingModel] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BaseLightingModel with fn js_box(self : BaseLightingModel) -> @core.JsValue {
-  @core.jsbox_wrap_value(_baseLightingModel_box_store, self)
+  @core.jsbox_wrap_tagged(_baseLightingModel_box_store, self, "BaseLightingModel")
 }
 
 ///|
@@ -2695,7 +2695,7 @@ let _lightingModel_box_store : Array[LightingModel] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for LightingModel with fn js_box(self : LightingModel) -> @core.JsValue {
-  @core.jsbox_wrap_value(_lightingModel_box_store, self)
+  @core.jsbox_wrap_tagged(_lightingModel_box_store, self, "LightingModel")
 }
 
 ///|
@@ -2711,7 +2711,7 @@ let _mRTNode_box_store : Array[MRTNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for MRTNode with fn js_box(self : MRTNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_mRTNode_box_store, self)
+  @core.jsbox_wrap_tagged(_mRTNode_box_store, self, "MRTNode")
 }
 
 ///|
@@ -2727,7 +2727,7 @@ let _nodeChild_box_store : Array[NodeChild] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeChild with fn js_box(self : NodeChild) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeChild_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeChild_box_store, self, "NodeChild")
 }
 
 ///|
@@ -2743,7 +2743,7 @@ let _node_box_store : Array[Node] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Node with fn js_box(self : Node) -> @core.JsValue {
-  @core.jsbox_wrap_value(_node_box_store, self)
+  @core.jsbox_wrap_tagged(_node_box_store, self, "Node")
 }
 
 ///|
@@ -2759,7 +2759,7 @@ let _baseNode_box_store : Array[BaseNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BaseNode with fn js_box(self : BaseNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_baseNode_box_store, self)
+  @core.jsbox_wrap_tagged(_baseNode_box_store, self, "BaseNode")
 }
 
 ///|
@@ -2775,7 +2775,7 @@ let _nodeSet_box_store : Array[NodeSet] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeSet with fn js_box(self : NodeSet) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeSet_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeSet_box_store, self, "NodeSet")
 }
 
 ///|
@@ -2791,7 +2791,7 @@ let _nodeAttribute_box_store : Array[NodeAttribute] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeAttribute with fn js_box(self : NodeAttribute) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeAttribute_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeAttribute_box_store, self, "NodeAttribute")
 }
 
 ///|
@@ -2807,7 +2807,7 @@ let _buildStages_box_store : Array[BuildStages] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BuildStages with fn js_box(self : BuildStages) -> @core.JsValue {
-  @core.jsbox_wrap_value(_buildStages_box_store, self)
+  @core.jsbox_wrap_tagged(_buildStages_box_store, self, "BuildStages")
 }
 
 ///|
@@ -2823,7 +2823,7 @@ let _flowBlock_box_store : Array[FlowBlock] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for FlowBlock with fn js_box(self : FlowBlock) -> @core.JsValue {
-  @core.jsbox_wrap_value(_flowBlock_box_store, self)
+  @core.jsbox_wrap_tagged(_flowBlock_box_store, self, "FlowBlock")
 }
 
 ///|
@@ -2839,7 +2839,7 @@ let _nodeBlock_box_store : Array[NodeBlock] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeBlock with fn js_box(self : NodeBlock) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeBlock_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeBlock_box_store, self, "NodeBlock")
 }
 
 ///|
@@ -2855,7 +2855,7 @@ let _flowData_box_store : Array[FlowData] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for FlowData with fn js_box(self : FlowData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_flowData_box_store, self)
+  @core.jsbox_wrap_tagged(_flowData_box_store, self, "FlowData")
 }
 
 ///|
@@ -2871,7 +2871,7 @@ let _overrideCallback_box_store : Array[OverrideCallback] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for OverrideCallback with fn js_box(self : OverrideCallback) -> @core.JsValue {
-  @core.jsbox_wrap_value(_overrideCallback_box_store, self)
+  @core.jsbox_wrap_tagged(_overrideCallback_box_store, self, "OverrideCallback")
 }
 
 ///|
@@ -2887,7 +2887,7 @@ let _overrideNodes_box_store : Array[OverrideNodes] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for OverrideNodes with fn js_box(self : OverrideNodes) -> @core.JsValue {
-  @core.jsbox_wrap_value(_overrideNodes_box_store, self)
+  @core.jsbox_wrap_tagged(_overrideNodes_box_store, self, "OverrideNodes")
 }
 
 ///|
@@ -2903,7 +2903,7 @@ let _nodeContext_box_store : Array[NodeContext] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeContext with fn js_box(self : NodeContext) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeContext_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeContext_box_store, self, "NodeContext")
 }
 
 ///|
@@ -2919,7 +2919,7 @@ let _nodeProperties_box_store : Array[NodeProperties] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeProperties with fn js_box(self : NodeProperties) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeProperties_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeProperties_box_store, self, "NodeProperties")
 }
 
 ///|
@@ -2935,7 +2935,7 @@ let _nodeData_box_store : Array[NodeData] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeData with fn js_box(self : NodeData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeData_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeData_box_store, self, "NodeData")
 }
 
 ///|
@@ -2951,7 +2951,7 @@ let _baseNodeBuilder_box_store : Array[BaseNodeBuilder] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BaseNodeBuilder with fn js_box(self : BaseNodeBuilder) -> @core.JsValue {
-  @core.jsbox_wrap_value(_baseNodeBuilder_box_store, self)
+  @core.jsbox_wrap_tagged(_baseNodeBuilder_box_store, self, "BaseNodeBuilder")
 }
 
 ///|
@@ -2967,7 +2967,7 @@ let _nodeBuilder_box_store : Array[NodeBuilder] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeBuilder with fn js_box(self : NodeBuilder) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeBuilder_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeBuilder_box_store, self, "NodeBuilder")
 }
 
 ///|
@@ -2983,7 +2983,7 @@ let _renderTargetOptions_box_store : Array[RenderTargetOptions] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RenderTargetOptions with fn js_box(self : RenderTargetOptions) -> @core.JsValue {
-  @core.jsbox_wrap_value(_renderTargetOptions_box_store, self)
+  @core.jsbox_wrap_tagged(_renderTargetOptions_box_store, self, "RenderTargetOptions")
 }
 
 ///|
@@ -2999,7 +2999,7 @@ let _nodeCache_box_store : Array[NodeCache] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeCache with fn js_box(self : NodeCache) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeCache_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeCache_box_store, self, "NodeCache")
 }
 
 ///|
@@ -3015,7 +3015,7 @@ let _nodeCode_box_store : Array[NodeCode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeCode with fn js_box(self : NodeCode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeCode_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeCode_box_store, self, "NodeCode")
 }
 
 ///|
@@ -3031,7 +3031,7 @@ let _nodeFrameMaps_box_store : Array[NodeFrameMaps] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeFrameMaps with fn js_box(self : NodeFrameMaps) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeFrameMaps_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeFrameMaps_box_store, self, "NodeFrameMaps")
 }
 
 ///|
@@ -3047,7 +3047,7 @@ let _nodeFrame_box_store : Array[NodeFrame] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeFrame with fn js_box(self : NodeFrame) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeFrame_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeFrame_box_store, self, "NodeFrame")
 }
 
 ///|
@@ -3063,7 +3063,7 @@ let _nodeFunction_box_store : Array[NodeFunction] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeFunction with fn js_box(self : NodeFunction) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeFunction_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeFunction_box_store, self, "NodeFunction")
 }
 
 ///|
@@ -3079,7 +3079,7 @@ let _nodeFunctionInput_box_store : Array[NodeFunctionInput] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeFunctionInput with fn js_box(self : NodeFunctionInput) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeFunctionInput_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeFunctionInput_box_store, self, "NodeFunctionInput")
 }
 
 ///|
@@ -3095,7 +3095,7 @@ let _nodeParser_box_store : Array[NodeParser] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeParser with fn js_box(self : NodeParser) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeParser_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeParser_box_store, self, "NodeParser")
 }
 
 ///|
@@ -3111,7 +3111,7 @@ let _nodeUniform_box_store : Array[NodeUniform] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeUniform with fn js_box(self : NodeUniform) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeUniform_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeUniform_box_store, self, "NodeUniform")
 }
 
 ///|
@@ -3127,7 +3127,7 @@ let _nodeVar_box_store : Array[NodeVar] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeVar with fn js_box(self : NodeVar) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeVar_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeVar_box_store, self, "NodeVar")
 }
 
 ///|
@@ -3143,7 +3143,7 @@ let _nodeVarying_box_store : Array[NodeVarying] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeVarying with fn js_box(self : NodeVarying) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeVarying_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeVarying_box_store, self, "NodeVarying")
 }
 
 ///|
@@ -3159,7 +3159,7 @@ let _outputStructNode_box_store : Array[OutputStructNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for OutputStructNode with fn js_box(self : OutputStructNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_outputStructNode_box_store, self)
+  @core.jsbox_wrap_tagged(_outputStructNode_box_store, self, "OutputStructNode")
 }
 
 ///|
@@ -3175,7 +3175,7 @@ let _overrideContextNode_box_store : Array[OverrideContextNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for OverrideContextNode with fn js_box(self : OverrideContextNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_overrideContextNode_box_store, self)
+  @core.jsbox_wrap_tagged(_overrideContextNode_box_store, self, "OverrideContextNode")
 }
 
 ///|
@@ -3191,7 +3191,7 @@ let _parameterNode_box_store : Array[ParameterNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ParameterNode with fn js_box(self : ParameterNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_parameterNode_box_store, self)
+  @core.jsbox_wrap_tagged(_parameterNode_box_store, self, "ParameterNode")
 }
 
 ///|
@@ -3207,7 +3207,7 @@ let _propertyNode_box_store : Array[PropertyNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for PropertyNode with fn js_box(self : PropertyNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_propertyNode_box_store, self)
+  @core.jsbox_wrap_tagged(_propertyNode_box_store, self, "PropertyNode")
 }
 
 ///|
@@ -3223,7 +3223,7 @@ let _stackNode_box_store : Array[StackNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for StackNode with fn js_box(self : StackNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_stackNode_box_store, self)
+  @core.jsbox_wrap_tagged(_stackNode_box_store, self, "StackNode")
 }
 
 ///|
@@ -3239,7 +3239,7 @@ let _stackFrame_box_store : Array[StackFrame] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for StackFrame with fn js_box(self : StackFrame) -> @core.JsValue {
-  @core.jsbox_wrap_value(_stackFrame_box_store, self)
+  @core.jsbox_wrap_tagged(_stackFrame_box_store, self, "StackFrame")
 }
 
 ///|
@@ -3255,7 +3255,7 @@ let _stackTrace_box_store : Array[StackTrace] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for StackTrace with fn js_box(self : StackTrace) -> @core.JsValue {
-  @core.jsbox_wrap_value(_stackTrace_box_store, self)
+  @core.jsbox_wrap_tagged(_stackTrace_box_store, self, "StackTrace")
 }
 
 ///|
@@ -3271,7 +3271,7 @@ let _structNode_box_store : Array[StructNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for StructNode with fn js_box(self : StructNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_structNode_box_store, self)
+  @core.jsbox_wrap_tagged(_structNode_box_store, self, "StructNode")
 }
 
 ///|
@@ -3287,7 +3287,7 @@ let _structFn_box_store : Array[StructFn] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for StructFn with fn js_box(self : StructFn) -> @core.JsValue {
-  @core.jsbox_wrap_value(_structFn_box_store, self)
+  @core.jsbox_wrap_tagged(_structFn_box_store, self, "StructFn")
 }
 
 ///|
@@ -3303,7 +3303,7 @@ let _structMember_box_store : Array[StructMember] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for StructMember with fn js_box(self : StructMember) -> @core.JsValue {
-  @core.jsbox_wrap_value(_structMember_box_store, self)
+  @core.jsbox_wrap_tagged(_structMember_box_store, self, "StructMember")
 }
 
 ///|
@@ -3319,7 +3319,7 @@ let _structType_box_store : Array[StructType] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for StructType with fn js_box(self : StructType) -> @core.JsValue {
-  @core.jsbox_wrap_value(_structType_box_store, self)
+  @core.jsbox_wrap_tagged(_structType_box_store, self, "StructType")
 }
 
 ///|
@@ -3335,7 +3335,7 @@ let _structTypeNode_box_store : Array[StructTypeNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for StructTypeNode with fn js_box(self : StructTypeNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_structTypeNode_box_store, self)
+  @core.jsbox_wrap_tagged(_structTypeNode_box_store, self, "StructTypeNode")
 }
 
 ///|
@@ -3351,7 +3351,7 @@ let _subBuildNode_box_store : Array[SubBuildNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for SubBuildNode with fn js_box(self : SubBuildNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_subBuildNode_box_store, self)
+  @core.jsbox_wrap_tagged(_subBuildNode_box_store, self, "SubBuildNode")
 }
 
 ///|
@@ -3367,7 +3367,7 @@ let _tempNode_box_store : Array[TempNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for TempNode with fn js_box(self : TempNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_tempNode_box_store, self)
+  @core.jsbox_wrap_tagged(_tempNode_box_store, self, "TempNode")
 }
 
 ///|
@@ -3383,7 +3383,7 @@ let _uniformGroupNode_box_store : Array[UniformGroupNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for UniformGroupNode with fn js_box(self : UniformGroupNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_uniformGroupNode_box_store, self)
+  @core.jsbox_wrap_tagged(_uniformGroupNode_box_store, self, "UniformGroupNode")
 }
 
 ///|
@@ -3399,7 +3399,7 @@ let _uniformNode_box_store : Array[UniformNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for UniformNode with fn js_box(self : UniformNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_uniformNode_box_store, self)
+  @core.jsbox_wrap_tagged(_uniformNode_box_store, self, "UniformNode")
 }
 
 ///|
@@ -3415,7 +3415,7 @@ let _varNode_box_store : Array[VarNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for VarNode with fn js_box(self : VarNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_varNode_box_store, self)
+  @core.jsbox_wrap_tagged(_varNode_box_store, self, "VarNode")
 }
 
 ///|
@@ -3431,7 +3431,7 @@ let _varyingNode_box_store : Array[VaryingNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for VaryingNode with fn js_box(self : VaryingNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_varyingNode_box_store, self)
+  @core.jsbox_wrap_tagged(_varyingNode_box_store, self, "VaryingNode")
 }
 
 ///|
@@ -3447,7 +3447,7 @@ let _bumpMapNode_box_store : Array[BumpMapNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BumpMapNode with fn js_box(self : BumpMapNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_bumpMapNode_box_store, self)
+  @core.jsbox_wrap_tagged(_bumpMapNode_box_store, self, "BumpMapNode")
 }
 
 ///|
@@ -3463,7 +3463,7 @@ let _colorSpaceNode_box_store : Array[ColorSpaceNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ColorSpaceNode with fn js_box(self : ColorSpaceNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_colorSpaceNode_box_store, self)
+  @core.jsbox_wrap_tagged(_colorSpaceNode_box_store, self, "ColorSpaceNode")
 }
 
 ///|
@@ -3479,7 +3479,7 @@ let _frontFacingNode_box_store : Array[FrontFacingNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for FrontFacingNode with fn js_box(self : FrontFacingNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_frontFacingNode_box_store, self)
+  @core.jsbox_wrap_tagged(_frontFacingNode_box_store, self, "FrontFacingNode")
 }
 
 ///|
@@ -3495,7 +3495,7 @@ let _normalMapNode_box_store : Array[NormalMapNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NormalMapNode with fn js_box(self : NormalMapNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_normalMapNode_box_store, self)
+  @core.jsbox_wrap_tagged(_normalMapNode_box_store, self, "NormalMapNode")
 }
 
 ///|
@@ -3511,7 +3511,7 @@ let _passNodeOptions_box_store : Array[PassNodeOptions] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for PassNodeOptions with fn js_box(self : PassNodeOptions) -> @core.JsValue {
-  @core.jsbox_wrap_value(_passNodeOptions_box_store, self)
+  @core.jsbox_wrap_tagged(_passNodeOptions_box_store, self, "PassNodeOptions")
 }
 
 ///|
@@ -3527,7 +3527,7 @@ let _passTextureNode_box_store : Array[PassTextureNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for PassTextureNode with fn js_box(self : PassTextureNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_passTextureNode_box_store, self)
+  @core.jsbox_wrap_tagged(_passTextureNode_box_store, self, "PassTextureNode")
 }
 
 ///|
@@ -3543,7 +3543,7 @@ let _passMultipleTextureNode_box_store : Array[PassMultipleTextureNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for PassMultipleTextureNode with fn js_box(self : PassMultipleTextureNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_passMultipleTextureNode_box_store, self)
+  @core.jsbox_wrap_tagged(_passMultipleTextureNode_box_store, self, "PassMultipleTextureNode")
 }
 
 ///|
@@ -3559,7 +3559,7 @@ let _passNodeContextCache_box_store : Array[PassNodeContextCache] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for PassNodeContextCache with fn js_box(self : PassNodeContextCache) -> @core.JsValue {
-  @core.jsbox_wrap_value(_passNodeContextCache_box_store, self)
+  @core.jsbox_wrap_tagged(_passNodeContextCache_box_store, self, "PassNodeContextCache")
 }
 
 ///|
@@ -3575,7 +3575,7 @@ let _passNode_box_store : Array[PassNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for PassNode with fn js_box(self : PassNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_passNode_box_store, self)
+  @core.jsbox_wrap_tagged(_passNode_box_store, self, "PassNode")
 }
 
 ///|
@@ -3591,7 +3591,7 @@ let _renderOutputNode_box_store : Array[RenderOutputNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RenderOutputNode with fn js_box(self : RenderOutputNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_renderOutputNode_box_store, self)
+  @core.jsbox_wrap_tagged(_renderOutputNode_box_store, self, "RenderOutputNode")
 }
 
 ///|
@@ -3607,7 +3607,7 @@ let _screenNode_box_store : Array[ScreenNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ScreenNode with fn js_box(self : ScreenNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_screenNode_box_store, self)
+  @core.jsbox_wrap_tagged(_screenNode_box_store, self, "ScreenNode")
 }
 
 ///|
@@ -3623,7 +3623,7 @@ let _toneMappingNode_box_store : Array[ToneMappingNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ToneMappingNode with fn js_box(self : ToneMappingNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_toneMappingNode_box_store, self)
+  @core.jsbox_wrap_tagged(_toneMappingNode_box_store, self, "ToneMappingNode")
 }
 
 ///|
@@ -3639,7 +3639,7 @@ let _toonOutlinePassNode_box_store : Array[ToonOutlinePassNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ToonOutlinePassNode with fn js_box(self : ToonOutlinePassNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_toonOutlinePassNode_box_store, self)
+  @core.jsbox_wrap_tagged(_toonOutlinePassNode_box_store, self, "ToonOutlinePassNode")
 }
 
 ///|
@@ -3655,7 +3655,7 @@ let _viewportDepthNode_box_store : Array[ViewportDepthNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ViewportDepthNode with fn js_box(self : ViewportDepthNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_viewportDepthNode_box_store, self)
+  @core.jsbox_wrap_tagged(_viewportDepthNode_box_store, self, "ViewportDepthNode")
 }
 
 ///|
@@ -3671,7 +3671,7 @@ let _viewportDepthTextureNode_box_store : Array[ViewportDepthTextureNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ViewportDepthTextureNode with fn js_box(self : ViewportDepthTextureNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_viewportDepthTextureNode_box_store, self)
+  @core.jsbox_wrap_tagged(_viewportDepthTextureNode_box_store, self, "ViewportDepthTextureNode")
 }
 
 ///|
@@ -3687,7 +3687,7 @@ let _viewportSharedTextureNode_box_store : Array[ViewportSharedTextureNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ViewportSharedTextureNode with fn js_box(self : ViewportSharedTextureNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_viewportSharedTextureNode_box_store, self)
+  @core.jsbox_wrap_tagged(_viewportSharedTextureNode_box_store, self, "ViewportSharedTextureNode")
 }
 
 ///|
@@ -3703,7 +3703,7 @@ let _viewportTextureNode_box_store : Array[ViewportTextureNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ViewportTextureNode with fn js_box(self : ViewportTextureNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_viewportTextureNode_box_store, self)
+  @core.jsbox_wrap_tagged(_viewportTextureNode_box_store, self, "ViewportTextureNode")
 }
 
 ///|
@@ -3719,7 +3719,7 @@ let _contextGetViewZ_box_store : Array[ContextGetViewZ] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ContextGetViewZ with fn js_box(self : ContextGetViewZ) -> @core.JsValue {
-  @core.jsbox_wrap_value(_contextGetViewZ_box_store, self)
+  @core.jsbox_wrap_tagged(_contextGetViewZ_box_store, self, "ContextGetViewZ")
 }
 
 ///|
@@ -3735,7 +3735,7 @@ let _basicLightingModel_box_store : Array[BasicLightingModel] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BasicLightingModel with fn js_box(self : BasicLightingModel) -> @core.JsValue {
-  @core.jsbox_wrap_value(_basicLightingModel_box_store, self)
+  @core.jsbox_wrap_tagged(_basicLightingModel_box_store, self, "BasicLightingModel")
 }
 
 ///|
@@ -3751,7 +3751,7 @@ let _phongLightingModel_box_store : Array[PhongLightingModel] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for PhongLightingModel with fn js_box(self : PhongLightingModel) -> @core.JsValue {
-  @core.jsbox_wrap_value(_phongLightingModel_box_store, self)
+  @core.jsbox_wrap_tagged(_phongLightingModel_box_store, self, "PhongLightingModel")
 }
 
 ///|
@@ -3767,7 +3767,7 @@ let _physicalLightingModel_box_store : Array[PhysicalLightingModel] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for PhysicalLightingModel with fn js_box(self : PhysicalLightingModel) -> @core.JsValue {
-  @core.jsbox_wrap_value(_physicalLightingModel_box_store, self)
+  @core.jsbox_wrap_tagged(_physicalLightingModel_box_store, self, "PhysicalLightingModel")
 }
 
 ///|
@@ -3783,7 +3783,7 @@ let _shadowMaskModel_box_store : Array[ShadowMaskModel] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ShadowMaskModel with fn js_box(self : ShadowMaskModel) -> @core.JsValue {
-  @core.jsbox_wrap_value(_shadowMaskModel_box_store, self)
+  @core.jsbox_wrap_tagged(_shadowMaskModel_box_store, self, "ShadowMaskModel")
 }
 
 ///|
@@ -3799,7 +3799,7 @@ let _toonLightingModel_box_store : Array[ToonLightingModel] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ToonLightingModel with fn js_box(self : ToonLightingModel) -> @core.JsValue {
-  @core.jsbox_wrap_value(_toonLightingModel_box_store, self)
+  @core.jsbox_wrap_tagged(_toonLightingModel_box_store, self, "ToonLightingModel")
 }
 
 ///|
@@ -3815,7 +3815,7 @@ let _volumeMaterialProperties_box_store : Array[VolumeMaterialProperties] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for VolumeMaterialProperties with fn js_box(self : VolumeMaterialProperties) -> @core.JsValue {
-  @core.jsbox_wrap_value(_volumeMaterialProperties_box_store, self)
+  @core.jsbox_wrap_tagged(_volumeMaterialProperties_box_store, self, "VolumeMaterialProperties")
 }
 
 ///|
@@ -3831,7 +3831,7 @@ let _volumetricLightingModel_box_store : Array[VolumetricLightingModel] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for VolumetricLightingModel with fn js_box(self : VolumetricLightingModel) -> @core.JsValue {
-  @core.jsbox_wrap_value(_volumetricLightingModel_box_store, self)
+  @core.jsbox_wrap_tagged(_volumetricLightingModel_box_store, self, "VolumetricLightingModel")
 }
 
 ///|
@@ -3847,7 +3847,7 @@ let _rangeNode_box_store : Array[RangeNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RangeNode with fn js_box(self : RangeNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_rangeNode_box_store, self)
+  @core.jsbox_wrap_tagged(_rangeNode_box_store, self, "RangeNode")
 }
 
 ///|
@@ -3863,7 +3863,7 @@ let _atomicFunctionNode_box_store : Array[AtomicFunctionNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for AtomicFunctionNode with fn js_box(self : AtomicFunctionNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_atomicFunctionNode_box_store, self)
+  @core.jsbox_wrap_tagged(_atomicFunctionNode_box_store, self, "AtomicFunctionNode")
 }
 
 ///|
@@ -3879,7 +3879,7 @@ let _barrierNode_box_store : Array[BarrierNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BarrierNode with fn js_box(self : BarrierNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_barrierNode_box_store, self)
+  @core.jsbox_wrap_tagged(_barrierNode_box_store, self, "BarrierNode")
 }
 
 ///|
@@ -3895,7 +3895,7 @@ let _computeBuiltinNode_box_store : Array[ComputeBuiltinNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ComputeBuiltinNode with fn js_box(self : ComputeBuiltinNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_computeBuiltinNode_box_store, self)
+  @core.jsbox_wrap_tagged(_computeBuiltinNode_box_store, self, "ComputeBuiltinNode")
 }
 
 ///|
@@ -3911,7 +3911,7 @@ let _computeNode_box_store : Array[ComputeNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ComputeNode with fn js_box(self : ComputeNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_computeNode_box_store, self)
+  @core.jsbox_wrap_tagged(_computeNode_box_store, self, "ComputeNode")
 }
 
 ///|
@@ -3927,7 +3927,7 @@ let _subgroupFunctionNode_box_store : Array[SubgroupFunctionNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for SubgroupFunctionNode with fn js_box(self : SubgroupFunctionNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_subgroupFunctionNode_box_store, self)
+  @core.jsbox_wrap_tagged(_subgroupFunctionNode_box_store, self, "SubgroupFunctionNode")
 }
 
 ///|
@@ -3943,7 +3943,7 @@ let _workgroupInfoElementNode_box_store : Array[WorkgroupInfoElementNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for WorkgroupInfoElementNode with fn js_box(self : WorkgroupInfoElementNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_workgroupInfoElementNode_box_store, self)
+  @core.jsbox_wrap_tagged(_workgroupInfoElementNode_box_store, self, "WorkgroupInfoElementNode")
 }
 
 ///|
@@ -3959,7 +3959,7 @@ let _workgroupInfoNode_box_store : Array[WorkgroupInfoNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for WorkgroupInfoNode with fn js_box(self : WorkgroupInfoNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_workgroupInfoNode_box_store, self)
+  @core.jsbox_wrap_tagged(_workgroupInfoNode_box_store, self, "WorkgroupInfoNode")
 }
 
 ///|
@@ -3975,7 +3975,7 @@ let _ambientLightNode_box_store : Array[AmbientLightNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for AmbientLightNode with fn js_box(self : AmbientLightNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_ambientLightNode_box_store, self)
+  @core.jsbox_wrap_tagged(_ambientLightNode_box_store, self, "AmbientLightNode")
 }
 
 ///|
@@ -3991,7 +3991,7 @@ let _lightData_box_store : Array[LightData] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for LightData with fn js_box(self : LightData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_lightData_box_store, self)
+  @core.jsbox_wrap_tagged(_lightData_box_store, self, "LightData")
 }
 
 ///|
@@ -4007,7 +4007,7 @@ let _analyticLightNode_box_store : Array[AnalyticLightNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for AnalyticLightNode with fn js_box(self : AnalyticLightNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_analyticLightNode_box_store, self)
+  @core.jsbox_wrap_tagged(_analyticLightNode_box_store, self, "AnalyticLightNode")
 }
 
 ///|
@@ -4023,7 +4023,7 @@ let _aONode_box_store : Array[AONode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for AONode with fn js_box(self : AONode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_aONode_box_store, self)
+  @core.jsbox_wrap_tagged(_aONode_box_store, self, "AONode")
 }
 
 ///|
@@ -4039,7 +4039,7 @@ let _basicEnvironmentNode_box_store : Array[BasicEnvironmentNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BasicEnvironmentNode with fn js_box(self : BasicEnvironmentNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_basicEnvironmentNode_box_store, self)
+  @core.jsbox_wrap_tagged(_basicEnvironmentNode_box_store, self, "BasicEnvironmentNode")
 }
 
 ///|
@@ -4055,7 +4055,7 @@ let _basicLightMapNode_box_store : Array[BasicLightMapNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BasicLightMapNode with fn js_box(self : BasicLightMapNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_basicLightMapNode_box_store, self)
+  @core.jsbox_wrap_tagged(_basicLightMapNode_box_store, self, "BasicLightMapNode")
 }
 
 ///|
@@ -4071,7 +4071,7 @@ let _reflectedLight_box_store : Array[ReflectedLight] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ReflectedLight with fn js_box(self : ReflectedLight) -> @core.JsValue {
-  @core.jsbox_wrap_value(_reflectedLight_box_store, self)
+  @core.jsbox_wrap_tagged(_reflectedLight_box_store, self, "ReflectedLight")
 }
 
 ///|
@@ -4087,7 +4087,7 @@ let _lightingContextNode_box_store : Array[LightingContextNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for LightingContextNode with fn js_box(self : LightingContextNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_lightingContextNode_box_store, self)
+  @core.jsbox_wrap_tagged(_lightingContextNode_box_store, self, "LightingContextNode")
 }
 
 ///|
@@ -4103,7 +4103,7 @@ let _directionalLightNode_box_store : Array[DirectionalLightNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for DirectionalLightNode with fn js_box(self : DirectionalLightNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_directionalLightNode_box_store, self)
+  @core.jsbox_wrap_tagged(_directionalLightNode_box_store, self, "DirectionalLightNode")
 }
 
 ///|
@@ -4119,7 +4119,7 @@ let _environmentNode_box_store : Array[EnvironmentNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for EnvironmentNode with fn js_box(self : EnvironmentNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_environmentNode_box_store, self)
+  @core.jsbox_wrap_tagged(_environmentNode_box_store, self, "EnvironmentNode")
 }
 
 ///|
@@ -4135,7 +4135,7 @@ let _hemisphereLightNode_box_store : Array[HemisphereLightNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for HemisphereLightNode with fn js_box(self : HemisphereLightNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_hemisphereLightNode_box_store, self)
+  @core.jsbox_wrap_tagged(_hemisphereLightNode_box_store, self, "HemisphereLightNode")
 }
 
 ///|
@@ -4151,7 +4151,7 @@ let _iESSpotLightNode_box_store : Array[IESSpotLightNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for IESSpotLightNode with fn js_box(self : IESSpotLightNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_iESSpotLightNode_box_store, self)
+  @core.jsbox_wrap_tagged(_iESSpotLightNode_box_store, self, "IESSpotLightNode")
 }
 
 ///|
@@ -4167,7 +4167,7 @@ let _irradianceNode_box_store : Array[IrradianceNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for IrradianceNode with fn js_box(self : IrradianceNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_irradianceNode_box_store, self)
+  @core.jsbox_wrap_tagged(_irradianceNode_box_store, self, "IrradianceNode")
 }
 
 ///|
@@ -4183,7 +4183,7 @@ let _lightProbeNode_box_store : Array[LightProbeNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for LightProbeNode with fn js_box(self : LightProbeNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_lightProbeNode_box_store, self)
+  @core.jsbox_wrap_tagged(_lightProbeNode_box_store, self, "LightProbeNode")
 }
 
 ///|
@@ -4199,7 +4199,7 @@ let _lightNodeClass_box_store : Array[LightNodeClass] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for LightNodeClass with fn js_box(self : LightNodeClass) -> @core.JsValue {
-  @core.jsbox_wrap_value(_lightNodeClass_box_store, self)
+  @core.jsbox_wrap_tagged(_lightNodeClass_box_store, self, "LightNodeClass")
 }
 
 ///|
@@ -4215,7 +4215,7 @@ let _lightsNode_box_store : Array[LightsNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for LightsNode with fn js_box(self : LightsNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_lightsNode_box_store, self)
+  @core.jsbox_wrap_tagged(_lightsNode_box_store, self, "LightsNode")
 }
 
 ///|
@@ -4231,7 +4231,7 @@ let _lightingNode_box_store : Array[LightingNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for LightingNode with fn js_box(self : LightingNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_lightingNode_box_store, self)
+  @core.jsbox_wrap_tagged(_lightingNode_box_store, self, "LightingNode")
 }
 
 ///|
@@ -4247,7 +4247,7 @@ let _pointLightNode_box_store : Array[PointLightNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for PointLightNode with fn js_box(self : PointLightNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_pointLightNode_box_store, self)
+  @core.jsbox_wrap_tagged(_pointLightNode_box_store, self, "PointLightNode")
 }
 
 ///|
@@ -4263,7 +4263,7 @@ let _pointShadowNode_box_store : Array[PointShadowNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for PointShadowNode with fn js_box(self : PointShadowNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_pointShadowNode_box_store, self)
+  @core.jsbox_wrap_tagged(_pointShadowNode_box_store, self, "PointShadowNode")
 }
 
 ///|
@@ -4279,7 +4279,7 @@ let _projectorLightNode_box_store : Array[ProjectorLightNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ProjectorLightNode with fn js_box(self : ProjectorLightNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_projectorLightNode_box_store, self)
+  @core.jsbox_wrap_tagged(_projectorLightNode_box_store, self, "ProjectorLightNode")
 }
 
 ///|
@@ -4295,7 +4295,7 @@ let _rectAreaLightLtc_box_store : Array[RectAreaLightLtc] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RectAreaLightLtc with fn js_box(self : RectAreaLightLtc) -> @core.JsValue {
-  @core.jsbox_wrap_value(_rectAreaLightLtc_box_store, self)
+  @core.jsbox_wrap_tagged(_rectAreaLightLtc_box_store, self, "RectAreaLightLtc")
 }
 
 ///|
@@ -4311,7 +4311,7 @@ let _rectAreaLightNode_box_store : Array[RectAreaLightNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RectAreaLightNode with fn js_box(self : RectAreaLightNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_rectAreaLightNode_box_store, self)
+  @core.jsbox_wrap_tagged(_rectAreaLightNode_box_store, self, "RectAreaLightNode")
 }
 
 ///|
@@ -4327,7 +4327,7 @@ let _shadowBaseNode_box_store : Array[ShadowBaseNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ShadowBaseNode with fn js_box(self : ShadowBaseNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_shadowBaseNode_box_store, self)
+  @core.jsbox_wrap_tagged(_shadowBaseNode_box_store, self, "ShadowBaseNode")
 }
 
 ///|
@@ -4343,7 +4343,7 @@ let _shadowFilterInputs_box_store : Array[ShadowFilterInputs] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ShadowFilterInputs with fn js_box(self : ShadowFilterInputs) -> @core.JsValue {
-  @core.jsbox_wrap_value(_shadowFilterInputs_box_store, self)
+  @core.jsbox_wrap_tagged(_shadowFilterInputs_box_store, self, "ShadowFilterInputs")
 }
 
 ///|
@@ -4359,7 +4359,7 @@ let _shadowRenderTarget_box_store : Array[ShadowRenderTarget] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ShadowRenderTarget with fn js_box(self : ShadowRenderTarget) -> @core.JsValue {
-  @core.jsbox_wrap_value(_shadowRenderTarget_box_store, self)
+  @core.jsbox_wrap_tagged(_shadowRenderTarget_box_store, self, "ShadowRenderTarget")
 }
 
 ///|
@@ -4375,7 +4375,7 @@ let _shadowNode_box_store : Array[ShadowNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ShadowNode with fn js_box(self : ShadowNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_shadowNode_box_store, self)
+  @core.jsbox_wrap_tagged(_shadowNode_box_store, self, "ShadowNode")
 }
 
 ///|
@@ -4391,7 +4391,7 @@ let _spotLightNode_box_store : Array[SpotLightNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for SpotLightNode with fn js_box(self : SpotLightNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_spotLightNode_box_store, self)
+  @core.jsbox_wrap_tagged(_spotLightNode_box_store, self, "SpotLightNode")
 }
 
 ///|
@@ -4407,7 +4407,7 @@ let _line2NodeMaterial_box_store : Array[Line2NodeMaterial] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Line2NodeMaterial with fn js_box(self : Line2NodeMaterial) -> @core.JsValue {
-  @core.jsbox_wrap_value(_line2NodeMaterial_box_store, self)
+  @core.jsbox_wrap_tagged(_line2NodeMaterial_box_store, self, "Line2NodeMaterial")
 }
 
 ///|
@@ -4423,7 +4423,7 @@ let _lineBasicNodeMaterial_box_store : Array[LineBasicNodeMaterial] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for LineBasicNodeMaterial with fn js_box(self : LineBasicNodeMaterial) -> @core.JsValue {
-  @core.jsbox_wrap_value(_lineBasicNodeMaterial_box_store, self)
+  @core.jsbox_wrap_tagged(_lineBasicNodeMaterial_box_store, self, "LineBasicNodeMaterial")
 }
 
 ///|
@@ -4439,7 +4439,7 @@ let _lineDashedNodeMaterial_box_store : Array[LineDashedNodeMaterial] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for LineDashedNodeMaterial with fn js_box(self : LineDashedNodeMaterial) -> @core.JsValue {
-  @core.jsbox_wrap_value(_lineDashedNodeMaterial_box_store, self)
+  @core.jsbox_wrap_tagged(_lineDashedNodeMaterial_box_store, self, "LineDashedNodeMaterial")
 }
 
 ///|
@@ -4455,7 +4455,7 @@ let _nodeMaterialObserver_box_store : Array[NodeMaterialObserver] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeMaterialObserver with fn js_box(self : NodeMaterialObserver) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeMaterialObserver_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeMaterialObserver_box_store, self, "NodeMaterialObserver")
 }
 
 ///|
@@ -4471,7 +4471,7 @@ let _meshBasicNodeMaterial_box_store : Array[MeshBasicNodeMaterial] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for MeshBasicNodeMaterial with fn js_box(self : MeshBasicNodeMaterial) -> @core.JsValue {
-  @core.jsbox_wrap_value(_meshBasicNodeMaterial_box_store, self)
+  @core.jsbox_wrap_tagged(_meshBasicNodeMaterial_box_store, self, "MeshBasicNodeMaterial")
 }
 
 ///|
@@ -4487,7 +4487,7 @@ let _meshLambertNodeMaterial_box_store : Array[MeshLambertNodeMaterial] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for MeshLambertNodeMaterial with fn js_box(self : MeshLambertNodeMaterial) -> @core.JsValue {
-  @core.jsbox_wrap_value(_meshLambertNodeMaterial_box_store, self)
+  @core.jsbox_wrap_tagged(_meshLambertNodeMaterial_box_store, self, "MeshLambertNodeMaterial")
 }
 
 ///|
@@ -4503,7 +4503,7 @@ let _meshMatcapNodeMaterial_box_store : Array[MeshMatcapNodeMaterial] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for MeshMatcapNodeMaterial with fn js_box(self : MeshMatcapNodeMaterial) -> @core.JsValue {
-  @core.jsbox_wrap_value(_meshMatcapNodeMaterial_box_store, self)
+  @core.jsbox_wrap_tagged(_meshMatcapNodeMaterial_box_store, self, "MeshMatcapNodeMaterial")
 }
 
 ///|
@@ -4519,7 +4519,7 @@ let _meshNormalNodeMaterial_box_store : Array[MeshNormalNodeMaterial] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for MeshNormalNodeMaterial with fn js_box(self : MeshNormalNodeMaterial) -> @core.JsValue {
-  @core.jsbox_wrap_value(_meshNormalNodeMaterial_box_store, self)
+  @core.jsbox_wrap_tagged(_meshNormalNodeMaterial_box_store, self, "MeshNormalNodeMaterial")
 }
 
 ///|
@@ -4535,7 +4535,7 @@ let _meshPhongNodeMaterial_box_store : Array[MeshPhongNodeMaterial] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for MeshPhongNodeMaterial with fn js_box(self : MeshPhongNodeMaterial) -> @core.JsValue {
-  @core.jsbox_wrap_value(_meshPhongNodeMaterial_box_store, self)
+  @core.jsbox_wrap_tagged(_meshPhongNodeMaterial_box_store, self, "MeshPhongNodeMaterial")
 }
 
 ///|
@@ -4551,7 +4551,7 @@ let _meshPhysicalNodeMaterial_box_store : Array[MeshPhysicalNodeMaterial] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for MeshPhysicalNodeMaterial with fn js_box(self : MeshPhysicalNodeMaterial) -> @core.JsValue {
-  @core.jsbox_wrap_value(_meshPhysicalNodeMaterial_box_store, self)
+  @core.jsbox_wrap_tagged(_meshPhysicalNodeMaterial_box_store, self, "MeshPhysicalNodeMaterial")
 }
 
 ///|
@@ -4567,7 +4567,7 @@ let _sSSLightingModel_box_store : Array[SSSLightingModel] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for SSSLightingModel with fn js_box(self : SSSLightingModel) -> @core.JsValue {
-  @core.jsbox_wrap_value(_sSSLightingModel_box_store, self)
+  @core.jsbox_wrap_tagged(_sSSLightingModel_box_store, self, "SSSLightingModel")
 }
 
 ///|
@@ -4583,7 +4583,7 @@ let _meshSSSNodeMaterial_box_store : Array[MeshSSSNodeMaterial] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for MeshSSSNodeMaterial with fn js_box(self : MeshSSSNodeMaterial) -> @core.JsValue {
-  @core.jsbox_wrap_value(_meshSSSNodeMaterial_box_store, self)
+  @core.jsbox_wrap_tagged(_meshSSSNodeMaterial_box_store, self, "MeshSSSNodeMaterial")
 }
 
 ///|
@@ -4599,7 +4599,7 @@ let _meshStandardNodeMaterial_box_store : Array[MeshStandardNodeMaterial] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for MeshStandardNodeMaterial with fn js_box(self : MeshStandardNodeMaterial) -> @core.JsValue {
-  @core.jsbox_wrap_value(_meshStandardNodeMaterial_box_store, self)
+  @core.jsbox_wrap_tagged(_meshStandardNodeMaterial_box_store, self, "MeshStandardNodeMaterial")
 }
 
 ///|
@@ -4615,7 +4615,7 @@ let _meshToonNodeMaterial_box_store : Array[MeshToonNodeMaterial] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for MeshToonNodeMaterial with fn js_box(self : MeshToonNodeMaterial) -> @core.JsValue {
-  @core.jsbox_wrap_value(_meshToonNodeMaterial_box_store, self)
+  @core.jsbox_wrap_tagged(_meshToonNodeMaterial_box_store, self, "MeshToonNodeMaterial")
 }
 
 ///|
@@ -4631,7 +4631,7 @@ let _baseNodeMaterial_box_store : Array[BaseNodeMaterial] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BaseNodeMaterial with fn js_box(self : BaseNodeMaterial) -> @core.JsValue {
-  @core.jsbox_wrap_value(_baseNodeMaterial_box_store, self)
+  @core.jsbox_wrap_tagged(_baseNodeMaterial_box_store, self, "BaseNodeMaterial")
 }
 
 ///|
@@ -4647,7 +4647,7 @@ let _contextGetOutput_box_store : Array[ContextGetOutput] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ContextGetOutput with fn js_box(self : ContextGetOutput) -> @core.JsValue {
-  @core.jsbox_wrap_value(_contextGetOutput_box_store, self)
+  @core.jsbox_wrap_tagged(_contextGetOutput_box_store, self, "ContextGetOutput")
 }
 
 ///|
@@ -4663,7 +4663,7 @@ let _pointsNodeMaterial_box_store : Array[PointsNodeMaterial] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for PointsNodeMaterial with fn js_box(self : PointsNodeMaterial) -> @core.JsValue {
-  @core.jsbox_wrap_value(_pointsNodeMaterial_box_store, self)
+  @core.jsbox_wrap_tagged(_pointsNodeMaterial_box_store, self, "PointsNodeMaterial")
 }
 
 ///|
@@ -4679,7 +4679,7 @@ let _shadowNodeMaterial_box_store : Array[ShadowNodeMaterial] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ShadowNodeMaterial with fn js_box(self : ShadowNodeMaterial) -> @core.JsValue {
-  @core.jsbox_wrap_value(_shadowNodeMaterial_box_store, self)
+  @core.jsbox_wrap_tagged(_shadowNodeMaterial_box_store, self, "ShadowNodeMaterial")
 }
 
 ///|
@@ -4695,7 +4695,7 @@ let _spriteNodeMaterial_box_store : Array[SpriteNodeMaterial] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for SpriteNodeMaterial with fn js_box(self : SpriteNodeMaterial) -> @core.JsValue {
-  @core.jsbox_wrap_value(_spriteNodeMaterial_box_store, self)
+  @core.jsbox_wrap_tagged(_spriteNodeMaterial_box_store, self, "SpriteNodeMaterial")
 }
 
 ///|
@@ -4711,7 +4711,7 @@ let _volumeNodeMaterial_box_store : Array[VolumeNodeMaterial] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for VolumeNodeMaterial with fn js_box(self : VolumeNodeMaterial) -> @core.JsValue {
-  @core.jsbox_wrap_value(_volumeNodeMaterial_box_store, self)
+  @core.jsbox_wrap_tagged(_volumeNodeMaterial_box_store, self, "VolumeNodeMaterial")
 }
 
 ///|
@@ -4727,7 +4727,7 @@ let _bitcastNode_box_store : Array[BitcastNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BitcastNode with fn js_box(self : BitcastNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_bitcastNode_box_store, self)
+  @core.jsbox_wrap_tagged(_bitcastNode_box_store, self, "BitcastNode")
 }
 
 ///|
@@ -4743,7 +4743,7 @@ let _bitcountNode_box_store : Array[BitcountNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BitcountNode with fn js_box(self : BitcountNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_bitcountNode_box_store, self)
+  @core.jsbox_wrap_tagged(_bitcountNode_box_store, self, "BitcountNode")
 }
 
 ///|
@@ -4759,7 +4759,7 @@ let _conditionalNode_box_store : Array[ConditionalNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ConditionalNode with fn js_box(self : ConditionalNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_conditionalNode_box_store, self)
+  @core.jsbox_wrap_tagged(_conditionalNode_box_store, self, "ConditionalNode")
 }
 
 ///|
@@ -4775,7 +4775,7 @@ let _mathNode_box_store : Array[MathNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for MathNode with fn js_box(self : MathNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_mathNode_box_store, self)
+  @core.jsbox_wrap_tagged(_mathNode_box_store, self, "MathNode")
 }
 
 ///|
@@ -4791,7 +4791,7 @@ let _operatorNode_box_store : Array[OperatorNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for OperatorNode with fn js_box(self : OperatorNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_operatorNode_box_store, self)
+  @core.jsbox_wrap_tagged(_operatorNode_box_store, self, "OperatorNode")
 }
 
 ///|
@@ -4807,7 +4807,7 @@ let _packFloatNode_box_store : Array[PackFloatNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for PackFloatNode with fn js_box(self : PackFloatNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_packFloatNode_box_store, self)
+  @core.jsbox_wrap_tagged(_packFloatNode_box_store, self, "PackFloatNode")
 }
 
 ///|
@@ -4823,7 +4823,7 @@ let _packed4x8IntegerNode_box_store : Array[Packed4x8IntegerNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for Packed4x8IntegerNode with fn js_box(self : Packed4x8IntegerNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_packed4x8IntegerNode_box_store, self)
+  @core.jsbox_wrap_tagged(_packed4x8IntegerNode_box_store, self, "Packed4x8IntegerNode")
 }
 
 ///|
@@ -4839,7 +4839,7 @@ let _unpackFloatNode_box_store : Array[UnpackFloatNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for UnpackFloatNode with fn js_box(self : UnpackFloatNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_unpackFloatNode_box_store, self)
+  @core.jsbox_wrap_tagged(_unpackFloatNode_box_store, self, "UnpackFloatNode")
 }
 
 ///|
@@ -4855,7 +4855,7 @@ let _gLSLNodeFunction_box_store : Array[GLSLNodeFunction] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLSLNodeFunction with fn js_box(self : GLSLNodeFunction) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLSLNodeFunction_box_store, self)
+  @core.jsbox_wrap_tagged(_gLSLNodeFunction_box_store, self, "GLSLNodeFunction")
 }
 
 ///|
@@ -4871,7 +4871,7 @@ let _pMREMNode_box_store : Array[PMREMNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for PMREMNode with fn js_box(self : PMREMNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_pMREMNode_box_store, self)
+  @core.jsbox_wrap_tagged(_pMREMNode_box_store, self, "PMREMNode")
 }
 
 ///|
@@ -4887,7 +4887,7 @@ let _fnLayoutInput_box_store : Array[FnLayoutInput] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for FnLayoutInput with fn js_box(self : FnLayoutInput) -> @core.JsValue {
-  @core.jsbox_wrap_value(_fnLayoutInput_box_store, self)
+  @core.jsbox_wrap_tagged(_fnLayoutInput_box_store, self, "FnLayoutInput")
 }
 
 ///|
@@ -4903,7 +4903,7 @@ let _fnLayout_box_store : Array[FnLayout] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for FnLayout with fn js_box(self : FnLayout) -> @core.JsValue {
-  @core.jsbox_wrap_value(_fnLayout_box_store, self)
+  @core.jsbox_wrap_tagged(_fnLayout_box_store, self, "FnLayout")
 }
 
 ///|
@@ -4919,7 +4919,7 @@ let _shaderNodeInternal_box_store : Array[ShaderNodeInternal] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ShaderNodeInternal with fn js_box(self : ShaderNodeInternal) -> @core.JsValue {
-  @core.jsbox_wrap_value(_shaderNodeInternal_box_store, self)
+  @core.jsbox_wrap_tagged(_shaderNodeInternal_box_store, self, "ShaderNodeInternal")
 }
 
 ///|
@@ -4935,7 +4935,7 @@ let _shaderCallNodeInternal_box_store : Array[ShaderCallNodeInternal] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ShaderCallNodeInternal with fn js_box(self : ShaderCallNodeInternal) -> @core.JsValue {
-  @core.jsbox_wrap_value(_shaderCallNodeInternal_box_store, self)
+  @core.jsbox_wrap_tagged(_shaderCallNodeInternal_box_store, self, "ShaderCallNodeInternal")
 }
 
 ///|
@@ -4951,7 +4951,7 @@ let _fnNode_box_store : Array[FnNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for FnNode with fn js_box(self : FnNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_fnNode_box_store, self)
+  @core.jsbox_wrap_tagged(_fnNode_box_store, self, "FnNode")
 }
 
 ///|
@@ -4967,7 +4967,7 @@ let _shaderFn_box_store : Array[ShaderFn] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ShaderFn with fn js_box(self : ShaderFn) -> @core.JsValue {
-  @core.jsbox_wrap_value(_shaderFn_box_store, self)
+  @core.jsbox_wrap_tagged(_shaderFn_box_store, self, "ShaderFn")
 }
 
 ///|
@@ -4983,7 +4983,7 @@ let _fnInputs_box_store : Array[FnInputs] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for FnInputs with fn js_box(self : FnInputs) -> @core.JsValue {
-  @core.jsbox_wrap_value(_fnInputs_box_store, self)
+  @core.jsbox_wrap_tagged(_fnInputs_box_store, self, "FnInputs")
 }
 
 ///|
@@ -4999,7 +4999,7 @@ let _arrayElementNode_box_store : Array[ArrayElementNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ArrayElementNode with fn js_box(self : ArrayElementNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_arrayElementNode_box_store, self)
+  @core.jsbox_wrap_tagged(_arrayElementNode_box_store, self, "ArrayElementNode")
 }
 
 ///|
@@ -5015,7 +5015,7 @@ let _convertNode_box_store : Array[ConvertNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ConvertNode with fn js_box(self : ConvertNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_convertNode_box_store, self)
+  @core.jsbox_wrap_tagged(_convertNode_box_store, self, "ConvertNode")
 }
 
 ///|
@@ -5031,7 +5031,7 @@ let _cubeMapNode_box_store : Array[CubeMapNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for CubeMapNode with fn js_box(self : CubeMapNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_cubeMapNode_box_store, self)
+  @core.jsbox_wrap_tagged(_cubeMapNode_box_store, self, "CubeMapNode")
 }
 
 ///|
@@ -5047,7 +5047,7 @@ let _debugNode_box_store : Array[DebugNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for DebugNode with fn js_box(self : DebugNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_debugNode_box_store, self)
+  @core.jsbox_wrap_tagged(_debugNode_box_store, self, "DebugNode")
 }
 
 ///|
@@ -5063,7 +5063,7 @@ let _eventNode_box_store : Array[EventNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for EventNode with fn js_box(self : EventNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_eventNode_box_store, self)
+  @core.jsbox_wrap_tagged(_eventNode_box_store, self, "EventNode")
 }
 
 ///|
@@ -5079,7 +5079,7 @@ let _flipNode_box_store : Array[FlipNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for FlipNode with fn js_box(self : FlipNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_flipNode_box_store, self)
+  @core.jsbox_wrap_tagged(_flipNode_box_store, self, "FlipNode")
 }
 
 ///|
@@ -5095,7 +5095,7 @@ let _functionOverloadingNode_box_store : Array[FunctionOverloadingNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for FunctionOverloadingNode with fn js_box(self : FunctionOverloadingNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_functionOverloadingNode_box_store, self)
+  @core.jsbox_wrap_tagged(_functionOverloadingNode_box_store, self, "FunctionOverloadingNode")
 }
 
 ///|
@@ -5111,7 +5111,7 @@ let _joinNode_box_store : Array[JoinNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for JoinNode with fn js_box(self : JoinNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_joinNode_box_store, self)
+  @core.jsbox_wrap_tagged(_joinNode_box_store, self, "JoinNode")
 }
 
 ///|
@@ -5127,7 +5127,7 @@ let _loopNode_box_store : Array[LoopNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for LoopNode with fn js_box(self : LoopNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_loopNode_box_store, self)
+  @core.jsbox_wrap_tagged(_loopNode_box_store, self, "LoopNode")
 }
 
 ///|
@@ -5143,7 +5143,7 @@ let _maxMipLevelNode_box_store : Array[MaxMipLevelNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for MaxMipLevelNode with fn js_box(self : MaxMipLevelNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_maxMipLevelNode_box_store, self)
+  @core.jsbox_wrap_tagged(_maxMipLevelNode_box_store, self, "MaxMipLevelNode")
 }
 
 ///|
@@ -5159,7 +5159,7 @@ let _memberNode_box_store : Array[MemberNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for MemberNode with fn js_box(self : MemberNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_memberNode_box_store, self)
+  @core.jsbox_wrap_tagged(_memberNode_box_store, self, "MemberNode")
 }
 
 ///|
@@ -5175,7 +5175,7 @@ let _reflectorNode_box_store : Array[ReflectorNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ReflectorNode with fn js_box(self : ReflectorNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_reflectorNode_box_store, self)
+  @core.jsbox_wrap_tagged(_reflectorNode_box_store, self, "ReflectorNode")
 }
 
 ///|
@@ -5191,7 +5191,7 @@ let _reflectorBaseNode_box_store : Array[ReflectorBaseNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ReflectorBaseNode with fn js_box(self : ReflectorBaseNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_reflectorBaseNode_box_store, self)
+  @core.jsbox_wrap_tagged(_reflectorBaseNode_box_store, self, "ReflectorBaseNode")
 }
 
 ///|
@@ -5207,7 +5207,7 @@ let _rotateNode_box_store : Array[RotateNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RotateNode with fn js_box(self : RotateNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_rotateNode_box_store, self)
+  @core.jsbox_wrap_tagged(_rotateNode_box_store, self, "RotateNode")
 }
 
 ///|
@@ -5223,7 +5223,7 @@ let _rTTNode_box_store : Array[RTTNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for RTTNode with fn js_box(self : RTTNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_rTTNode_box_store, self)
+  @core.jsbox_wrap_tagged(_rTTNode_box_store, self, "RTTNode")
 }
 
 ///|
@@ -5239,7 +5239,7 @@ let _sampleNode_box_store : Array[SampleNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for SampleNode with fn js_box(self : SampleNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_sampleNode_box_store, self)
+  @core.jsbox_wrap_tagged(_sampleNode_box_store, self, "SampleNode")
 }
 
 ///|
@@ -5255,7 +5255,7 @@ let _setNode_box_store : Array[SetNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for SetNode with fn js_box(self : SetNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_setNode_box_store, self)
+  @core.jsbox_wrap_tagged(_setNode_box_store, self, "SetNode")
 }
 
 ///|
@@ -5271,7 +5271,7 @@ let _splitNode_box_store : Array[SplitNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for SplitNode with fn js_box(self : SplitNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_splitNode_box_store, self)
+  @core.jsbox_wrap_tagged(_splitNode_box_store, self, "SplitNode")
 }
 
 ///|
@@ -5287,7 +5287,7 @@ let _storageArrayElementNode_box_store : Array[StorageArrayElementNode] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for StorageArrayElementNode with fn js_box(self : StorageArrayElementNode) -> @core.JsValue {
-  @core.jsbox_wrap_value(_storageArrayElementNode_box_store, self)
+  @core.jsbox_wrap_tagged(_storageArrayElementNode_box_store, self, "StorageArrayElementNode")
 }
 
 ///|
@@ -5303,7 +5303,7 @@ let _contextGetUV_box_store : Array[ContextGetUV] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ContextGetUV with fn js_box(self : ContextGetUV) -> @core.JsValue {
-  @core.jsbox_wrap_value(_contextGetUV_box_store, self)
+  @core.jsbox_wrap_tagged(_contextGetUV_box_store, self, "ContextGetUV")
 }
 
 ///|
@@ -5414,7 +5414,7 @@ let _bufferAttributeValue_box_store : Array[BufferAttributeValue] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BufferAttributeValue with fn js_box(self : BufferAttributeValue) -> @core.JsValue {
-  @core.jsbox_wrap_value(_bufferAttributeValue_box_store, self)
+  @core.jsbox_wrap_tagged(_bufferAttributeValue_box_store, self, "BufferAttributeValue")
 }
 
 ///|
@@ -5430,7 +5430,7 @@ let _referenceObject_box_store : Array[ReferenceObject] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ReferenceObject with fn js_box(self : ReferenceObject) -> @core.JsValue {
-  @core.jsbox_wrap_value(_referenceObject_box_store, self)
+  @core.jsbox_wrap_tagged(_referenceObject_box_store, self, "ReferenceObject")
 }
 
 ///|
@@ -5446,7 +5446,7 @@ let _storageBufferType_box_store : Array[StorageBufferType] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for StorageBufferType with fn js_box(self : StorageBufferType) -> @core.JsValue {
-  @core.jsbox_wrap_value(_storageBufferType_box_store, self)
+  @core.jsbox_wrap_tagged(_storageBufferType_box_store, self, "StorageBufferType")
 }
 
 ///|
@@ -5462,7 +5462,7 @@ let _functionCallParameters_box_store : Array[FunctionCallParameters] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for FunctionCallParameters with fn js_box(self : FunctionCallParameters) -> @core.JsValue {
-  @core.jsbox_wrap_value(_functionCallParameters_box_store, self)
+  @core.jsbox_wrap_tagged(_functionCallParameters_box_store, self, "FunctionCallParameters")
 }
 
 ///|
@@ -5478,7 +5478,7 @@ let _attributeBuffer_box_store : Array[AttributeBuffer] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for AttributeBuffer with fn js_box(self : AttributeBuffer) -> @core.JsValue {
-  @core.jsbox_wrap_value(_attributeBuffer_box_store, self)
+  @core.jsbox_wrap_tagged(_attributeBuffer_box_store, self, "AttributeBuffer")
 }
 
 ///|
@@ -5494,7 +5494,7 @@ let _computeGroup_box_store : Array[ComputeGroup] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ComputeGroup with fn js_box(self : ComputeGroup) -> @core.JsValue {
-  @core.jsbox_wrap_value(_computeGroup_box_store, self)
+  @core.jsbox_wrap_tagged(_computeGroup_box_store, self, "ComputeGroup")
 }
 
 ///|
@@ -5510,7 +5510,7 @@ let _textureCopyRegion_box_store : Array[TextureCopyRegion] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for TextureCopyRegion with fn js_box(self : TextureCopyRegion) -> @core.JsValue {
-  @core.jsbox_wrap_value(_textureCopyRegion_box_store, self)
+  @core.jsbox_wrap_tagged(_textureCopyRegion_box_store, self, "TextureCopyRegion")
 }
 
 ///|
@@ -5526,7 +5526,7 @@ let _textureCopyPosition_box_store : Array[TextureCopyPosition] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for TextureCopyPosition with fn js_box(self : TextureCopyPosition) -> @core.JsValue {
-  @core.jsbox_wrap_value(_textureCopyPosition_box_store, self)
+  @core.jsbox_wrap_tagged(_textureCopyPosition_box_store, self, "TextureCopyPosition")
 }
 
 ///|
@@ -5542,7 +5542,7 @@ let _framebufferSource_box_store : Array[FramebufferSource] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for FramebufferSource with fn js_box(self : FramebufferSource) -> @core.JsValue {
-  @core.jsbox_wrap_value(_framebufferSource_box_store, self)
+  @core.jsbox_wrap_tagged(_framebufferSource_box_store, self, "FramebufferSource")
 }
 
 ///|
@@ -5558,7 +5558,7 @@ let _attributeType_box_store : Array[AttributeType] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for AttributeType with fn js_box(self : AttributeType) -> @core.JsValue {
-  @core.jsbox_wrap_value(_attributeType_box_store, self)
+  @core.jsbox_wrap_tagged(_attributeType_box_store, self, "AttributeType")
 }
 
 ///|
@@ -5574,7 +5574,7 @@ let _nodeBuilderOwner_box_store : Array[NodeBuilderOwner] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeBuilderOwner with fn js_box(self : NodeBuilderOwner) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeBuilderOwner_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeBuilderOwner_box_store, self, "NodeBuilderOwner")
 }
 
 ///|
@@ -5590,7 +5590,7 @@ let _pipelineKind_box_store : Array[PipelineKind] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for PipelineKind with fn js_box(self : PipelineKind) -> @core.JsValue {
-  @core.jsbox_wrap_value(_pipelineKind_box_store, self)
+  @core.jsbox_wrap_tagged(_pipelineKind_box_store, self, "PipelineKind")
 }
 
 ///|
@@ -5606,7 +5606,7 @@ let _materialPropertyValue_box_store : Array[MaterialPropertyValue] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for MaterialPropertyValue with fn js_box(self : MaterialPropertyValue) -> @core.JsValue {
-  @core.jsbox_wrap_value(_materialPropertyValue_box_store, self)
+  @core.jsbox_wrap_tagged(_materialPropertyValue_box_store, self, "MaterialPropertyValue")
 }
 
 ///|
@@ -5622,7 +5622,7 @@ let _handleObjectFunction_box_store : Array[HandleObjectFunction] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for HandleObjectFunction with fn js_box(self : HandleObjectFunction) -> @core.JsValue {
-  @core.jsbox_wrap_value(_handleObjectFunction_box_store, self)
+  @core.jsbox_wrap_tagged(_handleObjectFunction_box_store, self, "HandleObjectFunction")
 }
 
 ///|
@@ -5638,7 +5638,7 @@ let _compilationItem_box_store : Array[CompilationItem] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for CompilationItem with fn js_box(self : CompilationItem) -> @core.JsValue {
-  @core.jsbox_wrap_value(_compilationItem_box_store, self)
+  @core.jsbox_wrap_tagged(_compilationItem_box_store, self, "CompilationItem")
 }
 
 ///|
@@ -5654,7 +5654,7 @@ let _nodeChildIndex_box_store : Array[NodeChildIndex] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeChildIndex with fn js_box(self : NodeChildIndex) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeChildIndex_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeChildIndex_box_store, self, "NodeChildIndex")
 }
 
 ///|
@@ -5670,7 +5670,7 @@ let _buildOutput_box_store : Array[BuildOutput] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BuildOutput with fn js_box(self : BuildOutput) -> @core.JsValue {
-  @core.jsbox_wrap_value(_buildOutput_box_store, self)
+  @core.jsbox_wrap_tagged(_buildOutput_box_store, self, "BuildOutput")
 }
 
 ///|
@@ -5686,7 +5686,7 @@ let _buildResult_box_store : Array[BuildResult] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BuildResult with fn js_box(self : BuildResult) -> @core.JsValue {
-  @core.jsbox_wrap_value(_buildResult_box_store, self)
+  @core.jsbox_wrap_tagged(_buildResult_box_store, self, "BuildResult")
 }
 
 ///|
@@ -5702,7 +5702,7 @@ let _nodeUpdateState_box_store : Array[NodeUpdateState] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeUpdateState with fn js_box(self : NodeUpdateState) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeUpdateState_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeUpdateState_box_store, self, "NodeUpdateState")
 }
 
 ///|
@@ -5718,7 +5718,7 @@ let _nodeVariable_box_store : Array[NodeVariable] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodeVariable with fn js_box(self : NodeVariable) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeVariable_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeVariable_box_store, self, "NodeVariable")
 }
 
 ///|
@@ -5734,7 +5734,7 @@ let _contextValue_box_store : Array[ContextValue] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ContextValue with fn js_box(self : ContextValue) -> @core.JsValue {
-  @core.jsbox_wrap_value(_contextValue_box_store, self)
+  @core.jsbox_wrap_tagged(_contextValue_box_store, self, "ContextValue")
 }
 
 ///|
@@ -5750,7 +5750,7 @@ let _nodePropertyValue_box_store : Array[NodePropertyValue] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for NodePropertyValue with fn js_box(self : NodePropertyValue) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodePropertyValue_box_store, self)
+  @core.jsbox_wrap_tagged(_nodePropertyValue_box_store, self, "NodePropertyValue")
 }
 
 ///|
@@ -5766,7 +5766,7 @@ let _builderObject_box_store : Array[BuilderObject] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for BuilderObject with fn js_box(self : BuilderObject) -> @core.JsValue {
-  @core.jsbox_wrap_value(_builderObject_box_store, self)
+  @core.jsbox_wrap_tagged(_builderObject_box_store, self, "BuilderObject")
 }
 
 ///|
@@ -5782,7 +5782,7 @@ let _computeDispatchSize_box_store : Array[ComputeDispatchSize] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for ComputeDispatchSize with fn js_box(self : ComputeDispatchSize) -> @core.JsValue {
-  @core.jsbox_wrap_value(_computeDispatchSize_box_store, self)
+  @core.jsbox_wrap_tagged(_computeDispatchSize_box_store, self, "ComputeDispatchSize")
 }
 
 ///|
@@ -5798,7 +5798,7 @@ let _fnLayoutArg_box_store : Array[FnLayoutArg] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for FnLayoutArg with fn js_box(self : FnLayoutArg) -> @core.JsValue {
-  @core.jsbox_wrap_value(_fnLayoutArg_box_store, self)
+  @core.jsbox_wrap_tagged(_fnLayoutArg_box_store, self, "FnLayoutArg")
 }
 
 ///|
@@ -5814,7 +5814,7 @@ let _tslValue_box_store : Array[TslValue] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for TslValue with fn js_box(self : TslValue) -> @core.JsValue {
-  @core.jsbox_wrap_value(_tslValue_box_store, self)
+  @core.jsbox_wrap_tagged(_tslValue_box_store, self, "TslValue")
 }
 
 ///|
@@ -5830,7 +5830,7 @@ let _eventCallback_box_store : Array[EventCallback] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for EventCallback with fn js_box(self : EventCallback) -> @core.JsValue {
-  @core.jsbox_wrap_value(_eventCallback_box_store, self)
+  @core.jsbox_wrap_tagged(_eventCallback_box_store, self, "EventCallback")
 }
 
 ///|
@@ -5845,7 +5845,7 @@ let _bufferAttributeNodeUnset_box_store : Array[BufferAttributeNodeUnset] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for BufferAttributeNodeUnset with fn js_box(self : BufferAttributeNodeUnset) -> @core.JsValue {
-  @core.jsbox_wrap_value(_bufferAttributeNodeUnset_box_store, self)
+  @core.jsbox_wrap_tagged(_bufferAttributeNodeUnset_box_store, self, "BufferAttributeNodeUnset")
 }
 
 ///|
@@ -5861,7 +5861,7 @@ let _instancePrevious_box_store : Array[InstancePrevious] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for InstancePrevious with fn js_box(self : InstancePrevious) -> @core.JsValue {
-  @core.jsbox_wrap_value(_instancePrevious_box_store, self)
+  @core.jsbox_wrap_tagged(_instancePrevious_box_store, self, "InstancePrevious")
 }
 
 ///|
@@ -5877,7 +5877,7 @@ let _lightsData_box_store : Array[LightsData] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for LightsData with fn js_box(self : LightsData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_lightsData_box_store, self)
+  @core.jsbox_wrap_tagged(_lightsData_box_store, self, "LightsData")
 }
 
 ///|
@@ -5893,7 +5893,7 @@ let _morphEntry_box_store : Array[MorphEntry] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for MorphEntry with fn js_box(self : MorphEntry) -> @core.JsValue {
-  @core.jsbox_wrap_value(_morphEntry_box_store, self)
+  @core.jsbox_wrap_tagged(_morphEntry_box_store, self, "MorphEntry")
 }
 
 ///|
@@ -5909,7 +5909,7 @@ let _morphInfluencesData_box_store : Array[MorphInfluencesData] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for MorphInfluencesData with fn js_box(self : MorphInfluencesData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_morphInfluencesData_box_store, self)
+  @core.jsbox_wrap_tagged(_morphInfluencesData_box_store, self, "MorphInfluencesData")
 }
 
 ///|
@@ -5925,7 +5925,7 @@ let _referenceAttributeNodeUnset_box_store : Array[ReferenceAttributeNodeUnset] 
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ReferenceAttributeNodeUnset with fn js_box(self : ReferenceAttributeNodeUnset) -> @core.JsValue {
-  @core.jsbox_wrap_value(_referenceAttributeNodeUnset_box_store, self)
+  @core.jsbox_wrap_tagged(_referenceAttributeNodeUnset_box_store, self, "ReferenceAttributeNodeUnset")
 }
 
 ///|
@@ -5941,7 +5941,7 @@ let _textureNodeUnset_box_store : Array[TextureNodeUnset] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for TextureNodeUnset with fn js_box(self : TextureNodeUnset) -> @core.JsValue {
-  @core.jsbox_wrap_value(_textureNodeUnset_box_store, self)
+  @core.jsbox_wrap_tagged(_textureNodeUnset_box_store, self, "TextureNodeUnset")
 }
 
 ///|
@@ -5957,7 +5957,7 @@ let _velocityData_box_store : Array[VelocityData] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for VelocityData with fn js_box(self : VelocityData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_velocityData_box_store, self)
+  @core.jsbox_wrap_tagged(_velocityData_box_store, self, "VelocityData")
 }
 
 ///|
@@ -5973,7 +5973,7 @@ let _wireframeAttribute_box_store : Array[WireframeAttribute] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for WireframeAttribute with fn js_box(self : WireframeAttribute) -> @core.JsValue {
-  @core.jsbox_wrap_value(_wireframeAttribute_box_store, self)
+  @core.jsbox_wrap_tagged(_wireframeAttribute_box_store, self, "WireframeAttribute")
 }
 
 ///|
@@ -5989,7 +5989,7 @@ let _infoMemoryEntry_box_store : Array[InfoMemoryEntry] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for InfoMemoryEntry with fn js_box(self : InfoMemoryEntry) -> @core.JsValue {
-  @core.jsbox_wrap_value(_infoMemoryEntry_box_store, self)
+  @core.jsbox_wrap_tagged(_infoMemoryEntry_box_store, self, "InfoMemoryEntry")
 }
 
 ///|
@@ -6005,7 +6005,7 @@ let _baseLighting_box_store : Array[BaseLighting] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for BaseLighting with fn js_box(self : BaseLighting) -> @core.JsValue {
-  @core.jsbox_wrap_value(_baseLighting_box_store, self)
+  @core.jsbox_wrap_tagged(_baseLighting_box_store, self, "BaseLighting")
 }
 
 ///|
@@ -6021,7 +6021,7 @@ let _nodeManagerCallHash_box_store : Array[NodeManagerCallHash] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for NodeManagerCallHash with fn js_box(self : NodeManagerCallHash) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeManagerCallHash_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeManagerCallHash_box_store, self, "NodeManagerCallHash")
 }
 
 ///|
@@ -6037,7 +6037,7 @@ let _nodeManagerGroupData_box_store : Array[NodeManagerGroupData] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for NodeManagerGroupData with fn js_box(self : NodeManagerGroupData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_nodeManagerGroupData_box_store, self)
+  @core.jsbox_wrap_tagged(_nodeManagerGroupData_box_store, self, "NodeManagerGroupData")
 }
 
 ///|
@@ -6053,7 +6053,7 @@ let _baseRenderPipeline_box_store : Array[BaseRenderPipeline] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for BaseRenderPipeline with fn js_box(self : BaseRenderPipeline) -> @core.JsValue {
-  @core.jsbox_wrap_value(_baseRenderPipeline_box_store, self)
+  @core.jsbox_wrap_tagged(_baseRenderPipeline_box_store, self, "BaseRenderPipeline")
 }
 
 ///|
@@ -6069,7 +6069,7 @@ let _compileScheduler_box_store : Array[CompileScheduler] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for CompileScheduler with fn js_box(self : CompileScheduler) -> @core.JsValue {
-  @core.jsbox_wrap_value(_compileScheduler_box_store, self)
+  @core.jsbox_wrap_tagged(_compileScheduler_box_store, self, "CompileScheduler")
 }
 
 ///|
@@ -6085,7 +6085,7 @@ let _rendererQuadData_box_store : Array[RendererQuadData] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for RendererQuadData with fn js_box(self : RendererQuadData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_rendererQuadData_box_store, self)
+  @core.jsbox_wrap_tagged(_rendererQuadData_box_store, self, "RendererQuadData")
 }
 
 ///|
@@ -6101,7 +6101,7 @@ let _rendererCompiling_box_store : Array[RendererCompiling] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for RendererCompiling with fn js_box(self : RendererCompiling) -> @core.JsValue {
-  @core.jsbox_wrap_value(_rendererCompiling_box_store, self)
+  @core.jsbox_wrap_tagged(_rendererCompiling_box_store, self, "RendererCompiling")
 }
 
 ///|
@@ -6117,7 +6117,7 @@ let _foundationStubBackend_box_store : Array[FoundationStubBackend] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for FoundationStubBackend with fn js_box(self : FoundationStubBackend) -> @core.JsValue {
-  @core.jsbox_wrap_value(_foundationStubBackend_box_store, self)
+  @core.jsbox_wrap_tagged(_foundationStubBackend_box_store, self, "FoundationStubBackend")
 }
 
 ///|
@@ -6133,7 +6133,7 @@ let _baseDrawingPipeline_box_store : Array[BaseDrawingPipeline] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for BaseDrawingPipeline with fn js_box(self : BaseDrawingPipeline) -> @core.JsValue {
-  @core.jsbox_wrap_value(_baseDrawingPipeline_box_store, self)
+  @core.jsbox_wrap_tagged(_baseDrawingPipeline_box_store, self, "BaseDrawingPipeline")
 }
 
 ///|
@@ -6149,7 +6149,7 @@ let _baseTimestampQueryPool_box_store : Array[BaseTimestampQueryPool] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for BaseTimestampQueryPool with fn js_box(self : BaseTimestampQueryPool) -> @core.JsValue {
-  @core.jsbox_wrap_value(_baseTimestampQueryPool_box_store, self)
+  @core.jsbox_wrap_tagged(_baseTimestampQueryPool_box_store, self, "BaseTimestampQueryPool")
 }
 
 ///|
@@ -6165,7 +6165,7 @@ let _xRCameraSettings_box_store : Array[XRCameraSettings] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for XRCameraSettings with fn js_box(self : XRCameraSettings) -> @core.JsValue {
-  @core.jsbox_wrap_value(_xRCameraSettings_box_store, self)
+  @core.jsbox_wrap_tagged(_xRCameraSettings_box_store, self, "XRCameraSettings")
 }
 
 ///|
@@ -6181,7 +6181,7 @@ let _xRWebGPUViewData_box_store : Array[XRWebGPUViewData] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for XRWebGPUViewData with fn js_box(self : XRWebGPUViewData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_xRWebGPUViewData_box_store, self)
+  @core.jsbox_wrap_tagged(_xRWebGPUViewData_box_store, self, "XRWebGPUViewData")
 }
 
 ///|
@@ -6197,7 +6197,7 @@ let _attributeNodeUnset_box_store : Array[AttributeNodeUnset] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for AttributeNodeUnset with fn js_box(self : AttributeNodeUnset) -> @core.JsValue {
-  @core.jsbox_wrap_value(_attributeNodeUnset_box_store, self)
+  @core.jsbox_wrap_tagged(_attributeNodeUnset_box_store, self, "AttributeNodeUnset")
 }
 
 ///|
@@ -6213,7 +6213,7 @@ let _inputNodeUnset_box_store : Array[InputNodeUnset] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for InputNodeUnset with fn js_box(self : InputNodeUnset) -> @core.JsValue {
-  @core.jsbox_wrap_value(_inputNodeUnset_box_store, self)
+  @core.jsbox_wrap_tagged(_inputNodeUnset_box_store, self, "InputNodeUnset")
 }
 
 ///|
@@ -6229,7 +6229,7 @@ let _moduleNodeScope_box_store : Array[ModuleNodeScope] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ModuleNodeScope with fn js_box(self : ModuleNodeScope) -> @core.JsValue {
-  @core.jsbox_wrap_value(_moduleNodeScope_box_store, self)
+  @core.jsbox_wrap_tagged(_moduleNodeScope_box_store, self, "ModuleNodeScope")
 }
 
 ///|
@@ -6245,7 +6245,7 @@ let _passNodeUnset_box_store : Array[PassNodeUnset] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for PassNodeUnset with fn js_box(self : PassNodeUnset) -> @core.JsValue {
-  @core.jsbox_wrap_value(_passNodeUnset_box_store, self)
+  @core.jsbox_wrap_tagged(_passNodeUnset_box_store, self, "PassNodeUnset")
 }
 
 ///|
@@ -6261,7 +6261,7 @@ let _viewportTextureNodeUnset_box_store : Array[ViewportTextureNodeUnset] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ViewportTextureNodeUnset with fn js_box(self : ViewportTextureNodeUnset) -> @core.JsValue {
-  @core.jsbox_wrap_value(_viewportTextureNodeUnset_box_store, self)
+  @core.jsbox_wrap_tagged(_viewportTextureNodeUnset_box_store, self, "ViewportTextureNodeUnset")
 }
 
 ///|
@@ -6277,7 +6277,7 @@ let _analyticLightNodeUnset_box_store : Array[AnalyticLightNodeUnset] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for AnalyticLightNodeUnset with fn js_box(self : AnalyticLightNodeUnset) -> @core.JsValue {
-  @core.jsbox_wrap_value(_analyticLightNodeUnset_box_store, self)
+  @core.jsbox_wrap_tagged(_analyticLightNodeUnset_box_store, self, "AnalyticLightNodeUnset")
 }
 
 ///|
@@ -6293,7 +6293,7 @@ let _lightsNodeUnset_box_store : Array[LightsNodeUnset] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for LightsNodeUnset with fn js_box(self : LightsNodeUnset) -> @core.JsValue {
-  @core.jsbox_wrap_value(_lightsNodeUnset_box_store, self)
+  @core.jsbox_wrap_tagged(_lightsNodeUnset_box_store, self, "LightsNodeUnset")
 }
 
 ///|
@@ -6309,7 +6309,7 @@ let _shadowPassMaterialClass_box_store : Array[ShadowPassMaterialClass] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ShadowPassMaterialClass with fn js_box(self : ShadowPassMaterialClass) -> @core.JsValue {
-  @core.jsbox_wrap_value(_shadowPassMaterialClass_box_store, self)
+  @core.jsbox_wrap_tagged(_shadowPassMaterialClass_box_store, self, "ShadowPassMaterialClass")
 }
 
 ///|
@@ -6325,7 +6325,7 @@ let _shadowBaseRenderObjectFunction_box_store : Array[ShadowBaseRenderObjectFunc
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ShadowBaseRenderObjectFunction with fn js_box(self : ShadowBaseRenderObjectFunction) -> @core.JsValue {
-  @core.jsbox_wrap_value(_shadowBaseRenderObjectFunction_box_store, self)
+  @core.jsbox_wrap_tagged(_shadowBaseRenderObjectFunction_box_store, self, "ShadowBaseRenderObjectFunction")
 }
 
 ///|
@@ -6341,7 +6341,7 @@ let _shadowFilterUniforms_box_store : Array[ShadowFilterUniforms] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ShadowFilterUniforms with fn js_box(self : ShadowFilterUniforms) -> @core.JsValue {
-  @core.jsbox_wrap_value(_shadowFilterUniforms_box_store, self)
+  @core.jsbox_wrap_tagged(_shadowFilterUniforms_box_store, self, "ShadowFilterUniforms")
 }
 
 ///|
@@ -6357,7 +6357,7 @@ let _shadowNodeUnset_box_store : Array[ShadowNodeUnset] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ShadowNodeUnset with fn js_box(self : ShadowNodeUnset) -> @core.JsValue {
-  @core.jsbox_wrap_value(_shadowNodeUnset_box_store, self)
+  @core.jsbox_wrap_tagged(_shadowNodeUnset_box_store, self, "ShadowNodeUnset")
 }
 
 ///|
@@ -6373,7 +6373,7 @@ let _shadowNodeVsmMaps_box_store : Array[ShadowNodeVsmMaps] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ShadowNodeVsmMaps with fn js_box(self : ShadowNodeVsmMaps) -> @core.JsValue {
-  @core.jsbox_wrap_value(_shadowNodeVsmMaps_box_store, self)
+  @core.jsbox_wrap_tagged(_shadowNodeVsmMaps_box_store, self, "ShadowNodeVsmMaps")
 }
 
 ///|
@@ -6389,7 +6389,7 @@ let _spotLightNodeUnset_box_store : Array[SpotLightNodeUnset] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for SpotLightNodeUnset with fn js_box(self : SpotLightNodeUnset) -> @core.JsValue {
-  @core.jsbox_wrap_value(_spotLightNodeUnset_box_store, self)
+  @core.jsbox_wrap_tagged(_spotLightNodeUnset_box_store, self, "SpotLightNodeUnset")
 }
 
 ///|
@@ -6405,7 +6405,7 @@ let _observerTextureTransform_box_store : Array[ObserverTextureTransform] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ObserverTextureTransform with fn js_box(self : ObserverTextureTransform) -> @core.JsValue {
-  @core.jsbox_wrap_value(_observerTextureTransform_box_store, self)
+  @core.jsbox_wrap_tagged(_observerTextureTransform_box_store, self, "ObserverTextureTransform")
 }
 
 ///|
@@ -6421,7 +6421,7 @@ let _observerTextureValue_box_store : Array[ObserverTextureValue] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ObserverTextureValue with fn js_box(self : ObserverTextureValue) -> @core.JsValue {
-  @core.jsbox_wrap_value(_observerTextureValue_box_store, self)
+  @core.jsbox_wrap_tagged(_observerTextureValue_box_store, self, "ObserverTextureValue")
 }
 
 ///|
@@ -6437,7 +6437,7 @@ let _observerMaterialData_box_store : Array[ObserverMaterialData] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ObserverMaterialData with fn js_box(self : ObserverMaterialData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_observerMaterialData_box_store, self)
+  @core.jsbox_wrap_tagged(_observerMaterialData_box_store, self, "ObserverMaterialData")
 }
 
 ///|
@@ -6453,7 +6453,7 @@ let _observerAttributeData_box_store : Array[ObserverAttributeData] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ObserverAttributeData with fn js_box(self : ObserverAttributeData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_observerAttributeData_box_store, self)
+  @core.jsbox_wrap_tagged(_observerAttributeData_box_store, self, "ObserverAttributeData")
 }
 
 ///|
@@ -6469,7 +6469,7 @@ let _observerGeometryData_box_store : Array[ObserverGeometryData] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ObserverGeometryData with fn js_box(self : ObserverGeometryData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_observerGeometryData_box_store, self)
+  @core.jsbox_wrap_tagged(_observerGeometryData_box_store, self, "ObserverGeometryData")
 }
 
 ///|
@@ -6485,7 +6485,7 @@ let _observerTextureData_box_store : Array[ObserverTextureData] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ObserverTextureData with fn js_box(self : ObserverTextureData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_observerTextureData_box_store, self)
+  @core.jsbox_wrap_tagged(_observerTextureData_box_store, self, "ObserverTextureData")
 }
 
 ///|
@@ -6501,7 +6501,7 @@ let _observerOutputTargetData_box_store : Array[ObserverOutputTargetData] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ObserverOutputTargetData with fn js_box(self : ObserverOutputTargetData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_observerOutputTargetData_box_store, self)
+  @core.jsbox_wrap_tagged(_observerOutputTargetData_box_store, self, "ObserverOutputTargetData")
 }
 
 ///|
@@ -6517,7 +6517,7 @@ let _observerLightData_box_store : Array[ObserverLightData] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ObserverLightData with fn js_box(self : ObserverLightData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_observerLightData_box_store, self)
+  @core.jsbox_wrap_tagged(_observerLightData_box_store, self, "ObserverLightData")
 }
 
 ///|
@@ -6533,7 +6533,7 @@ let _observerLightsCache_box_store : Array[ObserverLightsCache] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ObserverLightsCache with fn js_box(self : ObserverLightsCache) -> @core.JsValue {
-  @core.jsbox_wrap_value(_observerLightsCache_box_store, self)
+  @core.jsbox_wrap_tagged(_observerLightsCache_box_store, self, "ObserverLightsCache")
 }
 
 ///|
@@ -6549,7 +6549,7 @@ let _observerRenderObjectData_box_store : Array[ObserverRenderObjectData] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ObserverRenderObjectData with fn js_box(self : ObserverRenderObjectData) -> @core.JsValue {
-  @core.jsbox_wrap_value(_observerRenderObjectData_box_store, self)
+  @core.jsbox_wrap_tagged(_observerRenderObjectData_box_store, self, "ObserverRenderObjectData")
 }
 
 ///|
@@ -6565,7 +6565,7 @@ let _tslConstCache_box_store : Array[TslConstCache] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for TslConstCache with fn js_box(self : TslConstCache) -> @core.JsValue {
-  @core.jsbox_wrap_value(_tslConstCache_box_store, self)
+  @core.jsbox_wrap_tagged(_tslConstCache_box_store, self, "TslConstCache")
 }
 
 ///|
@@ -6581,7 +6581,7 @@ let _tslConstCaches_box_store : Array[TslConstCaches] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for TslConstCaches with fn js_box(self : TslConstCaches) -> @core.JsValue {
-  @core.jsbox_wrap_value(_tslConstCaches_box_store, self)
+  @core.jsbox_wrap_tagged(_tslConstCaches_box_store, self, "TslConstCaches")
 }
 
 ///|

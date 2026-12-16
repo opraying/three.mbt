@@ -7,7 +7,7 @@ let _dRACOPathConfig_box_store : Array[DRACOPathConfig] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for DRACOPathConfig with fn js_box(self : DRACOPathConfig) -> @core.JsValue {
-  @core.jsbox_wrap_value(_dRACOPathConfig_box_store, self)
+  @core.jsbox_wrap_tagged(_dRACOPathConfig_box_store, self, "DRACOPathConfig")
 }
 
 ///|
@@ -35,7 +35,7 @@ let _dRACODecoderPaths_box_store : Array[DRACODecoderPaths] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for DRACODecoderPaths with fn js_box(self : DRACODecoderPaths) -> @core.JsValue {
-  @core.jsbox_wrap_value(_dRACODecoderPaths_box_store, self)
+  @core.jsbox_wrap_tagged(_dRACODecoderPaths_box_store, self, "DRACODecoderPaths")
 }
 
 ///|
@@ -63,7 +63,7 @@ let _dRACOLoader_box_store : Array[DRACOLoader] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for DRACOLoader with fn js_box(self : DRACOLoader) -> @core.JsValue {
-  @core.jsbox_wrap_value(_dRACOLoader_box_store, self)
+  @core.jsbox_wrap_tagged(_dRACOLoader_box_store, self, "DRACOLoader")
 }
 
 ///|
@@ -91,7 +91,7 @@ let _dracoTaskCallbacks_box_store : Array[DracoTaskCallbacks] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for DracoTaskCallbacks with fn js_box(self : DracoTaskCallbacks) -> @core.JsValue {
-  @core.jsbox_wrap_value(_dracoTaskCallbacks_box_store, self)
+  @core.jsbox_wrap_tagged(_dracoTaskCallbacks_box_store, self, "DracoTaskCallbacks")
 }
 
 ///|
@@ -119,7 +119,7 @@ let _dracoWorker_box_store : Array[DracoWorker] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for DracoWorker with fn js_box(self : DracoWorker) -> @core.JsValue {
-  @core.jsbox_wrap_value(_dracoWorker_box_store, self)
+  @core.jsbox_wrap_tagged(_dracoWorker_box_store, self, "DracoWorker")
 }
 
 ///|
@@ -147,7 +147,7 @@ let _dracoCachedTask_box_store : Array[DracoCachedTask] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for DracoCachedTask with fn js_box(self : DracoCachedTask) -> @core.JsValue {
-  @core.jsbox_wrap_value(_dracoCachedTask_box_store, self)
+  @core.jsbox_wrap_tagged(_dracoCachedTask_box_store, self, "DracoCachedTask")
 }
 
 ///|
@@ -175,7 +175,7 @@ let _eXRLoader_box_store : Array[EXRLoader] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for EXRLoader with fn js_box(self : EXRLoader) -> @core.JsValue {
-  @core.jsbox_wrap_value(_eXRLoader_box_store, self)
+  @core.jsbox_wrap_tagged(_eXRLoader_box_store, self, "EXRLoader")
 }
 
 ///|
@@ -203,7 +203,7 @@ let _exrChannel_box_store : Array[ExrChannel] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ExrChannel with fn js_box(self : ExrChannel) -> @core.JsValue {
-  @core.jsbox_wrap_value(_exrChannel_box_store, self)
+  @core.jsbox_wrap_tagged(_exrChannel_box_store, self, "ExrChannel")
 }
 
 ///|
@@ -231,7 +231,7 @@ let _exrBox2i_box_store : Array[ExrBox2i] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ExrBox2i with fn js_box(self : ExrBox2i) -> @core.JsValue {
-  @core.jsbox_wrap_value(_exrBox2i_box_store, self)
+  @core.jsbox_wrap_tagged(_exrBox2i_box_store, self, "ExrBox2i")
 }
 
 ///|
@@ -259,7 +259,7 @@ let _exrTiledesc_box_store : Array[ExrTiledesc] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ExrTiledesc with fn js_box(self : ExrTiledesc) -> @core.JsValue {
-  @core.jsbox_wrap_value(_exrTiledesc_box_store, self)
+  @core.jsbox_wrap_tagged(_exrTiledesc_box_store, self, "ExrTiledesc")
 }
 
 ///|
@@ -287,7 +287,7 @@ let _exrValue_box_store : Array[ExrValue] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ExrValue with fn js_box(self : ExrValue) -> @core.JsValue {
-  @core.jsbox_wrap_value(_exrValue_box_store, self)
+  @core.jsbox_wrap_tagged(_exrValue_box_store, self, "ExrValue")
 }
 
 ///|
@@ -315,7 +315,7 @@ let _exrSpec_box_store : Array[ExrSpec] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ExrSpec with fn js_box(self : ExrSpec) -> @core.JsValue {
-  @core.jsbox_wrap_value(_exrSpec_box_store, self)
+  @core.jsbox_wrap_tagged(_exrSpec_box_store, self, "ExrSpec")
 }
 
 ///|
@@ -343,7 +343,7 @@ let _exrHeader_box_store : Array[ExrHeader] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ExrHeader with fn js_box(self : ExrHeader) -> @core.JsValue {
-  @core.jsbox_wrap_value(_exrHeader_box_store, self)
+  @core.jsbox_wrap_tagged(_exrHeader_box_store, self, "ExrHeader")
 }
 
 ///|
@@ -371,7 +371,7 @@ let _exrHufDec_box_store : Array[ExrHufDec] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ExrHufDec with fn js_box(self : ExrHufDec) -> @core.JsValue {
-  @core.jsbox_wrap_value(_exrHufDec_box_store, self)
+  @core.jsbox_wrap_tagged(_exrHufDec_box_store, self, "ExrHufDec")
 }
 
 ///|
@@ -399,7 +399,7 @@ let _exrParse_box_store : Array[ExrParse] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ExrParse with fn js_box(self : ExrParse) -> @core.JsValue {
-  @core.jsbox_wrap_value(_exrParse_box_store, self)
+  @core.jsbox_wrap_tagged(_exrParse_box_store, self, "ExrParse")
 }
 
 ///|
@@ -427,7 +427,7 @@ let _exrDwaChannel_box_store : Array[ExrDwaChannel] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ExrDwaChannel with fn js_box(self : ExrDwaChannel) -> @core.JsValue {
-  @core.jsbox_wrap_value(_exrDwaChannel_box_store, self)
+  @core.jsbox_wrap_tagged(_exrDwaChannel_box_store, self, "ExrDwaChannel")
 }
 
 ///|
@@ -455,7 +455,7 @@ let _exrDecodeKind_box_store : Array[ExrDecodeKind] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ExrDecodeKind with fn js_box(self : ExrDecodeKind) -> @core.JsValue {
-  @core.jsbox_wrap_value(_exrDecodeKind_box_store, self)
+  @core.jsbox_wrap_tagged(_exrDecodeKind_box_store, self, "ExrDecodeKind")
 }
 
 ///|
@@ -483,7 +483,7 @@ let _exrDeepChannel_box_store : Array[ExrDeepChannel] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ExrDeepChannel with fn js_box(self : ExrDeepChannel) -> @core.JsValue {
-  @core.jsbox_wrap_value(_exrDeepChannel_box_store, self)
+  @core.jsbox_wrap_tagged(_exrDeepChannel_box_store, self, "ExrDeepChannel")
 }
 
 ///|
@@ -511,7 +511,7 @@ let _exrDecoder_box_store : Array[ExrDecoder] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ExrDecoder with fn js_box(self : ExrDecoder) -> @core.JsValue {
-  @core.jsbox_wrap_value(_exrDecoder_box_store, self)
+  @core.jsbox_wrap_tagged(_exrDecoder_box_store, self, "ExrDecoder")
 }
 
 ///|
@@ -539,7 +539,7 @@ let _exrPizChannel_box_store : Array[ExrPizChannel] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ExrPizChannel with fn js_box(self : ExrPizChannel) -> @core.JsValue {
-  @core.jsbox_wrap_value(_exrPizChannel_box_store, self)
+  @core.jsbox_wrap_tagged(_exrPizChannel_box_store, self, "ExrPizChannel")
 }
 
 ///|
@@ -567,7 +567,7 @@ let _exrDwaRule_box_store : Array[ExrDwaRule] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ExrDwaRule with fn js_box(self : ExrDwaRule) -> @core.JsValue {
-  @core.jsbox_wrap_value(_exrDwaRule_box_store, self)
+  @core.jsbox_wrap_tagged(_exrDwaRule_box_store, self, "ExrDwaRule")
 }
 
 ///|
@@ -595,7 +595,7 @@ let _gLTFExtension_box_store : Array[GLTFExtension] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFExtension with fn js_box(self : GLTFExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFExtension_box_store, self, "GLTFExtension")
 }
 
 ///|
@@ -623,7 +623,7 @@ let _gLTFNodeRefCache_box_store : Array[GLTFNodeRefCache] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFNodeRefCache with fn js_box(self : GLTFNodeRefCache) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFNodeRefCache_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFNodeRefCache_box_store, self, "GLTFNodeRefCache")
 }
 
 ///|
@@ -651,7 +651,7 @@ let _gLTFLightsExtension_box_store : Array[GLTFLightsExtension] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFLightsExtension with fn js_box(self : GLTFLightsExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFLightsExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFLightsExtension_box_store, self, "GLTFLightsExtension")
 }
 
 ///|
@@ -679,7 +679,7 @@ let _gLTFMaterialsUnlitExtension_box_store : Array[GLTFMaterialsUnlitExtension] 
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFMaterialsUnlitExtension with fn js_box(self : GLTFMaterialsUnlitExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFMaterialsUnlitExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFMaterialsUnlitExtension_box_store, self, "GLTFMaterialsUnlitExtension")
 }
 
 ///|
@@ -707,7 +707,7 @@ let _gLTFMaterialsEmissiveStrengthExtension_box_store : Array[GLTFMaterialsEmiss
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFMaterialsEmissiveStrengthExtension with fn js_box(self : GLTFMaterialsEmissiveStrengthExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFMaterialsEmissiveStrengthExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFMaterialsEmissiveStrengthExtension_box_store, self, "GLTFMaterialsEmissiveStrengthExtension")
 }
 
 ///|
@@ -735,7 +735,7 @@ let _gLTFMaterialsClearcoatExtension_box_store : Array[GLTFMaterialsClearcoatExt
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFMaterialsClearcoatExtension with fn js_box(self : GLTFMaterialsClearcoatExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFMaterialsClearcoatExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFMaterialsClearcoatExtension_box_store, self, "GLTFMaterialsClearcoatExtension")
 }
 
 ///|
@@ -763,7 +763,7 @@ let _gLTFMaterialsDiffuseRoughnessExtension_box_store : Array[GLTFMaterialsDiffu
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFMaterialsDiffuseRoughnessExtension with fn js_box(self : GLTFMaterialsDiffuseRoughnessExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFMaterialsDiffuseRoughnessExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFMaterialsDiffuseRoughnessExtension_box_store, self, "GLTFMaterialsDiffuseRoughnessExtension")
 }
 
 ///|
@@ -791,7 +791,7 @@ let _gLTFMaterialsDispersionExtension_box_store : Array[GLTFMaterialsDispersionE
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFMaterialsDispersionExtension with fn js_box(self : GLTFMaterialsDispersionExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFMaterialsDispersionExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFMaterialsDispersionExtension_box_store, self, "GLTFMaterialsDispersionExtension")
 }
 
 ///|
@@ -819,7 +819,7 @@ let _gLTFMaterialsIridescenceExtension_box_store : Array[GLTFMaterialsIridescenc
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFMaterialsIridescenceExtension with fn js_box(self : GLTFMaterialsIridescenceExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFMaterialsIridescenceExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFMaterialsIridescenceExtension_box_store, self, "GLTFMaterialsIridescenceExtension")
 }
 
 ///|
@@ -847,7 +847,7 @@ let _gLTFMaterialsSheenExtension_box_store : Array[GLTFMaterialsSheenExtension] 
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFMaterialsSheenExtension with fn js_box(self : GLTFMaterialsSheenExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFMaterialsSheenExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFMaterialsSheenExtension_box_store, self, "GLTFMaterialsSheenExtension")
 }
 
 ///|
@@ -875,7 +875,7 @@ let _gLTFMaterialsTransmissionExtension_box_store : Array[GLTFMaterialsTransmiss
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFMaterialsTransmissionExtension with fn js_box(self : GLTFMaterialsTransmissionExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFMaterialsTransmissionExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFMaterialsTransmissionExtension_box_store, self, "GLTFMaterialsTransmissionExtension")
 }
 
 ///|
@@ -903,7 +903,7 @@ let _gLTFMaterialsVolumeExtension_box_store : Array[GLTFMaterialsVolumeExtension
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFMaterialsVolumeExtension with fn js_box(self : GLTFMaterialsVolumeExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFMaterialsVolumeExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFMaterialsVolumeExtension_box_store, self, "GLTFMaterialsVolumeExtension")
 }
 
 ///|
@@ -931,7 +931,7 @@ let _gLTFMaterialsIorExtension_box_store : Array[GLTFMaterialsIorExtension] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFMaterialsIorExtension with fn js_box(self : GLTFMaterialsIorExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFMaterialsIorExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFMaterialsIorExtension_box_store, self, "GLTFMaterialsIorExtension")
 }
 
 ///|
@@ -959,7 +959,7 @@ let _gLTFMaterialsSpecularExtension_box_store : Array[GLTFMaterialsSpecularExten
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFMaterialsSpecularExtension with fn js_box(self : GLTFMaterialsSpecularExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFMaterialsSpecularExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFMaterialsSpecularExtension_box_store, self, "GLTFMaterialsSpecularExtension")
 }
 
 ///|
@@ -987,7 +987,7 @@ let _gLTFMaterialsBumpExtension_box_store : Array[GLTFMaterialsBumpExtension] = 
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFMaterialsBumpExtension with fn js_box(self : GLTFMaterialsBumpExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFMaterialsBumpExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFMaterialsBumpExtension_box_store, self, "GLTFMaterialsBumpExtension")
 }
 
 ///|
@@ -1015,7 +1015,7 @@ let _gLTFMaterialsAnisotropyExtension_box_store : Array[GLTFMaterialsAnisotropyE
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFMaterialsAnisotropyExtension with fn js_box(self : GLTFMaterialsAnisotropyExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFMaterialsAnisotropyExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFMaterialsAnisotropyExtension_box_store, self, "GLTFMaterialsAnisotropyExtension")
 }
 
 ///|
@@ -1043,7 +1043,7 @@ let _gLTFTextureBasisUExtension_box_store : Array[GLTFTextureBasisUExtension] = 
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFTextureBasisUExtension with fn js_box(self : GLTFTextureBasisUExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFTextureBasisUExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFTextureBasisUExtension_box_store, self, "GLTFTextureBasisUExtension")
 }
 
 ///|
@@ -1071,7 +1071,7 @@ let _gLTFTextureWebPExtension_box_store : Array[GLTFTextureWebPExtension] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFTextureWebPExtension with fn js_box(self : GLTFTextureWebPExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFTextureWebPExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFTextureWebPExtension_box_store, self, "GLTFTextureWebPExtension")
 }
 
 ///|
@@ -1099,7 +1099,7 @@ let _gLTFTextureAVIFExtension_box_store : Array[GLTFTextureAVIFExtension] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFTextureAVIFExtension with fn js_box(self : GLTFTextureAVIFExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFTextureAVIFExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFTextureAVIFExtension_box_store, self, "GLTFTextureAVIFExtension")
 }
 
 ///|
@@ -1127,7 +1127,7 @@ let _gLTFMeshoptCompression_box_store : Array[GLTFMeshoptCompression] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFMeshoptCompression with fn js_box(self : GLTFMeshoptCompression) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFMeshoptCompression_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFMeshoptCompression_box_store, self, "GLTFMeshoptCompression")
 }
 
 ///|
@@ -1155,7 +1155,7 @@ let _gLTFMeshGpuInstancing_box_store : Array[GLTFMeshGpuInstancing] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFMeshGpuInstancing with fn js_box(self : GLTFMeshGpuInstancing) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFMeshGpuInstancing_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFMeshGpuInstancing_box_store, self, "GLTFMeshGpuInstancing")
 }
 
 ///|
@@ -1183,7 +1183,7 @@ let _gLTFBinaryHeader_box_store : Array[GLTFBinaryHeader] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFBinaryHeader with fn js_box(self : GLTFBinaryHeader) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFBinaryHeader_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFBinaryHeader_box_store, self, "GLTFBinaryHeader")
 }
 
 ///|
@@ -1211,7 +1211,7 @@ let _gLTFBinaryExtension_box_store : Array[GLTFBinaryExtension] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFBinaryExtension with fn js_box(self : GLTFBinaryExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFBinaryExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFBinaryExtension_box_store, self, "GLTFBinaryExtension")
 }
 
 ///|
@@ -1239,7 +1239,7 @@ let _gLTFDracoMeshCompressionExtension_box_store : Array[GLTFDracoMeshCompressio
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFDracoMeshCompressionExtension with fn js_box(self : GLTFDracoMeshCompressionExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFDracoMeshCompressionExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFDracoMeshCompressionExtension_box_store, self, "GLTFDracoMeshCompressionExtension")
 }
 
 ///|
@@ -1267,7 +1267,7 @@ let _gLTFTextureTransformExtension_box_store : Array[GLTFTextureTransformExtensi
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFTextureTransformExtension with fn js_box(self : GLTFTextureTransformExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFTextureTransformExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFTextureTransformExtension_box_store, self, "GLTFTextureTransformExtension")
 }
 
 ///|
@@ -1295,7 +1295,7 @@ let _gLTFMeshQuantizationExtension_box_store : Array[GLTFMeshQuantizationExtensi
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFMeshQuantizationExtension with fn js_box(self : GLTFMeshQuantizationExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFMeshQuantizationExtension_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFMeshQuantizationExtension_box_store, self, "GLTFMeshQuantizationExtension")
 }
 
 ///|
@@ -1323,7 +1323,7 @@ let _gltfTypedArrayView_box_store : Array[GltfTypedArrayView] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for GltfTypedArrayView with fn js_box(self : GltfTypedArrayView) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gltfTypedArrayView_box_store, self)
+  @core.jsbox_wrap_tagged(_gltfTypedArrayView_box_store, self, "GltfTypedArrayView")
 }
 
 ///|
@@ -1351,7 +1351,7 @@ let _gLTFMaterialType_box_store : Array[GLTFMaterialType] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFMaterialType with fn js_box(self : GLTFMaterialType) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFMaterialType_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFMaterialType_box_store, self, "GLTFMaterialType")
 }
 
 ///|
@@ -1379,7 +1379,7 @@ let _gLTFResult_box_store : Array[GLTFResult] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFResult with fn js_box(self : GLTFResult) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFResult_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFResult_box_store, self, "GLTFResult")
 }
 
 ///|
@@ -1407,7 +1407,7 @@ let _gLTFLoader_box_store : Array[GLTFLoader] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFLoader with fn js_box(self : GLTFLoader) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFLoader_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFLoader_box_store, self, "GLTFLoader")
 }
 
 ///|
@@ -1435,7 +1435,7 @@ let _gLTFRegistry_box_store : Array[GLTFRegistry] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFRegistry with fn js_box(self : GLTFRegistry) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFRegistry_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFRegistry_box_store, self, "GLTFRegistry")
 }
 
 ///|
@@ -1463,7 +1463,7 @@ let _gLTFReference_box_store : Array[GLTFReference] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFReference with fn js_box(self : GLTFReference) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFReference_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFReference_box_store, self, "GLTFReference")
 }
 
 ///|
@@ -1491,7 +1491,7 @@ let _gLTFAssociationKey_box_store : Array[GLTFAssociationKey] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFAssociationKey with fn js_box(self : GLTFAssociationKey) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFAssociationKey_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFAssociationKey_box_store, self, "GLTFAssociationKey")
 }
 
 ///|
@@ -1519,7 +1519,7 @@ let _gLTFAssociations_box_store : Array[GLTFAssociations] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFAssociations with fn js_box(self : GLTFAssociations) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFAssociations_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFAssociations_box_store, self, "GLTFAssociations")
 }
 
 ///|
@@ -1547,7 +1547,7 @@ let _gltfAssociationEntry_box_store : Array[GltfAssociationEntry] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for GltfAssociationEntry with fn js_box(self : GltfAssociationEntry) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gltfAssociationEntry_box_store, self)
+  @core.jsbox_wrap_tagged(_gltfAssociationEntry_box_store, self, "GltfAssociationEntry")
 }
 
 ///|
@@ -1575,7 +1575,7 @@ let _gLTFParserOptions_box_store : Array[GLTFParserOptions] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFParserOptions with fn js_box(self : GLTFParserOptions) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFParserOptions_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFParserOptions_box_store, self, "GLTFParserOptions")
 }
 
 ///|
@@ -1603,7 +1603,7 @@ let _gLTFImageLoader_box_store : Array[GLTFImageLoader] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFImageLoader with fn js_box(self : GLTFImageLoader) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFImageLoader_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFImageLoader_box_store, self, "GLTFImageLoader")
 }
 
 ///|
@@ -1631,7 +1631,7 @@ let _gLTFParser_box_store : Array[GLTFParser] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GLTFParser with fn js_box(self : GLTFParser) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gLTFParser_box_store, self)
+  @core.jsbox_wrap_tagged(_gLTFParser_box_store, self, "GLTFParser")
 }
 
 ///|
@@ -1659,7 +1659,7 @@ let _gltfParserPlugin_box_store : Array[GltfParserPlugin] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for GltfParserPlugin with fn js_box(self : GltfParserPlugin) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gltfParserPlugin_box_store, self)
+  @core.jsbox_wrap_tagged(_gltfParserPlugin_box_store, self, "GltfParserPlugin")
 }
 
 ///|
@@ -1687,7 +1687,7 @@ let _hDRCubeTextureLoader_box_store : Array[HDRCubeTextureLoader] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for HDRCubeTextureLoader with fn js_box(self : HDRCubeTextureLoader) -> @core.JsValue {
-  @core.jsbox_wrap_value(_hDRCubeTextureLoader_box_store, self)
+  @core.jsbox_wrap_tagged(_hDRCubeTextureLoader_box_store, self, "HDRCubeTextureLoader")
 }
 
 ///|
@@ -1715,7 +1715,7 @@ let _hDRLoader_box_store : Array[HDRLoader] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for HDRLoader with fn js_box(self : HDRLoader) -> @core.JsValue {
-  @core.jsbox_wrap_value(_hDRLoader_box_store, self)
+  @core.jsbox_wrap_tagged(_hDRLoader_box_store, self, "HDRLoader")
 }
 
 ///|
@@ -1743,7 +1743,7 @@ let _hdrByteArray_box_store : Array[HdrByteArray] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for HdrByteArray with fn js_box(self : HdrByteArray) -> @core.JsValue {
-  @core.jsbox_wrap_value(_hdrByteArray_box_store, self)
+  @core.jsbox_wrap_tagged(_hdrByteArray_box_store, self, "HdrByteArray")
 }
 
 ///|
@@ -1771,7 +1771,7 @@ let _hdrRgbeHeader_box_store : Array[HdrRgbeHeader] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for HdrRgbeHeader with fn js_box(self : HdrRgbeHeader) -> @core.JsValue {
-  @core.jsbox_wrap_value(_hdrRgbeHeader_box_store, self)
+  @core.jsbox_wrap_tagged(_hdrRgbeHeader_box_store, self, "HdrRgbeHeader")
 }
 
 ///|
@@ -1799,7 +1799,7 @@ let _kTX2WorkerConfig_box_store : Array[KTX2WorkerConfig] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for KTX2WorkerConfig with fn js_box(self : KTX2WorkerConfig) -> @core.JsValue {
-  @core.jsbox_wrap_value(_kTX2WorkerConfig_box_store, self)
+  @core.jsbox_wrap_tagged(_kTX2WorkerConfig_box_store, self, "KTX2WorkerConfig")
 }
 
 ///|
@@ -1827,7 +1827,7 @@ let _kTX2Loader_box_store : Array[KTX2Loader] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for KTX2Loader with fn js_box(self : KTX2Loader) -> @core.JsValue {
-  @core.jsbox_wrap_value(_kTX2Loader_box_store, self)
+  @core.jsbox_wrap_tagged(_kTX2Loader_box_store, self, "KTX2Loader")
 }
 
 ///|
@@ -1855,7 +1855,7 @@ let _ktx2Task_box_store : Array[Ktx2Task] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for Ktx2Task with fn js_box(self : Ktx2Task) -> @core.JsValue {
-  @core.jsbox_wrap_value(_ktx2Task_box_store, self)
+  @core.jsbox_wrap_tagged(_ktx2Task_box_store, self, "Ktx2Task")
 }
 
 ///|
@@ -1883,7 +1883,7 @@ let _ultraHDRLoader_box_store : Array[UltraHDRLoader] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for UltraHDRLoader with fn js_box(self : UltraHDRLoader) -> @core.JsValue {
-  @core.jsbox_wrap_value(_ultraHDRLoader_box_store, self)
+  @core.jsbox_wrap_tagged(_ultraHDRLoader_box_store, self, "UltraHDRLoader")
 }
 
 ///|
@@ -1911,7 +1911,7 @@ let _uhdrMetadata_box_store : Array[UhdrMetadata] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for UhdrMetadata with fn js_box(self : UhdrMetadata) -> @core.JsValue {
-  @core.jsbox_wrap_value(_uhdrMetadata_box_store, self)
+  @core.jsbox_wrap_tagged(_uhdrMetadata_box_store, self, "UhdrMetadata")
 }
 
 ///|
@@ -1939,7 +1939,7 @@ let _uhdrSection_box_store : Array[UhdrSection] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for UhdrSection with fn js_box(self : UhdrSection) -> @core.JsValue {
-  @core.jsbox_wrap_value(_uhdrSection_box_store, self)
+  @core.jsbox_wrap_tagged(_uhdrSection_box_store, self, "UhdrSection")
 }
 
 ///|

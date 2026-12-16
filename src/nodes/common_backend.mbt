@@ -1524,3 +1524,27 @@ pub fn Backend::delete_bind_group_data(
 ///|
 #cfg(target = "js")
 extern "js" fn backend_nan() -> Double = "() => NaN"
+
+///|
+#cfg(target = "native")
+fn backend_assign_object(parameters : @core.JsValue) -> @core.JsValue {
+  match parameters {
+    @core.JsValue::ObjV(m) => {
+      let copy : Map[String, @core.JsValue] = Map([])
+      for k, v in m {
+        copy[k] = v
+      }
+      @core.JsValue::ObjV(copy)
+    }
+    _ => parameters
+  }
+}
+
+///|
+#cfg(target = "native")
+fn backend_dom_set_engine(dom_element : @core.JsValue, value : String) -> Unit {
+  match dom_element {
+    @core.JsValue::ObjV(m) => m["data-engine"] = @core.JsValue::StrV(value)
+    _ => ()
+  }
+}

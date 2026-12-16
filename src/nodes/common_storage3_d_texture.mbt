@@ -65,7 +65,7 @@ let _storage3_d_texture_box_store : Array[Storage3DTexture] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for Storage3DTexture with fn js_box(self : Storage3DTexture) -> @core.JsValue {
-  @core.jsbox_wrap_value(_storage3_d_texture_box_store, self)
+  @core.jsbox_wrap_tagged(_storage3_d_texture_box_store, self, "Storage3DTexture")
 }
 
 ///|

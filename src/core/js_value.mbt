@@ -353,6 +353,9 @@ pub impl JsBox for Double with fn js_box(self : Double) -> JsValue {
 pub impl JsUnbox for Double with fn js_unbox(v : JsValue) -> Double {
   match v {
     NumV(n) => n
+    // JS casts coerce `undefined` to NaN in numeric contexts (e.g. the
+    // animation loop's initial timestamp); mirror that here.
+    Undefined => 0.0 / 0.0
     _ => abort("JsValue cast: expected number, got " + v.kind_name())
   }
 }
@@ -519,6 +522,30 @@ pub fn[T] jsbox_wrap_value(store : Array[T], value : T) -> JsValue {
   store.push(value)
   let m : Map[String, JsValue] = Map([])
   m["$tb"] = NumV((store.length() - 1).to_double())
+  ObjV(m)
+}
+
+///|
+/// As `jsbox_wrap_value`, with a type tag so id-keyed equality checks can
+/// tell stores of different types apart (`$tb` ids restart per store).
+#cfg(target = "native")
+pub fn[T] jsbox_wrap_tagged(
+  store : Array[T],
+  value : T,
+  tag : String,
+) -> JsValue {
+  for i in 0..<store.length() {
+    if physical_equal(store[i], value) {
+      let m : Map[String, JsValue] = Map([])
+      m["$tb"] = NumV(i.to_double())
+      m["$tt"] = StrV(tag)
+      return ObjV(m)
+    }
+  }
+  store.push(value)
+  let m : Map[String, JsValue] = Map([])
+  m["$tb"] = NumV((store.length() - 1).to_double())
+  m["$tt"] = StrV(tag)
   ObjV(m)
 }
 
@@ -732,7 +759,7 @@ let _scene_fog_box_store : Array[SceneFog] = []
 ///|
 #cfg(target = "native")
 pub impl JsBox for SceneFog with fn js_box(self : SceneFog) -> JsValue {
-  jsbox_wrap_value(_scene_fog_box_store, self)
+  jsbox_wrap_tagged(_scene_fog_box_store, self, "SceneFog")
 }
 
 ///|
@@ -748,7 +775,7 @@ let _light_shadow_box_store : Array[LightShadow] = []
 ///|
 #cfg(target = "native")
 pub impl JsBox for LightShadow with fn js_box(self : LightShadow) -> JsValue {
-  jsbox_wrap_value(_light_shadow_box_store, self)
+  jsbox_wrap_tagged(_light_shadow_box_store, self, "LightShadow")
 }
 
 ///|
@@ -818,7 +845,7 @@ let _bufferattribute_box_store : Array[BufferAttribute] = []
 ///|
 #cfg(target = "native")
 pub impl JsBox for BufferAttribute with fn js_box(self : BufferAttribute) -> JsValue {
-  jsbox_wrap_value(_bufferattribute_box_store, self)
+  jsbox_wrap_tagged(_bufferattribute_box_store, self, "BufferAttribute")
 }
 
 ///|
@@ -834,7 +861,7 @@ let _glbufferattribute_box_store : Array[GLBufferAttribute] = []
 ///|
 #cfg(target = "native")
 pub impl JsBox for GLBufferAttribute with fn js_box(self : GLBufferAttribute) -> JsValue {
-  jsbox_wrap_value(_glbufferattribute_box_store, self)
+  jsbox_wrap_tagged(_glbufferattribute_box_store, self, "GLBufferAttribute")
 }
 
 ///|
@@ -850,7 +877,7 @@ let _interleavedbuffer_box_store : Array[InterleavedBuffer] = []
 ///|
 #cfg(target = "native")
 pub impl JsBox for InterleavedBuffer with fn js_box(self : InterleavedBuffer) -> JsValue {
-  jsbox_wrap_value(_interleavedbuffer_box_store, self)
+  jsbox_wrap_tagged(_interleavedbuffer_box_store, self, "InterleavedBuffer")
 }
 
 ///|
@@ -866,7 +893,7 @@ let _interleavedbufferattribute_box_store : Array[InterleavedBufferAttribute] = 
 ///|
 #cfg(target = "native")
 pub impl JsBox for InterleavedBufferAttribute with fn js_box(self : InterleavedBufferAttribute) -> JsValue {
-  jsbox_wrap_value(_interleavedbufferattribute_box_store, self)
+  jsbox_wrap_tagged(_interleavedbufferattribute_box_store, self, "InterleavedBufferAttribute")
 }
 
 ///|
@@ -882,7 +909,7 @@ let _uniformvalue_box_store : Array[UniformValue] = []
 ///|
 #cfg(target = "native")
 pub impl JsBox for UniformValue with fn js_box(self : UniformValue) -> JsValue {
-  jsbox_wrap_value(_uniformvalue_box_store, self)
+  jsbox_wrap_tagged(_uniformvalue_box_store, self, "UniformValue")
 }
 
 ///|
@@ -900,7 +927,7 @@ let _bufferGeometry_box_store : Array[BufferGeometry] = []
 ///|
 #cfg(target = "native")
 pub impl JsBox for BufferGeometry with fn js_box(self : BufferGeometry) -> JsValue {
-  jsbox_wrap_value(_bufferGeometry_box_store, self)
+  jsbox_wrap_tagged(_bufferGeometry_box_store, self, "BufferGeometry")
 }
 
 ///|
@@ -916,7 +943,7 @@ let _textureSource_box_store : Array[TextureSource] = []
 ///|
 #cfg(target = "native")
 pub impl JsBox for TextureSource with fn js_box(self : TextureSource) -> JsValue {
-  jsbox_wrap_value(_textureSource_box_store, self)
+  jsbox_wrap_tagged(_textureSource_box_store, self, "TextureSource")
 }
 
 ///|
@@ -932,7 +959,7 @@ let _uniform_box_store : Array[Uniform] = []
 ///|
 #cfg(target = "native")
 pub impl JsBox for Uniform with fn js_box(self : Uniform) -> JsValue {
-  jsbox_wrap_value(_uniform_box_store, self)
+  jsbox_wrap_tagged(_uniform_box_store, self, "Uniform")
 }
 
 ///|
@@ -948,7 +975,7 @@ let _uniformsGroup_box_store : Array[UniformsGroup] = []
 ///|
 #cfg(target = "native")
 pub impl JsBox for UniformsGroup with fn js_box(self : UniformsGroup) -> JsValue {
-  jsbox_wrap_value(_uniformsGroup_box_store, self)
+  jsbox_wrap_tagged(_uniformsGroup_box_store, self, "UniformsGroup")
 }
 
 ///|
@@ -966,7 +993,7 @@ let _renderTarget_box_store : Array[RenderTarget] = []
 ///|
 #cfg(target = "native")
 pub impl JsBox for RenderTarget with fn js_box(self : RenderTarget) -> JsValue {
-  jsbox_wrap_value(_renderTarget_box_store, self)
+  jsbox_wrap_tagged(_renderTarget_box_store, self, "RenderTarget")
 }
 
 ///|
@@ -982,7 +1009,7 @@ let _skeleton_box_store : Array[Skeleton] = []
 ///|
 #cfg(target = "native")
 pub impl JsBox for Skeleton with fn js_box(self : Skeleton) -> JsValue {
-  jsbox_wrap_value(_skeleton_box_store, self)
+  jsbox_wrap_tagged(_skeleton_box_store, self, "Skeleton")
 }
 
 ///|
@@ -1034,7 +1061,7 @@ let _fog_box_store : Array[Fog] = []
 ///|
 #cfg(target = "native")
 pub impl JsBox for Fog with fn js_box(self : Fog) -> JsValue {
-  jsbox_wrap_value(_fog_box_store, self)
+  jsbox_wrap_tagged(_fog_box_store, self, "Fog")
 }
 
 ///|
@@ -1050,7 +1077,7 @@ let _fogExp2_box_store : Array[FogExp2] = []
 ///|
 #cfg(target = "native")
 pub impl JsBox for FogExp2 with fn js_box(self : FogExp2) -> JsValue {
-  jsbox_wrap_value(_fogExp2_box_store, self)
+  jsbox_wrap_tagged(_fogExp2_box_store, self, "FogExp2")
 }
 
 ///|

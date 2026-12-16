@@ -405,7 +405,7 @@ let _reflector_box_store : Array[Reflector] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for Reflector with fn js_box(self : Reflector) -> @core.JsValue {
-  @core.jsbox_wrap_value(_reflector_box_store, self)
+  @core.jsbox_wrap_tagged(_reflector_box_store, self, "Reflector")
 }
 
 ///|

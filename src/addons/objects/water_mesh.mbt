@@ -180,7 +180,7 @@ let _water_mesh_box_store : Array[WaterMesh] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for WaterMesh with fn js_box(self : WaterMesh) -> @core.JsValue {
-  @core.jsbox_wrap_value(_water_mesh_box_store, self)
+  @core.jsbox_wrap_tagged(_water_mesh_box_store, self, "WaterMesh")
 }
 
 ///|

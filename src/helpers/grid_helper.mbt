@@ -104,7 +104,7 @@ let _grid_helper_box_store : Array[GridHelper] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for GridHelper with fn js_box(self : GridHelper) -> @core.JsValue {
-  @core.jsbox_wrap_value(_grid_helper_box_store, self)
+  @core.jsbox_wrap_tagged(_grid_helper_box_store, self, "GridHelper")
 }
 
 ///|

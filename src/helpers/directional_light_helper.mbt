@@ -178,7 +178,7 @@ let _directional_light_helper_box_store : Array[DirectionalLightHelper] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for DirectionalLightHelper with fn js_box(self : DirectionalLightHelper) -> @core.JsValue {
-  @core.jsbox_wrap_value(_directional_light_helper_box_store, self)
+  @core.jsbox_wrap_tagged(_directional_light_helper_box_store, self, "DirectionalLightHelper")
 }
 
 ///|

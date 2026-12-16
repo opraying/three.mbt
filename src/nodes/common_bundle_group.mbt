@@ -59,7 +59,7 @@ let _bundle_group_box_store : Array[BundleGroup] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for BundleGroup with fn js_box(self : BundleGroup) -> @core.JsValue {
-  @core.jsbox_wrap_value(_bundle_group_box_store, self)
+  @core.jsbox_wrap_tagged(_bundle_group_box_store, self, "BundleGroup")
 }
 
 ///|

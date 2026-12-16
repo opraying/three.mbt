@@ -205,7 +205,7 @@ fn js_key_equal(a : @core.JsValue, b : @core.JsValue) -> Bool {
   }
   match (a, b) {
     (@core.JsValue::ObjV(ma), @core.JsValue::ObjV(mb)) => {
-      for id_key in ["$oid", "$tb", "$weakref", "$finreg", "$mid", "$tid"] {
+      for id_key in ["$oid", "$weakref", "$finreg", "$mid", "$tid"] {
         match (ma.get(id_key), mb.get(id_key)) {
           (Some(@core.JsValue::NumV(x)), Some(@core.JsValue::NumV(y))) =>
             if x == y {
@@ -213,6 +213,21 @@ fn js_key_equal(a : @core.JsValue, b : @core.JsValue) -> Bool {
             }
           _ => ()
         }
+      }
+      // `$tb` ids restart per type store; require matching `$tt` tags.
+      match (ma.get("$tb"), mb.get("$tb")) {
+        (Some(@core.JsValue::NumV(x)), Some(@core.JsValue::NumV(y))) =>
+          if x == y {
+            match (ma.get("$tt"), mb.get("$tt")) {
+              (Some(@core.JsValue::StrV(ta)), Some(@core.JsValue::StrV(tb))) =>
+                if ta == tb {
+                  return true
+                }
+              (None, None) => return true
+              _ => ()
+            }
+          }
+        _ => ()
       }
       false
     }
@@ -494,4 +509,39 @@ pub fn[H, K : @core.JsBox] FinalizationRegistry::unregister(
   token : K,
 ) -> Unit {
   ffi_finalization_registry_unregister(self.handle, @core.JsValue::of(token))
+}
+
+///|
+/// A `WeakMap` value boxed whole (its entry pairs, already boxed).
+#cfg(target = "native")
+pub impl[K, V] @core.JsBox for WeakMap[K, V] with fn js_box(
+  self : WeakMap[K, V],
+) -> @core.JsValue {
+  @core.JsValue::ArrV(
+    self.map.entries.map(e => @core.JsValue::ArrV([e.0, e.1])),
+  )
+}
+
+///|
+#cfg(target = "native")
+pub impl[K, V] @core.JsUnbox for WeakMap[K, V] with fn js_unbox(
+  v : @core.JsValue,
+) -> WeakMap[K, V] {
+  match v {
+    @core.JsValue::ArrV(entries) => {
+      let pairs : Array[(@core.JsValue, @core.JsValue)] = []
+      for e in entries {
+        match e {
+          @core.JsValue::ArrV(pair) =>
+            match pair {
+              [k, val] => pairs.push((k, val))
+              _ => abort("WeakMap unbox: bad entry")
+            }
+          _ => abort("WeakMap unbox: bad entry")
+        }
+      }
+      { map: { entries: pairs, }, }
+    }
+    _ => abort("WeakMap unbox: expected array")
+  }
 }

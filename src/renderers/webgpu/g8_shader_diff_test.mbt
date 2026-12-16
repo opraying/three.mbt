@@ -1596,3 +1596,15 @@ test "g8 shader scenarios run (compared with upstream by run.mjs)" {
 /// `G8_ONLY=<name>` runs one scenario (debugging aid).
 #cfg(target = "js")
 extern "js" fn g8_only() -> String = "() => (typeof process !== 'undefined' && process.env.G8_ONLY) || ''"
+
+///|
+#cfg(target = "js")
+impl @core.JsBox for G8Backend with fn js_box(self : G8Backend) -> @core.JsValue {
+  @core.JsValue::of(self)
+}
+
+///|
+#cfg(target = "js")
+impl @core.JsUnbox for G8Backend with fn js_unbox(v : @core.JsValue) -> G8Backend {
+  v.cast()
+}

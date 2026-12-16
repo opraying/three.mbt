@@ -160,3 +160,16 @@ pub fn WebGPURenderer::new(
   put("device", device.map(@core.JsValue::of))
   WebGPURenderer::from_parameters(p)
 }
+
+///|
+#cfg(target = "native")
+fn wgpu_parameter_or(
+  parameters : @core.JsValue,
+  key : String,
+  default : @core.JsValue,
+) -> @core.JsValue {
+  match parameters.get(key) {
+    @core.JsValue::Undefined => default
+    v => v
+  }
+}

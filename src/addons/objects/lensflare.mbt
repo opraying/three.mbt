@@ -525,7 +525,7 @@ let _lensflare_box_store : Array[Lensflare] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for Lensflare with fn js_box(self : Lensflare) -> @core.JsValue {
-  @core.jsbox_wrap_value(_lensflare_box_store, self)
+  @core.jsbox_wrap_tagged(_lensflare_box_store, self, "Lensflare")
 }
 
 ///|

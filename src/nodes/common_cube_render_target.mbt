@@ -142,7 +142,7 @@ let _cube_render_target_extension_box_store : Array[CubeRenderTargetExtension] =
 ///|
 #cfg(target = "native")
 impl @core.JsBox for CubeRenderTargetExtension with fn js_box(self : CubeRenderTargetExtension) -> @core.JsValue {
-  @core.jsbox_wrap_value(_cube_render_target_extension_box_store, self)
+  @core.jsbox_wrap_tagged(_cube_render_target_extension_box_store, self, "CubeRenderTargetExtension")
 }
 
 ///|

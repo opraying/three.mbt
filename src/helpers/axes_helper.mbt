@@ -106,7 +106,7 @@ let _axes_helper_box_store : Array[AxesHelper] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for AxesHelper with fn js_box(self : AxesHelper) -> @core.JsValue {
-  @core.jsbox_wrap_value(_axes_helper_box_store, self)
+  @core.jsbox_wrap_tagged(_axes_helper_box_store, self, "AxesHelper")
 }
 
 ///|

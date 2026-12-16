@@ -119,7 +119,7 @@ let _plane_helper_box_store : Array[PlaneHelper] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for PlaneHelper with fn js_box(self : PlaneHelper) -> @core.JsValue {
-  @core.jsbox_wrap_value(_plane_helper_box_store, self)
+  @core.jsbox_wrap_tagged(_plane_helper_box_store, self, "PlaneHelper")
 }
 
 ///|

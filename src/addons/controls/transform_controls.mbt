@@ -3278,7 +3278,7 @@ let _transform_controls_root_box_store : Array[TransformControlsRoot] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for TransformControlsRoot with fn js_box(self : TransformControlsRoot) -> @core.JsValue {
-  @core.jsbox_wrap_value(_transform_controls_root_box_store, self)
+  @core.jsbox_wrap_tagged(_transform_controls_root_box_store, self, "TransformControlsRoot")
 }
 
 ///|
@@ -3294,7 +3294,7 @@ let _transform_controls_gizmo_box_store : Array[TransformControlsGizmo] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for TransformControlsGizmo with fn js_box(self : TransformControlsGizmo) -> @core.JsValue {
-  @core.jsbox_wrap_value(_transform_controls_gizmo_box_store, self)
+  @core.jsbox_wrap_tagged(_transform_controls_gizmo_box_store, self, "TransformControlsGizmo")
 }
 
 ///|
@@ -3310,7 +3310,7 @@ let _transform_controls_plane_box_store : Array[TransformControlsPlane] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for TransformControlsPlane with fn js_box(self : TransformControlsPlane) -> @core.JsValue {
-  @core.jsbox_wrap_value(_transform_controls_plane_box_store, self)
+  @core.jsbox_wrap_tagged(_transform_controls_plane_box_store, self, "TransformControlsPlane")
 }
 
 ///|

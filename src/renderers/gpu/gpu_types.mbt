@@ -419,7 +419,7 @@ let _gPU_box_store : Array[GPU] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPU with fn js_box(self : GPU) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPU_box_store, self)
+  @core.jsbox_wrap_tagged(_gPU_box_store, self, "GPU")
 }
 
 ///|
@@ -447,7 +447,7 @@ let _wGSLLanguageFeatures_box_store : Array[WGSLLanguageFeatures] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for WGSLLanguageFeatures with fn js_box(self : WGSLLanguageFeatures) -> @core.JsValue {
-  @core.jsbox_wrap_value(_wGSLLanguageFeatures_box_store, self)
+  @core.jsbox_wrap_tagged(_wGSLLanguageFeatures_box_store, self, "WGSLLanguageFeatures")
 }
 
 ///|
@@ -475,7 +475,7 @@ let _gPUAdapter_box_store : Array[GPUAdapter] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUAdapter with fn js_box(self : GPUAdapter) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUAdapter_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUAdapter_box_store, self, "GPUAdapter")
 }
 
 ///|
@@ -503,7 +503,7 @@ let _gPUAdapterInfo_box_store : Array[GPUAdapterInfo] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUAdapterInfo with fn js_box(self : GPUAdapterInfo) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUAdapterInfo_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUAdapterInfo_box_store, self, "GPUAdapterInfo")
 }
 
 ///|
@@ -531,7 +531,7 @@ let _gPUSupportedFeatures_box_store : Array[GPUSupportedFeatures] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUSupportedFeatures with fn js_box(self : GPUSupportedFeatures) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUSupportedFeatures_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUSupportedFeatures_box_store, self, "GPUSupportedFeatures")
 }
 
 ///|
@@ -559,7 +559,7 @@ let _gPUSupportedLimits_box_store : Array[GPUSupportedLimits] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUSupportedLimits with fn js_box(self : GPUSupportedLimits) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUSupportedLimits_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUSupportedLimits_box_store, self, "GPUSupportedLimits")
 }
 
 ///|
@@ -587,7 +587,7 @@ let _gPUDevice_box_store : Array[GPUDevice] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUDevice with fn js_box(self : GPUDevice) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUDevice_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUDevice_box_store, self, "GPUDevice")
 }
 
 ///|
@@ -615,7 +615,7 @@ let _gPUQueue_box_store : Array[GPUQueue] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUQueue with fn js_box(self : GPUQueue) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUQueue_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUQueue_box_store, self, "GPUQueue")
 }
 
 ///|
@@ -643,7 +643,7 @@ let _gPUBuffer_box_store : Array[GPUBuffer] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUBuffer with fn js_box(self : GPUBuffer) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUBuffer_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUBuffer_box_store, self, "GPUBuffer")
 }
 
 ///|
@@ -671,7 +671,7 @@ let _gPUTexture_box_store : Array[GPUTexture] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUTexture with fn js_box(self : GPUTexture) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUTexture_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUTexture_box_store, self, "GPUTexture")
 }
 
 ///|
@@ -699,7 +699,7 @@ let _gPUTextureView_box_store : Array[GPUTextureView] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUTextureView with fn js_box(self : GPUTextureView) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUTextureView_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUTextureView_box_store, self, "GPUTextureView")
 }
 
 ///|
@@ -727,7 +727,7 @@ let _gPUSampler_box_store : Array[GPUSampler] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUSampler with fn js_box(self : GPUSampler) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUSampler_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUSampler_box_store, self, "GPUSampler")
 }
 
 ///|
@@ -755,7 +755,7 @@ let _gPUExternalTexture_box_store : Array[GPUExternalTexture] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUExternalTexture with fn js_box(self : GPUExternalTexture) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUExternalTexture_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUExternalTexture_box_store, self, "GPUExternalTexture")
 }
 
 ///|
@@ -783,7 +783,7 @@ let _gPUBindGroupLayout_box_store : Array[GPUBindGroupLayout] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUBindGroupLayout with fn js_box(self : GPUBindGroupLayout) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUBindGroupLayout_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUBindGroupLayout_box_store, self, "GPUBindGroupLayout")
 }
 
 ///|
@@ -811,7 +811,7 @@ let _gPUBindGroup_box_store : Array[GPUBindGroup] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUBindGroup with fn js_box(self : GPUBindGroup) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUBindGroup_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUBindGroup_box_store, self, "GPUBindGroup")
 }
 
 ///|
@@ -839,7 +839,7 @@ let _gPUPipelineLayout_box_store : Array[GPUPipelineLayout] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUPipelineLayout with fn js_box(self : GPUPipelineLayout) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUPipelineLayout_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUPipelineLayout_box_store, self, "GPUPipelineLayout")
 }
 
 ///|
@@ -867,7 +867,7 @@ let _gPUShaderModule_box_store : Array[GPUShaderModule] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUShaderModule with fn js_box(self : GPUShaderModule) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUShaderModule_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUShaderModule_box_store, self, "GPUShaderModule")
 }
 
 ///|
@@ -895,7 +895,7 @@ let _gPUCompilationInfo_box_store : Array[GPUCompilationInfo] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUCompilationInfo with fn js_box(self : GPUCompilationInfo) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUCompilationInfo_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUCompilationInfo_box_store, self, "GPUCompilationInfo")
 }
 
 ///|
@@ -923,13 +923,20 @@ let _gPUCompilationMessage_box_store : Array[GPUCompilationMessage] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUCompilationMessage with fn js_box(self : GPUCompilationMessage) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUCompilationMessage_box_store, self)
+  self.handle
 }
 
 ///|
 #cfg(target = "native")
 pub impl @core.JsUnbox for GPUCompilationMessage with fn js_unbox(v : @core.JsValue) -> GPUCompilationMessage {
-  @core.jsbox_unwrap_value(_gPUCompilationMessage_box_store, v)
+  match v {
+    @core.JsValue::ObjV(m) =>
+      match m.get("$tb") {
+        Some(_) => @core.jsbox_unwrap_value(_gPUCompilationMessage_box_store, v)
+        None => { handle: v, }
+      }
+    _ => abort("GPUCompilationMessage cast: expected object")
+  }
 }
 
 ///|
@@ -951,7 +958,7 @@ let _gPURenderPipeline_box_store : Array[GPURenderPipeline] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPURenderPipeline with fn js_box(self : GPURenderPipeline) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPURenderPipeline_box_store, self)
+  @core.jsbox_wrap_tagged(_gPURenderPipeline_box_store, self, "GPURenderPipeline")
 }
 
 ///|
@@ -979,7 +986,7 @@ let _gPUComputePipeline_box_store : Array[GPUComputePipeline] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUComputePipeline with fn js_box(self : GPUComputePipeline) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUComputePipeline_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUComputePipeline_box_store, self, "GPUComputePipeline")
 }
 
 ///|
@@ -1007,7 +1014,7 @@ let _gPUCommandEncoder_box_store : Array[GPUCommandEncoder] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUCommandEncoder with fn js_box(self : GPUCommandEncoder) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUCommandEncoder_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUCommandEncoder_box_store, self, "GPUCommandEncoder")
 }
 
 ///|
@@ -1035,7 +1042,7 @@ let _gPURenderPassEncoder_box_store : Array[GPURenderPassEncoder] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPURenderPassEncoder with fn js_box(self : GPURenderPassEncoder) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPURenderPassEncoder_box_store, self)
+  @core.jsbox_wrap_tagged(_gPURenderPassEncoder_box_store, self, "GPURenderPassEncoder")
 }
 
 ///|
@@ -1063,7 +1070,7 @@ let _gPUComputePassEncoder_box_store : Array[GPUComputePassEncoder] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUComputePassEncoder with fn js_box(self : GPUComputePassEncoder) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUComputePassEncoder_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUComputePassEncoder_box_store, self, "GPUComputePassEncoder")
 }
 
 ///|
@@ -1091,7 +1098,7 @@ let _gPURenderBundleEncoder_box_store : Array[GPURenderBundleEncoder] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPURenderBundleEncoder with fn js_box(self : GPURenderBundleEncoder) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPURenderBundleEncoder_box_store, self)
+  @core.jsbox_wrap_tagged(_gPURenderBundleEncoder_box_store, self, "GPURenderBundleEncoder")
 }
 
 ///|
@@ -1119,7 +1126,7 @@ let _gPURenderBundle_box_store : Array[GPURenderBundle] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPURenderBundle with fn js_box(self : GPURenderBundle) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPURenderBundle_box_store, self)
+  @core.jsbox_wrap_tagged(_gPURenderBundle_box_store, self, "GPURenderBundle")
 }
 
 ///|
@@ -1147,7 +1154,7 @@ let _gPUCommandBuffer_box_store : Array[GPUCommandBuffer] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUCommandBuffer with fn js_box(self : GPUCommandBuffer) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUCommandBuffer_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUCommandBuffer_box_store, self, "GPUCommandBuffer")
 }
 
 ///|
@@ -1175,7 +1182,7 @@ let _gPUQuerySet_box_store : Array[GPUQuerySet] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUQuerySet with fn js_box(self : GPUQuerySet) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUQuerySet_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUQuerySet_box_store, self, "GPUQuerySet")
 }
 
 ///|
@@ -1203,7 +1210,7 @@ let _gPUCanvasContext_box_store : Array[GPUCanvasContext] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUCanvasContext with fn js_box(self : GPUCanvasContext) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUCanvasContext_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUCanvasContext_box_store, self, "GPUCanvasContext")
 }
 
 ///|
@@ -1231,7 +1238,7 @@ let _gPUDeviceLostInfo_box_store : Array[GPUDeviceLostInfo] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUDeviceLostInfo with fn js_box(self : GPUDeviceLostInfo) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUDeviceLostInfo_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUDeviceLostInfo_box_store, self, "GPUDeviceLostInfo")
 }
 
 ///|
@@ -1259,7 +1266,7 @@ let _gPUError_box_store : Array[GPUError] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUError with fn js_box(self : GPUError) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUError_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUError_box_store, self, "GPUError")
 }
 
 ///|
@@ -1287,7 +1294,7 @@ let _gPUUncapturedErrorEvent_box_store : Array[GPUUncapturedErrorEvent] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUUncapturedErrorEvent with fn js_box(self : GPUUncapturedErrorEvent) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUUncapturedErrorEvent_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUUncapturedErrorEvent_box_store, self, "GPUUncapturedErrorEvent")
 }
 
 ///|
@@ -1318,7 +1325,7 @@ let _gPURequestAdapterOptions_desc_box_store : Array[GPURequestAdapterOptions] =
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPURequestAdapterOptions with fn js_box(self : GPURequestAdapterOptions) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPURequestAdapterOptions_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPURequestAdapterOptions_desc_box_store, self, "GPURequestAdapterOptions")
 }
 
 ///|
@@ -1346,7 +1353,7 @@ let _gPUDeviceDescriptor_desc_box_store : Array[GPUDeviceDescriptor] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUDeviceDescriptor with fn js_box(self : GPUDeviceDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUDeviceDescriptor_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUDeviceDescriptor_desc_box_store, self, "GPUDeviceDescriptor")
 }
 
 ///|
@@ -1374,7 +1381,7 @@ let _gPUCanvasConfiguration_desc_box_store : Array[GPUCanvasConfiguration] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUCanvasConfiguration with fn js_box(self : GPUCanvasConfiguration) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUCanvasConfiguration_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUCanvasConfiguration_desc_box_store, self, "GPUCanvasConfiguration")
 }
 
 ///|
@@ -1402,7 +1409,7 @@ let _gPUCanvasToneMapping_desc_box_store : Array[GPUCanvasToneMapping] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUCanvasToneMapping with fn js_box(self : GPUCanvasToneMapping) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUCanvasToneMapping_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUCanvasToneMapping_desc_box_store, self, "GPUCanvasToneMapping")
 }
 
 ///|
@@ -1430,7 +1437,7 @@ let _gPUBufferDescriptor_desc_box_store : Array[GPUBufferDescriptor] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUBufferDescriptor with fn js_box(self : GPUBufferDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUBufferDescriptor_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUBufferDescriptor_desc_box_store, self, "GPUBufferDescriptor")
 }
 
 ///|
@@ -1458,7 +1465,7 @@ let _gPUExtent3D_desc_box_store : Array[GPUExtent3D] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUExtent3D with fn js_box(self : GPUExtent3D) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUExtent3D_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUExtent3D_desc_box_store, self, "GPUExtent3D")
 }
 
 ///|
@@ -1486,7 +1493,7 @@ let _gPUOrigin3D_desc_box_store : Array[GPUOrigin3D] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUOrigin3D with fn js_box(self : GPUOrigin3D) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUOrigin3D_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUOrigin3D_desc_box_store, self, "GPUOrigin3D")
 }
 
 ///|
@@ -1514,7 +1521,7 @@ let _gPUOrigin2D_desc_box_store : Array[GPUOrigin2D] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUOrigin2D with fn js_box(self : GPUOrigin2D) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUOrigin2D_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUOrigin2D_desc_box_store, self, "GPUOrigin2D")
 }
 
 ///|
@@ -1542,7 +1549,7 @@ let _gPUColor_desc_box_store : Array[GPUColor] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUColor with fn js_box(self : GPUColor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUColor_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUColor_desc_box_store, self, "GPUColor")
 }
 
 ///|
@@ -1570,7 +1577,7 @@ let _gPUTextureDescriptor_desc_box_store : Array[GPUTextureDescriptor] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUTextureDescriptor with fn js_box(self : GPUTextureDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUTextureDescriptor_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUTextureDescriptor_desc_box_store, self, "GPUTextureDescriptor")
 }
 
 ///|
@@ -1598,7 +1605,7 @@ let _gPUTextureViewDescriptor_desc_box_store : Array[GPUTextureViewDescriptor] =
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUTextureViewDescriptor with fn js_box(self : GPUTextureViewDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUTextureViewDescriptor_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUTextureViewDescriptor_desc_box_store, self, "GPUTextureViewDescriptor")
 }
 
 ///|
@@ -1626,7 +1633,7 @@ let _gPUSamplerDescriptor_desc_box_store : Array[GPUSamplerDescriptor] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUSamplerDescriptor with fn js_box(self : GPUSamplerDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUSamplerDescriptor_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUSamplerDescriptor_desc_box_store, self, "GPUSamplerDescriptor")
 }
 
 ///|
@@ -1654,7 +1661,7 @@ let _gPUExternalTextureDescriptor_desc_box_store : Array[GPUExternalTextureDescr
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUExternalTextureDescriptor with fn js_box(self : GPUExternalTextureDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUExternalTextureDescriptor_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUExternalTextureDescriptor_desc_box_store, self, "GPUExternalTextureDescriptor")
 }
 
 ///|
@@ -1682,7 +1689,7 @@ let _gPUBindGroupLayoutDescriptor_desc_box_store : Array[GPUBindGroupLayoutDescr
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUBindGroupLayoutDescriptor with fn js_box(self : GPUBindGroupLayoutDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUBindGroupLayoutDescriptor_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUBindGroupLayoutDescriptor_desc_box_store, self, "GPUBindGroupLayoutDescriptor")
 }
 
 ///|
@@ -1710,7 +1717,7 @@ let _gPUBindGroupLayoutEntry_desc_box_store : Array[GPUBindGroupLayoutEntry] = [
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUBindGroupLayoutEntry with fn js_box(self : GPUBindGroupLayoutEntry) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUBindGroupLayoutEntry_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUBindGroupLayoutEntry_desc_box_store, self, "GPUBindGroupLayoutEntry")
 }
 
 ///|
@@ -1738,7 +1745,7 @@ let _gPUBufferBindingLayout_desc_box_store : Array[GPUBufferBindingLayout] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUBufferBindingLayout with fn js_box(self : GPUBufferBindingLayout) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUBufferBindingLayout_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUBufferBindingLayout_desc_box_store, self, "GPUBufferBindingLayout")
 }
 
 ///|
@@ -1766,7 +1773,7 @@ let _gPUStorageTextureBindingLayout_desc_box_store : Array[GPUStorageTextureBind
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUStorageTextureBindingLayout with fn js_box(self : GPUStorageTextureBindingLayout) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUStorageTextureBindingLayout_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUStorageTextureBindingLayout_desc_box_store, self, "GPUStorageTextureBindingLayout")
 }
 
 ///|
@@ -1794,7 +1801,7 @@ let _gPUTextureBindingLayout_desc_box_store : Array[GPUTextureBindingLayout] = [
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUTextureBindingLayout with fn js_box(self : GPUTextureBindingLayout) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUTextureBindingLayout_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUTextureBindingLayout_desc_box_store, self, "GPUTextureBindingLayout")
 }
 
 ///|
@@ -1822,7 +1829,7 @@ let _gPUSamplerBindingLayout_desc_box_store : Array[GPUSamplerBindingLayout] = [
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUSamplerBindingLayout with fn js_box(self : GPUSamplerBindingLayout) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUSamplerBindingLayout_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUSamplerBindingLayout_desc_box_store, self, "GPUSamplerBindingLayout")
 }
 
 ///|
@@ -1850,7 +1857,7 @@ let _gPUExternalTextureBindingLayout_desc_box_store : Array[GPUExternalTextureBi
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUExternalTextureBindingLayout with fn js_box(self : GPUExternalTextureBindingLayout) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUExternalTextureBindingLayout_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUExternalTextureBindingLayout_desc_box_store, self, "GPUExternalTextureBindingLayout")
 }
 
 ///|
@@ -1878,7 +1885,7 @@ let _gPUBindGroupDescriptor_desc_box_store : Array[GPUBindGroupDescriptor] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUBindGroupDescriptor with fn js_box(self : GPUBindGroupDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUBindGroupDescriptor_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUBindGroupDescriptor_desc_box_store, self, "GPUBindGroupDescriptor")
 }
 
 ///|
@@ -1906,7 +1913,7 @@ let _gPUBindGroupEntry_desc_box_store : Array[GPUBindGroupEntry] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUBindGroupEntry with fn js_box(self : GPUBindGroupEntry) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUBindGroupEntry_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUBindGroupEntry_desc_box_store, self, "GPUBindGroupEntry")
 }
 
 ///|
@@ -1934,7 +1941,7 @@ let _gPUBufferBinding_desc_box_store : Array[GPUBufferBinding] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUBufferBinding with fn js_box(self : GPUBufferBinding) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUBufferBinding_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUBufferBinding_desc_box_store, self, "GPUBufferBinding")
 }
 
 ///|
@@ -1962,7 +1969,7 @@ let _gPUPipelineLayoutDescriptor_desc_box_store : Array[GPUPipelineLayoutDescrip
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUPipelineLayoutDescriptor with fn js_box(self : GPUPipelineLayoutDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUPipelineLayoutDescriptor_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUPipelineLayoutDescriptor_desc_box_store, self, "GPUPipelineLayoutDescriptor")
 }
 
 ///|
@@ -1990,7 +1997,7 @@ let _gPUShaderModuleDescriptor_desc_box_store : Array[GPUShaderModuleDescriptor]
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUShaderModuleDescriptor with fn js_box(self : GPUShaderModuleDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUShaderModuleDescriptor_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUShaderModuleDescriptor_desc_box_store, self, "GPUShaderModuleDescriptor")
 }
 
 ///|
@@ -2018,7 +2025,7 @@ let _gPUProgrammableStage_desc_box_store : Array[GPUProgrammableStage] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUProgrammableStage with fn js_box(self : GPUProgrammableStage) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUProgrammableStage_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUProgrammableStage_desc_box_store, self, "GPUProgrammableStage")
 }
 
 ///|
@@ -2046,7 +2053,7 @@ let _gPUVertexState_desc_box_store : Array[GPUVertexState] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUVertexState with fn js_box(self : GPUVertexState) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUVertexState_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUVertexState_desc_box_store, self, "GPUVertexState")
 }
 
 ///|
@@ -2074,7 +2081,7 @@ let _gPUVertexBufferLayout_desc_box_store : Array[GPUVertexBufferLayout] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUVertexBufferLayout with fn js_box(self : GPUVertexBufferLayout) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUVertexBufferLayout_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUVertexBufferLayout_desc_box_store, self, "GPUVertexBufferLayout")
 }
 
 ///|
@@ -2102,7 +2109,7 @@ let _gPUVertexAttribute_desc_box_store : Array[GPUVertexAttribute] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUVertexAttribute with fn js_box(self : GPUVertexAttribute) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUVertexAttribute_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUVertexAttribute_desc_box_store, self, "GPUVertexAttribute")
 }
 
 ///|
@@ -2130,7 +2137,7 @@ let _gPUFragmentState_desc_box_store : Array[GPUFragmentState] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUFragmentState with fn js_box(self : GPUFragmentState) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUFragmentState_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUFragmentState_desc_box_store, self, "GPUFragmentState")
 }
 
 ///|
@@ -2158,7 +2165,7 @@ let _gPUColorTargetState_desc_box_store : Array[GPUColorTargetState] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUColorTargetState with fn js_box(self : GPUColorTargetState) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUColorTargetState_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUColorTargetState_desc_box_store, self, "GPUColorTargetState")
 }
 
 ///|
@@ -2186,7 +2193,7 @@ let _gPUBlendState_desc_box_store : Array[GPUBlendState] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUBlendState with fn js_box(self : GPUBlendState) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUBlendState_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUBlendState_desc_box_store, self, "GPUBlendState")
 }
 
 ///|
@@ -2214,7 +2221,7 @@ let _gPUBlendComponent_desc_box_store : Array[GPUBlendComponent] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUBlendComponent with fn js_box(self : GPUBlendComponent) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUBlendComponent_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUBlendComponent_desc_box_store, self, "GPUBlendComponent")
 }
 
 ///|
@@ -2242,7 +2249,7 @@ let _gPUPrimitiveState_desc_box_store : Array[GPUPrimitiveState] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUPrimitiveState with fn js_box(self : GPUPrimitiveState) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUPrimitiveState_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUPrimitiveState_desc_box_store, self, "GPUPrimitiveState")
 }
 
 ///|
@@ -2270,7 +2277,7 @@ let _gPUDepthStencilState_desc_box_store : Array[GPUDepthStencilState] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUDepthStencilState with fn js_box(self : GPUDepthStencilState) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUDepthStencilState_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUDepthStencilState_desc_box_store, self, "GPUDepthStencilState")
 }
 
 ///|
@@ -2298,7 +2305,7 @@ let _gPUStencilFaceState_desc_box_store : Array[GPUStencilFaceState] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUStencilFaceState with fn js_box(self : GPUStencilFaceState) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUStencilFaceState_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUStencilFaceState_desc_box_store, self, "GPUStencilFaceState")
 }
 
 ///|
@@ -2326,7 +2333,7 @@ let _gPUMultisampleState_desc_box_store : Array[GPUMultisampleState] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUMultisampleState with fn js_box(self : GPUMultisampleState) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUMultisampleState_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUMultisampleState_desc_box_store, self, "GPUMultisampleState")
 }
 
 ///|
@@ -2354,7 +2361,7 @@ let _gPURenderPipelineDescriptor_desc_box_store : Array[GPURenderPipelineDescrip
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPURenderPipelineDescriptor with fn js_box(self : GPURenderPipelineDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPURenderPipelineDescriptor_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPURenderPipelineDescriptor_desc_box_store, self, "GPURenderPipelineDescriptor")
 }
 
 ///|
@@ -2382,7 +2389,7 @@ let _gPUComputePipelineDescriptor_desc_box_store : Array[GPUComputePipelineDescr
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUComputePipelineDescriptor with fn js_box(self : GPUComputePipelineDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUComputePipelineDescriptor_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUComputePipelineDescriptor_desc_box_store, self, "GPUComputePipelineDescriptor")
 }
 
 ///|
@@ -2410,7 +2417,7 @@ let _gPUCommandEncoderDescriptor_desc_box_store : Array[GPUCommandEncoderDescrip
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUCommandEncoderDescriptor with fn js_box(self : GPUCommandEncoderDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUCommandEncoderDescriptor_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUCommandEncoderDescriptor_desc_box_store, self, "GPUCommandEncoderDescriptor")
 }
 
 ///|
@@ -2438,7 +2445,7 @@ let _gPUCommandBufferDescriptor_desc_box_store : Array[GPUCommandBufferDescripto
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUCommandBufferDescriptor with fn js_box(self : GPUCommandBufferDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUCommandBufferDescriptor_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUCommandBufferDescriptor_desc_box_store, self, "GPUCommandBufferDescriptor")
 }
 
 ///|
@@ -2466,7 +2473,7 @@ let _gPURenderBundleDescriptor_desc_box_store : Array[GPURenderBundleDescriptor]
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPURenderBundleDescriptor with fn js_box(self : GPURenderBundleDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPURenderBundleDescriptor_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPURenderBundleDescriptor_desc_box_store, self, "GPURenderBundleDescriptor")
 }
 
 ///|
@@ -2494,7 +2501,7 @@ let _gPURenderPassTimestampWrites_desc_box_store : Array[GPURenderPassTimestampW
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPURenderPassTimestampWrites with fn js_box(self : GPURenderPassTimestampWrites) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPURenderPassTimestampWrites_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPURenderPassTimestampWrites_desc_box_store, self, "GPURenderPassTimestampWrites")
 }
 
 ///|
@@ -2522,7 +2529,7 @@ let _gPUComputePassDescriptor_desc_box_store : Array[GPUComputePassDescriptor] =
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUComputePassDescriptor with fn js_box(self : GPUComputePassDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUComputePassDescriptor_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUComputePassDescriptor_desc_box_store, self, "GPUComputePassDescriptor")
 }
 
 ///|
@@ -2550,7 +2557,7 @@ let _gPURenderPassDescriptor_desc_box_store : Array[GPURenderPassDescriptor] = [
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPURenderPassDescriptor with fn js_box(self : GPURenderPassDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPURenderPassDescriptor_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPURenderPassDescriptor_desc_box_store, self, "GPURenderPassDescriptor")
 }
 
 ///|
@@ -2578,7 +2585,7 @@ let _gPURenderPassColorAttachment_desc_box_store : Array[GPURenderPassColorAttac
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPURenderPassColorAttachment with fn js_box(self : GPURenderPassColorAttachment) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPURenderPassColorAttachment_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPURenderPassColorAttachment_desc_box_store, self, "GPURenderPassColorAttachment")
 }
 
 ///|
@@ -2606,7 +2613,7 @@ let _gPURenderPassDepthStencilAttachment_desc_box_store : Array[GPURenderPassDep
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPURenderPassDepthStencilAttachment with fn js_box(self : GPURenderPassDepthStencilAttachment) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPURenderPassDepthStencilAttachment_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPURenderPassDepthStencilAttachment_desc_box_store, self, "GPURenderPassDepthStencilAttachment")
 }
 
 ///|
@@ -2634,7 +2641,7 @@ let _gPURenderBundleEncoderDescriptor_desc_box_store : Array[GPURenderBundleEnco
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPURenderBundleEncoderDescriptor with fn js_box(self : GPURenderBundleEncoderDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPURenderBundleEncoderDescriptor_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPURenderBundleEncoderDescriptor_desc_box_store, self, "GPURenderBundleEncoderDescriptor")
 }
 
 ///|
@@ -2662,7 +2669,7 @@ let _gPUQuerySetDescriptor_desc_box_store : Array[GPUQuerySetDescriptor] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUQuerySetDescriptor with fn js_box(self : GPUQuerySetDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUQuerySetDescriptor_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUQuerySetDescriptor_desc_box_store, self, "GPUQuerySetDescriptor")
 }
 
 ///|
@@ -2690,7 +2697,7 @@ let _gPUTexelCopyBufferLayout_desc_box_store : Array[GPUTexelCopyBufferLayout] =
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUTexelCopyBufferLayout with fn js_box(self : GPUTexelCopyBufferLayout) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUTexelCopyBufferLayout_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUTexelCopyBufferLayout_desc_box_store, self, "GPUTexelCopyBufferLayout")
 }
 
 ///|
@@ -2718,7 +2725,7 @@ let _gPUTexelCopyBufferInfo_desc_box_store : Array[GPUTexelCopyBufferInfo] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUTexelCopyBufferInfo with fn js_box(self : GPUTexelCopyBufferInfo) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUTexelCopyBufferInfo_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUTexelCopyBufferInfo_desc_box_store, self, "GPUTexelCopyBufferInfo")
 }
 
 ///|
@@ -2746,7 +2753,7 @@ let _gPUTexelCopyTextureInfo_desc_box_store : Array[GPUTexelCopyTextureInfo] = [
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUTexelCopyTextureInfo with fn js_box(self : GPUTexelCopyTextureInfo) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUTexelCopyTextureInfo_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUTexelCopyTextureInfo_desc_box_store, self, "GPUTexelCopyTextureInfo")
 }
 
 ///|
@@ -2774,7 +2781,7 @@ let _gPUCopyExternalImageSourceInfo_desc_box_store : Array[GPUCopyExternalImageS
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUCopyExternalImageSourceInfo with fn js_box(self : GPUCopyExternalImageSourceInfo) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUCopyExternalImageSourceInfo_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUCopyExternalImageSourceInfo_desc_box_store, self, "GPUCopyExternalImageSourceInfo")
 }
 
 ///|
@@ -2802,7 +2809,7 @@ let _gPUCopyExternalImageDestInfo_desc_box_store : Array[GPUCopyExternalImageDes
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for GPUCopyExternalImageDestInfo with fn js_box(self : GPUCopyExternalImageDestInfo) -> @core.JsValue {
-  @core.jsbox_wrap_value(_gPUCopyExternalImageDestInfo_desc_box_store, self)
+  @core.jsbox_wrap_tagged(_gPUCopyExternalImageDestInfo_desc_box_store, self, "GPUCopyExternalImageDestInfo")
 }
 
 ///|

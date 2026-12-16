@@ -199,7 +199,7 @@ let _arrow_helper_box_store : Array[ArrowHelper] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for ArrowHelper with fn js_box(self : ArrowHelper) -> @core.JsValue {
-  @core.jsbox_wrap_value(_arrow_helper_box_store, self)
+  @core.jsbox_wrap_tagged(_arrow_helper_box_store, self, "ArrowHelper")
 }
 
 ///|

@@ -7,7 +7,7 @@ let _fflateInflateState_box_store : Array[FflateInflateState] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for FflateInflateState with fn js_box(self : FflateInflateState) -> @core.JsValue {
-  @core.jsbox_wrap_value(_fflateInflateState_box_store, self)
+  @core.jsbox_wrap_tagged(_fflateInflateState_box_store, self, "FflateInflateState")
 }
 
 ///|
@@ -35,7 +35,7 @@ let _kTX2Level_box_store : Array[KTX2Level] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for KTX2Level with fn js_box(self : KTX2Level) -> @core.JsValue {
-  @core.jsbox_wrap_value(_kTX2Level_box_store, self)
+  @core.jsbox_wrap_tagged(_kTX2Level_box_store, self, "KTX2Level")
 }
 
 ///|
@@ -63,7 +63,7 @@ let _kTX2BasicFormatSample_box_store : Array[KTX2BasicFormatSample] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for KTX2BasicFormatSample with fn js_box(self : KTX2BasicFormatSample) -> @core.JsValue {
-  @core.jsbox_wrap_value(_kTX2BasicFormatSample_box_store, self)
+  @core.jsbox_wrap_tagged(_kTX2BasicFormatSample_box_store, self, "KTX2BasicFormatSample")
 }
 
 ///|
@@ -91,7 +91,7 @@ let _kTX2DataFormatDescriptorBasicFormat_box_store : Array[KTX2DataFormatDescrip
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for KTX2DataFormatDescriptorBasicFormat with fn js_box(self : KTX2DataFormatDescriptorBasicFormat) -> @core.JsValue {
-  @core.jsbox_wrap_value(_kTX2DataFormatDescriptorBasicFormat_box_store, self)
+  @core.jsbox_wrap_tagged(_kTX2DataFormatDescriptorBasicFormat_box_store, self, "KTX2DataFormatDescriptorBasicFormat")
 }
 
 ///|
@@ -119,7 +119,7 @@ let _kTX2KeyValue_box_store : Array[KTX2KeyValue] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for KTX2KeyValue with fn js_box(self : KTX2KeyValue) -> @core.JsValue {
-  @core.jsbox_wrap_value(_kTX2KeyValue_box_store, self)
+  @core.jsbox_wrap_tagged(_kTX2KeyValue_box_store, self, "KTX2KeyValue")
 }
 
 ///|
@@ -147,7 +147,7 @@ let _kTX2BasisLZImageDesc_box_store : Array[KTX2BasisLZImageDesc] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for KTX2BasisLZImageDesc with fn js_box(self : KTX2BasisLZImageDesc) -> @core.JsValue {
-  @core.jsbox_wrap_value(_kTX2BasisLZImageDesc_box_store, self)
+  @core.jsbox_wrap_tagged(_kTX2BasisLZImageDesc_box_store, self, "KTX2BasisLZImageDesc")
 }
 
 ///|
@@ -175,7 +175,7 @@ let _kTX2GlobalDataBasisLZ_box_store : Array[KTX2GlobalDataBasisLZ] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for KTX2GlobalDataBasisLZ with fn js_box(self : KTX2GlobalDataBasisLZ) -> @core.JsValue {
-  @core.jsbox_wrap_value(_kTX2GlobalDataBasisLZ_box_store, self)
+  @core.jsbox_wrap_tagged(_kTX2GlobalDataBasisLZ_box_store, self, "KTX2GlobalDataBasisLZ")
 }
 
 ///|
@@ -203,7 +203,7 @@ let _kTX2Container_box_store : Array[KTX2Container] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for KTX2Container with fn js_box(self : KTX2Container) -> @core.JsValue {
-  @core.jsbox_wrap_value(_kTX2Container_box_store, self)
+  @core.jsbox_wrap_tagged(_kTX2Container_box_store, self, "KTX2Container")
 }
 
 ///|
@@ -231,7 +231,7 @@ let _ktxParseBufferReader_box_store : Array[KtxParseBufferReader] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for KtxParseBufferReader with fn js_box(self : KtxParseBufferReader) -> @core.JsValue {
-  @core.jsbox_wrap_value(_ktxParseBufferReader_box_store, self)
+  @core.jsbox_wrap_tagged(_ktxParseBufferReader_box_store, self, "KtxParseBufferReader")
 }
 
 ///|

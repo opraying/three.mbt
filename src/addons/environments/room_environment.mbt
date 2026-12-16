@@ -141,7 +141,7 @@ let _room_environment_box_store : Array[RoomEnvironment] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for RoomEnvironment with fn js_box(self : RoomEnvironment) -> @core.JsValue {
-  @core.jsbox_wrap_value(_room_environment_box_store, self)
+  @core.jsbox_wrap_tagged(_room_environment_box_store, self, "RoomEnvironment")
 }
 
 ///|

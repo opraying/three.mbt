@@ -284,3 +284,15 @@ test "a6 objects shader scenarios run (compared with upstream by run.mjs)" {
   }
   ignore(a6_error_json)
 }
+
+///|
+#cfg(target = "js")
+impl @core.JsBox for A6Backend with fn js_box(self : A6Backend) -> @core.JsValue {
+  @core.JsValue::of(self)
+}
+
+///|
+#cfg(target = "js")
+impl @core.JsUnbox for A6Backend with fn js_unbox(v : @core.JsValue) -> A6Backend {
+  v.cast()
+}

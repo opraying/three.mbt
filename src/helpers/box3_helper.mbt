@@ -103,7 +103,7 @@ let _box3_helper_box_store : Array[Box3Helper] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for Box3Helper with fn js_box(self : Box3Helper) -> @core.JsValue {
-  @core.jsbox_wrap_value(_box3_helper_box_store, self)
+  @core.jsbox_wrap_tagged(_box3_helper_box_store, self, "Box3Helper")
 }
 
 ///|

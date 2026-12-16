@@ -436,7 +436,7 @@ let _lensflare_mesh_box_store : Array[LensflareMesh] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for LensflareMesh with fn js_box(self : LensflareMesh) -> @core.JsValue {
-  @core.jsbox_wrap_value(_lensflare_mesh_box_store, self)
+  @core.jsbox_wrap_tagged(_lensflare_mesh_box_store, self, "LensflareMesh")
 }
 
 ///|

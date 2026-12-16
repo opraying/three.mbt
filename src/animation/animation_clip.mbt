@@ -346,7 +346,7 @@ let _animation_clip_box_store : Array[AnimationClip] = []
 ///|
 #cfg(target = "native")
 pub impl @core.JsBox for AnimationClip with fn js_box(self : AnimationClip) -> @core.JsValue {
-  @core.jsbox_wrap_value(_animation_clip_box_store, self)
+  @core.jsbox_wrap_tagged(_animation_clip_box_store, self, "AnimationClip")
 }
 
 ///|

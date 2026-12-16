@@ -1301,3 +1301,9 @@ fn WGSLNodeBuilder::_include(
   b.add_include(code_node)
   code_node
 }
+
+///|
+#cfg(target = "native")
+fn _wgsl_diagnostics_js() -> String {
+  "diagnostic( off, derivative_uniformity );\n"
+}

@@ -789,7 +789,7 @@ let _tile_shadow_node_lw_light_box_store : Array[TileShadowNodeLwLight] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for TileShadowNodeLwLight with fn js_box(self : TileShadowNodeLwLight) -> @core.JsValue {
-  @core.jsbox_wrap_value(_tile_shadow_node_lw_light_box_store, self)
+  @core.jsbox_wrap_tagged(_tile_shadow_node_lw_light_box_store, self, "TileShadowNodeLwLight")
 }
 
 ///|

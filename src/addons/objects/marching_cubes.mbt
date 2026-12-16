@@ -1105,7 +1105,7 @@ let _marching_cubes_box_store : Array[MarchingCubes] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for MarchingCubes with fn js_box(self : MarchingCubes) -> @core.JsValue {
-  @core.jsbox_wrap_value(_marching_cubes_box_store, self)
+  @core.jsbox_wrap_tagged(_marching_cubes_box_store, self, "MarchingCubes")
 }
 
 ///|

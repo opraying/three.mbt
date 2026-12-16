@@ -146,7 +146,7 @@ let _hemisphere_light_helper_box_store : Array[HemisphereLightHelper] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for HemisphereLightHelper with fn js_box(self : HemisphereLightHelper) -> @core.JsValue {
-  @core.jsbox_wrap_value(_hemisphere_light_helper_box_store, self)
+  @core.jsbox_wrap_tagged(_hemisphere_light_helper_box_store, self, "HemisphereLightHelper")
 }
 
 ///|

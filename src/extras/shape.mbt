@@ -360,7 +360,7 @@ let _shape_box_store : Array[Shape] = []
 ///|
 #cfg(target = "native")
 impl @core.JsBox for Shape with fn js_box(self : Shape) -> @core.JsValue {
-  @core.jsbox_wrap_value(_shape_box_store, self)
+  @core.jsbox_wrap_tagged(_shape_box_store, self, "Shape")
 }
 
 ///|

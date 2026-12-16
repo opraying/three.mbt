@@ -886,3 +886,12 @@ pub fn ArrayBuffer::u64_at(self : ArrayBuffer, index : Int32) -> UInt64 {
   }
   result
 }
+
+
+///|
+#cfg(target = "native")
+pub fn ArrayBuffer::from_shared_ref(
+  shared : Ref[FixedArray[Byte]],
+) -> ArrayBuffer {
+  { bytes: shared, uuid_cache: Ref(None), }
+}
