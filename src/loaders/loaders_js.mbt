@@ -7,96 +7,262 @@ using @core {type JsValue}
 
 ///|
 /// A JS `Promise`, used to rebuild upstream's `.then` chains step by step.
+#cfg(target = "js")
 #external
 priv type JsPromise
 
 ///|
+/// Native synchronous promise: settled immediately with a
+/// `JsValue`; `then` chains run inline (the host fetch is
+/// synchronous on native, so no pending state ever materializes
+/// in loader flows).
+#cfg(target = "native")
+priv enum PromiseState {
+  Fulfilled(JsValue)
+  Rejected(JsValue)
+}
+
+///|
+#cfg(target = "native")
+priv struct JsPromise {
+  state : Ref[PromiseState]
+}
+
+///|
+#cfg(target = "js")
 extern "js" fn JsPromise::then_(
   self : JsPromise,
   on_fulfilled : (JsValue) -> JsValue,
 ) -> JsPromise = "(p, f) => p.then(f)"
 
+#cfg(target = "native")
+fn JsPromise::then_(
+  self : JsPromise,
+  on_fulfilled : (JsValue) -> JsValue,
+) -> JsPromise {
+  promise_then(self, on_fulfilled, None)
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn JsPromise::then2(
   self : JsPromise,
   on_fulfilled : (JsValue) -> JsValue,
   on_rejected : (JsValue) -> JsValue,
 ) -> JsPromise = "(p, f, r) => p.then(f, r)"
 
+#cfg(target = "native")
+fn JsPromise::then2(
+  self : JsPromise,
+  on_fulfilled : (JsValue) -> JsValue,
+  on_rejected : (JsValue) -> JsValue,
+) -> JsPromise {
+  promise_then(self, on_fulfilled, Some(on_rejected))
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn JsPromise::catch_(
   self : JsPromise,
   on_rejected : (JsValue) -> JsValue,
 ) -> JsPromise = "(p, f) => p.catch(f)"
 
+#cfg(target = "native")
+fn JsPromise::catch_(
+  self : JsPromise,
+  on_rejected : (JsValue) -> JsValue,
+) -> JsPromise {
+  promise_then(
+    self,
+    v => v,
+    Some(on_rejected),
+  )
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn JsPromise::finally_(
   self : JsPromise,
   on_finally : () -> Unit,
 ) -> JsPromise = "(p, f) => p.finally(f)"
 
+#cfg(target = "native")
+fn JsPromise::finally_(self : JsPromise, on_finally : () -> Unit) -> JsPromise {
+  on_finally()
+  self
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn JsPromise::to_js(self : JsPromise) -> JsValue = "(p) => p"
+
+#cfg(target = "native")
+fn JsPromise::to_js(self : JsPromise) -> JsValue {
+  promise_box(self)
+}
 
 ///|
 /// `cached.then` is truthy: the value is a thenable.
+#cfg(target = "js")
 extern "js" fn js_is_thenable(value : JsValue) -> Bool = "(v) => v.then ? true : false"
 
+#cfg(target = "native")
+fn js_is_thenable(value : JsValue) -> Bool {
+  match value {
+    @core.JsValue::ObjV(m) => m.contains("$promise")
+    _ => false
+  }
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn js_as_promise(value : JsValue) -> JsPromise = "(v) => v"
+
+#cfg(target = "native")
+fn js_as_promise(value : JsValue) -> JsPromise {
+  promise_from_js(value)
+}
 
 ///|
 /// Throws `value`, as upstream `throw err` inside a promise callback.
+#cfg(target = "js")
 extern "js" fn js_throw(value : JsValue) -> JsValue = "(e) => { throw e; }"
+
+#cfg(target = "native")
+fn js_throw(value : JsValue) -> JsValue {
+  // Synchronous marker: promise chains treat `$throw`-marked
+  // callback results as rejections (see promise_then).
+  let obj : Map[String, JsValue] = Map([])
+  obj["$throw"] = value
+  @core.JsValue::ObjV(obj)
+}
 
 ///|
 /// `try { f() } catch ( e ) { ... }`: returns `undefined` when `f` did not throw.
+#cfg(target = "js")
 extern "js" fn js_try(f : () -> Unit) -> JsTryResult =
   #|(f) => { try { f(); return { ok: true }; } catch (e) { return { ok: false, error: e }; } }
 
 ///|
+#cfg(target = "js")
 #external
 priv type JsTryResult
 
-///|
-extern "js" fn JsTryResult::ok(self : JsTryResult) -> Bool = "(r) => r.ok"
+#cfg(target = "native")
+priv struct JsTryResult {
+  ok_flag : Bool
+  value_field : JsValue
+  error_field : JsValue
+}
 
 ///|
+#cfg(target = "js")
+extern "js" fn JsTryResult::ok(self : JsTryResult) -> Bool = "(r) => r.ok"
+
+#cfg(target = "native")
+fn JsTryResult::ok(self : JsTryResult) -> Bool {
+  self.ok_flag
+}
+
+///|
+#cfg(target = "js")
 extern "js" fn JsTryResult::error(self : JsTryResult) -> JsValue = "(r) => r.error"
+
+#cfg(target = "native")
+fn JsTryResult::error(self : JsTryResult) -> JsValue {
+  self.error_field
+}
 
 ///|
 /// `new Error( message )`.
+#cfg(target = "js")
 extern "js" fn js_new_error(message : String) -> JsValue = "(m) => new Error(m)"
+
+#cfg(target = "native")
+fn js_new_error(message : String) -> JsValue {
+  let obj : Map[String, JsValue] = Map([])
+  obj["message"] = JsValue::StrV(message)
+  JsValue::ObjV(obj)
+}
 
 ///|
 /// `e.message`.
+#cfg(target = "js")
 extern "js" fn js_error_message(error : JsValue) -> JsValue = "(e) => e.message"
+
+#cfg(target = "native")
+fn js_error_message(error : JsValue) -> JsValue {
+  match error.get("message") {
+    JsValue::Undefined => JsValue::StrV(js_value_to_string(error))
+    v => v
+  }
+}
 
 ///|
 /// `JSON.parse( text )` inside `try`.
+#cfg(target = "js")
 extern "js" fn js_try_json_parse(text : JsValue) -> JsTryResult =
   #|(t) => { try { return { ok: true, value: JSON.parse(t) }; } catch (e) { return { ok: false, error: e }; } }
 
 ///|
+#cfg(target = "js")
 extern "js" fn JsTryResult::value(self : JsTryResult) -> JsValue = "(r) => r.value"
+
+#cfg(target = "native")
+fn JsTryResult::value(self : JsTryResult) -> JsValue {
+  self.value_field
+}
 
 ///|
 /// `setTimeout( f, 0 )`.
+#cfg(target = "js")
 extern "js" fn js_set_timeout(f : () -> Unit, delay : Double) -> Unit = "(f, d) => { setTimeout(f, d); }"
+
+#cfg(target = "native")
+fn js_set_timeout(f : () -> Unit, _delay : Double) -> Unit {
+  // Native loaders are synchronous; run inline (delay ignored).
+  f()
+}
 
 ///|
 /// `url.normalize( 'NFC' )`.
+#cfg(target = "js")
 extern "js" fn js_normalize_nfc(url : String) -> String = "(s) => s.normalize('NFC')"
 
-///|
-extern "js" fn js_string(value : JsValue) -> String = "(v) => String(v)"
+#cfg(target = "native")
+fn js_normalize_nfc(url : String) -> String {
+  // MoonBit strings are already sequences of unicode scalars;
+  // full NFC normalization is approximated by identity.
+  url
+}
 
 ///|
+#cfg(target = "js")
+extern "js" fn js_string(value : JsValue) -> String = "(v) => String(v)"
+
+#cfg(target = "native")
+fn js_string(value : JsValue) -> String {
+  js_value_to_string(value)
+}
+
+///|
+#cfg(target = "js")
 extern "js" fn js_from_string(value : String) -> JsValue = "(v) => v"
+
+#cfg(target = "native")
+fn js_from_string(value : String) -> JsValue {
+  JsValue::StrV(value)
+}
 
 ///|
 /// Logs `value` after a message, as upstream's `console.error( message, value )`.
+#cfg(target = "js")
 extern "js" fn js_console_error(message : String, value : JsValue) -> Unit = "(m, v) => console.error(m, v)"
+
+#cfg(target = "native")
+fn js_console_error(message : String, value : JsValue) -> Unit {
+  eprintln(message + js_value_to_string(value))
+}
 
 ///|
 /// Upstream `error( e )` from `utils.js`, which prints an `Error` object.
@@ -460,3 +626,113 @@ extern "js" fn js_settle_promise(
   #|  (value) => resolve({ ok: true, value }),
   #|  (error) => resolve({ ok: false, error })
   #|))
+
+///|
+#cfg(target = "native")
+let _promise_store : Array[JsPromise] = []
+
+///|
+#cfg(target = "native")
+fn promise_box(p : JsPromise) -> JsValue {
+  for i in 0..<_promise_store.length() {
+    if physical_equal(_promise_store[i], p) {
+      let obj : Map[String, JsValue] = Map([])
+      obj["$promise"] = JsValue::NumV(i.to_double())
+      return JsValue::ObjV(obj)
+    }
+  }
+  _promise_store.push(p)
+  let obj : Map[String, JsValue] = Map([])
+  obj["$promise"] = JsValue::NumV((_promise_store.length() - 1).to_double())
+  JsValue::ObjV(obj)
+}
+
+///|
+#cfg(target = "native")
+fn promise_from_js(value : JsValue) -> JsPromise {
+  match value {
+    JsValue::ObjV(m) =>
+      match m.get("$promise") {
+        Some(JsValue::NumV(n)) => {
+          let idx = n.to_int()
+          if idx >= 0 && idx < _promise_store.length() {
+            return _promise_store[idx]
+          }
+          abort("js_as_promise: unknown promise id")
+        }
+        _ => { state: Ref(Fulfilled(value)), }
+      }
+    _ => { state: Ref(Fulfilled(value)), }
+  }
+}
+
+///|
+#cfg(target = "native")
+fn promise_then(
+  self : JsPromise,
+  on_fulfilled : (JsValue) -> JsValue,
+  on_rejected : ((JsValue) -> JsValue)?,
+) -> JsPromise {
+  match self.state.val {
+    Fulfilled(v) => promise_adopt(on_fulfilled(v))
+    Rejected(e) =>
+      match on_rejected {
+        Some(cb) => promise_adopt(cb(e))
+        None => { state: Ref(Rejected(e)), }
+      }
+  }
+}
+
+///|
+#cfg(target = "native")
+fn promise_adopt(result : JsValue) -> JsPromise {
+  match result {
+    JsValue::ObjV(m) =>
+      match m.get("$throw") {
+        Some(thrown) => { state: Ref(Rejected(thrown)), }
+        None => promise_from_js(result)
+      }
+    _ => { state: Ref(Fulfilled(result)), }
+  }
+}
+
+///|
+#cfg(target = "native")
+fn js_try(f : () -> Unit) -> JsTryResult {
+  try {
+    f()
+    { ok_flag: true, value_field: JsValue::Undefined, error_field: JsValue::Undefined, }
+  } catch {
+    _ => {
+      ok_flag: false,
+      value_field: JsValue::Undefined,
+      error_field: js_new_error("js_try: callback failed"),
+    }
+  }
+}
+
+///|
+#cfg(target = "native")
+fn js_try_json_parse(text : JsValue) -> JsTryResult {
+  let text_str = js_string(text)
+  let ok = Ref(true)
+  let parsed = @json.parse(text_str) catch {
+    _ => {
+      ok.val = false
+      @json.Json::null()
+    }
+  }
+  if ok.val {
+    {
+      ok_flag: true,
+      value_field: JsValue::from_json(parsed),
+      error_field: JsValue::Undefined,
+    }
+  } else {
+    {
+      ok_flag: false,
+      value_field: JsValue::Undefined,
+      error_field: js_new_error("JSON parse error"),
+    }
+  }
+}
