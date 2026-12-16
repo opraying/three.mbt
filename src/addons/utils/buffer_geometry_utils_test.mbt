@@ -1,6 +1,7 @@
 // Upstream test/unit/addons/utils/BufferGeometryUtils.tests.js.
 
 ///|
+#cfg(target = "js")
 fn bgut_get_geometry() -> @core.BufferGeometry {
   let geometry = @core.BufferGeometry::new()
   // square
@@ -26,6 +27,7 @@ fn bgut_get_geometry() -> @core.BufferGeometry {
 }
 
 ///|
+#cfg(target = "js")
 fn bgut_components(attribute : @core.GeometryAttribute) -> Array[Double] {
   let components = []
   for i in 0..<attribute.count() {
@@ -37,12 +39,14 @@ fn bgut_components(attribute : @core.GeometryAttribute) -> Array[Double] {
 }
 
 ///|
+#cfg(target = "js")
 fn bgut_buffer(attribute : @core.GeometryAttribute) -> @core.BufferAttribute {
   guard attribute is Buffer(a) else { abort("not a BufferAttribute") }
   a
 }
 
 ///|
+#cfg(target = "js")
 fn bgut_interleaved(
   attribute : @core.GeometryAttribute,
 ) -> @core.InterleavedBufferAttribute {
@@ -53,6 +57,7 @@ fn bgut_interleaved(
 }
 
 ///|
+#cfg(target = "js")
 fn bgut_clone_attribute(
   geometry : @core.BufferGeometry,
 ) -> @core.GeometryAttribute {
@@ -60,6 +65,7 @@ fn bgut_clone_attribute(
 }
 
 ///|
+#cfg(target = "js")
 test "remapAttribute preserves raw values and metadata" {
   let attribute = @core.BufferAttribute::new(
     @core.TypedArray::int16([-32768, 32767, -1, 1]),
@@ -87,6 +93,7 @@ test "remapAttribute preserves raw values and metadata" {
 }
 
 ///|
+#cfg(target = "js")
 test "remapAttribute preserves shared interleaved buffers" {
   let data = @core.InterleavedBuffer::new(
     @core.TypedArray::float32([1, 2, 3, 4, 5, 6]),
@@ -118,6 +125,7 @@ test "remapAttribute preserves shared interleaved buffers" {
 }
 
 ///|
+#cfg(target = "js")
 test "mergeVertices remaps half-float morphs without conversion" {
   let geometry = @core.BufferGeometry::new()
   ignore(
@@ -148,6 +156,7 @@ test "mergeVertices remaps half-float morphs without conversion" {
 }
 
 ///|
+#cfg(target = "js")
 test "mergeGeometries rejects missing morph attributes" {
   let geometry1 = bgut_get_geometry()
   let geometry2 = bgut_get_geometry()
@@ -161,6 +170,7 @@ test "mergeGeometries rejects missing morph attributes" {
 }
 
 ///|
+#cfg(target = "js")
 test "mergeGeometries rejects inconsistent morph target counts" {
   for counts in [(2, 1), (1, 2), (0, 1), (1, 0)] {
     let (count1, count2) = counts
@@ -180,6 +190,7 @@ test "mergeGeometries rejects inconsistent morph target counts" {
 }
 
 ///|
+#cfg(target = "js")
 test "mergeGeometries merges compatible morph targets" {
   let geometry1 = bgut_get_geometry()
   let geometry2 = bgut_get_geometry()
@@ -219,6 +230,7 @@ test "mergeGeometries merges compatible morph targets" {
 }
 
 ///|
+#cfg(target = "js")
 test "mergeGeometries merges geometries without morph attributes" {
   let geometry = bgut_get_geometry()
   geometry.morph_attributes.remove("position")
@@ -228,6 +240,7 @@ test "mergeGeometries merges geometries without morph attributes" {
 }
 
 ///|
+#cfg(target = "js")
 test "mergeGeometries merges geometries with empty morph target arrays" {
   let geometry = bgut_get_geometry()
   geometry.morph_attributes["position"] = []
@@ -237,6 +250,7 @@ test "mergeGeometries merges geometries with empty morph target arrays" {
 }
 
 ///|
+#cfg(target = "js")
 test "mergeVertices can handle morphAttributes without crashing" {
   let geometry = bgut_get_geometry()
   let indexed_geometry = @utils.BufferGeometryUtils::merge_vertices(geometry)
@@ -249,6 +263,7 @@ test "mergeVertices can handle morphAttributes without crashing" {
 }
 
 ///|
+#cfg(target = "js")
 test "mergeVertices preserves distinct vertices with zero tolerance" {
   let geometry = @core.BufferGeometry::new()
   ignore(
@@ -269,6 +284,7 @@ test "mergeVertices preserves distinct vertices with zero tolerance" {
 }
 
 ///|
+#cfg(target = "js")
 test "mergeVertices preserves interleaved attributes" {
   let geometry = @core.BufferGeometry::new()
   let interleaved_buffer = @core.InterleavedBuffer::new(
@@ -313,6 +329,7 @@ test "mergeVertices preserves interleaved attributes" {
 }
 
 ///|
+#cfg(target = "js")
 test "deinterleaveGeometry deinterleaves attributes and morph attributes" {
   let geometry = @core.BufferGeometry::new()
   let interleaved_buffer = @core.InterleavedBuffer::new(
@@ -351,6 +368,7 @@ test "deinterleaveGeometry deinterleaves attributes and morph attributes" {
 }
 
 ///|
+#cfg(target = "js")
 test "toTrianglesDrawMode converts strips and fans" {
   let strip = @core.BufferGeometry::new()
   ignore(
@@ -380,6 +398,7 @@ test "toTrianglesDrawMode converts strips and fans" {
 }
 
 ///|
+#cfg(target = "js")
 test "estimateBytesUsed counts attributes and index" {
   let geometry = @geometries.BoxGeometry::new()
   // 24 vertices: position, normal (3 floats) and uv (2 floats); 36 Uint16 indices
@@ -390,6 +409,7 @@ test "estimateBytesUsed counts attributes and index" {
 }
 
 ///|
+#cfg(target = "js")
 test "mergeGroups sorts and merges groups" {
   let geometry = @geometries.BoxGeometry::new()
   for i, group in geometry.groups {
@@ -404,6 +424,7 @@ test "mergeGroups sorts and merges groups" {
 }
 
 ///|
+#cfg(target = "js")
 test "toCreasedNormals keeps box faces flat" {
   let geometry = @utils.BufferGeometryUtils::to_creased_normals(
     @geometries.BoxGeometry::new(),

@@ -1,9 +1,11 @@
 // Upstream examples/jsm/utils/ColorUtils.js.
 
 ///|
+#cfg(target = "js")
 extern "js" fn color_utils_pow(a : Double, b : Double) -> Double = "Math.pow"
 
 ///|
+#cfg(target = "js")
 extern "js" fn color_utils_log(x : Double) -> Double = "Math.log"
 
 ///|

@@ -3425,3 +3425,94 @@ pub fn promise_then_value(
     ),
   )
 }
+
+///|
+#cfg(target = "native")
+pub fn promise_is_thenable_value(value : JsValue) -> Bool {
+  js_is_thenable(value)
+}
+
+///|
+#cfg(target = "native")
+pub fn promise_resolve_value(value : JsValue) -> JsValue {
+  if js_is_thenable(value) {
+    value
+  } else {
+    promise_fulfilled_value(value)
+  }
+}
+
+///|
+#cfg(target = "native")
+pub fn promise_chain_value(
+  p : JsValue,
+  f : (JsValue) -> JsValue,
+) -> JsValue {
+  promise_box(promise_then(promise_from_js(p), f, None))
+}
+
+///|
+#cfg(target = "native")
+pub fn promise_chain2_value(
+  p : JsValue,
+  f : (JsValue) -> JsValue,
+  r : (JsValue) -> JsValue,
+) -> JsValue {
+  promise_box(promise_then(promise_from_js(p), f, Some(r)))
+}
+
+///|
+#cfg(target = "native")
+pub fn promise_catch_value(
+  p : JsValue,
+  r : (JsValue) -> JsValue,
+) -> JsValue {
+  promise_box(
+    promise_then(
+      promise_from_js(p),
+      v => v,
+      Some(r),
+    ),
+  )
+}
+
+///|
+#cfg(target = "native")
+pub fn promise_all_value(values : JsValue) -> JsValue {
+  match values {
+    JsValue::ArrV(items) => {
+      let results : Array[JsValue] = []
+      let failure : Ref[JsValue?] = Ref(None)
+      for item in items {
+        match promise_from_js(item).state.val {
+          Fulfilled(v) => results.push(v)
+          Rejected(e) =>
+            if failure.val is None {
+              failure.val = Some(e)
+            }
+        }
+      }
+      match failure.val {
+        Some(e) => promise_rejected_value(e)
+        None => promise_fulfilled_value(JsValue::ArrV(results))
+      }
+    }
+    _ => promise_rejected_value(js_new_error("Promise.all: expected array"))
+  }
+}
+
+///|
+#cfg(target = "native")
+pub fn promise_new_value(
+  executor : ((JsValue) -> Unit, (JsValue) -> Unit) -> Unit,
+) -> JsValue {
+  let state : Ref[PromiseState] = Ref(Fulfilled(JsValue::Undefined))
+  let resolve : (JsValue) -> Unit = v => {
+    state.val = promise_from_js(v).state.val
+  }
+  let reject : (JsValue) -> Unit = e => {
+    state.val = Rejected(e)
+  }
+  executor(resolve, reject)
+  promise_box({ state, })
+}

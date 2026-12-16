@@ -49,5 +49,11 @@ pub fn GroundedSkybox::new(
 }
 
 ///|
+#cfg(target = "js")
 #external
 pub type GroundedSkybox
+
+#cfg(target = "native")
+pub struct GroundedSkybox {
+  handle : @core.JsValue
+}

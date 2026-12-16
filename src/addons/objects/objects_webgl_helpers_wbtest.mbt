@@ -3,9 +3,12 @@
 // program spec (harness/scenarios/renderer_common.cjs, embedded verbatim there and here).
 
 ///|
+#cfg(target = "js")
 let mock_module : @core.JsValue = ffi_mock_gl_module(())
 
 ///|
+#cfg(target = "js")
+#cfg(target = "js")
 extern "js" fn ffi_mock_create(
   module_ : @core.JsValue,
   options : String,
@@ -13,17 +16,21 @@ extern "js" fn ffi_mock_create(
 
 ///|
 /// A mock context; `options` is the JSON options object of `createMockGL`.
+#cfg(target = "js")
 fn mock_gl(options~ : String = "{}") -> @webgl.WebGL2RenderingContext {
   ffi_mock_create(mock_module, options)
 }
 
 ///|
+#cfg(target = "js")
+#cfg(target = "js")
 extern "js" fn ffi_mock_log(
   gl : @webgl.WebGL2RenderingContext,
 ) -> FixedArray[String] = "(gl) => gl.__log.slice()"
 
 ///|
 /// The calls recorded so far, one `name(args)` string each.
+#cfg(target = "js")
 fn mock_log(gl : @webgl.WebGL2RenderingContext) -> Array[String] {
   Array::from_fixed_array(ffi_mock_log(gl))
 }
@@ -31,10 +38,14 @@ fn mock_log(gl : @webgl.WebGL2RenderingContext) -> Array[String] {
 ///|
 /// Clears the recorded calls.
 #warnings("-unused_value")
+#cfg(target = "js")
+#cfg(target = "js")
 extern "js" fn mock_clear(gl : @webgl.WebGL2RenderingContext) -> Unit = "(gl) => gl.__clear()"
 
 ///|
 /// Records `# label <JSON of value>`, for results that are not GL calls.
+#cfg(target = "js")
+#cfg(target = "js")
 extern "js" fn mock_note(
   gl : @webgl.WebGL2RenderingContext,
   label : String,
@@ -43,6 +54,7 @@ extern "js" fn mock_note(
 
 ///|
 /// `mock_note` for a boolean.
+#cfg(target = "js")
 fn note_bool(
   gl : @webgl.WebGL2RenderingContext,
   label : String,
@@ -52,13 +64,18 @@ fn note_bool(
 }
 
 ///|
+#cfg(target = "js")
+#cfg(target = "js")
 extern "js" fn diff_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.WEBGL_DIFF === '1'"
 
 ///|
+#cfg(target = "js")
+#cfg(target = "js")
 extern "js" fn ffi_log_json(gl : @webgl.WebGL2RenderingContext) -> String = "(gl) => JSON.stringify(gl.__log)"
 
 ///|
 /// Prints the log for run_diff.mjs when `WEBGL_DIFF=1`; returns the log either way.
+#cfg(target = "js")
 fn emit_log(name : String, gl : @webgl.WebGL2RenderingContext) -> Array[String] {
   if diff_enabled() {
     println("@@WEBGL_LOG " + name + " " + ffi_log_json(gl))
@@ -67,6 +84,8 @@ fn emit_log(name : String, gl : @webgl.WebGL2RenderingContext) -> Array[String] 
 }
 
 ///|
+#cfg(target = "js")
+#cfg(target = "js")
 extern "js" fn ffi_renderer_common() -> @core.JsValue =
   #|() =>
   #|(function () {
@@ -143,9 +162,12 @@ extern "js" fn ffi_renderer_common() -> @core.JsValue =
   #|})()
 
 ///|
+#cfg(target = "js")
 let renderer_common : @core.JsValue = ffi_renderer_common()
 
 ///|
+#cfg(target = "js")
+#cfg(target = "js")
 extern "js" fn ffi_renderer_mock_options(
   common : @core.JsValue,
   extra : String,
@@ -155,11 +177,14 @@ extern "js" fn ffi_renderer_mock_options(
 ///|
 /// The mock options of the renderer scenarios: one program spec per link, a 64x32 canvas.
 /// `drop` lists uniform name prefixes to leave out of the spec.
+#cfg(target = "js")
 fn renderer_mock_options(extra : String, drop~ : Array[String] = []) -> String {
   ffi_renderer_mock_options(renderer_common, extra, Json(drop).stringify())
 }
 
 ///|
+#cfg(target = "js")
+#cfg(target = "js")
 extern "js" fn ffi_renderer_mock_canvas(
   common : @core.JsValue,
   gl : @webgl.WebGL2RenderingContext,
@@ -168,6 +193,7 @@ extern "js" fn ffi_renderer_mock_canvas(
 ) -> @webgl.HTMLCanvasElement = "(c, gl, w, h) => c.createMockCanvas(gl, w, h)"
 
 ///|
+#cfg(target = "js")
 fn renderer_mock_canvas(
   gl : @webgl.WebGL2RenderingContext,
   width : Int32,
@@ -178,6 +204,7 @@ fn renderer_mock_canvas(
 
 ///|
 /// `new WebGLRenderer( { canvas, context: gl, ... } )`.
+#cfg(target = "js")
 fn renderer_new(
   gl : @webgl.WebGL2RenderingContext,
   canvas : @webgl.HTMLCanvasElement,

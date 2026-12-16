@@ -3,6 +3,7 @@
 ///|
 /// A root group holding a skinned mesh bound to a two-bone chain `<prefix>hip` ->
 /// `<prefix>spine`.
+#cfg(target = "js")
 fn skut_rig(prefix : String) -> (@core.Object3D, @core.Object3D) {
   let root = @core.Group::new()
   let hip = @core.Bone::new()
@@ -21,6 +22,7 @@ fn skut_rig(prefix : String) -> (@core.Object3D, @core.Object3D) {
 }
 
 ///|
+#cfg(target = "js")
 fn skut_skeleton(mesh : @core.Object3D) -> @core.Skeleton {
   guard mesh.kind is Mesh({ kind: SkinnedMesh({ skeleton: Some(s), .. }), .. }) else {
     abort("not a bound SkinnedMesh")
@@ -29,6 +31,7 @@ fn skut_skeleton(mesh : @core.Object3D) -> @core.Skeleton {
 }
 
 ///|
+#cfg(target = "js")
 test "clone rebinds skinned meshes to the cloned bones" {
   let (root, mesh) = skut_rig("")
   let clone = @utils.SkeletonUtils::clone(root)
@@ -43,6 +46,7 @@ test "clone rebinds skinned meshes to the cloned bones" {
 }
 
 ///|
+#cfg(target = "js")
 test "retarget copies source rotations through the name map" {
   let (_, target) = skut_rig("t_")
   let (_, source) = skut_rig("s_")
@@ -60,6 +64,7 @@ test "retarget copies source rotations through the name map" {
 }
 
 ///|
+#cfg(target = "js")
 test "retarget with a Skeleton target forces the target matrix" {
   let (_, target) = skut_rig("t_")
   let (_, source) = skut_rig("s_")
@@ -74,6 +79,7 @@ test "retarget with a Skeleton target forces the target matrix" {
 }
 
 ///|
+#cfg(target = "js")
 test "retargetClip records quaternion and hip position tracks" {
   let (_, target) = skut_rig("")
   let (_, source) = skut_rig("")

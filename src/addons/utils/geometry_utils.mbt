@@ -2,9 +2,11 @@
 // the Gosper curve.
 
 ///|
+#cfg(target = "js")
 extern "js" fn geometry_utils_cos(x : Double) -> Double = "Math.cos"
 
 ///|
+#cfg(target = "js")
 extern "js" fn geometry_utils_sin(x : Double) -> Double = "Math.sin"
 
 ///|

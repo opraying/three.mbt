@@ -8,9 +8,11 @@
 // (the reflector targets).
 
 ///|
+#cfg(target = "js")
 extern "js" fn a6_shader_diff_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.SHADER_DIFF === '1'"
 
 ///|
+#cfg(target = "js")
 extern "js" fn a6_record_json(
   shader : String,
   bindings : String,
@@ -18,11 +20,13 @@ extern "js" fn a6_record_json(
 ) -> String = "(shader, bindings, children) => JSON.stringify({ shader, bindings, children })"
 
 ///|
+#cfg(target = "js")
 extern "js" fn a6_error_json(message : String) -> String = "(message) => JSON.stringify({ error: message })"
 
 ///|
 /// The recording mock WebGL 2 context, loaded from diff/core/webgl/harness/mock_gl.cjs
 /// as a6/child.mjs does.
+#cfg(target = "js")
 extern "js" fn a6_mock_gl_js(extensions : FixedArray[String]) -> @core.JsValue =
   #|(extensions) => {
   #|  const { createRequire } = process.getBuiltinModule( 'node:module' );
@@ -41,9 +45,11 @@ extern "js" fn a6_mock_gl_js(extensions : FixedArray[String]) -> @core.JsValue =
   #|}
 
 ///|
+#cfg(target = "js")
 extern "js" fn a6_stub_canvas() -> @core.JsValue = "() => ({ style: {}, width: 300, height: 150, addEventListener() {}, removeEventListener() {}, getContext() { return null; } })"
 
 ///|
+#cfg(target = "js")
 let a6_default_extensions : Array[String] = [
   "EXT_color_buffer_float", "EXT_color_buffer_half_float", "OES_texture_float_linear",
   "EXT_texture_filter_anisotropic", "WEBGL_multi_draw", "KHR_parallel_shader_compile",
@@ -56,26 +62,31 @@ let a6_default_extensions : Array[String] = [
 priv struct A6Backend {}
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for A6Backend with fn class_name(_) {
   "WebGPUBackend"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for A6Backend with fn has_flag(_, flag) {
   flag == "isWebGPUBackend"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for A6Backend with fn coordinate_system(_, _) {
   @core.WebGPUCoordinateSystem
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for A6Backend with fn has_compatibility(_, _, name) {
   name == @core.Compatibility_TEXTURE_COMPARE
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for A6Backend with fn has_feature(_, backend, name) {
   @webgpu.wgsl_backend_state(backend).features.contains(
     @webgpu.wgsl_gpu_feature_name(name),
@@ -83,6 +94,7 @@ impl @nodes.BackendClass for A6Backend with fn has_feature(_, backend, name) {
 }
 
 ///|
+#cfg(target = "js")
 fn a6_wgsl_renderer() -> @nodes.Renderer {
   let r = @nodes.Renderer::foundation_stub()
   r.backend.class_ = A6Backend::{ }
@@ -93,6 +105,7 @@ fn a6_wgsl_renderer() -> @nodes.Renderer {
 }
 
 ///|
+#cfg(target = "js")
 fn a6_glsl_renderer() -> @nodes.Renderer {
   let parameters = @core.JsValue::object()
   parameters.set("canvas", a6_stub_canvas())
@@ -111,6 +124,7 @@ fn a6_glsl_renderer() -> @nodes.Renderer {
 }
 
 ///|
+#cfg(target = "js")
 fn a6_attribute(n : Int32, item_size : Int32) -> @core.GeometryAttribute {
   Buffer(
     @core.BufferAttribute::new(
@@ -121,6 +135,7 @@ fn a6_attribute(n : Int32, item_size : Int32) -> @core.GeometryAttribute {
 }
 
 ///|
+#cfg(target = "js")
 fn a6_geometry() -> @core.BufferGeometry {
   let g = @core.BufferGeometry::new()
   g.set_attribute("position", a6_attribute(24, 3)) |> ignore
@@ -130,6 +145,7 @@ fn a6_geometry() -> @core.BufferGeometry {
 }
 
 ///|
+#cfg(target = "js")
 fn a6_tex(name : String) -> @core.Texture {
   let t = @core.Texture::new()
   t.name = name
@@ -137,6 +153,7 @@ fn a6_tex(name : String) -> @core.Texture {
 }
 
 ///|
+#cfg(target = "js")
 fn a6_bindings(b : @nodes.NodeBuilder) -> String {
   b
   .get_bindings()
@@ -152,6 +169,7 @@ fn a6_bindings(b : @nodes.NodeBuilder) -> String {
 }
 
 ///|
+#cfg(target = "js")
 fn a6_build(
   object : @core.Object3D,
   renderer : @nodes.Renderer,
@@ -178,6 +196,7 @@ fn a6_build(
 }
 
 ///|
+#cfg(target = "js")
 fn a6_uniform_vector3(node : @nodes.Node) -> @math.Vector3 {
   match @nodes.InputNode::get_value(node) {
     Vector3(v) => v
@@ -186,6 +205,7 @@ fn a6_uniform_vector3(node : @nodes.Node) -> @math.Vector3 {
 }
 
 ///|
+#cfg(target = "js")
 test "a6 objects shader scenarios run (compared with upstream by run.mjs)" {
   // the add-on modules, in a6/child.mjs's import order (only LensflareMesh.js creates
   // something at load: its geometry)

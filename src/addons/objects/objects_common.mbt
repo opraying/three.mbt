@@ -13,22 +13,27 @@ pub(all) struct ShaderDefinition {
 
 ///|
 /// JS `Math.sign`.
+#cfg(target = "js")
 extern "js" fn objects_math_sign(x : Double) -> Double = "Math.sign"
 
 ///|
 /// JS `Math.sqrt`.
+#cfg(target = "js")
 extern "js" fn objects_math_sqrt(x : Double) -> Double = "Math.sqrt"
 
 ///|
 /// JS `Math.floor`.
+#cfg(target = "js")
 extern "js" fn objects_math_floor(x : Double) -> Double = "Math.floor"
 
 ///|
 /// JS `Math.abs`.
+#cfg(target = "js")
 extern "js" fn objects_math_abs(x : Double) -> Double = "Math.abs"
 
 ///|
 /// JS `Math.min`.
+#cfg(target = "js")
 extern "js" fn objects_math_min(a : Double, b : Double) -> Double = "Math.min"
 
 ///|
@@ -98,6 +103,7 @@ fn objects_uniform_vector4(uniform : @core.Uniform) -> @math.Vector4 {
 
 ///|
 /// The payload of an add-on object, as `X::of` returns it.
+#cfg(target = "js")
 fn[T] objects_payload(object : @core.Object3D, flag : String) -> T? {
   match object.extension {
     Some(extension) if extension.has_flag(flag) =>
@@ -109,6 +115,7 @@ fn[T] objects_payload(object : @core.Object3D, flag : String) -> T? {
 ///|
 /// `objects_payload` for methods called on the object; aborts like upstream's
 /// `TypeError` on another object.
+#cfg(target = "js")
 fn[T] objects_require(object : @core.Object3D, flag : String) -> T {
   match objects_payload(object, flag) {
     Some(payload) => payload
@@ -123,5 +130,30 @@ fn objects_texture_node(value : @core.Texture?) -> @nodes.Node {
   match value {
     Some(t) => @nodes.texture(t)
     None => @nodes.texture((Undefined : @nodes.TslValue))
+  }
+}
+
+///|
+#cfg(target = "native")
+fn[T : @core.JsUnbox] objects_payload(
+  object : @core.Object3D,
+  flag : String,
+) -> T? {
+  match object.extension {
+    Some(extension) if extension.has_flag(flag) =>
+      Some(extension.payload().cast())
+    _ => None
+  }
+}
+
+///|
+#cfg(target = "native")
+fn[T : @core.JsUnbox] objects_require(
+  object : @core.Object3D,
+  flag : String,
+) -> T {
+  match objects_payload(object, flag) {
+    Some(payload) => payload
+    None => abort("TypeError: object is not \{flag}")
   }
 }
