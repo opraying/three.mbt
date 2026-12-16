@@ -3,7 +3,7 @@
 
 ///|
 /// The overridable members of `Uniform` subclasses; defaults walk to `parent`.
-pub(open) trait UniformClass {
+pub(open) trait UniformClass: @core.JsBox {
   fn class_name(Self) -> String
   fn parent(Self) -> &UniformClass? = _
   fn payload(Self) -> @core.JsValue = _

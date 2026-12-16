@@ -3,7 +3,7 @@
 
 ///|
 /// The overridable methods of `LightingModel`.
-pub(open) trait LightingModelClass {
+pub(open) trait LightingModelClass: @core.JsBox {
   /// The JS class name.
   fn class_name(Self) -> String
   /// The payload as a JS value, so `X::of` can cast it back.

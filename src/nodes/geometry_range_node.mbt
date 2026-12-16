@@ -7,6 +7,7 @@ let _range_node_id : Ref[Int32] = Ref(0)
 
 ///|
 /// `Math.imul( a, b ) >>> 0`.
+#cfg(target = "js")
 extern "js" fn range_node_imul_u32(a : Double, b : Double) -> Double = "(a, b) => Math.imul( a, b ) >>> 0"
 
 ///|

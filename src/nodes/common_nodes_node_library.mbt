@@ -3,6 +3,7 @@
 // are not ported (lights register their nodes with `Light.registerNode`).
 
 ///|
+#cfg(target = "js")
 extern "js" fn node_library_assign_fields_fixed(
   target : @core.Material,
   source : @core.Material,

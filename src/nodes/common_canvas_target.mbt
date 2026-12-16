@@ -3,12 +3,15 @@
 // `OffscreenCanvas`).
 
 ///|
+#cfg(target = "js")
 extern "js" fn canvas_target_dom_width(dom_element : @core.JsValue) -> Double = "(d) => d.width"
 
 ///|
+#cfg(target = "js")
 extern "js" fn canvas_target_dom_height(dom_element : @core.JsValue) -> Double = "(d) => d.height"
 
 ///|
+#cfg(target = "js")
 extern "js" fn canvas_target_dom_set_size(
   dom_element : @core.JsValue,
   width : Double,
@@ -16,6 +19,7 @@ extern "js" fn canvas_target_dom_set_size(
 ) -> Unit = "(d, w, h) => { d.width = w; d.height = h; }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn canvas_target_dom_set_style_size(
   dom_element : @core.JsValue,
   width : Double,
@@ -23,6 +27,7 @@ extern "js" fn canvas_target_dom_set_style_size(
 ) -> Unit = "(d, w, h) => { d.style.width = w + 'px'; d.style.height = h + 'px'; }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn canvas_target_math_floor(x : Double) -> Double = "Math.floor"
 
 ///|

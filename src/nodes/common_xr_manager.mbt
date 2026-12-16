@@ -6,33 +6,40 @@
 let _xr_manager_context_node_lib : @webgl.WeakMap[@core.JsValue, Node] = @webgl.WeakMap::new()
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_supports_gl_binding() -> Bool = "() => typeof XRWebGLBinding !== 'undefined'"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_supports_webgpu_binding() -> Bool = "() => typeof globalThis.XRGPUBinding !== 'undefined'"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_supports_layers() -> Bool = "() => typeof XRWebGLBinding !== 'undefined' && 'createProjectionLayer' in XRWebGLBinding.prototype"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_new_gl_binding(
   session : @core.JsValue,
   gl : @core.JsValue,
 ) -> @core.JsValue = "(s, gl) => new XRWebGLBinding( s, gl )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_new_gpu_binding(
   session : @core.JsValue,
   device : @core.JsValue,
 ) -> @core.JsValue = "(s, d) => new globalThis.XRGPUBinding( s, d )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_new_rigid_transform(
   position : @math.Vector3,
   quaternion : @math.Quaternion,
 ) -> @core.JsValue = "(p, q) => new XRRigidTransform( { x: p.x, y: p.y, z: p.z }, { x: q._x, y: q._y, z: q._z, w: q._w } )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_new_webgl_layer(
   session : @core.JsValue,
   gl : @core.JsValue,
@@ -40,9 +47,11 @@ extern "js" fn xr_new_webgl_layer(
 ) -> @core.JsValue = "(s, gl, i) => new XRWebGLLayer( s, gl, i )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_call0(object : @core.JsValue, name : String) -> @core.JsValue = "(o, m) => o[ m ]()"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_call1(
   object : @core.JsValue,
   name : String,
@@ -50,6 +59,7 @@ extern "js" fn xr_call1(
 ) -> @core.JsValue = "(o, m, a) => o[ m ]( a )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_call2(
   object : @core.JsValue,
   name : String,
@@ -58,24 +68,29 @@ extern "js" fn xr_call2(
 ) -> @core.JsValue = "(o, m, a, b) => o[ m ]( a, b )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_has_function(object : @core.JsValue, name : String) -> Bool = "(o, m) => typeof o[ m ] === 'function'"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_then(
   promise : @core.JsValue,
   on_done : (@core.JsValue) -> Unit,
 ) -> Unit = "(p, f) => { Promise.resolve( p ).then( f ); }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_array_includes(array : @core.JsValue, value : String) -> Bool = "(a, v) => a.includes( v )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_array_unshift(
   array : @core.JsValue,
   value : @core.JsValue,
 ) -> Unit = "(a, v) => { a.unshift( v ); }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_array_of_fixed(
   values : FixedArray[@core.JsValue],
 ) -> @core.JsValue = "(a) => Array.from( a )"
@@ -86,30 +101,39 @@ fn xr_array_of(values : Array[@core.JsValue]) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_array_length(array : @core.JsValue) -> Int32 = "(a) => a.length"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_array_get(array : @core.JsValue, i : Int32) -> @core.JsValue = "(a, i) => a[ i ]"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_number(value : @core.JsValue) -> Double = "(v) => v"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_layers_with_eyes(mask : Double) -> Double = "(m) => m | 0b110"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_layers_left(mask : Double) -> Double = "(m) => m & ~ 0b100"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_layers_right(mask : Double) -> Double = "(m) => m & ~ 0b010"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_math_atan(x : Double) -> Double = "Math.atan"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_error_text(error : @core.JsValue) -> String = "(e) => `${e.name}: ${e.message}`"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_try(f : () -> Unit) -> @core.JsValue = "(f) => { try { f(); return undefined; } catch ( e ) { return e; } }"
 
 ///|
@@ -1724,9 +1748,11 @@ fn XRManager::_handle_animation_frame(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_truthy(value : @core.JsValue) -> Bool = "(v) => !! v"
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_nan() -> Double = "() => NaN"
 
 ///|
@@ -1747,6 +1773,7 @@ fn xr_session(session : @core.JsValue) -> @webgl.XRSession {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn xr_number_array_fixed(
   array : @core.JsValue,
 ) -> FixedArray[Double] = "(a) => Array.from( a )"

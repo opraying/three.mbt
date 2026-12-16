@@ -26,6 +26,7 @@ pub impl InputNodeClass for MaxMipLevelNode with fn input_parent(self) {
 ///|
 /// `( images && images.length > 0 ) ? ( images[ 0 ].image || images[ 0 ] ) :
 /// texture.image`, then `Math.log2( Math.max( width, height ) )` if it has a width.
+#cfg(target = "js")
 extern "js" fn utils_max_mip_level(
   images : @core.JsValue,
   image : @core.JsValue,

@@ -6,7 +6,7 @@
 
 ///|
 /// The overridable members of `NodeMaterial` subclasses; defaults walk to `parent`.
-pub(open) trait NodeMaterialClass {
+pub(open) trait NodeMaterialClass: @core.JsBox {
   fn class_name(Self) -> String
   /// Upstream's `static get type()`; defaults to `class_name`.
   fn type_name(Self) -> String = _
@@ -631,6 +631,7 @@ fn node_material_slot_value(node : Node?) -> MaterialPropertyValue {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn node_material_js_string(x : Double) -> String = "(x) => String(x)"
 
 ///|
@@ -1490,14 +1491,17 @@ fn NodeMaterial::to_json_input_nodes(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn node_material_json_parse(text : String) -> @core.JsValue = "(t) => JSON.parse(t)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn node_material_js_keys(
   value : @core.JsValue,
 ) -> FixedArray[String] = "(v) => Object.keys(v)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn node_material_js_type_of(value : @core.JsValue) -> String = "(v) => v === null ? 'null' : Array.isArray(v) ? 'array' : typeof v"
 
 ///|

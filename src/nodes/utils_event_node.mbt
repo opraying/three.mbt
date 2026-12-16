@@ -36,6 +36,7 @@ pub impl NodeClass for EventNode with fn is_cacheable(_, _, _) {
 /// `builder.context.onBeforePipelineCallbacks` / `onAfterPipelineCallbacks`: the
 /// arrays RenderPipeline puts in the context, as `ContextValue::Other` of
 /// `Array[() -> Unit]`.
+#cfg(target = "js")
 pub fn NodeContext::get_pipeline_callbacks(
   self : NodeContext,
   key : String,
@@ -239,4 +240,24 @@ pub fn on_after_render_pipeline(callback : () -> Unit) -> Node {
     EventNode::after_render_pipeline(),
     OnPipeline(callback),
   )
+}
+
+///|
+#cfg(target = "native")
+pub fn NodeContext::get_pipeline_callbacks(
+  self : NodeContext,
+  key : String,
+) -> Array[() -> Unit]? {
+  match self.get(key) {
+    Other(@core.JsValue::ArrV(items)) =>
+      Some(
+        items.map(item =>
+          match item {
+            @core.JsValue::UnitFnV(f) => f
+            _ => abort("get_pipeline_callbacks: expected unit function entry")
+          }
+        ),
+      )
+    _ => None
+  }
 }

@@ -2,16 +2,19 @@
 // tools/gen_fn_layout_names.mjs) and the user counter after them.
 
 ///|
+#cfg(target = "js")
 fn g4_layout_name(f : @nodes.Node) -> String {
   @nodes.ShaderNodeInternal::of(@nodes.FnNode::of(f).unwrap().shader_node).unwrap().layout.unwrap().name
 }
 
 ///|
+#cfg(target = "js")
 fn g4_layout_number(f : @nodes.Node) -> Int32 {
   tsl_test_fn_number(g4_layout_name(f))
 }
 
 ///|
+#cfg(target = "js")
 fn g4_short_fn(upstream : String?) -> @nodes.Node {
   @nodes.fn_(
     fn(_, _) { None },
@@ -24,6 +27,7 @@ fn g4_short_fn(upstream : String?) -> @nodes.Node {
 }
 
 ///|
+#cfg(target = "js")
 test "library Fns take upstream's names and leave the user counter alone" {
   let user1 = g4_short_fn(None)
   let library = g4_short_fn(
@@ -53,6 +57,7 @@ test "library Fns take upstream's names and leave the user counter alone" {
 }
 
 ///|
+#cfg(target = "js")
 test "the ported library Fns of nodes/display have their names" {
   let status = @nodes.tsl_fn_library_status()
   tsl_inspect(status.length(), content="130")

@@ -75,6 +75,7 @@ pub impl @core.MaterialExtension for NodeMaterialInstance with fn custom_program
 /// `copyProperties( target, source )`: every own property except `uuid`, `version` and
 /// the listeners (and the identity fields here: `id`, `type`, the class). Node
 /// properties are not copied: they read through to the node material.
+#cfg(target = "js")
 extern "js" fn node_material_instance_copy_properties(
   target : @core.Material,
   source : @core.Material,
@@ -89,6 +90,7 @@ extern "js" fn node_material_instance_copy_properties(
 ///|
 /// `cloneUserData( userData )`: copies the first level, cloning values such as colors
 /// and sharing textures.
+#cfg(target = "js")
 extern "js" fn node_material_instance_clone_user_data(
   user_data : @core.JsValue,
 ) -> @core.JsValue =

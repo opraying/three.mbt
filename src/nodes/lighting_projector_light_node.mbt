@@ -22,6 +22,7 @@ let projector_light_node_sd_box : Node = module_nodes(
 )
 
 ///|
+#cfg(target = "js")
 extern "js" fn projector_light_node_math_min(a : Double, b : Double) -> Double = "Math.min"
 
 ///|

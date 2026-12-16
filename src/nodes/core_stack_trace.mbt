@@ -14,9 +14,11 @@ pub(all) struct StackTrace {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_error_stack() -> String = "() => new Error().stack || ''"
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_filtered_stack(stack : String) -> @core.JsValue =
   #|(stack) => {
   #|  const IGNORED_FILES = [ /^StackTrace\.js$/, /^TSLCore\.js$/, /^.*Node\.js$/, /^three\.webgpu.*\.js$/ ];
@@ -31,9 +33,11 @@ extern "js" fn js_filtered_stack(stack : String) -> @core.JsValue =
   #|}
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_frames_length(frames : @core.JsValue) -> Int32 = "(f) => f.length"
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_frame_string(
   frames : @core.JsValue,
   i : Int32,
@@ -41,6 +45,7 @@ extern "js" fn js_frame_string(
 ) -> String = "(f, i, k) => String(f[i][k])"
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_frame_int(
   frames : @core.JsValue,
   i : Int32,

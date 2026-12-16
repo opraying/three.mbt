@@ -2,8 +2,14 @@
 
 ///|
 /// Marker for `RenderObjectPipeline`; `new` returns a `Pipeline`.
+#cfg(target = "js")
 #external
 pub type RenderObjectPipeline
+
+#cfg(target = "native")
+pub struct RenderObjectPipeline {
+  handle : @core.JsValue
+}
 
 ///|
 /// `new RenderObjectPipeline( cacheKey, vertexProgram, fragmentProgram )`.

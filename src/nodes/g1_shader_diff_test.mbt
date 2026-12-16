@@ -9,9 +9,11 @@
 // (`glsl`, where `getFunctionOperator( '^^' )` is `xor_fn`). Records add `codes`.
 
 ///|
+#cfg(target = "js")
 extern "js" fn g1_shader_diff_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.SHADER_DIFF === '1'"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g1_shader_json(
   code : String,
   result : String,
@@ -22,6 +24,7 @@ extern "js" fn g1_shader_json(
 
 ///|
 /// `g1ParseFunction` of upstream_g1.mjs, verbatim: `[ name, type, [ [ name, type ] ] ]`.
+#cfg(target = "js")
 extern "js" fn g1_parse_function(source : String) -> @core.JsValue =
   #|( source ) => {
   #|	const m = /^fn (\w+)\( (.*?) \) -> (\w+) \{/.exec( source );
@@ -31,6 +34,7 @@ extern "js" fn g1_parse_function(source : String) -> @core.JsValue =
 
 ///|
 /// `g1FunctionCode` of upstream_g1.mjs, verbatim.
+#cfg(target = "js")
 extern "js" fn g1_function_code(
   source : String,
   name : String,
@@ -38,13 +42,16 @@ extern "js" fn g1_function_code(
 ) -> String = "( source, name, newName ) => source.replace( 'fn ' + name + '(', 'fn ' + newName + '(' )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g1_js_get(value : @core.JsValue, i : Int32) -> @core.JsValue = "(v, i) => v[ i ]"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g1_js_length(value : @core.JsValue) -> Int32 = "(v) => v.length"
 
 ///|
 /// `G1Parser`: a `G1Function` per source.
+#cfg(target = "js")
 fn g1_parser() -> @nodes.NodeParser {
   {
     parse_function_impl: Some(fn(source) {
@@ -73,6 +80,7 @@ fn g1_parser() -> @nodes.NodeParser {
 }
 
 ///|
+#cfg(target = "js")
 struct G1Builder {
   glsl : Bool
   /// `isAvailable( 'storageBuffer' )`.
@@ -80,6 +88,7 @@ struct G1Builder {
 }
 
 ///|
+#cfg(target = "js")
 fn g1_fmt(s : String?) -> String {
   match s {
     Some(s) => s
@@ -88,11 +97,13 @@ fn g1_fmt(s : String?) -> String {
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G1Builder with fn is_available(self, _, name) {
   self.storage && name == "storageBuffer"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G1Builder with fn generate_texture(
   _,
   _,
@@ -107,6 +118,7 @@ impl @nodes.NodeBuilderClass for G1Builder with fn generate_texture(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G1Builder with fn generate_texture_level(
   _,
   _,
@@ -121,6 +133,7 @@ impl @nodes.NodeBuilderClass for G1Builder with fn generate_texture_level(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G1Builder with fn generate_texture_load(
   _,
   _,
@@ -135,6 +148,7 @@ impl @nodes.NodeBuilderClass for G1Builder with fn generate_texture_load(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G1Builder with fn generate_texture_size(
   _,
   _,
@@ -146,6 +160,7 @@ impl @nodes.NodeBuilderClass for G1Builder with fn generate_texture_size(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G1Builder with fn register_transform(
   _,
   _,
@@ -156,11 +171,13 @@ impl @nodes.NodeBuilderClass for G1Builder with fn register_transform(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G1Builder with fn class_name(_) {
   "G1Builder"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G1Builder with fn get_function_operator(
   self,
   _,
@@ -174,11 +191,13 @@ impl @nodes.NodeBuilderClass for G1Builder with fn get_function_operator(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G1Builder with fn get_ternary(_, _, c, a, b) {
   Some("select( \{b}, \{a}, \{c} )")
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G1Builder with fn get_bitcast_method(
   _,
   _,
@@ -189,6 +208,7 @@ impl @nodes.NodeBuilderClass for G1Builder with fn get_bitcast_method(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G1Builder with fn get_float_packing_method(
   _,
   _,
@@ -199,6 +219,7 @@ impl @nodes.NodeBuilderClass for G1Builder with fn get_float_packing_method(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G1Builder with fn get_float_unpacking_method(
   _,
   _,
@@ -209,11 +230,13 @@ impl @nodes.NodeBuilderClass for G1Builder with fn get_float_unpacking_method(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G1Builder with fn get_instance_index(_, _) {
   "instance_index"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G1Builder with fn build_function_code(
   _,
   b,
@@ -239,19 +262,23 @@ impl @nodes.NodeBuilderClass for G1Builder with fn build_function_code(
 
 ///|
 /// The backend of the `glsl` renderer: not WebGPU, WebGL coordinate system.
+#cfg(target = "js")
 struct G1GlslBackend {}
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G1GlslBackend with fn class_name(_) {
   "WebGPUBackend"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G1GlslBackend with fn coordinate_system(_, _) {
   @core.WebGLCoordinateSystem
 }
 
 ///|
+#cfg(target = "js")
 fn g1_attribute(n : Int32, item_size : Int32) -> @core.GeometryAttribute {
   Buffer(
     @core.BufferAttribute::new(
@@ -263,6 +290,7 @@ fn g1_attribute(n : Int32, item_size : Int32) -> @core.GeometryAttribute {
 
 ///|
 /// The mesh geometry: 24 vertices with position, normal and uv.
+#cfg(target = "js")
 let g1_geometry : @core.BufferGeometry = {
   let g = @core.BufferGeometry::new()
   g.set_attribute("position", g1_attribute(24, 3)) |> ignore
@@ -272,12 +300,14 @@ let g1_geometry : @core.BufferGeometry = {
 }
 
 ///|
+#cfg(target = "js")
 fn g1_setup(f : () -> @nodes.Node) -> @core.JsValue {
   @core.JsValue::of(@nodes.ContextSetup::{ f, })
 }
 
 ///|
 /// `materialContext( builder )` of upstream_g1.mjs.
+#cfg(target = "js")
 fn g1_material_context(b : @nodes.NodeBuilder) -> Unit {
   b.context.set(
     "setupPositionView",
@@ -306,56 +336,67 @@ fn g1_material_context(b : @nodes.NodeBuilder) -> Unit {
 }
 
 ///|
+#cfg(target = "js")
 fn g1_fv(v : Double) -> @nodes.Node {
   @nodes.float(v).to_var()
 }
 
 ///|
+#cfg(target = "js")
 fn g1_v2() -> @nodes.Node {
   @nodes.vec2_of([1, 2]).to_var()
 }
 
 ///|
+#cfg(target = "js")
 fn g1_v3() -> @nodes.Node {
   @nodes.vec3_of([1, 2, 3]).to_var()
 }
 
 ///|
+#cfg(target = "js")
 fn g1_v4() -> @nodes.Node {
   @nodes.vec4_of([1, 2, 3, 4]).to_var()
 }
 
 ///|
+#cfg(target = "js")
 fn g1_iv(v : Int32) -> @nodes.Node {
   @nodes.int(v).to_var()
 }
 
 ///|
+#cfg(target = "js")
 fn g1_uv(v : Int32) -> @nodes.Node {
   @nodes.uint(v).to_var()
 }
 
 ///|
+#cfg(target = "js")
 fn g1_m2() -> @nodes.Node {
   @nodes.mat2_of([1, 2, 3, 4]).to_var()
 }
 
 ///|
+#cfg(target = "js")
 fn g1_m3() -> @nodes.Node {
   @nodes.mat3_of([1, 0, 0, 0, 1, 0, 0, 0, 1]).to_var()
 }
 
 ///|
+#cfg(target = "js")
 fn g1_m4() -> @nodes.Node {
   @nodes.mat4_of([]).to_var()
 }
 
 ///|
+#cfg(target = "js")
 fn g1_named(inputs : @nodes.FnInputs, name : String) -> @nodes.Node {
   inputs.named(name).unwrap()
 }
 
 ///|
+#cfg(target = "js")
 fn g1_arg(inputs : @nodes.FnInputs, i : Int32) -> @nodes.Node {
   inputs.get(i).unwrap()
 }
@@ -375,6 +416,7 @@ priv struct G1Scenario {
 }
 
 ///|
+#cfg(target = "js")
 fn g1_scenarios() -> Array[G1Scenario] {
   let scenarios : Array[G1Scenario] = []
   let push = fn(
@@ -1404,6 +1446,7 @@ fn g1_scenarios() -> Array[G1Scenario] {
 }
 
 ///|
+#cfg(target = "js")
 test "g1 shader scenarios run (compared with upstream by run.mjs)" {
   let scenarios = g1_scenarios()
   let wgsl_renderer = @nodes.Renderer::foundation_stub()
@@ -1450,4 +1493,28 @@ test "g1 shader scenarios run (compared with upstream by run.mjs)" {
       println("@@SHADER \{scenario.name} \{record}")
     }
   }
+}
+
+///|
+#cfg(target = "js")
+impl @core.JsBox for G1Builder with fn js_box(self : G1Builder) -> @core.JsValue {
+  @core.JsValue::of(self)
+}
+
+///|
+#cfg(target = "js")
+impl @core.JsUnbox for G1Builder with fn js_unbox(v : @core.JsValue) -> G1Builder {
+  v.cast()
+}
+
+///|
+#cfg(target = "js")
+impl @core.JsBox for G1GlslBackend with fn js_box(self : G1GlslBackend) -> @core.JsValue {
+  @core.JsValue::of(self)
+}
+
+///|
+#cfg(target = "js")
+impl @core.JsUnbox for G1GlslBackend with fn js_unbox(v : @core.JsValue) -> G1GlslBackend {
+  v.cast()
 }

@@ -416,30 +416,39 @@ pub impl[T: JsUnbox] JsUnbox for Array[T] with fn js_unbox(v : JsValue) -> Array
 
 ///|
 #cfg(target = "native")
-pub impl[V: JsBox] JsBox for Map[String, V] with fn js_box(
-  self : Map[String, V],
+pub impl[K : JsBox + Eq + Hash, V : JsBox] JsBox for Map[K, V] with fn js_box(
+  self : Map[K, V],
 ) -> JsValue {
-  let obj : Map[String, JsValue] = Map([])
+  // Pair-list representation (native-only): keys keep their boxed form so
+  // non-String keys (Int, Double, ...) round-trip exactly.
+  let entries : Array[JsValue] = []
   for k, v in self {
-    obj[k] = v.js_box()
+    entries.push(ArrV([k.js_box(), v.js_box()]))
   }
-  ObjV(obj)
+  ArrV(entries)
 }
 
 ///|
 #cfg(target = "native")
-pub impl[V: JsUnbox] JsUnbox for Map[String, V] with fn js_unbox(
+pub impl[K : JsUnbox + Eq + Hash, V : JsUnbox] JsUnbox for Map[K, V] with fn js_unbox(
   v : JsValue,
-) -> Map[String, V] {
+) -> Map[K, V] {
   match v {
-    ObjV(m) => {
-      let out : Map[String, V] = Map([])
-      for k, e in m {
-        out[k] = JsUnbox::js_unbox(e)
+    ArrV(entries) => {
+      let out : Map[K, V] = Map([])
+      for e in entries {
+        match e {
+          ArrV(pair) =>
+            match pair {
+              [k, val] => out[JsUnbox::js_unbox(k)] = JsUnbox::js_unbox(val)
+              _ => abort("JsValue cast: bad Map entry")
+            }
+          _ => abort("JsValue cast: bad Map entry")
+        }
       }
       out
     }
-    _ => abort("JsValue cast: expected object, got " + v.kind_name())
+    _ => abort("JsValue cast: expected array, got " + v.kind_name())
   }
 }
 
@@ -999,3 +1008,54 @@ pub impl[T : JsUnbox] JsUnbox for T? with fn js_unbox(v : JsValue) -> T? {
     other => Some(JsUnbox::js_unbox(other))
   }
 }
+
+///|
+#cfg(target = "native")
+let _matrix2_box_store : Array[@math.Matrix2] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for @math.Matrix2 with fn js_box(self : @math.Matrix2) -> JsValue {
+  jsbox_wrap_value(_matrix2_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for @math.Matrix2 with fn js_unbox(v : JsValue) -> @math.Matrix2 {
+  jsbox_unwrap_value(_matrix2_box_store, v)
+}
+
+///|
+/// Native identity boxing for Fog/FogExp2.
+///|
+#cfg(target = "native")
+let _fog_box_store : Array[Fog] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for Fog with fn js_box(self : Fog) -> JsValue {
+  jsbox_wrap_value(_fog_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for Fog with fn js_unbox(v : JsValue) -> Fog {
+  jsbox_unwrap_value(_fog_box_store, v)
+}
+
+///|
+#cfg(target = "native")
+let _fogExp2_box_store : Array[FogExp2] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for FogExp2 with fn js_box(self : FogExp2) -> JsValue {
+  jsbox_wrap_value(_fogExp2_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for FogExp2 with fn js_unbox(v : JsValue) -> FogExp2 {
+  jsbox_unwrap_value(_fogExp2_box_store, v)
+}
+

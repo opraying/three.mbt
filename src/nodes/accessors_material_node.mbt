@@ -2,9 +2,11 @@
 // `materialRoughness`, ...), combining a material property with its map.
 
 ///|
+#cfg(target = "js")
 extern "js" fn material_node_cos(x : Double) -> Double = "Math.cos"
 
 ///|
+#cfg(target = "js")
 extern "js" fn material_node_sin(x : Double) -> Double = "Math.sin"
 
 ///|

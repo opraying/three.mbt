@@ -5,9 +5,11 @@
 // `@@SHADER <name> <json>` for `node shader_diff/run.mjs`, which compares them byte for byte.
 
 ///|
+#cfg(target = "js")
 extern "js" fn shader_diff_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.SHADER_DIFF === '1'"
 
 ///|
+#cfg(target = "js")
 extern "js" fn shader_json_fixed(
   code : String,
   result : String,
@@ -16,6 +18,7 @@ extern "js" fn shader_json_fixed(
 ) -> String = "(code, result, vars, uniforms) => JSON.stringify({ code, result, vars, uniforms })"
 
 ///|
+#cfg(target = "js")
 fn shader_json(
   code : String,
   result : String,
@@ -27,6 +30,7 @@ fn shader_json(
 
 ///|
 /// `record( builder, flow )` of upstream.mjs.
+#cfg(target = "js")
 fn shader_record(b : @nodes.NodeBuilder, flow : @nodes.FlowData) -> String {
   let uniforms = []
   for stage in ["vertex", "fragment", "compute"] {
@@ -43,6 +47,7 @@ fn shader_record(b : @nodes.NodeBuilder, flow : @nodes.FlowData) -> String {
 }
 
 ///|
+#cfg(target = "js")
 fn shader_scenarios() -> Array[(String, () -> @nodes.Node)] {
   [
     ("const_float", fn() { @nodes.float(1.5) }),
@@ -139,6 +144,7 @@ fn shader_scenarios() -> Array[(String, () -> @nodes.Node)] {
 }
 
 ///|
+#cfg(target = "js")
 test "shader scenarios run (compared with upstream by run.mjs)" {
   for scenario in shader_scenarios() {
     let (name, make) = scenario

@@ -9,8 +9,14 @@ let _indirect_storage_buffer_attributes : @webgl.WeakMap[
 
 ///|
 /// Marker for `IndirectStorageBufferAttribute`; `new` returns a core `BufferAttribute`.
+#cfg(target = "js")
 #external
 pub type IndirectStorageBufferAttribute
+
+#cfg(target = "native")
+pub struct IndirectStorageBufferAttribute {
+  handle : @core.JsValue
+}
 
 ///|
 /// `new IndirectStorageBufferAttribute( count, itemSize )`.

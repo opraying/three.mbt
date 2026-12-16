@@ -11,6 +11,7 @@ priv struct G4Builder {
 }
 
 ///|
+#cfg(target = "js")
 fn g4_fmt(s : String?) -> String {
   match s {
     Some(s) => s
@@ -19,11 +20,13 @@ fn g4_fmt(s : String?) -> String {
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G4Builder with fn is_flip_y(self, _) {
   self.flip_y
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G4Builder with fn generate_texture(
   _,
   _,
@@ -38,6 +41,7 @@ impl @nodes.NodeBuilderClass for G4Builder with fn generate_texture(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G4Builder with fn generate_texture_level(
   _,
   _,
@@ -52,6 +56,7 @@ impl @nodes.NodeBuilderClass for G4Builder with fn generate_texture_level(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G4Builder with fn generate_texture_size(
   _,
   _,
@@ -63,6 +68,7 @@ impl @nodes.NodeBuilderClass for G4Builder with fn generate_texture_size(
 }
 
 ///|
+#cfg(target = "js")
 fn g4_attribute(n : Int32, item_size : Int32) -> @core.GeometryAttribute {
   Buffer(
     @core.BufferAttribute::new(
@@ -74,6 +80,7 @@ fn g4_attribute(n : Int32, item_size : Int32) -> @core.GeometryAttribute {
 
 ///|
 /// A mesh geometry with the attributes the display scenarios read.
+#cfg(target = "js")
 let g4_geometry : @core.BufferGeometry = {
   let g = @core.BufferGeometry::new()
   g.set_attribute("position", g4_attribute(24, 3)) |> ignore
@@ -84,6 +91,7 @@ let g4_geometry : @core.BufferGeometry = {
 }
 
 ///|
+#cfg(target = "js")
 fn g4_setup(f : () -> @nodes.Node) -> @core.JsValue {
   @core.JsValue::of(@nodes.ContextSetup::{ f, })
 }
@@ -91,6 +99,7 @@ fn g4_setup(f : () -> @nodes.Node) -> @core.JsValue {
 ///|
 /// The callbacks a node material puts in the context (`materialContext` of
 /// upstream_g4.mjs, as upstream_g2.mjs).
+#cfg(target = "js")
 fn g4_material_context(b : @nodes.NodeBuilder) -> Unit {
   b.context.set(
     "setupPositionView",
@@ -111,24 +120,29 @@ fn g4_material_context(b : @nodes.NodeBuilder) -> Unit {
 }
 
 ///|
+#cfg(target = "js")
 fn g4_f1(v : Double, name : String) -> @nodes.Node {
   @nodes.float(v).to_var(name~)
 }
 
 ///|
+#cfg(target = "js")
 fn g4_no_mesh(_ : @core.Material) -> Unit {
   ()
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn g4_js_string(values : @core.JsValue) -> String = "(v) => v.map( String ).join( ',' )"
 
 ///|
+#cfg(target = "js")
 fn g4_vec4(v : @math.Vector4) -> String {
   g4_js_string(@core.JsValue::of(([v.x, v.y, v.z, v.w] : FixedArray[Double])))
 }
 
 ///|
+#cfg(target = "js")
 fn g4_pass_node_state() -> String {
   let p = @nodes.pass(@core.Scene::new(), @core.PerspectiveCamera::new(), options={
     ..@nodes.PassNodeOptions::default(),
@@ -181,6 +195,7 @@ fn g4_pass_node_state() -> String {
 }
 
 ///|
+#cfg(target = "js")
 fn g4_depth_pass_state() -> String {
   let p = @nodes.depth_pass(
     @core.Scene::new(),
@@ -219,6 +234,7 @@ fn g4_depth_pass_state() -> String {
 }
 
 ///|
+#cfg(target = "js")
 fn g4_toon_outline_material(
   color? : &@nodes.IntoTsl,
   thickness? : &@nodes.IntoTsl,
@@ -236,6 +252,7 @@ fn g4_toon_outline_material(
 }
 
 ///|
+#cfg(target = "js")
 fn g4_tex() -> @core.Texture {
   let t = @core.Texture::new()
   t.name = "tex"
@@ -243,11 +260,13 @@ fn g4_tex() -> @core.Texture {
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G4Builder with fn class_name(_) {
   "G4Builder"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G4Builder with fn build_function_code(
   _,
   builder,
@@ -264,6 +283,7 @@ impl @nodes.NodeBuilderClass for G4Builder with fn build_function_code(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G4Builder with fn get_scoped_array(
   _,
   _,
@@ -277,36 +297,43 @@ impl @nodes.NodeBuilderClass for G4Builder with fn get_scoped_array(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G4Builder with fn has_builtin(_, _, _, _) {
   false
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G4Builder with fn enable_sub_groups(_, _) {
   ()
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G4Builder with fn get_instance_index(_, _) {
   "instanceIndex"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G4Builder with fn get_front_facing(_, _) {
   "gl_FrontFacing"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G4Builder with fn get_frag_coord(_, _) {
   "gl_FragCoord"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G4Builder with fn get_frag_depth(_, _) {
   "gl_FragDepth"
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn g4_json_fixed(
   code : String,
   result : String,
@@ -317,6 +344,7 @@ extern "js" fn g4_json_fixed(
 ) -> String = "(code, result, vars, uniforms, codes, extra) => JSON.stringify({ code, result, vars, uniforms, codes, extra })"
 
 ///|
+#cfg(target = "js")
 fn g4_json(
   code : String,
   result : String,
@@ -337,10 +365,12 @@ fn g4_json(
 
 ///|
 /// `json.replaceAll( '_' + id, '_#' )`.
+#cfg(target = "js")
 extern "js" fn g4_replace_id(json : String, id : Int32) -> String = "(json, id) => json.replaceAll( `_${ id }`, '_#' )"
 
 ///|
 /// `relativeUserNames( json )` of upstream_g4.mjs.
+#cfg(target = "js")
 extern "js" fn g4_relative_user_names(json : String) -> String =
   #|(json) => {
   #|  const ids = [ ...json.matchAll( /\bfn(\d+)\b/g ) ].map( ( m ) => + m[ 1 ] ).filter( ( n ) => n >= 130 );
@@ -368,6 +398,7 @@ priv struct G4Scenario {
 }
 
 ///|
+#cfg(target = "js")
 fn g4(
   name : String,
   stage : String,
@@ -399,16 +430,19 @@ fn g4(
 }
 
 ///|
+#cfg(target = "js")
 fn g4_c3() -> @nodes.Node {
   @nodes.vec3_of([0.5, 0.25, 1]).to_var(name="c")
 }
 
 ///|
+#cfg(target = "js")
 fn g4_c4() -> @nodes.Node {
   @nodes.vec4_of([0.5, 0.25, 1, 0.5]).to_var(name="c")
 }
 
 ///|
+#cfg(target = "js")
 fn g4_context_color(builder : @nodes.NodeBuilder) -> Unit {
   builder.context.set(
     "color",
@@ -417,11 +451,13 @@ fn g4_context_color(builder : @nodes.NodeBuilder) -> Unit {
 }
 
 ///|
+#cfg(target = "js")
 fn g4_glsl(code : String) -> @nodes.Node {
   @nodes.FunctionNode::new(code~)
 }
 
 ///|
+#cfg(target = "js")
 fn g4_parsed(node : @nodes.Node) -> (@nodes.NodeBuilder, @nodes.Node) -> String {
   fn(builder, _) {
     let f = @nodes.FunctionNode::get_node_function(node, builder)
@@ -439,6 +475,7 @@ fn g4_parsed(node : @nodes.Node) -> (@nodes.NodeBuilder, @nodes.Node) -> String 
 
 ///|
 /// Display P3, as examples/jsm/math/ColorSpaces.js defines it.
+#cfg(target = "js")
 fn g4_define_display_p3() -> Unit {
   let p3_primaries = [0.680, 0.320, 0.265, 0.690, 0.150, 0.060]
   let p3_to_xyz = @math.Matrix3::new().set(
@@ -488,6 +525,7 @@ fn g4_define_display_p3() -> Unit {
 }
 
 ///|
+#cfg(target = "js")
 fn g4_scenarios() -> Array[G4Scenario] {
   let basic = g4_glsl("float myFn( vec3 a, float b ) { return a.x + b; }")
   let qualifiers = g4_glsl(
@@ -1270,6 +1308,7 @@ fn g4_scenarios() -> Array[G4Scenario] {
 }
 
 ///|
+#cfg(target = "js")
 test "g4 shader scenarios run (compared with upstream by run.mjs)" {
   g4_define_display_p3()
   let renderer = @nodes.Renderer::foundation_stub()
@@ -1379,4 +1418,16 @@ test "g4 shader scenarios run (compared with upstream by run.mjs)" {
       println("@@SHADER \{scenario.name} \{json}")
     }
   }
+}
+
+///|
+#cfg(target = "js")
+impl @core.JsBox for G4Builder with fn js_box(self : G4Builder) -> @core.JsValue {
+  @core.JsValue::of(self)
+}
+
+///|
+#cfg(target = "js")
+impl @core.JsUnbox for G4Builder with fn js_unbox(v : @core.JsValue) -> G4Builder {
+  v.cast()
 }

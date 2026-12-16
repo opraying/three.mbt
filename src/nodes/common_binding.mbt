@@ -7,7 +7,7 @@
 
 ///|
 /// The overridable members of `Binding` subclasses; defaults walk to `parent`.
-pub(open) trait BindingClass {
+pub(open) trait BindingClass: @core.JsBox {
   fn class_name(Self) -> String
   fn parent(Self) -> &BindingClass? = _
   fn payload(Self) -> @core.JsValue = _

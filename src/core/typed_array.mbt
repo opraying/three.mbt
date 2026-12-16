@@ -748,6 +748,14 @@ fn typed_array_set_from(array : TypedArray, source : JsValue, offset : Int32) ->
         }
       }
     }
+    TaV(source_ta) => {
+      if offset < 0 || offset + source_ta.len > array.len {
+        abort("TypedArray.set: source extends past end of array")
+      }
+      for i in 0..<source_ta.len {
+        array.set(offset + i, source_ta.get(i))
+      }
+    }
     _ => abort("TypedArray.set: unsupported source for native target")
   }
 }

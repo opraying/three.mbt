@@ -4,7 +4,7 @@
 
 ///|
 /// The overridable members of `Backend`.
-pub(open) trait BackendClass {
+pub(open) trait BackendClass: @core.JsBox {
   fn class_name(Self) -> String
   fn payload(Self) -> @core.JsValue = _
   fn has_flag(Self, String) -> Bool = _
@@ -635,6 +635,7 @@ pub(all) struct Backend {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn backend_assign_object(
   parameters : @core.JsValue,
 ) -> @core.JsValue = "(p) => Object.assign( {}, p )"
@@ -1090,15 +1091,18 @@ pub fn Backend::get_occlusion_data(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn backend_new_weak_map() -> @core.JsValue = "() => new WeakMap()"
 
 ///|
+#cfg(target = "js")
 extern "js" fn backend_weak_map_get(
   map : @core.JsValue,
   key : @core.JsValue,
 ) -> @core.JsValue = "(m, k) => m.get( k )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn backend_weak_map_set(
   map : @core.JsValue,
   key : @core.JsValue,
@@ -1167,6 +1171,7 @@ pub fn Backend::get_clear_color_base(self : Backend) -> Color4 {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn backend_dom_set_engine(
   dom_element : @core.JsValue,
   value : String,
@@ -1517,4 +1522,5 @@ pub fn Backend::delete_bind_group_data(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn backend_nan() -> Double = "() => NaN"

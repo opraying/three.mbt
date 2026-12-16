@@ -2,6 +2,7 @@
 // upstream StackNode.js in Node.
 
 ///|
+#cfg(target = "js")
 fn stack_ids(
   stack : @nodes.StackNode,
   nodes : Array[@nodes.Node],
@@ -17,6 +18,7 @@ fn stack_ids(
 }
 
 ///|
+#cfg(target = "js")
 test "StackNode addToStack keeps nodes added while building after the current node" {
   let s = @nodes.StackNode::create()
   assert_eq(s.node.type_(), "StackNode")
@@ -49,6 +51,7 @@ test "StackNode addToStack keeps nodes added while building after the current no
 }
 
 ///|
+#cfg(target = "js")
 test "StackNode If/ElseIf/Else chain conditional nodes" {
   let s = @nodes.StackNode::create()
   let c1 = @nodes.ConstNode::new(Bool(true))

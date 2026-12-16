@@ -125,7 +125,7 @@ pub(all) enum NodeUpdateState {
 ///|
 /// The overridable methods of upstream node classes. Every default walks to the parent
 /// class payload, ending at the `Node::*_base` implementation.
-pub(open) trait NodeClass {
+pub(open) trait NodeClass: @core.JsBox {
   /// The JS class name, used to find a class payload in the chain (`X::of`).
   fn class_name(Self) -> String
   /// Upstream's `static get type()`. Defaults to `class_name`; a class without its
@@ -1659,9 +1659,11 @@ pub fn Node::to_json(self : Node, meta? : @core.JsValue) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_new_array() -> @core.JsValue = "() => []"
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_set_index(
   array : @core.JsValue,
   index : Int32,
@@ -1669,15 +1671,19 @@ extern "js" fn js_set_index(
 ) -> Unit = "(a, i, v) => { a[i] = v; }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_is_string(value : @core.JsValue) -> Bool = "(v) => typeof v === 'string'"
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_delete(object : @core.JsValue, key : String) -> Unit = "(o, k) => { delete o[k]; }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_length(array : @core.JsValue) -> Int32 = "(a) => a.length"
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_extract_from_cache(cache : @core.JsValue) -> @core.JsValue =
   #|(cache) => {
   #|  const values = [];

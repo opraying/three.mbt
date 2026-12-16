@@ -10,6 +10,7 @@ let _texture_node_empty_texture : @core.Texture = @core.Texture::new()
 
 ///|
 /// `texture.image instanceof ImageBitmap`.
+#cfg(target = "js")
 extern "js" fn _texture_node_is_image_bitmap(image : @core.JsValue) -> Bool = "(v) => typeof ImageBitmap !== 'undefined' && v instanceof ImageBitmap"
 
 ///|

@@ -8,9 +8,11 @@
 // the WebGPU renderer stub. Records add `codes`.
 
 ///|
+#cfg(target = "js")
 extern "js" fn g3_shader_diff_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.SHADER_DIFF === '1'"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g3_shader_json_fixed(
   code : String,
   result : String,
@@ -20,6 +22,7 @@ extern "js" fn g3_shader_json_fixed(
 ) -> String = "(code, result, vars, uniforms, codes) => JSON.stringify({ code, result, vars, uniforms, codes })"
 
 ///|
+#cfg(target = "js")
 fn g3_shader_json(
   code : String,
   result : String,
@@ -38,6 +41,7 @@ fn g3_shader_json(
 
 ///|
 /// `g3ParseFunction` of upstream_g3.mjs, verbatim: `[ name, type, [ [ name, type ] ] ]`.
+#cfg(target = "js")
 extern "js" fn g3_parse_function(source : String) -> @core.JsValue =
   #|( source ) => {
   #|	const m = /^fn (\w+)\( (.*?) \) -> (\w+) \{/.exec( source );
@@ -47,6 +51,7 @@ extern "js" fn g3_parse_function(source : String) -> @core.JsValue =
 
 ///|
 /// `g3FunctionCode` of upstream_g3.mjs, verbatim.
+#cfg(target = "js")
 extern "js" fn g3_function_code(
   source : String,
   name : String,
@@ -54,13 +59,16 @@ extern "js" fn g3_function_code(
 ) -> String = "( source, name, newName ) => source.replace( 'fn ' + name + '(', 'fn ' + newName + '(' )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g3_js_get(value : @core.JsValue, i : Int32) -> @core.JsValue = "(v, i) => v[ i ]"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g3_js_length(value : @core.JsValue) -> Int32 = "(v) => v.length"
 
 ///|
 /// `G3Parser`: a `G3Function` per source.
+#cfg(target = "js")
 fn g3_parser() -> @nodes.NodeParser {
   {
     parse_function_impl: Some(fn(source) {
@@ -90,6 +98,7 @@ fn g3_parser() -> @nodes.NodeParser {
 
 ///|
 /// `fmt( v )` of upstream_g3.mjs: `-` for null/undefined.
+#cfg(target = "js")
 fn g3_fmt(v : String?) -> String {
   match v {
     Some(s) => s
@@ -98,19 +107,23 @@ fn g3_fmt(v : String?) -> String {
 }
 
 ///|
+#cfg(target = "js")
 struct G3Builder {}
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G3Builder with fn class_name(_) {
   "G3Builder"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G3Builder with fn get_ternary(_, _, c, a, b) {
   Some("select( \{b}, \{a}, \{c} )")
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G3Builder with fn generate_texture(
   _,
   _,
@@ -125,6 +138,7 @@ impl @nodes.NodeBuilderClass for G3Builder with fn generate_texture(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G3Builder with fn generate_texture_level(
   _,
   _,
@@ -139,6 +153,7 @@ impl @nodes.NodeBuilderClass for G3Builder with fn generate_texture_level(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G3Builder with fn generate_texture_compare(
   _,
   _,
@@ -154,6 +169,7 @@ impl @nodes.NodeBuilderClass for G3Builder with fn generate_texture_compare(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G3Builder with fn build_function_code(
   _,
   b,
@@ -178,31 +194,37 @@ impl @nodes.NodeBuilderClass for G3Builder with fn build_function_code(
 }
 
 ///|
+#cfg(target = "js")
 fn g3_fv(v : Double) -> @nodes.Node {
   @nodes.float(v).to_var()
 }
 
 ///|
+#cfg(target = "js")
 fn g3_v2(a : Double, b : Double) -> @nodes.Node {
   @nodes.vec2_of([a, b]).to_var()
 }
 
 ///|
+#cfg(target = "js")
 fn g3_v3(a : Double, b : Double, c : Double) -> @nodes.Node {
   @nodes.vec3_of([a, b, c]).to_var()
 }
 
 ///|
+#cfg(target = "js")
 fn g3_iv(v : Int32) -> @nodes.Node {
   @nodes.int(v).to_var()
 }
 
 ///|
+#cfg(target = "js")
 fn g3_m3_identity() -> @nodes.Node {
   @nodes.mat3_of([1, 0, 0, 0, 1, 0, 0, 0, 1])
 }
 
 ///|
+#cfg(target = "js")
 fn g3_rect_volume() -> @nodes.Node {
   @nodes.ltc_evaluate_volume.call_named({
     "P": g3_v3(0, 0, 0),
@@ -214,6 +236,7 @@ fn g3_rect_volume() -> @nodes.Node {
 }
 
 ///|
+#cfg(target = "js")
 fn g3_rect_evaluate() -> @nodes.Node {
   @nodes.ltc_evaluate.call_named({
     "N": g3_v3(0, 0, 1),
@@ -228,6 +251,7 @@ fn g3_rect_evaluate() -> @nodes.Node {
 }
 
 ///|
+#cfg(target = "js")
 fn g3_scenarios() -> Array[(String, () -> @nodes.Node)] {
   let scenarios : Array[(String, () -> @nodes.Node)] = []
   let add = fn(name : String, make : () -> @nodes.Node) {
@@ -412,6 +436,7 @@ fn g3_scenarios() -> Array[(String, () -> @nodes.Node)] {
 }
 
 ///|
+#cfg(target = "js")
 test "g3 shader scenarios run (compared with upstream by run.mjs)" {
   for scenario in g3_scenarios() {
     let (name, make) = scenario
@@ -441,4 +466,16 @@ test "g3 shader scenarios run (compared with upstream by run.mjs)" {
       println("@@SHADER \{name} \{record}")
     }
   }
+}
+
+///|
+#cfg(target = "js")
+impl @core.JsBox for G3Builder with fn js_box(self : G3Builder) -> @core.JsValue {
+  @core.JsValue::of(self)
+}
+
+///|
+#cfg(target = "js")
+impl @core.JsUnbox for G3Builder with fn js_unbox(v : @core.JsValue) -> G3Builder {
+  v.cast()
 }

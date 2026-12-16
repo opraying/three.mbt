@@ -13,6 +13,7 @@ pub(all) struct GLSLNodeFunction {
 ///|
 /// `mainCode`: the source after `#pragma main` (if any), without leading comments
 /// and whitespace; and the index of the pragma (-1 without one).
+#cfg(target = "js")
 extern "js" fn glsl_node_function_main_code(source : String) -> @core.JsValue =
   #|(source) => {
   #|  const pragmaMain = '#pragma main';
@@ -24,6 +25,7 @@ extern "js" fn glsl_node_function_main_code(source : String) -> @core.JsValue =
 ///|
 /// `mainCode.match( declarationRegexp )` as `[ match, precision, type, name, inputs ]`
 /// with `''` for unmatched groups and a flag for each, or `null`.
+#cfg(target = "js")
 extern "js" fn glsl_node_function_declaration(
   main_code : String,
 ) -> @core.JsValue =
@@ -35,11 +37,13 @@ extern "js" fn glsl_node_function_declaration(
 
 ///|
 /// The tokens of `/[a-z_0-9]+/ig` in the inputs code.
+#cfg(target = "js")
 extern "js" fn glsl_node_function_tokens_js(
   inputs_code : String,
 ) -> @core.JsValue = "(inputsCode) => inputsCode.match( /[a-z_0-9]+/ig ) ?? []"
 
 ///|
+#cfg(target = "js")
 extern "js" fn glsl_node_function_length(value : @core.JsValue) -> Int32 = "(a) => a.length"
 
 ///|
@@ -52,24 +56,29 @@ fn glsl_node_function_tokens(inputs_code : String) -> Array[String] {
 
 ///|
 /// `Number.parseInt( token )`, `None` for `NaN`.
+#cfg(target = "js")
 extern "js" fn glsl_node_function_parse_int_js(token : String) -> Double = "(s) => Number.parseInt( s )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn glsl_node_function_trim(s : String) -> String = "(s) => s.trim()"
 
 ///|
+#cfg(target = "js")
 extern "js" fn glsl_node_function_get_int(
   value : @core.JsValue,
   i : Int32,
 ) -> Int32 = "(a, i) => a[ i ]"
 
 ///|
+#cfg(target = "js")
 extern "js" fn glsl_node_function_get_string(
   value : @core.JsValue,
   i : Int32,
 ) -> String = "(a, i) => a[ i ]"
 
 ///|
+#cfg(target = "js")
 extern "js" fn glsl_node_function_get_bool(
   value : @core.JsValue,
   i : Int32,

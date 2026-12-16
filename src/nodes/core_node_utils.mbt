@@ -1,15 +1,19 @@
 // nodes/core/NodeUtils.js. `mergeContext` is `NodeContext::merge` (core_node_builder.mbt).
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_imul(a : Double, b : Double) -> Double = "(a, b) => Math.imul(a, b)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_xor(a : Double, b : Double) -> Double = "(a, b) => a ^ b"
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_and(a : Double, b : Double) -> Double = "(a, b) => a & b"
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_ushr(a : Double, b : Int32) -> Double = "(a, b) => a >>> b"
 
 ///|
@@ -70,12 +74,15 @@ let _node_utils_type_from_length : Map[Int32, String] = {
 let _node_utils_data_from_object : @webgl.WeakMap[@core.JsValue, @core.JsValue] = @webgl.WeakMap::new()
 
 ///|
+#cfg(target = "js")
 extern "js" fn node_utils_regex_test(pattern : String, value : String) -> Bool = "(p, v) => new RegExp(p).test(v)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn node_utils_js_truthy(value : @core.JsValue) -> Bool = "(v) => !!v"
 
 ///|
+#cfg(target = "js")
 extern "js" fn node_utils_js_value_type(value : @core.JsValue) -> @core.JsValue =
   #|(v) => {
   #|  if ( v === undefined || v === null ) return null;
@@ -97,19 +104,24 @@ extern "js" fn node_utils_js_value_type(value : @core.JsValue) -> @core.JsValue 
   #|}
 
 ///|
+#cfg(target = "js")
 extern "js" fn node_utils_js_is_plain_object(value : @core.JsValue) -> Bool = "(v) => v !== undefined && v !== null && Object.getPrototypeOf( v ) === Object.prototype"
 
 ///|
+#cfg(target = "js")
 extern "js" fn node_utils_js_nullish(value : @core.JsValue) -> Bool = "(v) => v === undefined || v === null"
 
 ///|
+#cfg(target = "js")
 extern "js" fn node_utils_js_number(value : String) -> Double = "(v) => Number(v)"
 
 ///|
 /// `Math.floor( hex )` truncated to 32 bits, as `Color.setHex`'s `>>` sees it.
+#cfg(target = "js")
 extern "js" fn node_utils_hex(value : Double) -> Int32 = "(v) => Math.floor(v) | 0"
 
 ///|
+#cfg(target = "js")
 extern "js" fn node_utils_array_buffer_to_base64(
   buffer : @core.JsValue,
 ) -> String =
@@ -123,6 +135,7 @@ extern "js" fn node_utils_array_buffer_to_base64(
   #|}
 
 ///|
+#cfg(target = "js")
 extern "js" fn node_utils_base64_to_array_buffer(
   base64 : String,
 ) -> @core.ArrayBuffer = "(base64) => Uint8Array.from( atob( base64 ), c => c.charCodeAt( 0 ) ).buffer"
@@ -514,4 +527,5 @@ pub fn is_array_as_parameter(params : Array[TslValue]) -> Bool {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn node_utils_nan() -> Double = "() => NaN"

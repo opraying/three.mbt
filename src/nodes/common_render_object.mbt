@@ -13,9 +13,11 @@ let _render_object_infinity : Double = 1.0 / 0.0
 
 ///|
 /// JS string order (UTF-16 code units), as `Array.prototype.sort()` uses.
+#cfg(target = "js")
 extern "js" fn render_object_js_compare(a : String, b : String) -> Int32 = "(a, b) => a < b ? -1 : ( a > b ? 1 : 0 )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn render_object_js_string(x : Double) -> String = "(x) => String(x)"
 
 ///|

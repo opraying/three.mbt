@@ -5,6 +5,7 @@
 let _rtt_node_size : @math.Vector2 = @math.Vector2::new(0.0, 0.0)
 
 ///|
+#cfg(target = "js")
 extern "js" fn rtt_node_math_floor(x : Double) -> Double = "Math.floor"
 
 ///|

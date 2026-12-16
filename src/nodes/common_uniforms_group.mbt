@@ -3,12 +3,14 @@
 // compared with `!==`, as upstream (it holds unrounded numbers and booleans).
 
 ///|
+#cfg(target = "js")
 extern "js" fn uniforms_group_strict_equal(
   a : @core.JsValue,
   b : @core.JsValue,
 ) -> Bool = "(a, b) => a === b"
 
 ///|
+#cfg(target = "js")
 extern "js" fn uniforms_group_set_value(
   array : @core.TypedArray,
   index : Int32,

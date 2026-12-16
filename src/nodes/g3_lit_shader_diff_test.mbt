@@ -4,6 +4,7 @@
 // callbacks a node material sets. Upstream side: the `lit` list of upstream_g3.mjs.
 
 ///|
+#cfg(target = "js")
 fn g3_lit_attribute(n : Int32, item_size : Int32) -> @core.GeometryAttribute {
   Buffer(
     @core.BufferAttribute::new(
@@ -14,6 +15,7 @@ fn g3_lit_attribute(n : Int32, item_size : Int32) -> @core.GeometryAttribute {
 }
 
 ///|
+#cfg(target = "js")
 let g3_lit_geometry : @core.BufferGeometry = {
   let g = @core.BufferGeometry::new()
   g.set_attribute("position", g3_lit_attribute(24, 3)) |> ignore
@@ -26,12 +28,14 @@ let g3_lit_geometry : @core.BufferGeometry = {
 }
 
 ///|
+#cfg(target = "js")
 fn g3_lit_setup(f : () -> @nodes.Node) -> @core.JsValue {
   @core.JsValue::of(@nodes.ContextSetup::{ f, })
 }
 
 ///|
 /// `materialContext( builder )` of upstream_g3.mjs (the same as G2's).
+#cfg(target = "js")
 fn g3_lit_material_context(b : @nodes.NodeBuilder) -> Unit {
   b.context.set(
     "setupPositionView",
@@ -69,6 +73,7 @@ fn g3_lit_material_context(b : @nodes.NodeBuilder) -> Unit {
 }
 
 ///|
+#cfg(target = "js")
 fn g3_lit_tex(name : String) -> @core.Texture {
   let t = @core.Texture::new()
   t.name = name
@@ -77,6 +82,7 @@ fn g3_lit_tex(name : String) -> @core.Texture {
 
 ///|
 /// What `StandardNodeLibrary` registers for each light class.
+#cfg(target = "js")
 fn g3_lit_register_light_nodes() -> Unit {
   @core.Light::register_node("PointLight", @nodes.PointLightNode::node_class())
   @core.Light::register_node(
@@ -119,6 +125,7 @@ priv struct G3Lit {
 }
 
 ///|
+#cfg(target = "js")
 fn g3_lit_point() -> @core.Object3D {
   @core.PointLight::new(
     color=@math.Color::from_hex(0xff0000),
@@ -129,6 +136,7 @@ fn g3_lit_point() -> @core.Object3D {
 }
 
 ///|
+#cfg(target = "js")
 fn g3_lit_directional() -> @core.Object3D {
   @core.DirectionalLight::new(
     color=@math.Color::from_hex(0x00ff00),
@@ -137,6 +145,7 @@ fn g3_lit_directional() -> @core.Object3D {
 }
 
 ///|
+#cfg(target = "js")
 fn g3_lit_spot() -> @core.Object3D {
   @core.SpotLight::new(
     color=@math.Color::from_hex(0x0000ff),
@@ -149,6 +158,7 @@ fn g3_lit_spot() -> @core.Object3D {
 }
 
 ///|
+#cfg(target = "js")
 fn g3_lit_hemisphere() -> @core.Object3D {
   @core.HemisphereLight::new(
     sky_color=@math.Color::from_hex(0xffffff),
@@ -158,6 +168,7 @@ fn g3_lit_hemisphere() -> @core.Object3D {
 }
 
 ///|
+#cfg(target = "js")
 fn g3_lit_rect_area() -> @core.Object3D {
   @core.RectAreaLight::new(
     color=@math.Color::from_hex(0xffffff),
@@ -168,6 +179,7 @@ fn g3_lit_rect_area() -> @core.Object3D {
 }
 
 ///|
+#cfg(target = "js")
 fn g3_lit_scenarios() -> Array[G3Lit] {
   let lit : Array[G3Lit] = []
   let add = fn(
@@ -390,6 +402,7 @@ fn g3_lit_scenarios() -> Array[G3Lit] {
 
 ///|
 /// The lights `make` returns, casting shadows.
+#cfg(target = "js")
 fn g3_casting(
   make : () -> Array[@core.Object3D],
 ) -> () -> Array[@core.Object3D] {
@@ -405,6 +418,7 @@ fn g3_casting(
 ///|
 /// Shadows: the renderer has shadow maps enabled with the given type (and
 /// `transmitted`), the lights cast shadows and the mesh receives them.
+#cfg(target = "js")
 fn g3_shadow_scenarios(lit : Array[G3Lit]) -> Unit {
   let add = fn(
     name : String,
@@ -555,6 +569,7 @@ fn g3_shadow_scenarios(lit : Array[G3Lit]) -> Unit {
 }
 
 ///|
+#cfg(target = "js")
 test "g3 lit shader scenarios run (compared with upstream by run.mjs)" {
   g3_lit_register_light_nodes()
   @nodes.RectAreaLightNode::set_ltc({
@@ -621,6 +636,7 @@ test "g3 lit shader scenarios run (compared with upstream by run.mjs)" {
 }
 
 ///|
+#cfg(target = "js")
 fn g3_cube(name : String, pmrem : Bool) -> @core.Texture {
   let t = @core.CubeTexture::new()
   t.name = name
@@ -633,6 +649,7 @@ fn g3_cube(name : String, pmrem : Bool) -> @core.Texture {
 
 ///|
 /// The members of `VolumeNodeMaterial` (steps 25, no offset or scattering nodes).
+#cfg(target = "js")
 fn g3_volume_material() -> @core.Material {
   let m = @nodes.NodeMaterial::new()
   @nodes.register_volume_material(m, {
@@ -646,6 +663,7 @@ fn g3_volume_material() -> @core.Material {
 
 ///|
 /// Volumetric, transmission and environment lighting.
+#cfg(target = "js")
 fn g3_more_lit_scenarios(lit : Array[G3Lit]) -> Unit {
   let add = fn(
     name : String,
@@ -760,6 +778,7 @@ fn g3_more_lit_scenarios(lit : Array[G3Lit]) -> Unit {
 
 ///|
 /// Functions that read accessors, built like the lit scenarios without lights.
+#cfg(target = "js")
 fn g3_geo_scenarios() -> Array[(String, () -> @nodes.Node)] {
   let geo : Array[(String, () -> @nodes.Node)] = []
   let add = fn(name : String, make : () -> @nodes.Node) {
@@ -935,6 +954,7 @@ fn g3_geo_scenarios() -> Array[(String, () -> @nodes.Node)] {
 }
 
 ///|
+#cfg(target = "js")
 test "g3 geo shader scenarios run (compared with upstream by run.mjs)" {
   for scenario in g3_geo_scenarios() {
     let (name, make) = scenario

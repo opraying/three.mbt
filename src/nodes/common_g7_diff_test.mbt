@@ -6,24 +6,31 @@
 // scenario advances the global id counters, which only a fresh process allows).
 
 ///|
+#cfg(target = "js")
 extern "js" fn g7_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.G7_DIFF === '1'"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g7_print(name : String, log : @core.JsValue) -> Unit = "(n, l) => { console.log('@@G7 ' + n + ' ' + JSON.stringify(l)); }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g7_new_array() -> @core.JsValue = "() => []"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g7_push(array : @core.JsValue, value : @core.JsValue) -> Unit = "(a, v) => { a.push(v); }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g7_bytes(typed : @core.TypedArray) -> @core.JsValue = "(t) => Array.from(new Uint8Array(t.buffer, t.byteOffset, t.byteLength))"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g7_typed_values(typed : @core.TypedArray) -> @core.JsValue = "(t) => Array.from(t)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g7_mock_create() -> @core.JsValue =
   #|() => {
   #|  const { createRequire } = process.getBuiltinModule( 'module' );
@@ -36,6 +43,7 @@ extern "js" fn g7_mock_create() -> @core.JsValue =
   #|}
 
 ///|
+#cfg(target = "js")
 extern "js" fn g7_create_buffer(
   gpu : @core.JsValue,
   label : String,
@@ -44,6 +52,7 @@ extern "js" fn g7_create_buffer(
 ) -> @core.JsValue = "(g, label, size, usage) => g.device.createBuffer( { label, size, usage } )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g7_write_buffer(
   gpu : @core.JsValue,
   buffer : @core.JsValue,
@@ -51,19 +60,23 @@ extern "js" fn g7_write_buffer(
 ) -> Unit = "(g, b, t) => { g.device.queue.writeBuffer( b, 0, new Uint8Array( t.buffer, t.byteOffset, t.byteLength ) ); }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g7_destroy_buffer(buffer : @core.JsValue) -> Unit = "(b) => { b.destroy(); }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g7_mock_log(gpu : @core.JsValue) -> @core.JsValue = "(g) => g.mock.log"
 
 // ---- log values
 
 ///|
+#cfg(target = "js")
 fn[T] g7j(v : T) -> @core.JsValue {
   @core.JsValue::of(v)
 }
 
 ///|
+#cfg(target = "js")
 fn g7_opt_int(v : Int32?) -> @core.JsValue {
   match v {
     Some(x) => g7j(x)
@@ -72,6 +85,7 @@ fn g7_opt_int(v : Int32?) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 fn g7_opt_double(v : Double?) -> @core.JsValue {
   match v {
     Some(x) => g7j(x)
@@ -80,6 +94,7 @@ fn g7_opt_double(v : Double?) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 fn g7_opt_string(v : String?) -> @core.JsValue {
   match v {
     Some(x) => g7j(x)
@@ -88,21 +103,25 @@ fn g7_opt_string(v : String?) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 struct G7Log {
   array : @core.JsValue
 }
 
 ///|
+#cfg(target = "js")
 fn G7Log::new() -> G7Log {
   { array: g7_new_array(), }
 }
 
 ///|
+#cfg(target = "js")
 fn G7Log::push(self : G7Log, entry : Array[@core.JsValue]) -> Unit {
   g7_push(self.array, @core.JsValue::from_array(entry))
 }
 
 ///|
+#cfg(target = "js")
 fn g7_run(name : String, f : (G7Log) -> Unit) -> Unit {
   if !g7_enabled() {
     return
@@ -115,6 +134,7 @@ fn g7_run(name : String, f : (G7Log) -> Unit) -> Unit {
 // ---- counters (see TARGETS in common.mjs)
 
 ///|
+#cfg(target = "js")
 fn g7_align(log : G7Log) -> Unit {
   // the stand-in renderer allocates a canvas target and XR cameras; build it before
   // the counters are aligned, as upstream's stub renderer is a plain object
@@ -148,6 +168,7 @@ fn g7_align(log : G7Log) -> Unit {
 // ---- stub backend: the same calls and mock-device traffic as StubBackend in common.mjs
 
 ///|
+#cfg(target = "js")
 struct G7StubBackend {
   log : G7Log
   gpu : @core.JsValue
@@ -155,9 +176,11 @@ struct G7StubBackend {
 }
 
 ///|
+#cfg(target = "js")
 let g7_usage_copy_dst : Int32 = 8
 
 ///|
+#cfg(target = "js")
 fn G7StubBackend::create_buffer(
   self : G7StubBackend,
   backend : @nodes.Backend,
@@ -186,6 +209,7 @@ fn G7StubBackend::create_buffer(
 }
 
 ///|
+#cfg(target = "js")
 fn g7_binding_ranges(b : @nodes.Binding) -> @core.JsValue {
   @core.JsValue::from_array(
     b
@@ -195,6 +219,7 @@ fn g7_binding_ranges(b : @nodes.Binding) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 fn g7_texture_options(o : @nodes.TextureOptions) -> @core.JsValue {
   @core.JsValue::from_array([
     g7_opt_int(o.sample_count),
@@ -212,21 +237,25 @@ fn g7_texture_options(o : @nodes.TextureOptions) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn class_name(_) {
   "StubBackend"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn has_flag(_, flag) {
   flag == "isWebGPUBackend"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn create_attribute(self, b, a) {
   self.create_buffer(b, "createAttribute", a, 32)
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn create_index_attribute(
   self,
   b,
@@ -236,6 +265,7 @@ impl @nodes.BackendClass for G7StubBackend with fn create_index_attribute(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn create_storage_attribute(
   self,
   b,
@@ -245,6 +275,7 @@ impl @nodes.BackendClass for G7StubBackend with fn create_storage_attribute(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn create_indirect_storage_attribute(
   self,
   b,
@@ -254,6 +285,7 @@ impl @nodes.BackendClass for G7StubBackend with fn create_indirect_storage_attri
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn update_attribute(self, b, a) {
   let name = match a {
     Buffer(x) => x.name
@@ -269,6 +301,7 @@ impl @nodes.BackendClass for G7StubBackend with fn update_attribute(self, b, a) 
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn destroy_attribute(self, b, a) {
   let name = match a {
     Buffer(x) => x.name
@@ -280,6 +313,7 @@ impl @nodes.BackendClass for G7StubBackend with fn destroy_attribute(self, b, a)
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn create_uniform_buffer(
   self,
   backend,
@@ -297,6 +331,7 @@ impl @nodes.BackendClass for G7StubBackend with fn create_uniform_buffer(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn update_binding(
   self,
   backend,
@@ -316,6 +351,7 @@ impl @nodes.BackendClass for G7StubBackend with fn update_binding(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn destroy_uniform_buffer(
   self,
   backend,
@@ -326,6 +362,7 @@ impl @nodes.BackendClass for G7StubBackend with fn destroy_uniform_buffer(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn create_bindings(
   self,
   _,
@@ -345,6 +382,7 @@ impl @nodes.BackendClass for G7StubBackend with fn create_bindings(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn update_bindings(
   self,
   _,
@@ -364,6 +402,7 @@ impl @nodes.BackendClass for G7StubBackend with fn update_bindings(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn delete_bind_group_data(
   self,
   _,
@@ -378,6 +417,7 @@ impl @nodes.BackendClass for G7StubBackend with fn delete_bind_group_data(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn update_sampler(self, _, b) {
   let t = b.texture().unwrap()
   let key = "\{t.min_filter}-\{t.mag_filter}-\{t.wrap_s}"
@@ -386,11 +426,13 @@ impl @nodes.BackendClass for G7StubBackend with fn update_sampler(self, _, b) {
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn destroy_sampler(self, _, b) {
   self.log.push([g7j("backend"), g7j("destroySampler"), g7j(b.name)])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn create_default_texture(
   self,
   _,
@@ -400,6 +442,7 @@ impl @nodes.BackendClass for G7StubBackend with fn create_default_texture(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn create_texture(self, _, t, o) {
   self.log.push([
     g7j("backend"),
@@ -410,6 +453,7 @@ impl @nodes.BackendClass for G7StubBackend with fn create_texture(self, _, t, o)
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn update_texture(self, _, t, o) {
   self.log.push([
     g7j("backend"),
@@ -420,11 +464,13 @@ impl @nodes.BackendClass for G7StubBackend with fn update_texture(self, _, t, o)
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn generate_mipmaps(self, _, t) {
   self.log.push([g7j("backend"), g7j("generateMipmaps"), g7j(t.id)])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn destroy_texture(
   self,
   _,
@@ -443,6 +489,7 @@ impl @nodes.BackendClass for G7StubBackend with fn destroy_texture(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn create_program(self, _, p) {
   self.log.push([
     g7j("backend"),
@@ -455,11 +502,13 @@ impl @nodes.BackendClass for G7StubBackend with fn create_program(self, _, p) {
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn destroy_program(self, _, p) {
   self.log.push([g7j("backend"), g7j("destroyProgram"), g7j(p.id), g7j(p.stage)])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn create_render_pipeline(
   self,
   backend,
@@ -477,6 +526,7 @@ impl @nodes.BackendClass for G7StubBackend with fn create_render_pipeline(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn create_compute_pipeline(
   self,
   _,
@@ -493,6 +543,7 @@ impl @nodes.BackendClass for G7StubBackend with fn create_compute_pipeline(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn destroy_pipeline(
   self,
   _,
@@ -506,6 +557,7 @@ impl @nodes.BackendClass for G7StubBackend with fn destroy_pipeline(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn needs_render_update(
   self,
   _,
@@ -520,6 +572,7 @@ impl @nodes.BackendClass for G7StubBackend with fn needs_render_update(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn get_render_cache_key(
   _,
   _,
@@ -529,6 +582,7 @@ impl @nodes.BackendClass for G7StubBackend with fn get_render_cache_key(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G7StubBackend with fn delete_vertex_state(
   self,
   _,
@@ -543,6 +597,7 @@ impl @nodes.BackendClass for G7StubBackend with fn delete_vertex_state(
 
 ///|
 /// The stub backend, as `createStubBackend( log )`.
+#cfg(target = "js")
 fn g7_stub_backend(log : G7Log) -> (@nodes.Backend, G7StubBackend) {
   let stub = { log, gpu: g7_mock_create(), needs_update_flag: false, }
   let backend = @nodes.Backend::new(stub)
@@ -550,10 +605,12 @@ fn g7_stub_backend(log : G7Log) -> (@nodes.Backend, G7StubBackend) {
 }
 
 ///|
+#cfg(target = "js")
 let g7_prebuilt_renderer : Ref[@nodes.Renderer?] = Ref(None)
 
 ///|
 /// The stub renderer, as `createStubRenderer( backend )`.
+#cfg(target = "js")
 fn g7_stub_renderer(backend : @nodes.Backend) -> @nodes.Renderer {
   let renderer = match g7_prebuilt_renderer.val {
     Some(r) => {
@@ -570,6 +627,7 @@ fn g7_stub_renderer(backend : @nodes.Backend) -> @nodes.Renderer {
 }
 
 ///|
+#cfg(target = "js")
 struct G7Modules {
   info : @nodes.Info
   nodes : @nodes.NodeManager
@@ -583,6 +641,7 @@ struct G7Modules {
 }
 
 ///|
+#cfg(target = "js")
 fn g7_modules(renderer : @nodes.Renderer) -> G7Modules {
   let backend = renderer.backend
   let info = renderer.info
@@ -613,6 +672,7 @@ fn g7_modules(renderer : @nodes.Renderer) -> G7Modules {
 }
 
 ///|
+#cfg(target = "js")
 fn g7_info_memory(info : @nodes.Info) -> @core.JsValue {
   let m = info.memory
   @core.JsValue::from_array([
@@ -641,6 +701,7 @@ fn g7_info_memory(info : @nodes.Info) -> @core.JsValue {
 // ---- fixtures (mirror the helpers of scenarios.mjs)
 
 ///|
+#cfg(target = "js")
 fn g7_node_uniform(
   type_ : String,
   node_uniform : @nodes.NodeUniform,
@@ -660,6 +721,7 @@ fn g7_node_uniform(
 }
 
 ///|
+#cfg(target = "js")
 fn g7_group_state(group : @nodes.Binding) -> @core.JsValue {
   @core.JsValue::from_array([
     g7j(group.name),
@@ -681,11 +743,13 @@ fn g7_group_state(group : @nodes.Binding) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 fn g7_m3() -> @math.Matrix3 {
   @math.Matrix3::new().set(1, 2, 3, 4, 5, 6, 7, 8, 9)
 }
 
 ///|
+#cfg(target = "js")
 fn g7_m4() -> @math.Matrix4 {
   @math.Matrix4::new().set(
     1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
@@ -693,6 +757,7 @@ fn g7_m4() -> @math.Matrix4 {
 }
 
 ///|
+#cfg(target = "js")
 fn g7_make_group(
   specs : Array[(String, &@nodes.IntoTsl)],
 ) -> (@nodes.Binding, Array[@nodes.Node]) {
@@ -711,6 +776,7 @@ fn g7_make_group(
 }
 
 ///|
+#cfg(target = "js")
 fn g7_mesh_fixture() -> @core.BufferGeometry {
   let geometry = @core.BufferGeometry::new()
   geometry.set_attribute(
@@ -745,6 +811,7 @@ fn g7_mesh_fixture() -> @core.BufferGeometry {
 }
 
 ///|
+#cfg(target = "js")
 fn g7_node_material() -> @core.Material {
   let material = @nodes.NodeMaterial::new()
   material.custom_program_cache_key = Some(fn() { "custom" })
@@ -752,6 +819,7 @@ fn g7_node_material() -> @core.Material {
 }
 
 ///|
+#cfg(target = "js")
 fn g7_state_fixture(
   node_attributes~ : Array[@nodes.NodeAttribute] = [],
   bindings~ : Array[@nodes.BindGroup] = [],
@@ -773,6 +841,7 @@ fn g7_state_fixture(
 }
 
 ///|
+#cfg(target = "js")
 fn g7_set_mesh_geometry(
   mesh : @core.Object3D,
   geometry : @core.BufferGeometry,
@@ -784,6 +853,7 @@ fn g7_set_mesh_geometry(
 }
 
 ///|
+#cfg(target = "js")
 fn g7_mesh_geometry(mesh : @core.Object3D) -> @core.BufferGeometry {
   mesh.get_geometry().unwrap()
 }
@@ -791,6 +861,7 @@ fn g7_mesh_geometry(mesh : @core.Object3D) -> @core.BufferGeometry {
 // ---- scenarios
 
 ///|
+#cfg(target = "js")
 test "g7diff buffer_utils_chain_map" {
   g7_run("buffer_utils_chain_map", fn(log) {
     g7_align(log)
@@ -873,11 +944,13 @@ test "g7diff buffer_utils_chain_map" {
 }
 
 ///|
+#cfg(target = "js")
 struct G7Record {
   mut x : Int32?
 }
 
 ///|
+#cfg(target = "js")
 fn g7_layout_orders() -> Array[Array[(String, &@nodes.IntoTsl)]] {
   [
     [
@@ -921,6 +994,7 @@ fn g7_layout_orders() -> Array[Array[(String, &@nodes.IntoTsl)]] {
 }
 
 ///|
+#cfg(target = "js")
 test "g7diff uniforms_layout" {
   g7_run("uniforms_layout", fn(log) {
     g7_align(log)
@@ -1003,6 +1077,7 @@ test "g7diff uniforms_layout" {
 }
 
 ///|
+#cfg(target = "js")
 test "g7diff uniforms_types" {
   g7_run("uniforms_types", fn(log) {
     g7_align(log)
@@ -1050,6 +1125,7 @@ test "g7diff uniforms_types" {
 }
 
 ///|
+#cfg(target = "js")
 fn g7_describe(groups : Array[@nodes.BindGroup]) -> @core.JsValue {
   @core.JsValue::from_array(
     groups.map(fn(g) {
@@ -1080,6 +1156,7 @@ fn g7_describe(groups : Array[@nodes.BindGroup]) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 test "g7diff bindings" {
   g7_run("bindings", fn(log) {
     g7_align(log)
@@ -1218,6 +1295,7 @@ test "g7diff bindings" {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn g7_draw_params_object(
   vertex_count : Int32,
   first_vertex : Int32,
@@ -1226,6 +1304,7 @@ extern "js" fn g7_draw_params_object(
 ) -> @core.JsValue = "(vertexCount, firstVertex, instanceCount, firstInstance) => ({ vertexCount, firstVertex, instanceCount, firstInstance })"
 
 ///|
+#cfg(target = "js")
 fn g7_draw_params(p : @nodes.DrawParameters?) -> @core.JsValue {
   match p {
     Some(p) =>
@@ -1240,6 +1319,7 @@ fn g7_draw_params(p : @nodes.DrawParameters?) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 fn g7_keys(ro : @nodes.RenderObject) -> @core.JsValue {
   let id = ro.id
   let initial_cache_key = ro.initial_cache_key
@@ -1260,6 +1340,7 @@ fn g7_keys(ro : @nodes.RenderObject) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 fn g7_prep(ro : @nodes.RenderObject) -> @nodes.RenderObject {
   if ro._node_builder_state is None {
     ro._node_builder_state = Some(g7_state_fixture())
@@ -1268,6 +1349,7 @@ fn g7_prep(ro : @nodes.RenderObject) -> @nodes.RenderObject {
 }
 
 ///|
+#cfg(target = "js")
 fn g7_clipping_group(planes : Array[@math.Plane]) -> @core.Object3D {
   let group = @core.ClippingGroup::new()
   match group.kind {
@@ -1278,6 +1360,7 @@ fn g7_clipping_group(planes : Array[@math.Plane]) -> @core.Object3D {
 }
 
 ///|
+#cfg(target = "js")
 test "g7diff render_objects" {
   g7_run("render_objects", fn(log) {
     g7_align(log)
@@ -1448,6 +1531,7 @@ test "g7diff render_objects" {
 }
 
 ///|
+#cfg(target = "js")
 fn g7_items(
   items : Array[@nodes.RenderItem],
   first : @core.Object3D,
@@ -1469,6 +1553,7 @@ fn g7_items(
 }
 
 ///|
+#cfg(target = "js")
 test "g7diff render_list" {
   g7_run("render_list", fn(log) {
     g7_align(log)
@@ -1578,6 +1663,7 @@ test "g7diff render_list" {
 }
 
 ///|
+#cfg(target = "js")
 fn g7_context_state(c : @nodes.RenderContext) -> @core.JsValue {
   @core.JsValue::from_array([
     g7j(c.id),
@@ -1593,6 +1679,7 @@ fn g7_context_state(c : @nodes.RenderContext) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 test "g7diff render_contexts" {
   g7_run("render_contexts", fn(log) {
     g7_align(log)
@@ -1646,6 +1733,7 @@ test "g7diff render_contexts" {
 }
 
 ///|
+#cfg(target = "js")
 test "g7diff attributes_geometries" {
   g7_run("attributes_geometries", fn(log) {
     g7_align(log)
@@ -1792,6 +1880,7 @@ test "g7diff attributes_geometries" {
 }
 
 ///|
+#cfg(target = "js")
 test "g7diff textures" {
   g7_run("textures", fn(log) {
     g7_align(log)
@@ -1933,6 +2022,7 @@ test "g7diff textures" {
 }
 
 ///|
+#cfg(target = "js")
 fn g7_pipeline_state(p : @nodes.Pipeline) -> @core.JsValue {
   @core.JsValue::from_array([
     g7j(p.cache_key),
@@ -1945,6 +2035,7 @@ fn g7_pipeline_state(p : @nodes.Pipeline) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 test "g7diff pipelines" {
   g7_run("pipelines", fn(log) {
     g7_align(log)
@@ -2021,6 +2112,7 @@ test "g7diff pipelines" {
 }
 
 ///|
+#cfg(target = "js")
 test "g7diff info" {
   g7_run("info", fn(log) {
     g7_align(log)
@@ -2135,6 +2227,7 @@ test "g7diff info" {
 }
 
 ///|
+#cfg(target = "js")
 fn g7_planes(c : @nodes.ClippingContext) -> @core.JsValue {
   @core.JsValue::from_array([
     g7j(c.id),
@@ -2158,6 +2251,7 @@ fn g7_planes(c : @nodes.ClippingContext) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 test "g7diff clipping_context" {
   g7_run("clipping_context", fn(log) {
     g7_align(log)
@@ -2229,6 +2323,7 @@ test "g7diff clipping_context" {
 }
 
 ///|
+#cfg(target = "js")
 test "g7diff node_manager" {
   g7_run("node_manager", fn(log) {
     g7_align(log)
@@ -2316,6 +2411,7 @@ test "g7diff node_manager" {
 
 ///|
 /// `null` for an unset value, else a marker that no upstream entry has.
+#cfg(target = "js")
 fn g7_none_or(is_none : Bool) -> @core.JsValue {
   if is_none {
     @core.JsValue::null()
@@ -2325,6 +2421,7 @@ fn g7_none_or(is_none : Bool) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 fn g7_attribute_flags(a : @core.BufferAttribute) -> @core.JsValue {
   @core.JsValue::from_array([
     g7j(a.array.type_name()),
@@ -2339,6 +2436,7 @@ fn g7_attribute_flags(a : @core.BufferAttribute) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 fn g7_texture_flags(t : @core.Texture) -> @core.JsValue {
   let (w, h, d) = match t.image() {
     DataImage(i) => (i.width, i.height, i.depth)
@@ -2362,6 +2460,7 @@ fn g7_texture_flags(t : @core.Texture) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 test "g7diff misc_classes" {
   g7_run("misc_classes", fn(log) {
     g7_align(log)
@@ -2547,6 +2646,7 @@ test "g7diff misc_classes" {
 }
 
 ///|
+#cfg(target = "js")
 test "g7diff render_bindings" {
   g7_run("render_bindings", fn(log) {
     g7_align(log)
@@ -2652,6 +2752,7 @@ test "g7diff render_bindings" {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn g7_fake_frame_context(
   log : @core.JsValue,
 ) -> @webgl.AnimationFrameProvider =
@@ -2665,6 +2766,7 @@ extern "js" fn g7_fake_frame_context(
   #|}
 
 ///|
+#cfg(target = "js")
 extern "js" fn g7_fire_frame(
   context : @webgl.AnimationFrameProvider,
   index : Int32,
@@ -2672,6 +2774,7 @@ extern "js" fn g7_fire_frame(
 ) -> Unit = "(c, i, t) => { c.callbacks[ i ]( t ); }"
 
 ///|
+#cfg(target = "js")
 test "g7diff animation" {
   g7_run("animation", fn(log) {
     g7_align(log)
@@ -2722,6 +2825,7 @@ test "g7diff animation" {
 }
 
 ///|
+#cfg(target = "js")
 test "g7diff node_buffers" {
   g7_run("node_buffers", fn(log) {
     g7_align(log)
@@ -2809,6 +2913,7 @@ test "g7diff node_buffers" {
 }
 
 ///|
+#cfg(target = "js")
 fn g7_node_kind(n : @nodes.Node?) -> @core.JsValue {
   match n {
     Some(n) => @core.JsValue::from_array([g7j(n.type_()), g7j(n.id)])
@@ -2817,6 +2922,7 @@ fn g7_node_kind(n : @nodes.Node?) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 test "g7diff scene_nodes" {
   g7_run("scene_nodes", fn(log) {
     g7_align(log)
@@ -2925,4 +3031,16 @@ test "g7diff scene_nodes" {
       ),
     ])
   })
+}
+
+///|
+#cfg(target = "js")
+impl @core.JsBox for G7StubBackend with fn js_box(self : G7StubBackend) -> @core.JsValue {
+  @core.JsValue::of(self)
+}
+
+///|
+#cfg(target = "js")
+impl @core.JsUnbox for G7StubBackend with fn js_unbox(v : @core.JsValue) -> G7StubBackend {
+  v.cast()
 }

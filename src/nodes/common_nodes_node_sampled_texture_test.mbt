@@ -1,6 +1,7 @@
 // renderers/common/nodes/NodeSampledTexture.js
 
 ///|
+#cfg(target = "js")
 test "a sampled texture binding reads the texture its node references" {
   // PMREMGenerator's cubemap material: `cubeTexture()` sampled once, the texture
   // assigned to the base node before each render

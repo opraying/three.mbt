@@ -6,18 +6,23 @@
 // backend that logs its calls and a stub node builder that skips the material build.
 
 ///|
+#cfg(target = "js")
 extern "js" fn g6_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.G6_DIFF === '1'"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g6_print(name : String, log : @core.JsValue) -> Unit = "(n, l) => { console.log('@@G6 ' + n + ' ' + JSON.stringify(l)); }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g6_new_array() -> @core.JsValue = "() => []"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g6_push(array : @core.JsValue, value : @core.JsValue) -> Unit = "(a, v) => { a.push(v); }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g6_install_frames(log : @core.JsValue) -> @core.JsValue =
   #|(log) => {
   #|  const callbacks = [];
@@ -29,6 +34,7 @@ extern "js" fn g6_install_frames(log : @core.JsValue) -> @core.JsValue =
   #|}
 
 ///|
+#cfg(target = "js")
 extern "js" fn g6_fire_frame(
   callbacks : @core.JsValue,
   i : Int32,
@@ -36,44 +42,55 @@ extern "js" fn g6_fire_frame(
 ) -> Unit = "(c, i, t) => { c[ i ]( t ); }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g6_frame_count(callbacks : @core.JsValue) -> Int32 = "(c) => c.length"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g6_stub_canvas() -> @core.JsValue = "() => ( { style: {}, width: 300, height: 150, addEventListener() {}, removeEventListener() {}, getContext() { return null; } } )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g6_typed_values(typed : @core.TypedArray) -> @core.JsValue = "(t) => Array.from(t)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g6_byte_length(buffer : @core.JsValue) -> Int32 = "(b) => b.byteLength"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g6_uint8_fixed(values : FixedArray[Int32]) -> @core.TypedArray = "(a) => new Uint8Array( a )"
 
 ///|
+#cfg(target = "js")
 fn g6_uint8(values : Array[Int32]) -> @core.TypedArray {
   g6_uint8_fixed(FixedArray::from_array(values))
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn g6_array_buffer(n : Int32) -> @core.JsValue = "(n) => new ArrayBuffer( n )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g6_get(object : @core.JsValue, key : String) -> @core.JsValue = "(o, k) => o[ k ]"
 
 // ---- log values
 
 ///|
+#cfg(target = "js")
 fn[T] g6j(v : T) -> @core.JsValue {
   @core.JsValue::of(v)
 }
 
 ///|
+#cfg(target = "js")
 fn g6_null() -> @core.JsValue {
   @core.JsValue::null()
 }
 
 ///|
+#cfg(target = "js")
 fn[T] g6_opt(v : T?, f : (T) -> @core.JsValue) -> @core.JsValue {
   match v {
     Some(x) => f(x)
@@ -82,16 +99,19 @@ fn[T] g6_opt(v : T?, f : (T) -> @core.JsValue) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 struct G6Log {
   array : @core.JsValue
 }
 
 ///|
+#cfg(target = "js")
 fn G6Log::push(self : G6Log, entry : Array[@core.JsValue]) -> Unit {
   g6_push(self.array, @core.JsValue::from_array(entry))
 }
 
 ///|
+#cfg(target = "js")
 fn g6_run(name : String, f : (G6Log, () -> Unit) -> Unit) -> Unit {
   if !g6_enabled() {
     return
@@ -101,6 +121,7 @@ fn g6_run(name : String, f : (G6Log, () -> Unit) -> Unit) -> Unit {
 }
 
 ///|
+#cfg(target = "js")
 fn g6_align(log : G6Log) -> Unit {
   fn advance(name : String, target : Int32, f : () -> Int32) -> Unit {
     let mut id = f()
@@ -129,12 +150,14 @@ fn g6_align(log : G6Log) -> Unit {
 }
 
 ///|
+#cfg(target = "js")
 fn g6_v4(v : @math.Vector4) -> @core.JsValue {
   @core.JsValue::from_array([g6j(v.x), g6j(v.y), g6j(v.z), g6j(v.w)])
 }
 
 ///|
 /// Objects created at module load have runtime-specific ids.
+#cfg(target = "js")
 fn g6_mid(o : @core.Object3D) -> @core.JsValue {
   if o.id < 1000 {
     g6j("module")
@@ -144,11 +167,13 @@ fn g6_mid(o : @core.Object3D) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 fn g6_tex_ids(a : Array[@core.Texture]?) -> @core.JsValue {
   g6_opt(a, fn(a) { @core.JsValue::from_array(a.map(fn(t) { g6j(t.id) })) })
 }
 
 ///|
+#cfg(target = "js")
 fn g6_context_state(rc : @nodes.RenderContext) -> Array[@core.JsValue] {
   let c = rc.clear_color_value
   [
@@ -183,6 +208,7 @@ fn g6_context_state(rc : @nodes.RenderContext) -> Array[@core.JsValue] {
 }
 
 ///|
+#cfg(target = "js")
 fn g6_render_object_state(ro : @nodes.RenderObject) -> Array[@core.JsValue] {
   let m = ro.material
   [
@@ -214,12 +240,14 @@ fn g6_render_object_state(ro : @nodes.RenderObject) -> Array[@core.JsValue] {
 // ---- stub node builder: skips the material build
 
 ///|
+#cfg(target = "js")
 struct G6Observer {
   log : G6Log
   seen : @webgl.WeakMap[@core.JsValue, Int32]
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeMaterialObserverClass for G6Observer with fn needs_refresh(
   self,
   _,
@@ -237,17 +265,20 @@ impl @nodes.NodeMaterialObserverClass for G6Observer with fn needs_refresh(
 }
 
 ///|
+#cfg(target = "js")
 struct G6NodeBuilder {
   log : G6Log
   observer : G6Observer
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G6NodeBuilder with fn class_name(_) {
   "StubNodeBuilder"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G6NodeBuilder with fn prebuild(self, builder) {
   let m = builder.material
   let object_name = match builder.object {
@@ -287,6 +318,7 @@ impl @nodes.NodeBuilderClass for G6NodeBuilder with fn prebuild(self, builder) {
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeBuilderClass for G6NodeBuilder with fn build_code(_, builder) {
   match builder.material {
     Some(m) => {
@@ -301,6 +333,7 @@ impl @nodes.NodeBuilderClass for G6NodeBuilder with fn build_code(_, builder) {
 // ---- stub backend
 
 ///|
+#cfg(target = "js")
 struct G6Backend {
   log : G6Log
   builder : G6NodeBuilder
@@ -309,11 +342,13 @@ struct G6Backend {
 }
 
 ///|
+#cfg(target = "js")
 fn G6Backend::b(self : G6Backend, entry : Array[@core.JsValue]) -> Unit {
   self.log.push([g6j("backend"), ..entry])
 }
 
 ///|
+#cfg(target = "js")
 fn g6_group_ids(g : @nodes.ComputeGroup) -> @core.JsValue {
   match g {
     Node(n) => g6j(n.id)
@@ -322,6 +357,7 @@ fn g6_group_ids(g : @nodes.ComputeGroup) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 fn g6_attribute_name(a : @nodes.AttributeBuffer) -> String {
   match a {
     Buffer(b) => b.name
@@ -330,21 +366,25 @@ fn g6_attribute_name(a : @nodes.AttributeBuffer) -> String {
 }
 
 ///|
+#cfg(target = "js")
 fn g6_attribute_length(a : @nodes.AttributeBuffer) -> @core.JsValue {
   g6j(a.array().unwrap().length())
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn class_name(_) {
   "StubBackend"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn has_flag(_, flag) {
   flag == "isWebGPUBackend"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn init(
   self,
   backend,
@@ -360,26 +400,31 @@ impl @nodes.BackendClass for G6Backend with fn init(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn coordinate_system(_, _) {
   @core.WebGPUCoordinateSystem
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn get_max_anisotropy(_, _) {
   16
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn has_bundles(self) {
   self.bundles
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn begin_bundle(self, _, rc) {
   self.b([g6j("beginBundle"), g6j(rc.id)])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn finish_bundle(
   self,
   backend,
@@ -391,36 +436,43 @@ impl @nodes.BackendClass for G6Backend with fn finish_bundle(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn add_bundle(self, _, rc, bundle) {
   self.b([g6j("addBundle"), g6j(rc.id), g6j(bundle.bundle_group.id)])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn begin_render(self, _, rc) {
   self.b([g6j("beginRender"), ..g6_context_state(rc)])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn finish_render(self, _, rc) {
   self.b([g6j("finishRender"), g6j(rc.id)])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn set_xr_target(self, _, t) {
   self.b([g6j("setXRTarget"), g6_opt(t, fn(t) { t })])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn begin_compute(self, _, g) {
   self.b([g6j("beginCompute"), g6_group_ids(g)])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn finish_compute(self, _, g) {
   self.b([g6j("finishCompute"), g6_group_ids(g)])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn compute(
   self,
   _,
@@ -445,6 +497,7 @@ impl @nodes.BackendClass for G6Backend with fn compute(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn draw(self, _, ro, info) {
   let p = ro.get_draw_parameters()
   self.b(
@@ -469,16 +522,19 @@ impl @nodes.BackendClass for G6Backend with fn draw(self, _, ro, info) {
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn create_program(self, _, p) {
   self.b([g6j("createProgram"), g6j(p.stage), g6j(p.name), g6j(p.code)])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn destroy_program(self, _, p) {
   self.b([g6j("destroyProgram"), g6j(p.stage), g6j(p.code)])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn create_bindings(
   self,
   _,
@@ -495,6 +551,7 @@ impl @nodes.BackendClass for G6Backend with fn create_bindings(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn update_bindings(
   self,
   _,
@@ -507,11 +564,13 @@ impl @nodes.BackendClass for G6Backend with fn update_bindings(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn update_binding(self, _, binding) {
   self.b([g6j("updateBinding"), g6j(binding.name)])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn create_render_pipeline(
   self,
   backend,
@@ -524,6 +583,7 @@ impl @nodes.BackendClass for G6Backend with fn create_render_pipeline(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn create_compute_pipeline(
   self,
   backend,
@@ -540,6 +600,7 @@ impl @nodes.BackendClass for G6Backend with fn create_compute_pipeline(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn destroy_pipeline(
   self,
   _,
@@ -549,22 +610,26 @@ impl @nodes.BackendClass for G6Backend with fn destroy_pipeline(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn needs_render_update(self, _, ro) {
   self.b([g6j("needsRenderUpdate"), g6j(ro.id)])
   false
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn get_render_cache_key(_, _, ro) {
   "s" + ro.material.side.to_string()
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn delete_vertex_state(self, _, ro) {
   self.b([g6j("deleteVertexState"), g6j(ro.id)])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn create_node_builder(
   self,
   _,
@@ -575,17 +640,20 @@ impl @nodes.BackendClass for G6Backend with fn create_node_builder(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn update_sampler(self, _, s) {
   self.b([g6j("updateSampler"), g6j(s.name)])
   "sampler"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn destroy_sampler(self, _, s) {
   self.b([g6j("destroySampler"), g6j(s.name)])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn create_default_texture(
   self,
   _,
@@ -595,6 +663,7 @@ impl @nodes.BackendClass for G6Backend with fn create_default_texture(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn create_texture(self, _, t, o) {
   self.b([
     g6j("createTexture"),
@@ -609,16 +678,19 @@ impl @nodes.BackendClass for G6Backend with fn create_texture(self, _, t, o) {
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn update_texture(self, _, t, o) {
   self.b([g6j("updateTexture"), g6j(t.id), g6j(o.width), g6j(o.height)])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn generate_mipmaps(self, _, t) {
   self.b([g6j("generateMipmaps"), g6j(t.id)])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn destroy_texture(
   self,
   _,
@@ -629,6 +701,7 @@ impl @nodes.BackendClass for G6Backend with fn destroy_texture(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn copy_texture_to_buffer(
   self,
   _,
@@ -653,6 +726,7 @@ impl @nodes.BackendClass for G6Backend with fn copy_texture_to_buffer(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn copy_texture_to_texture(
   self,
   _,
@@ -695,6 +769,7 @@ impl @nodes.BackendClass for G6Backend with fn copy_texture_to_texture(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn copy_framebuffer_to_texture(
   self,
   _,
@@ -721,6 +796,7 @@ impl @nodes.BackendClass for G6Backend with fn copy_framebuffer_to_texture(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn create_attribute(self, _, a) {
   self.b([
     g6j("createAttribute"),
@@ -731,6 +807,7 @@ impl @nodes.BackendClass for G6Backend with fn create_attribute(self, _, a) {
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn create_index_attribute(
   self,
   _,
@@ -740,6 +817,7 @@ impl @nodes.BackendClass for G6Backend with fn create_index_attribute(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn create_storage_attribute(
   self,
   _,
@@ -749,6 +827,7 @@ impl @nodes.BackendClass for G6Backend with fn create_storage_attribute(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn create_indirect_storage_attribute(
   self,
   _,
@@ -758,11 +837,13 @@ impl @nodes.BackendClass for G6Backend with fn create_indirect_storage_attribute
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn create_uniform_buffer(self, _, u) {
   self.b([g6j("createUniformBuffer"), g6j(u.name)])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn destroy_uniform_buffer(
   self,
   _,
@@ -772,26 +853,31 @@ impl @nodes.BackendClass for G6Backend with fn destroy_uniform_buffer(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn update_attribute(self, _, a) {
   self.b([g6j("updateAttribute"), g6_attribute_length(a)])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn destroy_attribute(self, _, a) {
   self.b([g6j("destroyAttribute"), g6_attribute_length(a)])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn get_context(_, _) {
   g6j("context")
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn update_size(self, _) {
   self.b([g6j("updateSize")])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn destroy_canvas_target(
   self,
   _,
@@ -801,12 +887,14 @@ impl @nodes.BackendClass for G6Backend with fn destroy_canvas_target(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn is_occluded(self, _, rc, o) {
   self.b([g6j("isOccluded"), g6j(rc.id), g6j(o.id)])
   o.name == "occluded"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn get_array_buffer_async(
   self,
   _,
@@ -827,32 +915,38 @@ impl @nodes.BackendClass for G6Backend with fn get_array_buffer_async(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn has_feature(self, _, name) {
   self.b([g6j("hasFeature"), g6j(name)])
   name == "feature"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn set_scissor_test(self, _, v) {
   self.b([g6j("setScissorTest"), g6j(v)])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn reset_state(self, _) {
   self.b([g6j("resetState")])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn has_compatibility(_, _, name) {
   name == "compat"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn init_render_target(self, _, rc) {
   self.b([g6j("initRenderTarget"), ..g6_context_state(rc)])
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn clear(
   self,
   _,
@@ -871,6 +965,7 @@ impl @nodes.BackendClass for G6Backend with fn clear(
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn dispose(self, backend, on_done) {
   self.b([g6j("dispose")])
   backend.dispose_base()
@@ -878,6 +973,7 @@ impl @nodes.BackendClass for G6Backend with fn dispose(self, backend, on_done) {
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for G6Backend with fn delete_bind_group_data(
   self,
   _,
@@ -887,6 +983,7 @@ impl @nodes.BackendClass for G6Backend with fn delete_bind_group_data(
 }
 
 ///|
+#cfg(target = "js")
 fn g6_backend(
   log : G6Log,
   bundles~ : Bool = false,
@@ -905,6 +1002,7 @@ fn g6_backend(
 }
 
 ///|
+#cfg(target = "js")
 fn g6_info(renderer : @nodes.Renderer) -> Array[@core.JsValue] {
   let i = renderer.info
   [
@@ -927,6 +1025,7 @@ fn g6_info(renderer : @nodes.Renderer) -> Array[@core.JsValue] {
 }
 
 ///|
+#cfg(target = "js")
 fn g6_node_material(name : String) -> @core.Material {
   let m = @nodes.NodeMaterial::new()
   m.name = name
@@ -934,11 +1033,13 @@ fn g6_node_material(name : String) -> @core.Material {
 }
 
 ///|
+#cfg(target = "js")
 fn g6_node_slots(m : @core.Material) -> @nodes.NodeMaterial {
   @nodes.NodeMaterial::of(m).unwrap()
 }
 
 ///|
+#cfg(target = "js")
 fn g6_box(w~ : Double = 1.0) -> @core.BufferGeometry {
   let g = @core.BufferGeometry::new()
   g.set_attribute(
@@ -962,6 +1063,7 @@ fn g6_box(w~ : Double = 1.0) -> @core.BufferGeometry {
 }
 
 ///|
+#cfg(target = "js")
 fn g6_mesh(
   name : String,
   material : @core.Material,
@@ -978,6 +1080,7 @@ fn g6_mesh(
 // ---- scenarios
 
 ///|
+#cfg(target = "js")
 test "g6diff init_size" {
   g6_run("init_size", fn(log, done) {
     g6_install_frames(log.array) |> ignore
@@ -1067,6 +1170,7 @@ test "g6diff init_size" {
 }
 
 ///|
+#cfg(target = "js")
 fn g6_material(
   name : String,
   setup : (@core.Material) -> Unit,
@@ -1077,6 +1181,7 @@ fn g6_material(
 }
 
 ///|
+#cfg(target = "js")
 test "g6diff render_scene" {
   g6_run("render_scene", fn(log, done) {
     g6_install_frames(log.array) |> ignore
@@ -1255,6 +1360,7 @@ test "g6diff render_scene" {
 }
 
 ///|
+#cfg(target = "js")
 test "g6diff render_targets" {
   g6_run("render_targets", fn(log, done) {
     g6_install_frames(log.array) |> ignore
@@ -1372,6 +1478,7 @@ test "g6diff render_targets" {
 }
 
 ///|
+#cfg(target = "js")
 test "g6diff background_fog" {
   g6_run("background_fog", fn(log, done) {
     g6_install_frames(log.array) |> ignore
@@ -1441,14 +1548,17 @@ test "g6diff background_fog" {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn g6_join(typed : @core.TypedArray) -> String = "(t) => Array.from( t ).join( ',' )"
 
 ///|
+#cfg(target = "js")
 fn g6_empty_fn() -> @nodes.Node {
   @nodes.fn_(fn(_, _) { None }).call([])
 }
 
 ///|
+#cfg(target = "js")
 test "g6diff compute_copy" {
   g6_run("compute_copy", fn(log, done) {
     g6_install_frames(log.array) |> ignore
@@ -1551,6 +1661,7 @@ test "g6diff compute_copy" {
 }
 
 ///|
+#cfg(target = "js")
 test "g6diff info_dispose" {
   g6_run("info_dispose", fn(log, done) {
     let frames = g6_install_frames(log.array)
@@ -1700,6 +1811,7 @@ test "g6diff info_dispose" {
 }
 
 ///|
+#cfg(target = "js")
 test "g6diff pipelines" {
   g6_run("pipelines", fn(log, done) {
     g6_install_frames(log.array) |> ignore
@@ -1777,6 +1889,7 @@ test "g6diff pipelines" {
 }
 
 ///|
+#cfg(target = "js")
 test "g6diff pmrem" {
   g6_run("pmrem", fn(log, done) {
     g6_install_frames(log.array) |> ignore
@@ -1835,6 +1948,7 @@ test "g6diff pmrem" {
 }
 
 ///|
+#cfg(target = "js")
 test "g6diff bundles_compile" {
   g6_run("bundles_compile", fn(log, done) {
     g6_install_frames(log.array) |> ignore
@@ -1890,28 +2004,34 @@ test "g6diff bundles_compile" {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn g6_canvas(width : Int32, height : Int32) -> @core.JsValue = "(w, h) => ( { style: {}, width: w, height: h } )"
 
 ///|
 /// The class of the harness's shadow pass material (`material.isShadowPassMaterial`).
+#cfg(target = "js")
 struct G6ShadowPassClass {}
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeMaterialClass for G6ShadowPassClass with fn class_name(_) {
   "NodeMaterial"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeMaterialClass for G6ShadowPassClass with fn parent(_) {
   Some(@nodes.BaseNodeMaterial::{ })
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.NodeMaterialClass for G6ShadowPassClass with fn has_flag(_, flag) {
   flag == "isShadowPassMaterial"
 }
 
 ///|
+#cfg(target = "js")
 test "g6diff utils_misc" {
   g6_run("utils_misc", fn(log, done) {
     g6_install_frames(log.array) |> ignore
@@ -2100,6 +2220,7 @@ test "g6diff utils_misc" {
 }
 
 ///|
+#cfg(target = "js")
 test "g6diff nodes_render" {
   g6_run("nodes_render", fn(log, done) {
     g6_install_frames(log.array) |> ignore
@@ -2194,4 +2315,40 @@ test "g6diff nodes_render" {
       })
     })
   })
+}
+
+///|
+#cfg(target = "js")
+impl @core.JsBox for G6Backend with fn js_box(self : G6Backend) -> @core.JsValue {
+  @core.JsValue::of(self)
+}
+
+///|
+#cfg(target = "js")
+impl @core.JsUnbox for G6Backend with fn js_unbox(v : @core.JsValue) -> G6Backend {
+  v.cast()
+}
+
+///|
+#cfg(target = "js")
+impl @core.JsBox for G6NodeBuilder with fn js_box(self : G6NodeBuilder) -> @core.JsValue {
+  @core.JsValue::of(self)
+}
+
+///|
+#cfg(target = "js")
+impl @core.JsUnbox for G6NodeBuilder with fn js_unbox(v : @core.JsValue) -> G6NodeBuilder {
+  v.cast()
+}
+
+///|
+#cfg(target = "js")
+impl @core.JsBox for G6ShadowPassClass with fn js_box(self : G6ShadowPassClass) -> @core.JsValue {
+  @core.JsValue::of(self)
+}
+
+///|
+#cfg(target = "js")
+impl @core.JsUnbox for G6ShadowPassClass with fn js_unbox(v : @core.JsValue) -> G6ShadowPassClass {
+  v.cast()
 }

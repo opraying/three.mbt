@@ -474,4 +474,5 @@ pub fn StandardDrawingPipeline::project_base(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_array_clear(array : @core.JsValue) -> Unit = "(a) => { a.length = 0; }"

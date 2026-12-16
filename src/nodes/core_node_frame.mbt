@@ -139,6 +139,7 @@ pub fn NodeFrame::update_node(self : NodeFrame, node : Node) -> Unit {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn node_frame_performance_now() -> Double = "() => performance.now()"
 
 ///|

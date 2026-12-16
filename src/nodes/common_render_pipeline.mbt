@@ -34,11 +34,11 @@ pub fn RenderPipelineContextData::to_context(
     ),
     (
       "onBeforePipelineCallbacks",
-      Other(@core.JsValue::of(self.on_before_pipeline_callbacks)),
+      Other(unit_callbacks_value(self.on_before_pipeline_callbacks)),
     ),
     (
       "onAfterPipelineCallbacks",
-      Other(@core.JsValue::of(self.on_after_pipeline_callbacks)),
+      Other(unit_callbacks_value(self.on_after_pipeline_callbacks)),
     ),
   ])
   match self.tone_mapping {
@@ -54,7 +54,7 @@ pub fn RenderPipelineContextData::to_context(
 
 ///|
 /// The overridable members of `RenderPipeline`.
-pub(open) trait RenderPipelineClass {
+pub(open) trait RenderPipelineClass: @core.JsBox {
   fn payload(Self) -> @core.JsValue = _
   /// `isDirectRenderPipeline`-style flags.
   fn has_flag(Self, String) -> Bool = _
@@ -238,4 +238,18 @@ pub fn RenderPipeline::render_async(
       Some(e) => abort(e)
     }
   })
+}
+
+///|
+#cfg(target = "js")
+fn unit_callbacks_value(callbacks : Array[() -> Unit]) -> @core.JsValue {
+  @core.JsValue::of(callbacks)
+}
+
+///|
+#cfg(target = "native")
+fn unit_callbacks_value(callbacks : Array[() -> Unit]) -> @core.JsValue {
+  @core.JsValue::ArrV(
+    callbacks.map(f => @core.JsValue::UnitFnV(f)),
+  )
 }

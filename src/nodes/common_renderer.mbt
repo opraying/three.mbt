@@ -38,19 +38,24 @@ let _renderer_compile_yield_interval : Double = 8.0
 let _renderer_max_compiling_pipelines : Int32 = 16
 
 ///|
+#cfg(target = "js")
 extern "js" fn renderer_performance_now() -> Double = "() => performance.now()"
 
 ///|
+#cfg(target = "js")
 extern "js" fn renderer_shr(value : Double, shift : Int32) -> Double = "(v, s) => v >> s"
 
 ///|
+#cfg(target = "js")
 extern "js" fn renderer_shr_int(value : Int32, shift : Int32) -> Int32 = "(v, s) => v >> s"
 
 ///|
+#cfg(target = "js")
 extern "js" fn renderer_math_max(a : Double, b : Double) -> Double = "Math.max"
 
 ///|
 /// `yieldToMain()`, or a frame-aligned yield when frames are rendered.
+#cfg(target = "js")
 extern "js" fn renderer_compile_yield(on_done : () -> Unit) -> Unit =
   #|(done) => {
   #|  if ( typeof requestAnimationFrame === 'undefined' || ( typeof document !== 'undefined' && document.hidden === true ) ) {
@@ -65,6 +70,7 @@ extern "js" fn renderer_compile_yield(on_done : () -> Unit) -> Unit =
   #|}
 
 ///|
+#cfg(target = "js")
 extern "js" fn renderer_promise_all_fixed(
   promises : FixedArray[@core.JsValue],
   on_done : () -> Unit,
@@ -79,6 +85,7 @@ fn renderer_promise_all(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn renderer_progress_event(
   loaded : Int32,
   total : Int32,
@@ -352,6 +359,7 @@ pub(all) struct Renderer {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn renderer_undefined() -> XRManager = "() => undefined"
 
 ///|
@@ -566,6 +574,7 @@ pub fn Renderer::_background(self : Renderer) -> Background {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn renderer_js_try(
   f : () -> Unit,
   on_throw : (String) -> Bool,
@@ -1355,9 +1364,11 @@ pub fn Renderer::get_color_buffer_type(self : Renderer) -> Int32 {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn renderer_device_lost_message(info : @core.JsValue) -> String = "(info) => { let m = `THREE.WebGPURenderer: ${info.api} Device Lost:\\n\\nMessage: ${info.message}`; if ( info.reason ) m += `\\nReason: ${info.reason}`; return m; }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn renderer_error_message(info : @core.JsValue) -> String = "(info) => { let m = `WebGPURenderer: Uncaptured ${ info.api } ${ info.type }`; if ( info.message ) m += `: ${ info.message }`; return m; }"
 
 ///|
@@ -1375,15 +1386,18 @@ fn Renderer::_handle_error(self : Renderer, info : @core.JsValue) -> Unit {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn renderer_js_length(array : @core.JsValue) -> Int32 = "(a) => a.length"
 
 ///|
+#cfg(target = "js")
 extern "js" fn renderer_js_index(
   array : @core.JsValue,
   i : Int32,
 ) -> @core.JsValue = "(a, i) => a[ i ]"
 
 ///|
+#cfg(target = "js")
 extern "js" fn renderer_js_push(
   array : @core.JsValue,
   value : @core.JsValue,
@@ -3834,6 +3848,7 @@ impl BackendClass for FoundationStubBackend with fn get_uniform_buffer_limit(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn renderer_stub_canvas() -> @core.JsValue = "() => ( { style: {}, width: 300, height: 150, addEventListener() {}, removeEventListener() {}, getContext() { return null; } } )"
 
 ///|

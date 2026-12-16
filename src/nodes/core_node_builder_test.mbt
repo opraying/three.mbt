@@ -2,6 +2,7 @@
 // Node (`new NodeBuilder( null, undefined )`).
 
 ///|
+#cfg(target = "js")
 fn str(type_ : String?) -> String {
   match type_ {
     Some(s) => s
@@ -10,6 +11,7 @@ fn str(type_ : String?) -> String {
 }
 
 ///|
+#cfg(target = "js")
 test "NodeBuilder pure helpers match upstream" {
   let b = @nodes.NodeBuilder::new(
     NoObject,
@@ -250,6 +252,7 @@ test "NodeBuilder pure helpers match upstream" {
 }
 
 ///|
+#cfg(target = "js")
 test "NodeBuilder base statements" {
   let b = @nodes.NodeBuilder::new(
     NoObject,
@@ -263,6 +266,7 @@ test "NodeBuilder base statements" {
 }
 
 ///|
+#cfg(target = "js")
 fn flow_record(node : @nodes.Node) -> String {
   let b = @nodes.NodeBuilder::new(
     NoObject,
@@ -275,6 +279,7 @@ fn flow_record(node : @nodes.Node) -> String {
 }
 
 ///|
+#cfg(target = "js")
 test "flowStagesNode matches upstream on small graphs" {
   // upstream: `new NodeBuilder( null, renderer ).flowStagesNode( node )` in 'fragment'
   assert_eq(flow_record(@nodes.float(1.5)), "|1.5|")
@@ -295,6 +300,7 @@ test "flowStagesNode matches upstream on small graphs" {
 }
 
 ///|
+#cfg(target = "js")
 test "declarations are renamed as upstream" {
   let b = @nodes.NodeBuilder::new(
     NoObject,
