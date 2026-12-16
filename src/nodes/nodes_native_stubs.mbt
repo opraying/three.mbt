@@ -292,11 +292,6 @@ fn projector_light_node_math_min(a : Double, b : Double) -> Double {
   abort("three: this nodes backend/JS helper is not available on the native target")
 }
 
-///|
-#cfg(target = "native")
-fn shadow_node_js_and(a : Double, b : Double) -> Double {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
 ///|
 #cfg(target = "native")

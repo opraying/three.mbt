@@ -1790,3 +1790,11 @@ fn rtt_node_math_floor(x : Double) -> Double {
 fn packed4x8_integer_node_native() -> Bool {
   false
 }
+
+///|
+#cfg(target = "native")
+fn shadow_node_js_and(a : Double, b : Double) -> Double {
+  let ai = ((a.trunc().to_int64() & 0xFFFFFFFFL).to_int() : Int32)
+  let bi = ((b.trunc().to_int64() & 0xFFFFFFFFL).to_int() : Int32)
+  (ai & bi).to_double()
+}
