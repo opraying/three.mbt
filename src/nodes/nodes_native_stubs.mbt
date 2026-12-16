@@ -240,65 +240,15 @@ fn xr_number_array_fixed( array : @core.JsValue, ) -> FixedArray[Double] {
 
 
 
-///|
-#cfg(target = "native")
-fn node_utils_regex_test(pattern : String, value : String) -> Bool {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
-///|
-#cfg(target = "native")
-fn node_utils_js_truthy(value : @core.JsValue) -> Bool {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
-///|
-#cfg(target = "native")
-fn node_utils_js_value_type(value : @core.JsValue) -> @core.JsValue {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
-///|
-#cfg(target = "native")
-fn node_utils_js_is_plain_object(value : @core.JsValue) -> Bool {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
-///|
-#cfg(target = "native")
-fn node_utils_js_nullish(value : @core.JsValue) -> Bool {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
-///|
-#cfg(target = "native")
-fn node_utils_js_number(value : String) -> Double {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
-///|
-#cfg(target = "native")
-fn node_utils_hex(value : Double) -> Int32 {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
-///|
-#cfg(target = "native")
-fn node_utils_array_buffer_to_base64( buffer : @core.JsValue, ) -> String {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
-///|
-#cfg(target = "native")
-fn node_utils_base64_to_array_buffer( base64 : String, ) -> @core.ArrayBuffer {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
-///|
-#cfg(target = "native")
-fn node_utils_nan() -> Double {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
 ///|
 #cfg(target = "native")
@@ -354,41 +304,11 @@ fn spot_light_node_cos(x : Double) -> Double {
   abort("three: this nodes backend/JS helper is not available on the native target")
 }
 
-///|
-#cfg(target = "native")
-fn node_material_js_string(x : Double) -> String {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
-///|
-#cfg(target = "native")
-fn node_material_json_parse(text : String) -> @core.JsValue {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
-///|
-#cfg(target = "native")
-fn node_material_js_keys( value : @core.JsValue, ) -> FixedArray[String] {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
-///|
-#cfg(target = "native")
-fn node_material_js_type_of(value : @core.JsValue) -> String {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
-///|
-#cfg(target = "native")
-fn node_material_instance_copy_properties( target : @core.Material, source : @core.Material, ) -> Unit {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
-///|
-#cfg(target = "native")
-fn node_material_instance_clone_user_data( user_data : @core.JsValue, ) -> @core.JsValue {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
 ///|
 #cfg(target = "native")
@@ -396,11 +316,6 @@ fn materialx_separate_channel(s : String) -> String {
   abort("three: this nodes backend/JS helper is not available on the native target")
 }
 
-///|
-#cfg(target = "native")
-fn packed4x8_integer_node_native() -> Bool {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
 ///|
 #cfg(target = "native")
@@ -456,50 +371,10 @@ fn glsl_node_function_get_bool( value : @core.JsValue, i : Int32, ) -> Bool {
   abort("three: this nodes backend/JS helper is not available on the native target")
 }
 
-///|
-#cfg(target = "native")
-fn tsl_core_js_is_primitive(value : @core.JsValue) -> Bool {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
-///|
-#cfg(target = "native")
-fn utils_debug_node_untab(code : String) -> String {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
-///|
-#cfg(target = "native")
-fn loop_node_js_number(value : String) -> Double {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
-///|
-#cfg(target = "native")
-fn loop_node_strip_update(code : String) -> String {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
-///|
-#cfg(target = "native")
-fn utils_max_mip_level( images : @core.JsValue, image : @core.JsValue, ) -> @core.JsValue {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
-///|
-#cfg(target = "native")
-fn reflector_math_sign(x : Double) -> Double {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
-///|
-#cfg(target = "native")
-fn reflector_math_round(x : Double) -> Double {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}
 
-///|
-#cfg(target = "native")
-fn rtt_node_math_floor(x : Double) -> Double {
-  abort("three: this nodes backend/JS helper is not available on the native target")
-}

@@ -13,29 +13,9 @@ fn _wgsl_js_int(value : @core.JsValue) -> Int32 {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
-///|
-#cfg(target = "native")
-fn _wgsl_node_function_parse(source : String) -> @core.JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn _wgsl_node_function_get( value : @core.JsValue, i : Int32, ) -> @core.JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn _wgsl_node_function_length(value : @core.JsValue) -> Int32 {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn _wgsl_node_function_trim(s : String) -> String {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
 ///|
 #cfg(target = "native")

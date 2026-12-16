@@ -907,13 +907,25 @@ enum RxToken {
   RxDigit
   RxClass(Array[(Char, Char)])
   RxGroup(Array[Array[RxToken]])
+  RxOpt(Array[RxToken])
+  RxStar(Array[RxToken], Bool)
 }
 
 ///|
 fn rx_parse(source : String) -> Array[RxToken] {
   let pat : Array[Char] = source.iter().collect()
-  let (tokens, _) = rx_parse_seq(pat, 0, false)
-  tokens
+  let alts = rx_split_alts(pat, 0, pat.length()).map(seg => {
+    let (seq, _) = rx_parse_seq(
+      rx_slice(pat, seg.0, seg.1),
+      0,
+      true,
+    )
+    seq
+  })
+  match alts {
+    [only] => only
+    many => [RxToken::RxGroup(many)]
+  }
 }
 
 ///|
@@ -1001,6 +1013,29 @@ fn rx_parse_seq(
         i += 1
       }
     }
+    if tokens.length() > 0 && i < pat.length() {
+      match pat[i] {
+        '?' => {
+          let atom = tokens[tokens.length() - 1]
+          ignore(tokens.pop())
+          tokens.push(RxToken::RxOpt([atom]))
+          i += 1
+        }
+        '*' => {
+          let atom = tokens[tokens.length() - 1]
+          ignore(tokens.pop())
+          tokens.push(RxToken::RxStar([atom], false))
+          i += 1
+        }
+        '+' => {
+          let atom = tokens[tokens.length() - 1]
+          ignore(tokens.pop())
+          tokens.push(RxToken::RxStar([atom], true))
+          i += 1
+        }
+        _ => ()
+      }
+    }
   }
   (tokens, i)
 }
@@ -1027,19 +1062,35 @@ fn rx_go(
   text : Array[Char],
   ti : Int32,
 ) -> Bool {
+  rx_ends(tokens, index, text, ti).length() > 0
+}
+
+///|
+fn rx_ends(
+  tokens : Array[RxToken],
+  index : Int32,
+  text : Array[Char],
+  ti : Int32,
+) -> Array[Int32] {
   if index >= tokens.length() {
-    return true
+    return [ti]
   }
   match tokens[index] {
     RxToken::RxLit(c) =>
-      ti < text.length() && text[ti] == c &&
-        rx_go(tokens, index + 1, text, ti + 1)
+      if ti < text.length() && text[ti] == c {
+        rx_ends(tokens, index + 1, text, ti + 1)
+      } else {
+        []
+      }
     RxToken::RxDigit =>
-      ti < text.length() && text[ti] >= '0' && text[ti] <= '9' &&
-        rx_go(tokens, index + 1, text, ti + 1)
+      if ti < text.length() && text[ti] >= '0' && text[ti] <= '9' {
+        rx_ends(tokens, index + 1, text, ti + 1)
+      } else {
+        []
+      }
     RxToken::RxClass(ranges) => {
       if ti >= text.length() {
-        return false
+        return []
       }
       let c = text[ti]
       let mut hit = false
@@ -1048,9 +1099,14 @@ fn rx_go(
           hit = true
         }
       }
-      hit && rx_go(tokens, index + 1, text, ti + 1)
+      if hit {
+        rx_ends(tokens, index + 1, text, ti + 1)
+      } else {
+        []
+      }
     }
     RxToken::RxGroup(alts) => {
+      let results : Array[Int32] = []
       for alt in alts {
         let combined : Array[RxToken] = []
         for t in alt {
@@ -1059,11 +1115,41 @@ fn rx_go(
         for k in (index + 1)..<tokens.length() {
           combined.push(tokens[k])
         }
-        if rx_go(combined, 0, text, ti) {
-          return true
+        for e in rx_ends(combined, 0, text, ti) {
+          results.push(e)
         }
       }
-      false
+      results
+    }
+    RxToken::RxOpt(inner) => {
+      let combined : Array[RxToken] = []
+      for t in inner {
+        combined.push(t)
+      }
+      for k in (index + 1)..<tokens.length() {
+        combined.push(tokens[k])
+      }
+      let results = rx_ends(combined, 0, text, ti)
+      for e in rx_ends(tokens, index + 1, text, ti) {
+        results.push(e)
+      }
+      results
+    }
+    RxToken::RxStar(inner, require_one) => {
+      let results : Array[Int32] = []
+      if !require_one {
+        for e in rx_ends(tokens, index + 1, text, ti) {
+          results.push(e)
+        }
+      }
+      for e in rx_ends(inner, 0, text, ti) {
+        if e > ti {
+          for e2 in rx_ends(tokens, index, text, e) {
+            results.push(e2)
+          }
+        }
+      }
+      results
     }
   }
 }
@@ -1202,4 +1288,468 @@ fn node_library_assign_fields_fixed(
   _skip : FixedArray[String],
 ) -> Unit {
   ignore(target.copy(source))
+}
+
+///|
+#cfg(target = "native")
+fn node_utils_regex_test(pattern : String, value : String) -> Bool {
+  _node_builder_regex_test(pattern, value)
+}
+
+///|
+#cfg(target = "native")
+fn node_utils_js_truthy(value : @core.JsValue) -> Bool {
+  njs_truthy(value)
+}
+
+///|
+#cfg(target = "native")
+fn node_utils_js_value_type(value : @core.JsValue) -> @core.JsValue {
+  let flag : (String) -> Bool = key =>
+    match value.get(key) {
+      @core.JsValue::BoolV(true) => true
+      _ => false
+    }
+  if value.is_null() || value.is_undefined() {
+    return @core.JsValue::Null
+  }
+  if flag("isNode") {
+    return @core.JsValue::StrV("node")
+  }
+  match value {
+    @core.JsValue::NumV(_) => @core.JsValue::StrV("float")
+    @core.JsValue::BoolV(_) => @core.JsValue::StrV("bool")
+    @core.JsValue::StrV(_) => @core.JsValue::StrV("string")
+    @core.JsValue::JsonFnV(_) => @core.JsValue::StrV("shader")
+    @core.JsValue::UnitFnV(_) => @core.JsValue::StrV("shader")
+    @core.JsValue::TaV(_) => @core.JsValue::StrV("ArrayBuffer")
+    @core.JsValue::ObjV(_) => {
+      if flag("isVector2") {
+        @core.JsValue::StrV("vec2")
+      } else if flag("isVector3") {
+        @core.JsValue::StrV("vec3")
+      } else if flag("isVector4") {
+        @core.JsValue::StrV("vec4")
+      } else if flag("isMatrix2") {
+        @core.JsValue::StrV("mat2")
+      } else if flag("isMatrix3") {
+        @core.JsValue::StrV("mat3")
+      } else if flag("isMatrix4") {
+        @core.JsValue::StrV("mat4")
+      } else if flag("isColor") {
+        @core.JsValue::StrV("color")
+      } else {
+        @core.JsValue::Null
+      }
+    }
+    _ => @core.JsValue::Null
+  }
+}
+
+///|
+#cfg(target = "native")
+fn node_utils_js_is_plain_object(value : @core.JsValue) -> Bool {
+  match value {
+    @core.JsValue::ObjV(_) => true
+    _ => false
+  }
+}
+
+///|
+#cfg(target = "native")
+fn node_utils_js_nullish(value : @core.JsValue) -> Bool {
+  match value {
+    @core.JsValue::Undefined | @core.JsValue::Null => true
+    _ => false
+  }
+}
+
+///|
+#cfg(target = "native")
+fn node_utils_js_number(value : String) -> Double {
+  let cs : Array[Char] = value.iter().collect()
+  let mut i = 0
+  while i < cs.length() && (cs[i] == ' ' || cs[i] == '\t' || cs[i] == '\n') {
+    i += 1
+  }
+  if i >= cs.length() {
+    return 0.0
+  }
+  let mut sign = 1.0
+  if cs[i] == '-' {
+    sign = -1.0
+    i += 1
+  } else if cs[i] == '+' {
+    i += 1
+  }
+  let mut result = 0.0
+  let mut any = false
+  while i < cs.length() && cs[i] >= '0' && cs[i] <= '9' {
+    result = result * 10.0 + (cs[i].to_int() - '0'.to_int()).to_double()
+    any = true
+    i += 1
+  }
+  if !any {
+    return 0.0 / 0.0
+  }
+  if i < cs.length() && cs[i] == '.' {
+    i += 1
+    let mut scale = 0.1
+    while i < cs.length() && cs[i] >= '0' && cs[i] <= '9' {
+      result = result + (cs[i].to_int() - '0'.to_int()).to_double() * scale
+      scale = scale / 10.0
+      i += 1
+    }
+  }
+  if i < cs.length() && (cs[i] == 'e' || cs[i] == 'E') {
+    i += 1
+    let mut exp_sign = 1.0
+    if i < cs.length() && cs[i] == '-' {
+      exp_sign = -1.0
+      i += 1
+    } else if i < cs.length() && cs[i] == '+' {
+      i += 1
+    }
+    let mut exp_value = 0.0
+    while i < cs.length() && cs[i] >= '0' && cs[i] <= '9' {
+      exp_value = exp_value * 10.0 + (cs[i].to_int() - '0'.to_int()).to_double()
+      i += 1
+    }
+    result = result * @cmath.pow(10.0, exp_sign * exp_value)
+  }
+  sign * result
+}
+
+///|
+#cfg(target = "native")
+fn node_utils_hex(value : Double) -> Int32 {
+  value.floor().to_int()
+}
+
+///|
+#cfg(target = "native")
+fn node_utils_nan() -> Double {
+  0.0 / 0.0
+}
+
+///|
+#cfg(target = "native")
+fn nbase64_encode(bytes : Bytes) -> String {
+  let alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+  let chars : Array[Char] = alphabet.iter().collect()
+  let sb = StringBuilder()
+  let mut i = 0
+  while i < bytes.length() {
+    let b0 = bytes[i].to_int()
+    let b1 = if i + 1 < bytes.length() { bytes[i + 1].to_int() } else { 0 }
+    let b2 = if i + 2 < bytes.length() { bytes[i + 2].to_int() } else { 0 }
+    sb.write_char(chars[b0 >> 2])
+    sb.write_char(chars[((b0 & 3) << 4) | (b1 >> 4)])
+    if i + 1 < bytes.length() {
+      sb.write_char(chars[((b1 & 15) << 2) | (b2 >> 6)])
+    } else {
+      sb.write_char('=')
+    }
+    if i + 2 < bytes.length() {
+      sb.write_char(chars[b2 & 63])
+    } else {
+      sb.write_char('=')
+    }
+    i += 3
+  }
+  sb.to_string()
+}
+
+///|
+#cfg(target = "native")
+fn nbase64_decode(text : String) -> Bytes {
+  let chars : Array[Char] = text.iter().collect()
+  let value_of : (Char) -> Int32 = c =>
+    if c >= 'A' && c <= 'Z' {
+      c.to_int() - 'A'.to_int()
+    } else if c >= 'a' && c <= 'z' {
+      c.to_int() - 'a'.to_int() + 26
+    } else if c >= '0' && c <= '9' {
+      c.to_int() - '0'.to_int() + 52
+    } else if c == '+' {
+      62
+    } else if c == '/' {
+      63
+    } else {
+      -1
+    }
+  let out : Array[Byte] = []
+  let mut i = 0
+  while i + 3 < chars.length() {
+    let v0 = value_of(chars[i])
+    let v1 = value_of(chars[i + 1])
+    let v2 = value_of(chars[i + 2])
+    let v3 = value_of(chars[i + 3])
+    if v0 < 0 || v1 < 0 {
+      break
+    }
+    out.push(((v0 << 2) | (v1 >> 4)).to_byte())
+    if chars[i + 2] != '=' && v2 >= 0 {
+      out.push((((v1 & 15) << 4) | (v2 >> 2)).to_byte())
+    }
+    if chars[i + 3] != '=' && v2 >= 0 && v3 >= 0 {
+      out.push((((v2 & 3) << 6) | v3).to_byte())
+    }
+    i += 4
+  }
+  Bytes::from_array(out)
+}
+
+///|
+#cfg(target = "native")
+fn node_utils_array_buffer_to_base64(buffer : @core.JsValue) -> String {
+  let bytes = match buffer {
+    @core.JsValue::TaV(ta) => {
+      let out : Array[Byte] = []
+      match ta.kind() {
+        @math.Float32Array => {
+          for v in ta.to_array() {
+            let bits = Float::from_double(v).reinterpret_as_uint()
+            out.push((bits & 0xFFU).to_byte())
+            out.push(((bits >> 8) & 0xFFU).to_byte())
+            out.push(((bits >> 16) & 0xFFU).to_byte())
+            out.push(((bits >> 24) & 0xFFU).to_byte())
+          }
+        }
+        @math.Uint32Array | @math.Int32Array => {
+          for v in ta.to_array() {
+            let bits = v.to_int().to_uint()
+            out.push((bits & 0xFFU).to_byte())
+            out.push(((bits >> 8) & 0xFFU).to_byte())
+            out.push(((bits >> 16) & 0xFFU).to_byte())
+            out.push(((bits >> 24) & 0xFFU).to_byte())
+          }
+        }
+        @math.Uint16Array | @math.Int16Array => {
+          for i in 0..<ta.len {
+            let bits = ta.get_int(i).to_uint()
+            out.push((bits & 0xFFU).to_byte())
+            out.push(((bits >> 8) & 0xFFU).to_byte())
+          }
+        }
+        _ => {
+          for i in 0..<ta.len {
+            out.push(ta.get_int(i).to_byte())
+          }
+        }
+      }
+      Bytes::from_array(out)
+    }
+    @core.JsValue::ArrV(items) => {
+      let out : Array[Byte] = []
+      for item in items {
+        match item {
+          @core.JsValue::NumV(v) => out.push(v.to_int().to_byte())
+          _ => abort("three node_utils_array_buffer_to_base64: non-numeric element")
+        }
+      }
+      Bytes::from_array(out)
+    }
+    _ => abort("three node_utils_array_buffer_to_base64: unsupported buffer value")
+  }
+  nbase64_encode(bytes)
+}
+
+///|
+#cfg(target = "native")
+fn node_utils_base64_to_array_buffer(
+  base64 : String,
+) -> @core.ArrayBuffer {
+  let bytes = nbase64_decode(base64)
+  let values = bytes.iter().map(b => b.to_double()).collect()
+  @core.TypedArray::uint8(values).buffer()
+}
+
+///|
+#cfg(target = "native")
+fn node_material_js_string(x : Double) -> String {
+  njs_number_string(x)
+}
+
+///|
+#cfg(target = "native")
+fn node_material_json_parse(text : String) -> @core.JsValue {
+  let ok = Ref(true)
+  let parsed = @json.parse(text) catch {
+    _ => {
+      ok.val = false
+      @json.Json::null()
+    }
+  }
+  if ok.val {
+    @core.JsValue::from_json(parsed)
+  } else {
+    abort("SyntaxError: JSON.parse failed")
+  }
+}
+
+///|
+#cfg(target = "native")
+fn node_material_js_keys(value : @core.JsValue) -> FixedArray[String] {
+  let keys : Array[String] = []
+  match value {
+    @core.JsValue::ObjV(m) => {
+      for k, _ in m {
+        keys.push(k)
+      }
+    }
+    _ => ()
+  }
+  FixedArray::from_array(keys)
+}
+
+///|
+#cfg(target = "native")
+fn node_material_js_type_of(value : @core.JsValue) -> String {
+  match value {
+    @core.JsValue::Null => "null"
+    @core.JsValue::Undefined => "undefined"
+    @core.JsValue::BoolV(_) => "boolean"
+    @core.JsValue::NumV(_) => "number"
+    @core.JsValue::StrV(_) => "string"
+    @core.JsValue::ArrV(_) => "array"
+    @core.JsValue::JsonFnV(_) => "function"
+    @core.JsValue::UnitFnV(_) => "function"
+    _ => "object"
+  }
+}
+
+///|
+#cfg(target = "native")
+fn node_material_instance_copy_properties(
+  target : @core.Material,
+  source : @core.Material,
+) -> Unit {
+  ignore(target.copy(source))
+}
+
+///|
+#cfg(target = "native")
+fn node_material_instance_clone_user_data(
+  user_data : @core.JsValue,
+) -> @core.JsValue {
+  match user_data {
+    @core.JsValue::ObjV(m) => {
+      let copy : Map[String, @core.JsValue] = Map([])
+      for k, v in m {
+        copy[k] = v
+      }
+      @core.JsValue::ObjV(copy)
+    }
+    _ => user_data
+  }
+}
+
+///|
+#cfg(target = "native")
+fn tsl_core_js_is_primitive(value : @core.JsValue) -> Bool {
+  match value {
+    @core.JsValue::Null => false
+    @core.JsValue::Undefined => true
+    @core.JsValue::BoolV(_) => true
+    @core.JsValue::NumV(_) => true
+    @core.JsValue::StrV(_) => true
+    _ => false
+  }
+}
+
+///|
+#cfg(target = "native")
+fn utils_debug_node_untab(code : String) -> String {
+  let sb = StringBuilder()
+  let mut at_line_start = true
+  for c in code {
+    if at_line_start && c == '\t' {
+      at_line_start = false
+      continue
+    }
+    sb.write_char(c)
+    at_line_start = c == '\n'
+  }
+  sb.to_string()
+}
+
+///|
+#cfg(target = "native")
+fn loop_node_js_number(value : String) -> Double {
+  node_utils_js_number(value)
+}
+
+///|
+#cfg(target = "native")
+fn loop_node_strip_update(code : String) -> String {
+  let sb = StringBuilder()
+  for c in code {
+    if c != '\t' && c != ';' {
+      sb.write_char(c)
+    }
+  }
+  sb.to_string()
+}
+
+///|
+#cfg(target = "native")
+fn utils_max_mip_level(
+  images : @core.JsValue,
+  image : @core.JsValue,
+) -> @core.JsValue {
+  let resolved = match images {
+    @core.JsValue::ArrV(items) if items.length() > 0 => {
+      let first = items[0]
+      match first.get("image") {
+        @core.JsValue::Undefined | @core.JsValue::Null => first
+        inner => inner
+      }
+    }
+    _ => image
+  }
+  match resolved.get("width") {
+    @core.JsValue::NumV(w) => {
+      let h = match resolved.get("height") {
+        @core.JsValue::NumV(v) => v
+        _ => w
+      }
+      let m = if w > h { w } else { h }
+      @core.JsValue::NumV(@cmath.log2(m))
+    }
+    _ => @core.JsValue::Undefined
+  }
+}
+
+///|
+#cfg(target = "native")
+fn reflector_math_sign(x : Double) -> Double {
+  if x != x {
+    return 0.0 / 0.0
+  }
+  if x > 0.0 {
+    1.0
+  } else if x < 0.0 {
+    -1.0
+  } else {
+    x
+  }
+}
+
+///|
+#cfg(target = "native")
+fn reflector_math_round(x : Double) -> Double {
+  (x + 0.5).floor()
+}
+
+///|
+#cfg(target = "native")
+fn rtt_node_math_floor(x : Double) -> Double {
+  x.floor()
+}
+
+///|
+#cfg(target = "native")
+fn packed4x8_integer_node_native() -> Bool {
+  false
 }

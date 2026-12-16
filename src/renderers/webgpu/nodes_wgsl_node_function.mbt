@@ -138,3 +138,285 @@ fn WGSLNodeFunction::get_code(f : @nodes.NodeFunction, name : String) -> String 
   "fn \{name} ( \{_wgsl_node_function_trim(self.inputs_code)} ) \{output_type}" +
   self.block_code
 }
+
+///|
+#cfg(target = "native")
+fn _wgsl_node_function_parse(source : String) -> @core.JsValue {
+  _wgsl_parse_impl(source)
+}
+
+///|
+#cfg(target = "native")
+fn _wgsl_is_word_char(c : Char) -> Bool {
+  (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+    (c >= '0' && c <= '9') || c == '_'
+}
+
+///|
+#cfg(target = "native")
+fn _wgsl_parse_type_lib(type_name : String) -> String? {
+  match type_name {
+    "f32" => Some("float")
+    "i32" => Some("int")
+    "u32" => Some("uint")
+    "bool" => Some("bool")
+    "vec2<f32>" | "vec2f" => Some("vec2")
+    "vec2<i32>" | "vec2i" => Some("ivec2")
+    "vec2<u32>" | "vec2u" => Some("uvec2")
+    "vec2<bool>" | "vec2b" => Some("bvec2")
+    "vec3<f32>" | "vec3f" => Some("vec3")
+    "vec3<i32>" | "vec3i" => Some("ivec3")
+    "vec3<u32>" | "vec3u" => Some("uvec3")
+    "vec3<bool>" | "vec3b" => Some("bvec3")
+    "vec4<f32>" | "vec4f" => Some("vec4")
+    "vec4<i32>" | "vec4i" => Some("ivec4")
+    "vec4<u32>" | "vec4u" => Some("uvec4")
+    "vec4<bool>" | "vec4b" => Some("bvec4")
+    "mat2x2<f32>" | "mat2x2f" => Some("mat2")
+    "mat3x3<f32>" | "mat3x3f" => Some("mat3")
+    "mat4x4<f32>" | "mat4x4f" => Some("mat4")
+    "sampler" => Some("sampler")
+    "sampler_comparison" => Some("samplerComparison")
+    "texture_1d" | "texture_2d" | "texture_2d_array" => Some("texture")
+    "texture_multisampled_2d" | "texture_cube" | "texture_cube_array" =>
+      Some("cubeTexture")
+    "texture_depth_2d" | "texture_depth_2d_array" |
+      "texture_depth_multisampled_2d" | "texture_depth_cube" |
+      "texture_depth_cube_array" => Some("depthTexture")
+    "texture_3d" => Some("texture3D")
+    "texture_storage_1d" | "texture_storage_2d" | "texture_storage_2d_array" |
+      "texture_storage_3d" => Some("storageTexture")
+    _ => None
+  }
+}
+
+///|
+#cfg(target = "native")
+fn _wgsl_parse_impl(source : String) -> @core.JsValue {
+  let cs : Array[Char] = source.iter().collect()
+  let mut i = 0
+  // Strip leading whitespace and comments.
+  var stripping = true
+  while stripping {
+    stripping = false
+    while i < cs.length() && (cs[i] == ' ' || cs[i] == '\t' ||
+      cs[i] == '\n' || cs[i] == '\r' || cs[i] == '\x0c' || cs[i] == '\x0b') {
+      i += 1
+      stripping = true
+    }
+    if i + 1 < cs.length() && cs[i] == '/' && cs[i + 1] == '/' {
+      while i < cs.length() && cs[i] != '\n' {
+        i += 1
+      }
+      stripping = true
+    } else if i + 1 < cs.length() && cs[i] == '/' && cs[i + 1] == '*' {
+      i += 2
+      while i + 1 < cs.length() && !(cs[i] == '*' && cs[i + 1] == '/') {
+        i += 1
+      }
+      i += 2
+      stripping = true
+    }
+  }
+  // `[fn]*` prefix (upstream quirk: any run of f/n chars).
+  while i < cs.length() && (cs[i] == 'f' || cs[i] == 'n') {
+    i += 1
+  }
+  while i < cs.length() && (cs[i] == ' ' || cs[i] == '\t' || cs[i] == '\n' ||
+    cs[i] == '\r') {
+    i += 1
+  }
+  let word_at : (Int32) -> (String, Int32) = start => {
+    let sb = StringBuilder()
+    let mut j = start
+    while j < cs.length() && _wgsl_is_word_char(cs[j]) {
+      sb.write_char(cs[j])
+      j += 1
+    }
+    (sb.to_string(), j)
+  }
+  let (name, after_name) = word_at(i)
+  i = after_name
+  while i < cs.length() && (cs[i] == ' ' || cs[i] == '\t' || cs[i] == '\n' ||
+    cs[i] == '\r') {
+    i += 1
+  }
+  if i >= cs.length() || cs[i] != '(' {
+    return @core.JsValue::Null
+  }
+  i += 1
+  let inputs_start = i
+  while i < cs.length() && cs[i] != ')' {
+    i += 1
+  }
+  if i >= cs.length() {
+    return @core.JsValue::Null
+  }
+  let inputs_code = {
+    let sb = StringBuilder()
+    for k in inputs_start..<i {
+      sb.write_char(cs[k])
+    }
+    sb.to_string()
+  }
+  i += 1
+  // [\-\>]* then output type
+  while i < cs.length() && (cs[i] == ' ' || cs[i] == '\t' || cs[i] == '\n' ||
+    cs[i] == '\r' || cs[i] == '-' || cs[i] == '>') {
+    i += 1
+  }
+  let (output_type, after_type) = word_at(i)
+  i = after_type
+  if i < cs.length() && cs[i] == '<' {
+    while i < cs.length() && cs[i] != '>' {
+      i += 1
+    }
+    if i < cs.length() {
+      i += 1
+    }
+  }
+  let full_output_type = {
+    let sb = StringBuilder()
+    let start_type = i - output_type.iter().count()
+    ignore(start_type)
+    sb.write_string(output_type)
+    if i > after_type {
+      for k in after_type..<i {
+        sb.write_char(cs[k])
+      }
+    }
+    sb.to_string()
+  }
+  // Inputs: name : type pairs.
+  let inputs : Array[@core.JsValue] = []
+  let ics : Array[Char] = inputs_code.iter().collect()
+  let mut j = 0
+  while j < ics.length() {
+    if !_wgsl_is_word_char(ics[j]) {
+      j += 1
+      continue
+    }
+    let name_sb = StringBuilder()
+    while j < ics.length() && _wgsl_is_word_char(ics[j]) {
+      name_sb.write_char(ics[j])
+      j += 1
+    }
+    let input_name = name_sb.to_string()
+    let mut k = j
+    while k < ics.length() && (ics[k] == ' ' || ics[k] == '\t' || ics[k] == '\n' ||
+      ics[k] == '\r') {
+      k += 1
+    }
+    if k >= ics.length() || ics[k] != ':' {
+      continue
+    }
+    k += 1
+    while k < ics.length() && (ics[k] == ' ' || ics[k] == '\t' || ics[k] == '\n' ||
+      ics[k] == '\r') {
+      k += 1
+    }
+    let type_sb = StringBuilder()
+    while k < ics.length() && _wgsl_is_word_char(ics[k]) {
+      type_sb.write_char(ics[k])
+      k += 1
+    }
+    if k < ics.length() && ics[k] == '<' {
+      type_sb.write_char('<')
+      k += 1
+      while k < ics.length() && ics[k] != '>' {
+        type_sb.write_char(ics[k])
+        k += 1
+      }
+      if k < ics.length() {
+        type_sb.write_char('>')
+        k += 1
+      }
+    }
+    let raw_type = type_sb.to_string()
+    if raw_type == "" {
+      j = k
+      continue
+    }
+    let resolved = if raw_type.has_prefix("ptr") {
+      "pointer"
+    } else {
+      let base = if raw_type.has_prefix("texture") {
+        let rcs : Array[Char] = raw_type.iter().collect()
+        let mut cut = rcs.length()
+        let mut ci = 0
+        while ci < rcs.length() {
+          if rcs[ci] == '<' && cut == rcs.length() {
+            cut = ci
+          }
+          ci += 1
+        }
+        let sb = StringBuilder()
+        for ci2 in 0..<cut {
+          sb.write_char(rcs[ci2])
+        }
+        sb.to_string()
+      } else {
+        raw_type
+      }
+      match _wgsl_parse_type_lib(base) {
+        Some(mapped) => mapped
+        None => "undefined"
+      }
+    }
+    inputs.push(
+      @core.JsValue::ArrV([
+        @core.JsValue::StrV(resolved), @core.JsValue::StrV(input_name),
+      ]),
+    )
+    j = k
+  }
+  let block_code = {
+    let sb = StringBuilder()
+    for k in i..<cs.length() {
+      sb.write_char(cs[k])
+    }
+    sb.to_string()
+  }
+  let out_type = if full_output_type == "" { "void" } else { full_output_type }
+  let mapped_output = match _wgsl_parse_type_lib(full_output_type) {
+    Some(mapped) => mapped
+    None => full_output_type
+  }
+  @core.JsValue::ArrV([
+    @core.JsValue::StrV(mapped_output),
+    @core.JsValue::ArrV(inputs),
+    @core.JsValue::StrV(name),
+    @core.JsValue::StrV(inputs_code),
+    @core.JsValue::StrV(block_code),
+    @core.JsValue::StrV(out_type),
+  ])
+}
+
+///|
+#cfg(target = "native")
+fn _wgsl_node_function_get(value : @core.JsValue, i : Int32) -> @core.JsValue {
+  match value {
+    @core.JsValue::ArrV(items) =>
+      if i >= 0 && i < items.length() {
+        items[i]
+      } else {
+        @core.JsValue::Undefined
+      }
+    _ => @core.JsValue::Undefined
+  }
+}
+
+///|
+#cfg(target = "native")
+fn _wgsl_node_function_length(value : @core.JsValue) -> Int32 {
+  match value {
+    @core.JsValue::ArrV(items) => items.length()
+    _ => 0
+  }
+}
+
+///|
+#cfg(target = "native")
+fn _wgsl_node_function_trim(s : String) -> String {
+  s.trim().to_string()
+}
