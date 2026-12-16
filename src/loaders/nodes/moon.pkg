@@ -8,6 +8,7 @@ import {
 import {
   "moonbit-community/three/geometries",
   "moonbit-community/three/math",
+  "moonbitlang/core/env",
 } for "test"
 
 warnings = "-79"

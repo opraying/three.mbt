@@ -1,10 +1,18 @@
 // The G5 loader records (`g5_json_*`): NodeMaterial.toJSON, then NodeMaterialLoader /
 // NodeObjectLoader parse and toJSON again, compared with harness/shader_diff/
 // upstream_g5.mjs by run.mjs (uuids normalized to their order of appearance).
+// The JS externs have pure-MoonBit native twins, so these records also run
+// (and emit, with SHADER_DIFF=1) under `--target native`.
 
 ///|
 #cfg(target = "js")
 extern "js" fn g5_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.SHADER_DIFF === '1'"
+
+///|
+#cfg(target = "native")
+fn g5_enabled() -> Bool {
+  @env.get_env_var("SHADER_DIFF") == Some("1")
+}
 
 ///|
 #cfg(target = "js")
@@ -31,7 +39,177 @@ extern "js" fn g5_normalize(text : String) -> String =
   #|}
 
 ///|
-#cfg(target = "js")
+#cfg(target = "native")
+fn g5_json_escape(s : String) -> String {
+  let b = StringBuilder()
+  let digits : Array[Char] = [
+    '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f',
+  ]
+  for c in s.iter() {
+    match c {
+      '"' => b.write_string("\\\"")
+      '\\' => b.write_string("\\\\")
+      '\n' => b.write_string("\\n")
+      '\r' => b.write_string("\\r")
+      '\t' => b.write_string("\\t")
+      _ => {
+        let n = c.to_int()
+        if n == 8 {
+          b.write_string("\\b")
+        } else if n == 12 {
+          b.write_string("\\f")
+        } else if n < 0x20 {
+          b.write_string("\\u00")
+          b.write_char(digits[(n >> 4) & 15])
+          b.write_char(digits[n & 15])
+        } else {
+          b.write_char(c)
+        }
+      }
+    }
+  }
+  b.to_string()
+}
+
+///|
+#cfg(target = "native")
+fn g5_json3(code : String, result : String, vars : String) -> String {
+  "{\"code\":\"" +
+  g5_json_escape(code) +
+  "\",\"result\":\"" +
+  g5_json_escape(result) +
+  "\",\"vars\":\"" +
+  g5_json_escape(vars) +
+  "\"}"
+}
+
+///|
+#cfg(target = "native")
+fn g5_json_code_result(code : String, result : String) -> String {
+  "{\"code\":\"" +
+  g5_json_escape(code) +
+  "\",\"result\":\"" +
+  g5_json_escape(result) +
+  "\"}"
+}
+
+///|
+#cfg(target = "native")
+fn g5_is_hex(c : Char) -> Bool {
+  let n = c.to_int()
+  (48 <= n && n <= 57) || (97 <= n && n <= 102) || (65 <= n && n <= 70)
+}
+
+///|
+#cfg(target = "native")
+fn g5_starts_with(cs : Array[Char], i : Int32, pat : Array[Char]) -> Bool {
+  let mut ok = i + pat.length() <= cs.length()
+  let mut k = 0
+  while ok && k < pat.length() {
+    if cs[i + k] != pat[k] {
+      ok = false
+    }
+    k += 1
+  }
+  ok
+}
+
+///|
+#cfg(target = "native")
+fn g5_uuid_end(cs : Array[Char], i : Int32) -> Int32 {
+  let lens : Array[Int32] = [8, 4, 4, 4, 12]
+  let mut pos = i
+  let mut ok = true
+  let mut seg = 0
+  while ok && seg < 5 {
+    let mut k = 0
+    while ok && k < lens[seg] {
+      if pos >= cs.length() || !g5_is_hex(cs[pos]) {
+        ok = false
+      } else {
+        pos += 1
+      }
+      k += 1
+    }
+    if ok && seg < 4 {
+      if pos >= cs.length() || cs[pos] != '-' {
+        ok = false
+      } else {
+        pos += 1
+      }
+    }
+    seg += 1
+  }
+  if ok {
+    pos
+  } else {
+    -1
+  }
+}
+
+///|
+#cfg(target = "native")
+fn g5_normalize(text : String) -> String {
+  let cs : Array[Char] = text.iter().collect()
+  let version_pat : Array[Char] = "\"version\":".iter().collect()
+  let shared_pat : Array[Char] = ",\"shared\"".iter().collect()
+  let stage : Array[Char] = []
+  let mut i = 0
+  while i < cs.length() {
+    let mut replaced = false
+    if g5_starts_with(cs, i, version_pat) {
+      let mut j = i + version_pat.length()
+      let dstart = j
+      while j < cs.length() && cs[j].to_int() >= 48 && cs[j].to_int() <= 57 {
+        j += 1
+      }
+      if j > dstart && g5_starts_with(cs, j, shared_pat) {
+        for c in "\"version\":#,\"shared\"".iter() {
+          stage.push(c)
+        }
+        i = j + shared_pat.length()
+        replaced = true
+      }
+    }
+    if !replaced {
+      stage.push(cs[i])
+      i += 1
+    }
+  }
+  let out = StringBuilder()
+  let ids : Map[String, String] = Map([])
+  let mut next = 0
+  let mut m = 0
+  while m < stage.length() {
+    let end = g5_uuid_end(stage, m)
+    if end > m {
+      let kb = StringBuilder()
+      let mut k = m
+      while k < end {
+        kb.write_char(stage[k])
+        k += 1
+      }
+      let key = kb.to_string()
+      let id = match ids.get(key) {
+        Some(v) => v
+        None => {
+          let v = "#" + next.to_string()
+          ids[key] = v
+          next += 1
+          v
+        }
+      }
+      out.write_string(id)
+      m = end
+    } else {
+      out.write_char(stage[m])
+      m += 1
+    }
+  }
+  out.to_string()
+}
+
+///|
 fn g5_emit(name : String, record : String) -> Unit {
   if g5_enabled() {
     println("@@SHADER \{name} \{record}")
@@ -39,13 +217,11 @@ fn g5_emit(name : String, record : String) -> Unit {
 }
 
 ///|
-#cfg(target = "js")
 fn g5_nm(m : @core.Material) -> @tsl.NodeMaterial {
   @tsl.NodeMaterial::of(m).unwrap()
 }
 
 ///|
-#cfg(target = "js")
 fn g5_parse_node_material(json : Json) -> @core.Material {
   let loader = @nodes.NodeMaterialLoader::new()
   loader.set_node_materials(@tsl.node_materials()) |> ignore
@@ -55,11 +231,9 @@ fn g5_parse_node_material(json : Json) -> @core.Material {
 ///|
 /// The error upstream's `NodeLoader` throws for any node (`node.uuid` has only a
 /// getter); the MoonBit loader aborts with it, so these records do not run it.
-#cfg(target = "js")
 let g5_uuid_error : String = "TypeError: Cannot set property uuid of #<Node> which has only a getter"
 
 ///|
-#cfg(target = "js")
 fn g5_has_nodes(json : Json) -> Bool {
   match json {
     Object(o) => o.get("nodes") is Some(Array(a)) && a.length() > 0
@@ -68,7 +242,6 @@ fn g5_has_nodes(json : Json) -> Bool {
 }
 
 ///|
-#cfg(target = "js")
 test "g5 JSON records" {
   let cases : Array[(String, () -> @core.Material)] = [
     (
@@ -149,7 +322,6 @@ test "g5 JSON records" {
 }
 
 ///|
-#cfg(target = "js")
 test "g5 object loader records" {
   // a scene whose node material has node slots: upstream's NodeLoader throws
   let m = @tsl.MeshPhongNodeMaterial::new()
