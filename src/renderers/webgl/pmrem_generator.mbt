@@ -43,10 +43,12 @@ let _pmrem_generator_clear_color : @math.Color = @math.Color::new(0, 0, 0)
 
 ///|
 /// `Math.SQRT2`.
+#cfg(target = "js")
 extern "js" fn pmrem_generator_sqrt2() -> Double = "() => Math.SQRT2"
 
 ///|
 /// `Math.PI`.
+#cfg(target = "js")
 extern "js" fn pmrem_generator_pi() -> Double = "() => Math.PI"
 
 ///|
@@ -248,6 +250,7 @@ fn pmrem_generator_face_width(image : @core.TextureImage) -> Double {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn pmrem_generator_dom_face_width(image : @core.JsValue) -> Double = "(i) => i.width || i.image.width"
 
 ///|

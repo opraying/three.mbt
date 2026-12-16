@@ -3,14 +3,17 @@
 
 ///|
 /// A JS object standing in for a DOM image source.
+#cfg(target = "js")
 extern "js" fn state_fake_source(id : Int32) -> @core.JsValue = "(i) => ({ image: i })"
 
 ///|
+#cfg(target = "js")
 fn state_blend_normal(state : @webgl.WebGLState, premultiplied : Bool) -> Unit {
   state.set_blending(@core.NormalBlending, premultiplied_alpha=premultiplied)
 }
 
 ///|
+#cfg(target = "js")
 test "diff state_all" {
   let gl = mock_gl(options="{\"canvas\":{\"width\":64,\"height\":32}}")
   let extensions = @webgl.WebGLExtensions::new(gl)

@@ -4,6 +4,7 @@
 
 ///|
 /// The active uniforms of programs_uniforms.mjs (`UNIFORMS` there), as mock JSON.
+#cfg(target = "js")
 let programs_uniform_spec : String =
   #|[
   #| {"name":"f","type":5126},{"name":"v2","type":35664},{"name":"v3","type":35665},{"name":"c3","type":35665},
@@ -31,6 +32,7 @@ let programs_uniform_spec : String =
 
 ///|
 /// The modules `WebGLTextures` needs, built as the scenarios build them upstream.
+#cfg(target = "js")
 struct ProgramsModules {
   capabilities : @webgl.WebGLCapabilities
   state : @webgl.WebGLState
@@ -39,6 +41,7 @@ struct ProgramsModules {
 }
 
 ///|
+#cfg(target = "js")
 fn programs_modules(gl : @webgl.WebGL2RenderingContext) -> ProgramsModules {
   let extensions = @webgl.WebGLExtensions::new(gl)
   let utils = @webgl.WebGLUtils::new(gl, extensions)
@@ -63,6 +66,7 @@ fn programs_modules(gl : @webgl.WebGL2RenderingContext) -> ProgramsModules {
 
 ///|
 /// `describe( seq )` of programs_uniforms.mjs.
+#cfg(target = "js")
 fn programs_describe(seq : Array[@webgl.WebGLUniformSetter]) -> String {
   seq
   .map(fn(u) {
@@ -76,11 +80,13 @@ fn programs_describe(seq : Array[@webgl.WebGLUniformSetter]) -> String {
 }
 
 ///|
+#cfg(target = "js")
 fn programs_uniform(value : @core.UniformValue) -> @core.Uniform {
   @core.Uniform::new(value)
 }
 
 ///|
+#cfg(target = "js")
 fn programs_struct(
   entries : Array[(String, @core.UniformValue)],
 ) -> @core.UniformValue {
@@ -88,6 +94,7 @@ fn programs_struct(
 }
 
 ///|
+#cfg(target = "js")
 fn programs_float32_filled(n : Int32, value : Double) -> @core.TypedArray {
   let t = @core.TypedArray::float32(n)
   t.fill(value)
@@ -95,21 +102,25 @@ fn programs_float32_filled(n : Int32, value : Double) -> @core.TypedArray {
 }
 
 ///|
+#cfg(target = "js")
 fn programs_v3(x : Double, y : Double, z : Double) -> @core.UniformValue {
   Vector3(@math.Vector3::new(x, y, z))
 }
 
 ///|
+#cfg(target = "js")
 fn programs_color(r : Double, g : Double, b : Double) -> @core.UniformValue {
   Color(@math.Color::new(r, g, b))
 }
 
 ///|
+#cfg(target = "js")
 fn programs_m3_123() -> @math.Matrix3 {
   @math.Matrix3::new().set(1.0, 2, 3, 4, 5, 6, 7, 8, 9)
 }
 
 ///|
+#cfg(target = "js")
 test "diff programs_uniforms" {
   let gl = mock_gl(
     options="{\"programs\":[{\"attributes\":[],\"uniforms\":" +
@@ -345,6 +356,7 @@ test "diff programs_uniforms" {
 
 ///|
 /// A `WebGLProgram` stand-in holding just a GL program, as `{ program }` upstream.
+#cfg(target = "js")
 fn programs_fake_program(
   gl : @webgl.WebGL2RenderingContext,
   program : @webgl.GLProgram,
@@ -371,6 +383,7 @@ fn programs_fake_program(
 }
 
 ///|
+#cfg(target = "js")
 test "diff programs_uniforms_groups" {
   let gl = mock_gl()
   let modules = programs_modules(gl)

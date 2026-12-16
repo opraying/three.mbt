@@ -183,26 +183,32 @@ pub(all) struct WebGLRenderer {
 
 ///|
 /// JS `String( x )`, for `width + 'px'`.
+#cfg(target = "js")
 extern "js" fn renderer_number_to_string(x : Double) -> String = "(x) => String(x)"
 
 ///|
 /// JS `x | 0`, the conversion WebGL applies to `GLint`/`GLsizei` arguments.
+#cfg(target = "js")
 extern "js" fn renderer_to_int32(x : Double) -> Int32 = "(x) => x | 0"
 
 ///|
 /// `Math.log`, so `logDepthBufFC` matches upstream bit for bit.
+#cfg(target = "js")
 extern "js" fn renderer_math_log(x : Double) -> Double = "Math.log"
 
 ///|
 /// `Math.pow`.
+#cfg(target = "js")
 extern "js" fn renderer_math_pow(x : Double, y : Double) -> Double = "Math.pow"
 
 ///|
 /// `Math.LN2`.
+#cfg(target = "js")
 extern "js" fn renderer_math_ln2() -> Double = "() => Math.LN2"
 
 ///|
 /// `!! value[ key ]`.
+#cfg(target = "js")
 extern "js" fn renderer_js_bool(value : @core.JsValue, key : String) -> Bool = "(v, k) => !!v[k]"
 
 ///|

@@ -4,6 +4,7 @@
 // and check a few results directly.
 
 ///|
+#cfg(target = "js")
 test "diff extensions" {
   let gl = mock_gl(
     options="{\"extensions\":[\"Extension1\",\"Extension2\",\"EXT_color_buffer_float\"]}",
@@ -21,6 +22,7 @@ test "diff extensions" {
 }
 
 ///|
+#cfg(target = "js")
 test "diff capabilities" {
   let gl = mock_gl(
     options="{\"precision\":{\"HIGH_FLOAT\":0},\"extensions\":[\"EXT_texture_filter_anisotropic\",\"EXT_color_buffer_float\"],\"parameters\":{\"IMPLEMENTATION_COLOR_READ_TYPE\":5123}}",
@@ -77,6 +79,7 @@ test "diff capabilities" {
 }
 
 ///|
+#cfg(target = "js")
 let diff_utils_formats : Array[Int32] = [
   1009, 1017, 1018, 35902, 35899, 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1021,
   1022, 1023, 1026, 1027, 1028, 1029, 1030, 1031, 1033, 33776, 33777, 33778, 33779,
@@ -85,6 +88,7 @@ let diff_utils_formats : Array[Int32] = [
 ]
 
 ///|
+#cfg(target = "js")
 test "diff utils" {
   let gl = mock_gl()
   let utils = @webgl.WebGLUtils::new(gl, @webgl.WebGLExtensions::new(gl))
@@ -99,6 +103,7 @@ test "diff utils" {
 }
 
 ///|
+#cfg(target = "js")
 fn diff_note_attribute(
   gl : @webgl.WebGL2RenderingContext,
   attrs : @webgl.WebGLAttributes,
@@ -125,6 +130,7 @@ fn diff_note_attribute(
 }
 
 ///|
+#cfg(target = "js")
 test "diff attributes" {
   let gl = mock_gl()
   let attrs = @webgl.WebGLAttributes::new(gl)
@@ -209,6 +215,7 @@ test "diff attributes" {
 }
 
 ///|
+#cfg(target = "js")
 fn diff_note_info(
   gl : @webgl.WebGL2RenderingContext,
   info : @webgl.WebGLInfo,
@@ -225,6 +232,7 @@ fn diff_note_info(
 }
 
 ///|
+#cfg(target = "js")
 test "diff buffer_renderers" {
   let gl = mock_gl()
   let info = @webgl.WebGLInfo::new(gl)
@@ -275,6 +283,7 @@ test "diff buffer_renderers" {
 }
 
 ///|
+#cfg(target = "js")
 test "diff shader" {
   let gl = mock_gl()
   ignore(@webgl.webgl_shader(gl, @webgl.GL_VERTEX_SHADER, "void main() {}"))
@@ -296,6 +305,7 @@ test "diff shader" {
 }
 
 ///|
+#cfg(target = "js")
 fn diff_note_wire(
   gl : @webgl.WebGL2RenderingContext,
   label : String,
@@ -309,6 +319,7 @@ fn diff_note_wire(
 }
 
 ///|
+#cfg(target = "js")
 test "diff geometries_objects" {
   let gl = mock_gl()
   let attributes = @webgl.WebGLAttributes::new(gl)
@@ -402,6 +413,7 @@ test "diff geometries_objects" {
 
 ///|
 /// A `WebGLProgram` with fixed attribute locations, standing in for a compiled program.
+#cfg(target = "js")
 fn diff_fake_program(
   gl : @webgl.WebGL2RenderingContext,
   id : Int32,
@@ -429,6 +441,7 @@ fn diff_fake_program(
 }
 
 ///|
+#cfg(target = "js")
 test "diff binding_states" {
   let gl = mock_gl()
   let attributes = @webgl.WebGLAttributes::new(gl)
@@ -537,6 +550,7 @@ test "diff binding_states" {
 }
 
 ///|
+#cfg(target = "js")
 fn diff_note_clipping(
   gl : @webgl.WebGL2RenderingContext,
   clipping : @webgl.WebGLClipping,
@@ -560,6 +574,7 @@ fn diff_note_clipping(
 }
 
 ///|
+#cfg(target = "js")
 test "diff clipping" {
   let gl = mock_gl()
   let clipping = @webgl.WebGLClipping::new(@webgl.WebGLProperties::new())
@@ -603,6 +618,7 @@ test "diff clipping" {
 }
 
 ///|
+#cfg(target = "js")
 test "diff animation" {
   let gl = mock_gl()
   let ctx = mock_animation_context(gl)
@@ -636,6 +652,7 @@ test "diff animation" {
 }
 
 ///|
+#cfg(target = "js")
 fn diff_names(items : Array[@webgl.RenderItem]) -> @core.JsValue {
   @core.JsValue::of(
     FixedArray::from_array(
@@ -647,6 +664,7 @@ fn diff_names(items : Array[@webgl.RenderItem]) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 test "diff render_lists" {
   let gl = mock_gl()
   let camera = @core.PerspectiveCamera::new()

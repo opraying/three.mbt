@@ -5,6 +5,7 @@
 
 ///|
 /// `gl.activeTexture( texture )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::active_texture(
   self : WebGL2RenderingContext,
   texture : Int32,
@@ -12,6 +13,7 @@ pub extern "js" fn WebGL2RenderingContext::active_texture(
 
 ///|
 /// `gl.attachShader( program, shader )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::attach_shader(
   self : WebGL2RenderingContext,
   program : GLProgram,
@@ -20,6 +22,7 @@ pub extern "js" fn WebGL2RenderingContext::attach_shader(
 
 ///|
 /// `gl.bindAttribLocation( program, index, name )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::bind_attrib_location(
   self : WebGL2RenderingContext,
   program : GLProgram,
@@ -28,6 +31,7 @@ pub extern "js" fn WebGL2RenderingContext::bind_attrib_location(
 ) -> Unit = "(o, a0, a1, a2) => o.bindAttribLocation(a0, a1, a2)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_bind_buffer(
   gl : WebGL2RenderingContext,
   target : Int32,
@@ -45,6 +49,7 @@ pub fn WebGL2RenderingContext::bind_buffer(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_bind_buffer_base(
   gl : WebGL2RenderingContext,
   target : Int32,
@@ -64,6 +69,7 @@ pub fn WebGL2RenderingContext::bind_buffer_base(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_bind_framebuffer(
   gl : WebGL2RenderingContext,
   target : Int32,
@@ -81,6 +87,7 @@ pub fn WebGL2RenderingContext::bind_framebuffer(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_bind_renderbuffer(
   gl : WebGL2RenderingContext,
   target : Int32,
@@ -98,6 +105,7 @@ pub fn WebGL2RenderingContext::bind_renderbuffer(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_bind_texture(
   gl : WebGL2RenderingContext,
   target : Int32,
@@ -115,6 +123,7 @@ pub fn WebGL2RenderingContext::bind_texture(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_bind_vertex_array(
   gl : WebGL2RenderingContext,
   array : @core.JsValue,
@@ -131,6 +140,7 @@ pub fn WebGL2RenderingContext::bind_vertex_array(
 
 ///|
 /// `gl.blendColor( red, green, blue, alpha )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::blend_color(
   self : WebGL2RenderingContext,
   red : Double,
@@ -141,6 +151,7 @@ pub extern "js" fn WebGL2RenderingContext::blend_color(
 
 ///|
 /// `gl.blendEquation( mode )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::blend_equation(
   self : WebGL2RenderingContext,
   mode : Int32,
@@ -148,6 +159,7 @@ pub extern "js" fn WebGL2RenderingContext::blend_equation(
 
 ///|
 /// `gl.blendEquationSeparate( mode_rgb, mode_alpha )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::blend_equation_separate(
   self : WebGL2RenderingContext,
   mode_rgb : Int32,
@@ -156,6 +168,7 @@ pub extern "js" fn WebGL2RenderingContext::blend_equation_separate(
 
 ///|
 /// `gl.blendFunc( sfactor, dfactor )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::blend_func(
   self : WebGL2RenderingContext,
   sfactor : Int32,
@@ -164,6 +177,7 @@ pub extern "js" fn WebGL2RenderingContext::blend_func(
 
 ///|
 /// `gl.blendFuncSeparate( src_rgb, dst_rgb, src_alpha, dst_alpha )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::blend_func_separate(
   self : WebGL2RenderingContext,
   src_rgb : Int32,
@@ -174,6 +188,7 @@ pub extern "js" fn WebGL2RenderingContext::blend_func_separate(
 
 ///|
 /// `gl.blitFramebuffer( src_x0, src_y0, src_x1, src_y1, dst_x0, dst_y0, dst_x1, dst_y1, mask, filter )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::blit_framebuffer(
   self : WebGL2RenderingContext,
   src_x0 : Int32,
@@ -189,6 +204,7 @@ pub extern "js" fn WebGL2RenderingContext::blit_framebuffer(
 ) -> Unit = "(o, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9) => o.blitFramebuffer(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_buffer_data(
   gl : WebGL2RenderingContext,
   target : Int32,
@@ -209,6 +225,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::buffer_data(
 
 ///|
 /// `gl.bufferData( target, size, usage )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::buffer_data_size(
   self : WebGL2RenderingContext,
   target : Int32,
@@ -217,6 +234,7 @@ pub extern "js" fn WebGL2RenderingContext::buffer_data_size(
 ) -> Unit = "(o, a0, a1, a2) => o.bufferData(a0, a1, a2)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_buffer_sub_data(
   gl : WebGL2RenderingContext,
   target : Int32,
@@ -236,6 +254,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::buffer_sub_data(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_buffer_sub_data_range(
   gl : WebGL2RenderingContext,
   target : Int32,
@@ -267,12 +286,14 @@ pub fn[D0 : GLData] WebGL2RenderingContext::buffer_sub_data_range(
 
 ///|
 /// `gl.clear( mask )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::clear(
   self : WebGL2RenderingContext,
   mask : Int32,
 ) -> Unit = "(o, a0) => o.clear(a0)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_clear_bufferiv(
   gl : WebGL2RenderingContext,
   buffer : Int32,
@@ -292,6 +313,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::clear_bufferiv(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_clear_bufferuiv(
   gl : WebGL2RenderingContext,
   buffer : Int32,
@@ -312,6 +334,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::clear_bufferuiv(
 
 ///|
 /// `gl.clearColor( red, green, blue, alpha )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::clear_color(
   self : WebGL2RenderingContext,
   red : Double,
@@ -322,6 +345,7 @@ pub extern "js" fn WebGL2RenderingContext::clear_color(
 
 ///|
 /// `gl.clearDepth( depth )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::clear_depth(
   self : WebGL2RenderingContext,
   depth : Double,
@@ -329,6 +353,7 @@ pub extern "js" fn WebGL2RenderingContext::clear_depth(
 
 ///|
 /// `gl.clearStencil( s )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::clear_stencil(
   self : WebGL2RenderingContext,
   s : Int32,
@@ -336,6 +361,7 @@ pub extern "js" fn WebGL2RenderingContext::clear_stencil(
 
 ///|
 /// `gl.clientWaitSync( sync, flags, timeout )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::client_wait_sync(
   self : WebGL2RenderingContext,
   sync : GLSync,
@@ -345,6 +371,7 @@ pub extern "js" fn WebGL2RenderingContext::client_wait_sync(
 
 ///|
 /// `gl.colorMask( red, green, blue, alpha )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::color_mask(
   self : WebGL2RenderingContext,
   red : Bool,
@@ -355,12 +382,14 @@ pub extern "js" fn WebGL2RenderingContext::color_mask(
 
 ///|
 /// `gl.compileShader( shader )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::compile_shader(
   self : WebGL2RenderingContext,
   shader : GLShader,
 ) -> Unit = "(o, a0) => o.compileShader(a0)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_compressed_tex_image2d(
   gl : WebGL2RenderingContext,
   target : Int32,
@@ -397,6 +426,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::compressed_tex_image2d(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_compressed_tex_image3d(
   gl : WebGL2RenderingContext,
   target : Int32,
@@ -442,6 +472,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::compressed_tex_image3d(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_compressed_tex_sub_image2d(
   gl : WebGL2RenderingContext,
   target : Int32,
@@ -481,6 +512,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::compressed_tex_sub_image2d(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_compressed_tex_sub_image3d(
   gl : WebGL2RenderingContext,
   target : Int32,
@@ -527,6 +559,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::compressed_tex_sub_image3d(
 
 ///|
 /// `gl.copyTexSubImage2D( target, level, xoffset, yoffset, x, y, width, height )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::copy_tex_sub_image2d(
   self : WebGL2RenderingContext,
   target : Int32,
@@ -541,6 +574,7 @@ pub extern "js" fn WebGL2RenderingContext::copy_tex_sub_image2d(
 
 ///|
 /// `gl.copyTexSubImage3D( target, level, xoffset, yoffset, zoffset, x, y, width, height )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::copy_tex_sub_image3d(
   self : WebGL2RenderingContext,
   target : Int32,
@@ -556,36 +590,42 @@ pub extern "js" fn WebGL2RenderingContext::copy_tex_sub_image3d(
 
 ///|
 /// `gl.createBuffer(  )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::create_buffer(
   self : WebGL2RenderingContext,
 ) -> GLBuffer = "(o) => o.createBuffer()"
 
 ///|
 /// `gl.createFramebuffer(  )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::create_framebuffer(
   self : WebGL2RenderingContext,
 ) -> GLFramebuffer = "(o) => o.createFramebuffer()"
 
 ///|
 /// `gl.createProgram(  )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::create_program(
   self : WebGL2RenderingContext,
 ) -> GLProgram = "(o) => o.createProgram()"
 
 ///|
 /// `gl.createQuery(  )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::create_query(
   self : WebGL2RenderingContext,
 ) -> GLQuery = "(o) => o.createQuery()"
 
 ///|
 /// `gl.createRenderbuffer(  )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::create_renderbuffer(
   self : WebGL2RenderingContext,
 ) -> GLRenderbuffer = "(o) => o.createRenderbuffer()"
 
 ///|
 /// `gl.createShader( type_ )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::create_shader(
   self : WebGL2RenderingContext,
   type_ : Int32,
@@ -593,18 +633,21 @@ pub extern "js" fn WebGL2RenderingContext::create_shader(
 
 ///|
 /// `gl.createTexture(  )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::create_texture(
   self : WebGL2RenderingContext,
 ) -> GLTexture = "(o) => o.createTexture()"
 
 ///|
 /// `gl.createVertexArray(  )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::create_vertex_array(
   self : WebGL2RenderingContext,
 ) -> GLVertexArrayObject = "(o) => o.createVertexArray()"
 
 ///|
 /// `gl.cullFace( mode )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::cull_face(
   self : WebGL2RenderingContext,
   mode : Int32,
@@ -612,6 +655,7 @@ pub extern "js" fn WebGL2RenderingContext::cull_face(
 
 ///|
 /// `gl.deleteBuffer( buffer )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::delete_buffer(
   self : WebGL2RenderingContext,
   buffer : GLBuffer,
@@ -619,6 +663,7 @@ pub extern "js" fn WebGL2RenderingContext::delete_buffer(
 
 ///|
 /// `gl.deleteFramebuffer( framebuffer )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::delete_framebuffer(
   self : WebGL2RenderingContext,
   framebuffer : GLFramebuffer,
@@ -626,6 +671,7 @@ pub extern "js" fn WebGL2RenderingContext::delete_framebuffer(
 
 ///|
 /// `gl.deleteProgram( program )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::delete_program(
   self : WebGL2RenderingContext,
   program : GLProgram,
@@ -633,6 +679,7 @@ pub extern "js" fn WebGL2RenderingContext::delete_program(
 
 ///|
 /// `gl.deleteQuery( query )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::delete_query(
   self : WebGL2RenderingContext,
   query : GLQuery,
@@ -640,6 +687,7 @@ pub extern "js" fn WebGL2RenderingContext::delete_query(
 
 ///|
 /// `gl.deleteRenderbuffer( renderbuffer )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::delete_renderbuffer(
   self : WebGL2RenderingContext,
   renderbuffer : GLRenderbuffer,
@@ -647,6 +695,7 @@ pub extern "js" fn WebGL2RenderingContext::delete_renderbuffer(
 
 ///|
 /// `gl.deleteShader( shader )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::delete_shader(
   self : WebGL2RenderingContext,
   shader : GLShader,
@@ -654,6 +703,7 @@ pub extern "js" fn WebGL2RenderingContext::delete_shader(
 
 ///|
 /// `gl.deleteSync( sync )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::delete_sync(
   self : WebGL2RenderingContext,
   sync : GLSync,
@@ -661,6 +711,7 @@ pub extern "js" fn WebGL2RenderingContext::delete_sync(
 
 ///|
 /// `gl.deleteTexture( texture )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::delete_texture(
   self : WebGL2RenderingContext,
   texture : GLTexture,
@@ -668,6 +719,7 @@ pub extern "js" fn WebGL2RenderingContext::delete_texture(
 
 ///|
 /// `gl.deleteVertexArray( array )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::delete_vertex_array(
   self : WebGL2RenderingContext,
   array : GLVertexArrayObject,
@@ -675,6 +727,7 @@ pub extern "js" fn WebGL2RenderingContext::delete_vertex_array(
 
 ///|
 /// `gl.depthFunc( func )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::depth_func(
   self : WebGL2RenderingContext,
   func : Int32,
@@ -682,6 +735,7 @@ pub extern "js" fn WebGL2RenderingContext::depth_func(
 
 ///|
 /// `gl.depthMask( flag )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::depth_mask(
   self : WebGL2RenderingContext,
   flag : Bool,
@@ -689,6 +743,7 @@ pub extern "js" fn WebGL2RenderingContext::depth_mask(
 
 ///|
 /// `gl.detachShader( program, shader )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::detach_shader(
   self : WebGL2RenderingContext,
   program : GLProgram,
@@ -697,6 +752,7 @@ pub extern "js" fn WebGL2RenderingContext::detach_shader(
 
 ///|
 /// `gl.disable( cap )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::disable(
   self : WebGL2RenderingContext,
   cap : Int32,
@@ -704,6 +760,7 @@ pub extern "js" fn WebGL2RenderingContext::disable(
 
 ///|
 /// `gl.disableVertexAttribArray( index )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::disable_vertex_attrib_array(
   self : WebGL2RenderingContext,
   index : Int32,
@@ -711,6 +768,7 @@ pub extern "js" fn WebGL2RenderingContext::disable_vertex_attrib_array(
 
 ///|
 /// `gl.drawArrays( mode, first, count )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::draw_arrays(
   self : WebGL2RenderingContext,
   mode : Int32,
@@ -720,6 +778,7 @@ pub extern "js" fn WebGL2RenderingContext::draw_arrays(
 
 ///|
 /// `gl.drawArraysInstanced( mode, first, count, instance_count )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::draw_arrays_instanced(
   self : WebGL2RenderingContext,
   mode : Int32,
@@ -729,6 +788,7 @@ pub extern "js" fn WebGL2RenderingContext::draw_arrays_instanced(
 ) -> Unit = "(o, a0, a1, a2, a3) => o.drawArraysInstanced(a0, a1, a2, a3)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_draw_buffers(
   gl : WebGL2RenderingContext,
   buffers : FixedArray[Int32],
@@ -745,6 +805,7 @@ pub fn WebGL2RenderingContext::draw_buffers(
 
 ///|
 /// `gl.drawElements( mode, count, type_, offset )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::draw_elements(
   self : WebGL2RenderingContext,
   mode : Int32,
@@ -755,6 +816,7 @@ pub extern "js" fn WebGL2RenderingContext::draw_elements(
 
 ///|
 /// `gl.drawElementsInstanced( mode, count, type_, offset, instance_count )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::draw_elements_instanced(
   self : WebGL2RenderingContext,
   mode : Int32,
@@ -766,6 +828,7 @@ pub extern "js" fn WebGL2RenderingContext::draw_elements_instanced(
 
 ///|
 /// `gl.enable( cap )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::enable(
   self : WebGL2RenderingContext,
   cap : Int32,
@@ -773,6 +836,7 @@ pub extern "js" fn WebGL2RenderingContext::enable(
 
 ///|
 /// `gl.enableVertexAttribArray( index )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::enable_vertex_attrib_array(
   self : WebGL2RenderingContext,
   index : Int32,
@@ -780,6 +844,7 @@ pub extern "js" fn WebGL2RenderingContext::enable_vertex_attrib_array(
 
 ///|
 /// `gl.beginQuery( target, query )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::begin_query(
   self : WebGL2RenderingContext,
   target : Int32,
@@ -788,6 +853,7 @@ pub extern "js" fn WebGL2RenderingContext::begin_query(
 
 ///|
 /// `gl.endQuery( target )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::end_query(
   self : WebGL2RenderingContext,
   target : Int32,
@@ -795,6 +861,7 @@ pub extern "js" fn WebGL2RenderingContext::end_query(
 
 ///|
 /// `gl.fenceSync( condition, flags )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::fence_sync(
   self : WebGL2RenderingContext,
   condition : Int32,
@@ -803,17 +870,20 @@ pub extern "js" fn WebGL2RenderingContext::fence_sync(
 
 ///|
 /// `gl.finish(  )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::finish(
   self : WebGL2RenderingContext,
 ) -> Unit = "(o) => o.finish()"
 
 ///|
 /// `gl.flush(  )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::flush(
   self : WebGL2RenderingContext,
 ) -> Unit = "(o) => o.flush()"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_framebuffer_renderbuffer(
   gl : WebGL2RenderingContext,
   target : Int32,
@@ -841,6 +911,7 @@ pub fn WebGL2RenderingContext::framebuffer_renderbuffer(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_framebuffer_texture2d(
   gl : WebGL2RenderingContext,
   target : Int32,
@@ -871,6 +942,7 @@ pub fn WebGL2RenderingContext::framebuffer_texture2d(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_framebuffer_texture_layer(
   gl : WebGL2RenderingContext,
   target : Int32,
@@ -902,6 +974,7 @@ pub fn WebGL2RenderingContext::framebuffer_texture_layer(
 
 ///|
 /// `gl.frontFace( mode )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::front_face(
   self : WebGL2RenderingContext,
   mode : Int32,
@@ -909,6 +982,7 @@ pub extern "js" fn WebGL2RenderingContext::front_face(
 
 ///|
 /// `gl.generateMipmap( target )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::generate_mipmap(
   self : WebGL2RenderingContext,
   target : Int32,
@@ -916,6 +990,7 @@ pub extern "js" fn WebGL2RenderingContext::generate_mipmap(
 
 ///|
 /// `gl.getActiveAttrib( program, index )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::get_active_attrib(
   self : WebGL2RenderingContext,
   program : GLProgram,
@@ -924,6 +999,7 @@ pub extern "js" fn WebGL2RenderingContext::get_active_attrib(
 
 ///|
 /// `gl.getActiveUniform( program, index )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::get_active_uniform(
   self : WebGL2RenderingContext,
   program : GLProgram,
@@ -932,6 +1008,7 @@ pub extern "js" fn WebGL2RenderingContext::get_active_uniform(
 
 ///|
 /// `gl.getAttribLocation( program, name )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::get_attrib_location(
   self : WebGL2RenderingContext,
   program : GLProgram,
@@ -939,6 +1016,7 @@ pub extern "js" fn WebGL2RenderingContext::get_attrib_location(
 ) -> Int32 = "(o, a0, a1) => o.getAttribLocation(a0, a1)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_get_buffer_sub_data(
   gl : WebGL2RenderingContext,
   target : Int32,
@@ -964,17 +1042,20 @@ pub fn[D0 : GLData] WebGL2RenderingContext::get_buffer_sub_data(
 
 ///|
 /// `gl.getContextAttributes(  )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::get_context_attributes(
   self : WebGL2RenderingContext,
 ) -> @core.JsValue = "(o) => o.getContextAttributes()"
 
 ///|
 /// `gl.getError(  )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::get_error(
   self : WebGL2RenderingContext,
 ) -> Int32 = "(o) => o.getError()"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_get_extension(
   gl : WebGL2RenderingContext,
   name : String,
@@ -991,12 +1072,14 @@ pub fn WebGL2RenderingContext::get_extension(
 
 ///|
 /// `gl.getParameter( pname )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::get_parameter(
   self : WebGL2RenderingContext,
   pname : Int32,
 ) -> @core.JsValue = "(o, a0) => o.getParameter(a0)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_get_program_info_log(
   gl : WebGL2RenderingContext,
   program : GLProgram,
@@ -1013,6 +1096,7 @@ pub fn WebGL2RenderingContext::get_program_info_log(
 
 ///|
 /// `gl.getProgramParameter( program, pname )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::get_program_parameter(
   self : WebGL2RenderingContext,
   program : GLProgram,
@@ -1021,6 +1105,7 @@ pub extern "js" fn WebGL2RenderingContext::get_program_parameter(
 
 ///|
 /// `gl.getQueryParameter( query, pname )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::get_query_parameter(
   self : WebGL2RenderingContext,
   query : GLQuery,
@@ -1028,6 +1113,7 @@ pub extern "js" fn WebGL2RenderingContext::get_query_parameter(
 ) -> @core.JsValue = "(o, a0, a1) => o.getQueryParameter(a0, a1)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_get_shader_info_log(
   gl : WebGL2RenderingContext,
   shader : GLShader,
@@ -1044,6 +1130,7 @@ pub fn WebGL2RenderingContext::get_shader_info_log(
 
 ///|
 /// `gl.getShaderParameter( shader, pname )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::get_shader_parameter(
   self : WebGL2RenderingContext,
   shader : GLShader,
@@ -1052,6 +1139,7 @@ pub extern "js" fn WebGL2RenderingContext::get_shader_parameter(
 
 ///|
 /// `gl.getShaderPrecisionFormat( shadertype, precisiontype )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::get_shader_precision_format(
   self : WebGL2RenderingContext,
   shadertype : Int32,
@@ -1059,6 +1147,7 @@ pub extern "js" fn WebGL2RenderingContext::get_shader_precision_format(
 ) -> GLShaderPrecisionFormat = "(o, a0, a1) => o.getShaderPrecisionFormat(a0, a1)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_get_shader_source(
   gl : WebGL2RenderingContext,
   shader : GLShader,
@@ -1075,6 +1164,7 @@ pub fn WebGL2RenderingContext::get_shader_source(
 
 ///|
 /// `gl.getUniformBlockIndex( program, uniform_block_name )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::get_uniform_block_index(
   self : WebGL2RenderingContext,
   program : GLProgram,
@@ -1082,6 +1172,7 @@ pub extern "js" fn WebGL2RenderingContext::get_uniform_block_index(
 ) -> Int32 = "(o, a0, a1) => o.getUniformBlockIndex(a0, a1)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_get_uniform_location(
   gl : WebGL2RenderingContext,
   program : GLProgram,
@@ -1099,6 +1190,7 @@ pub fn WebGL2RenderingContext::get_uniform_location(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_invalidate_framebuffer(
   gl : WebGL2RenderingContext,
   target : Int32,
@@ -1121,6 +1213,7 @@ pub fn WebGL2RenderingContext::invalidate_framebuffer(
 
 ///|
 /// `gl.lineWidth( width )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::line_width(
   self : WebGL2RenderingContext,
   width : Double,
@@ -1128,6 +1221,7 @@ pub extern "js" fn WebGL2RenderingContext::line_width(
 
 ///|
 /// `gl.linkProgram( program )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::link_program(
   self : WebGL2RenderingContext,
   program : GLProgram,
@@ -1135,6 +1229,7 @@ pub extern "js" fn WebGL2RenderingContext::link_program(
 
 ///|
 /// `gl.pixelStorei( pname, param )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::pixel_storei(
   self : WebGL2RenderingContext,
   pname : Int32,
@@ -1143,6 +1238,7 @@ pub extern "js" fn WebGL2RenderingContext::pixel_storei(
 
 ///|
 /// `gl.pixelStorei( pname, param )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::pixel_storei_bool(
   self : WebGL2RenderingContext,
   pname : Int32,
@@ -1151,6 +1247,7 @@ pub extern "js" fn WebGL2RenderingContext::pixel_storei_bool(
 
 ///|
 /// `gl.polygonOffset( factor, units )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::polygon_offset(
   self : WebGL2RenderingContext,
   factor : Double,
@@ -1159,12 +1256,14 @@ pub extern "js" fn WebGL2RenderingContext::polygon_offset(
 
 ///|
 /// `gl.readBuffer( src )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::read_buffer(
   self : WebGL2RenderingContext,
   src : Int32,
 ) -> Unit = "(o, a0) => o.readBuffer(a0)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_read_pixels(
   gl : WebGL2RenderingContext,
   x : Int32,
@@ -1202,6 +1301,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::read_pixels(
 
 ///|
 /// `gl.readPixels( x, y, width, height, format, type_, offset )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::read_pixels_offset(
   self : WebGL2RenderingContext,
   x : Int32,
@@ -1215,6 +1315,7 @@ pub extern "js" fn WebGL2RenderingContext::read_pixels_offset(
 
 ///|
 /// `gl.renderbufferStorage( target, internalformat, width, height )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::renderbuffer_storage(
   self : WebGL2RenderingContext,
   target : Int32,
@@ -1225,6 +1326,7 @@ pub extern "js" fn WebGL2RenderingContext::renderbuffer_storage(
 
 ///|
 /// `gl.renderbufferStorageMultisample( target, samples, internalformat, width, height )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::renderbuffer_storage_multisample(
   self : WebGL2RenderingContext,
   target : Int32,
@@ -1236,6 +1338,7 @@ pub extern "js" fn WebGL2RenderingContext::renderbuffer_storage_multisample(
 
 ///|
 /// `gl.scissor( x, y, width, height )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::scissor(
   self : WebGL2RenderingContext,
   x : Double,
@@ -1246,6 +1349,7 @@ pub extern "js" fn WebGL2RenderingContext::scissor(
 
 ///|
 /// `gl.shaderSource( shader, source )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::shader_source(
   self : WebGL2RenderingContext,
   shader : GLShader,
@@ -1254,6 +1358,7 @@ pub extern "js" fn WebGL2RenderingContext::shader_source(
 
 ///|
 /// `gl.stencilFunc( func, ref_, mask )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::stencil_func(
   self : WebGL2RenderingContext,
   func : Int32,
@@ -1263,6 +1368,7 @@ pub extern "js" fn WebGL2RenderingContext::stencil_func(
 
 ///|
 /// `gl.stencilMask( mask )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::stencil_mask(
   self : WebGL2RenderingContext,
   mask : Int32,
@@ -1270,6 +1376,7 @@ pub extern "js" fn WebGL2RenderingContext::stencil_mask(
 
 ///|
 /// `gl.stencilOp( fail, zfail, zpass )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::stencil_op(
   self : WebGL2RenderingContext,
   fail : Int32,
@@ -1279,6 +1386,7 @@ pub extern "js" fn WebGL2RenderingContext::stencil_op(
 
 ///|
 /// `gl.texElementImage2D( target, internalformat, element )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::tex_element_image2d(
   self : WebGL2RenderingContext,
   target : Int32,
@@ -1288,6 +1396,7 @@ pub extern "js" fn WebGL2RenderingContext::tex_element_image2d(
 
 ///|
 /// `gl.texElementImage2D( target, level, internalformat, format, type_, element )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::tex_element_image2d_full(
   self : WebGL2RenderingContext,
   target : Int32,
@@ -1299,6 +1408,7 @@ pub extern "js" fn WebGL2RenderingContext::tex_element_image2d_full(
 ) -> Unit = "(o, a0, a1, a2, a3, a4, a5) => o.texElementImage2D(a0, a1, a2, a3, a4, a5)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_tex_image2d(
   gl : WebGL2RenderingContext,
   target : Int32,
@@ -1342,6 +1452,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::tex_image2d(
 
 ///|
 /// `gl.texImage2D( target, level, internalformat, format, type_, source )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::tex_image2d_source(
   self : WebGL2RenderingContext,
   target : Int32,
@@ -1353,6 +1464,7 @@ pub extern "js" fn WebGL2RenderingContext::tex_image2d_source(
 ) -> Unit = "(o, a0, a1, a2, a3, a4, a5) => o.texImage2D(a0, a1, a2, a3, a4, a5)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_tex_image3d(
   gl : WebGL2RenderingContext,
   target : Int32,
@@ -1399,6 +1511,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::tex_image3d(
 
 ///|
 /// `gl.texParameterf( target, pname, param )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::tex_parameterf(
   self : WebGL2RenderingContext,
   target : Int32,
@@ -1408,6 +1521,7 @@ pub extern "js" fn WebGL2RenderingContext::tex_parameterf(
 
 ///|
 /// `gl.texParameteri( target, pname, param )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::tex_parameteri(
   self : WebGL2RenderingContext,
   target : Int32,
@@ -1417,6 +1531,7 @@ pub extern "js" fn WebGL2RenderingContext::tex_parameteri(
 
 ///|
 /// `gl.texStorage2D( target, levels, internalformat, width, height )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::tex_storage2d(
   self : WebGL2RenderingContext,
   target : Int32,
@@ -1428,6 +1543,7 @@ pub extern "js" fn WebGL2RenderingContext::tex_storage2d(
 
 ///|
 /// `gl.texStorage3D( target, levels, internalformat, width, height, depth )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::tex_storage3d(
   self : WebGL2RenderingContext,
   target : Int32,
@@ -1439,6 +1555,7 @@ pub extern "js" fn WebGL2RenderingContext::tex_storage3d(
 ) -> Unit = "(o, a0, a1, a2, a3, a4, a5) => o.texStorage3D(a0, a1, a2, a3, a4, a5)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_tex_sub_image2d(
   gl : WebGL2RenderingContext,
   target : Int32,
@@ -1482,6 +1599,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::tex_sub_image2d(
 
 ///|
 /// `gl.texSubImage2D( target, level, xoffset, yoffset, format, type_, source )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::tex_sub_image2d_source(
   self : WebGL2RenderingContext,
   target : Int32,
@@ -1494,6 +1612,7 @@ pub extern "js" fn WebGL2RenderingContext::tex_sub_image2d_source(
 ) -> Unit = "(o, a0, a1, a2, a3, a4, a5, a6) => o.texSubImage2D(a0, a1, a2, a3, a4, a5, a6)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_tex_sub_image3d(
   gl : WebGL2RenderingContext,
   target : Int32,
@@ -1543,6 +1662,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::tex_sub_image3d(
 
 ///|
 /// `gl.uniform1f( location, x )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::uniform1f(
   self : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1551,6 +1671,7 @@ pub extern "js" fn WebGL2RenderingContext::uniform1f(
 
 ///|
 /// `gl.uniform1i( location, x )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::uniform1i(
   self : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1559,6 +1680,7 @@ pub extern "js" fn WebGL2RenderingContext::uniform1i(
 
 ///|
 /// `gl.uniform1ui( location, x )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::uniform1ui(
   self : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1566,6 +1688,7 @@ pub extern "js" fn WebGL2RenderingContext::uniform1ui(
 ) -> Unit = "(o, a0, a1) => o.uniform1ui(a0, a1)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_uniform1fv(
   gl : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1583,6 +1706,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::uniform1fv(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_uniform1iv(
   gl : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1600,6 +1724,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::uniform1iv(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_uniform1uiv(
   gl : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1617,6 +1742,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::uniform1uiv(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_vertex_attrib1fv(
   gl : WebGL2RenderingContext,
   index : Int32,
@@ -1635,6 +1761,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::vertex_attrib1fv(
 
 ///|
 /// `gl.uniform2f( location, x, y )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::uniform2f(
   self : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1644,6 +1771,7 @@ pub extern "js" fn WebGL2RenderingContext::uniform2f(
 
 ///|
 /// `gl.uniform2i( location, x, y )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::uniform2i(
   self : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1653,6 +1781,7 @@ pub extern "js" fn WebGL2RenderingContext::uniform2i(
 
 ///|
 /// `gl.uniform2ui( location, x, y )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::uniform2ui(
   self : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1661,6 +1790,7 @@ pub extern "js" fn WebGL2RenderingContext::uniform2ui(
 ) -> Unit = "(o, a0, a1, a2) => o.uniform2ui(a0, a1, a2)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_uniform2fv(
   gl : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1678,6 +1808,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::uniform2fv(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_uniform2iv(
   gl : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1695,6 +1826,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::uniform2iv(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_uniform2uiv(
   gl : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1712,6 +1844,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::uniform2uiv(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_vertex_attrib2fv(
   gl : WebGL2RenderingContext,
   index : Int32,
@@ -1730,6 +1863,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::vertex_attrib2fv(
 
 ///|
 /// `gl.uniform3f( location, x, y, z )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::uniform3f(
   self : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1740,6 +1874,7 @@ pub extern "js" fn WebGL2RenderingContext::uniform3f(
 
 ///|
 /// `gl.uniform3i( location, x, y, z )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::uniform3i(
   self : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1750,6 +1885,7 @@ pub extern "js" fn WebGL2RenderingContext::uniform3i(
 
 ///|
 /// `gl.uniform3ui( location, x, y, z )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::uniform3ui(
   self : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1759,6 +1895,7 @@ pub extern "js" fn WebGL2RenderingContext::uniform3ui(
 ) -> Unit = "(o, a0, a1, a2, a3) => o.uniform3ui(a0, a1, a2, a3)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_uniform3fv(
   gl : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1776,6 +1913,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::uniform3fv(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_uniform3iv(
   gl : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1793,6 +1931,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::uniform3iv(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_uniform3uiv(
   gl : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1810,6 +1949,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::uniform3uiv(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_vertex_attrib3fv(
   gl : WebGL2RenderingContext,
   index : Int32,
@@ -1828,6 +1968,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::vertex_attrib3fv(
 
 ///|
 /// `gl.uniform4f( location, x, y, z, w )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::uniform4f(
   self : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1839,6 +1980,7 @@ pub extern "js" fn WebGL2RenderingContext::uniform4f(
 
 ///|
 /// `gl.uniform4i( location, x, y, z, w )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::uniform4i(
   self : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1850,6 +1992,7 @@ pub extern "js" fn WebGL2RenderingContext::uniform4i(
 
 ///|
 /// `gl.uniform4ui( location, x, y, z, w )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::uniform4ui(
   self : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1860,6 +2003,7 @@ pub extern "js" fn WebGL2RenderingContext::uniform4ui(
 ) -> Unit = "(o, a0, a1, a2, a3, a4) => o.uniform4ui(a0, a1, a2, a3, a4)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_uniform4fv(
   gl : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1877,6 +2021,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::uniform4fv(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_uniform4iv(
   gl : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1894,6 +2039,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::uniform4iv(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_uniform4uiv(
   gl : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1911,6 +2057,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::uniform4uiv(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_vertex_attrib4fv(
   gl : WebGL2RenderingContext,
   index : Int32,
@@ -1929,6 +2076,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::vertex_attrib4fv(
 
 ///|
 /// `gl.uniformBlockBinding( program, uniform_block_index, uniform_block_binding )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::uniform_block_binding(
   self : WebGL2RenderingContext,
   program : GLProgram,
@@ -1937,6 +2085,7 @@ pub extern "js" fn WebGL2RenderingContext::uniform_block_binding(
 ) -> Unit = "(o, a0, a1, a2) => o.uniformBlockBinding(a0, a1, a2)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_uniform_matrix2fv(
   gl : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1956,6 +2105,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::uniform_matrix2fv(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_uniform_matrix3fv(
   gl : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1975,6 +2125,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::uniform_matrix3fv(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_uniform_matrix4fv(
   gl : WebGL2RenderingContext,
   location : GLUniformLocation,
@@ -1994,6 +2145,7 @@ pub fn[D0 : GLData] WebGL2RenderingContext::uniform_matrix4fv(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_use_program(
   gl : WebGL2RenderingContext,
   program : @core.JsValue,
@@ -2010,6 +2162,7 @@ pub fn WebGL2RenderingContext::use_program(
 
 ///|
 /// `gl.vertexAttribDivisor( index, divisor )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::vertex_attrib_divisor(
   self : WebGL2RenderingContext,
   index : Int32,
@@ -2018,6 +2171,7 @@ pub extern "js" fn WebGL2RenderingContext::vertex_attrib_divisor(
 
 ///|
 /// `gl.vertexAttribIPointer( index, size, type_, stride, offset )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::vertex_attrib_i_pointer(
   self : WebGL2RenderingContext,
   index : Int32,
@@ -2029,6 +2183,7 @@ pub extern "js" fn WebGL2RenderingContext::vertex_attrib_i_pointer(
 
 ///|
 /// `gl.vertexAttribPointer( index, size, type_, normalized, stride, offset )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::vertex_attrib_pointer(
   self : WebGL2RenderingContext,
   index : Int32,
@@ -2041,6 +2196,7 @@ pub extern "js" fn WebGL2RenderingContext::vertex_attrib_pointer(
 
 ///|
 /// `gl.viewport( x, y, width, height )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::viewport(
   self : WebGL2RenderingContext,
   x : Double,
@@ -2051,6 +2207,7 @@ pub extern "js" fn WebGL2RenderingContext::viewport(
 
 ///|
 /// `gl.beginTransformFeedback( primitive_mode )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::begin_transform_feedback(
   self : WebGL2RenderingContext,
   primitive_mode : Int32,
@@ -2058,6 +2215,7 @@ pub extern "js" fn WebGL2RenderingContext::begin_transform_feedback(
 
 ///|
 /// `gl.clearBufferfi( buffer, drawbuffer, depth, stencil )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::clear_bufferfi(
   self : WebGL2RenderingContext,
   buffer : Int32,
@@ -2067,6 +2225,7 @@ pub extern "js" fn WebGL2RenderingContext::clear_bufferfi(
 ) -> Unit = "(o, a0, a1, a2, a3) => o.clearBufferfi(a0, a1, a2, a3)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_gl_clear_bufferfv(
   gl : WebGL2RenderingContext,
   buffer : Int32,
@@ -2087,18 +2246,21 @@ pub fn[D0 : GLData] WebGL2RenderingContext::clear_bufferfv(
 
 ///|
 /// `gl.endTransformFeedback(  )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::end_transform_feedback(
   self : WebGL2RenderingContext,
 ) -> Unit = "(o) => o.endTransformFeedback()"
 
 ///|
 /// `gl.getSupportedExtensions(  )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::get_supported_extensions(
   self : WebGL2RenderingContext,
 ) -> @core.JsValue = "(o) => o.getSupportedExtensions()"
 
 ///|
 /// `gl.transformFeedbackVaryings( program, varyings, buffer_mode )`.
+#cfg(target = "js")
 pub extern "js" fn WebGL2RenderingContext::transform_feedback_varyings(
   self : WebGL2RenderingContext,
   program : GLProgram,
@@ -2110,6 +2272,7 @@ pub extern "js" fn WebGL2RenderingContext::transform_feedback_varyings(
 // with `GLExtension::constant`.
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_ext_multi_draw_arrays_webgl(
   extension : GLExtension,
   mode : Int32,
@@ -2143,6 +2306,7 @@ pub fn[D0 : GLData, D1 : GLData] GLExtension::multi_draw_arrays_webgl(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_ext_multi_draw_elements_webgl(
   extension : GLExtension,
   mode : Int32,
@@ -2179,6 +2343,7 @@ pub fn[D0 : GLData, D1 : GLData] GLExtension::multi_draw_elements_webgl(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_ext_multi_draw_arrays_instanced_webgl(
   extension : GLExtension,
   mode : Int32,
@@ -2218,6 +2383,7 @@ pub fn[D0 : GLData, D1 : GLData, D2 : GLData] GLExtension::multi_draw_arrays_ins
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_ext_multi_draw_elements_instanced_webgl(
   extension : GLExtension,
   mode : Int32,
@@ -2261,14 +2427,17 @@ pub fn[D0 : GLData, D1 : GLData, D2 : GLData] GLExtension::multi_draw_elements_i
 
 ///|
 /// `extension.loseContext(  )`.
+#cfg(target = "js")
 pub extern "js" fn GLExtension::lose_context(self : GLExtension) -> Unit = "(o) => o.loseContext()"
 
 ///|
 /// `extension.restoreContext(  )`.
+#cfg(target = "js")
 pub extern "js" fn GLExtension::restore_context(self : GLExtension) -> Unit = "(o) => o.restoreContext()"
 
 ///|
 /// `extension.clipControlEXT( origin, depth )`.
+#cfg(target = "js")
 pub extern "js" fn GLExtension::clip_control_ext(
   self : GLExtension,
   origin : Int32,
@@ -2276,6 +2445,7 @@ pub extern "js" fn GLExtension::clip_control_ext(
 ) -> Unit = "(o, a0, a1) => o.clipControlEXT(a0, a1)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_ext_framebuffer_texture2d_multisample_ext(
   extension : GLExtension,
   target : Int32,
@@ -2310,6 +2480,7 @@ pub fn GLExtension::framebuffer_texture2d_multisample_ext(
 
 ///|
 /// `extension.renderbufferStorageMultisampleEXT( target, samples, internalformat, width, height )`.
+#cfg(target = "js")
 pub extern "js" fn GLExtension::renderbuffer_storage_multisample_ext(
   self : GLExtension,
   target : Int32,
@@ -2321,12 +2492,14 @@ pub extern "js" fn GLExtension::renderbuffer_storage_multisample_ext(
 
 ///|
 /// `extension.getTranslatedShaderSource( shader )`.
+#cfg(target = "js")
 pub extern "js" fn GLExtension::get_translated_shader_source(
   self : GLExtension,
   shader : GLShader,
 ) -> String = "(o, a0) => o.getTranslatedShaderSource(a0)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_ext_framebuffer_texture_multisample_multiview_ovr(
   extension : GLExtension,
   target : Int32,

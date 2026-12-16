@@ -323,6 +323,13 @@ pub(all) struct BoundTexture {
 }
 
 ///|
+///|
+/// program -> (uniforms group id -> block index) mapping value.
+pub struct UboMapping {
+  map : Map[Int32, Int32]
+}
+
+///|
 pub(all) struct WebGLState {
   gl : WebGL2RenderingContext
   extensions : WebGLExtensions
@@ -330,7 +337,7 @@ pub(all) struct WebGLState {
   /// binding point -> buffer
   mut ubo_bindings : Map[Int32, GLBuffer?]
   /// program -> (uniforms group id -> block index)
-  ubo_program_map : WeakMap[GLProgram, Map[Int32, Int32]]
+  ubo_program_map : WeakMap[GLProgram, UboMapping]
   mut enabled_capabilities : Map[Int32, Bool]
   /// `pixelStorei` values (numbers or booleans) by name
   mut parameters : Map[Int32, @core.JsValue]
@@ -401,6 +408,7 @@ fn WebGLState::set_current_premultiplied(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn webgl_state_parse_version(gl_version : String) -> Double =
   #|(v) => {
   #|  if (v.indexOf('WebGL') !== -1) return parseFloat(/^WebGL (\d)/.exec(v)[1]);
@@ -1457,12 +1465,12 @@ pub fn WebGLState::update_ubo_mapping(
   let mapping = match self.ubo_program_map.get(program) {
     Some(mapping) => mapping
     None => {
-      let mapping : Map[Int32, Int32] = Map([])
+      let mapping : UboMapping = { map: Map([]), }
       self.ubo_program_map.set(program, mapping)
       mapping
     }
   }
-  if !mapping.contains(uniforms_group.id) {
+  if !mapping.map.contains(uniforms_group.id) {
     let block_index = self.gl.get_uniform_block_index(
       program,
       uniforms_group.name,
@@ -1470,7 +1478,7 @@ pub fn WebGLState::update_ubo_mapping(
 
     // use the block index as the binding point
     self.gl.uniform_block_binding(program, block_index, block_index)
-    mapping[uniforms_group.id] = block_index
+    mapping.map[uniforms_group.id] = block_index
   }
 }
 
@@ -1482,7 +1490,7 @@ pub fn WebGLState::uniform_block_binding(
   program : GLProgram,
   buffer : GLBuffer?,
 ) -> Unit {
-  let mapping = self.ubo_program_map.get(program).unwrap()
+  let mapping = self.ubo_program_map.get(program).unwrap().map
   let block_index = mapping.get(uniforms_group.id).unwrap()
   let changed = match self.ubo_bindings.get(block_index) {
     None => true // undefined !== buffer
@@ -1605,4 +1613,24 @@ pub fn WebGLState::reset(self : WebGLState) -> Unit {
   self.buffers.color.reset()
   self.buffers.depth.reset()
   self.buffers.stencil.reset()
+}
+
+///|
+#cfg(target = "native")
+let _ubo_mapping_box_store : Array[UboMapping] = []
+
+///|
+#cfg(target = "native")
+pub impl @core.JsBox for UboMapping with fn js_box(
+  self : UboMapping,
+) -> @core.JsValue {
+  @core.jsbox_wrap_value(_ubo_mapping_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl @core.JsUnbox for UboMapping with fn js_unbox(
+  v : @core.JsValue,
+) -> UboMapping {
+  @core.jsbox_unwrap_value(_ubo_mapping_box_store, v)
 }

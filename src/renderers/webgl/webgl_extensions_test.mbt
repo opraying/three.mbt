@@ -1,6 +1,7 @@
 // Upstream test/unit/src/renderers/webgl/WebGLExtensions.tests.js.
 
 ///|
+#cfg(target = "js")
 test "WebGLExtensions Instancing" {
   let gl = mock_gl(options="{\"extensions\":[]}")
   let extensions = @webgl.WebGLExtensions::new(gl)
@@ -8,6 +9,7 @@ test "WebGLExtensions Instancing" {
 }
 
 ///|
+#cfg(target = "js")
 test "WebGLExtensions has" {
   let gl = mock_gl(options="{\"extensions\":[\"Extension1\",\"Extension2\"]}")
   let extensions = @webgl.WebGLExtensions::new(gl)
@@ -18,6 +20,7 @@ test "WebGLExtensions has" {
 }
 
 ///|
+#cfg(target = "js")
 test "WebGLExtensions get" {
   let gl = mock_gl(options="{\"extensions\":[\"Extension1\",\"Extension2\"]}")
   let extensions = @webgl.WebGLExtensions::new(gl)

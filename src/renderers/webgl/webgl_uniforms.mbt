@@ -133,6 +133,7 @@ let webgl_uniforms_mat2array : @core.TypedArray = @core.TypedArray::float32(4)
 
 ///|
 /// `gl[ fn_name ]( addr, ...args )` with the arguments passed as JS values.
+#cfg(target = "js")
 extern "js" fn webgl_uniforms_call(
   gl : WebGL2RenderingContext,
   fn_name : String,
@@ -833,6 +834,7 @@ fn webgl_uniforms_path_part(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn webgl_uniforms_parse_int(s : String) -> Int32 = "(s) => s | 0"
 
 ///|

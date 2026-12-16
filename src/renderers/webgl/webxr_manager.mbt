@@ -732,15 +732,19 @@ fn webxr_set_near_far(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn webxr_layers_with_eyes(mask : Double) -> Double = "(m) => m | 0b110"
 
 ///|
+#cfg(target = "js")
 extern "js" fn webxr_layers_left(mask : Double) -> Double = "(m) => m & ~0b100"
 
 ///|
+#cfg(target = "js")
 extern "js" fn webxr_layers_right(mask : Double) -> Double = "(m) => m & ~0b010"
 
 ///|
+#cfg(target = "js")
 extern "js" fn webxr_math_atan(x : Double) -> Double = "Math.atan"
 
 ///|

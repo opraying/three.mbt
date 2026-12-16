@@ -5,6 +5,7 @@
 
 ///|
 /// The modules `WebGLTextures` needs, built as `WebGLRenderer.initGLContext` builds them.
+#cfg(target = "js")
 struct TexturesEnv {
   gl : @webgl.WebGL2RenderingContext
   properties : @webgl.WebGLProperties
@@ -13,6 +14,7 @@ struct TexturesEnv {
 }
 
 ///|
+#cfg(target = "js")
 fn textures_env(options~ : String = "{}") -> TexturesEnv {
   let gl = mock_gl(options~)
   let extensions = @webgl.WebGLExtensions::new(gl)
@@ -38,16 +40,19 @@ fn textures_env(options~ : String = "{}") -> TexturesEnv {
 }
 
 ///|
+#cfg(target = "js")
 fn textures_mem(env : TexturesEnv, label : String) -> Unit {
   note_int(env.gl, label, env.info.memory.textures)
 }
 
 ///|
+#cfg(target = "js")
 fn textures_u8(n : Int32) -> @core.TypedArray {
   @core.TypedArray::uint8(n)
 }
 
 ///|
+#cfg(target = "js")
 fn textures_data_image(
   data : @core.TypedArray?,
   width : Int32,
@@ -58,11 +63,13 @@ fn textures_data_image(
 }
 
 ///|
+#cfg(target = "js")
 fn textures_dom(json : Json) -> @core.TextureImage {
   DomImage(@core.JsValue::from_json(json))
 }
 
 ///|
+#cfg(target = "js")
 test "diff textures_2d" {
   let env = textures_env()
   let gl = env.gl
@@ -253,16 +260,19 @@ test "diff textures_2d" {
 }
 
 ///|
+#cfg(target = "js")
 fn textures_seq(n : Int32) -> @core.TypedArray {
   @core.TypedArray::uint8(Array::makei(n, i => i))
 }
 
 ///|
+#cfg(target = "js")
 fn textures_mip(n : Int32, width : Int32, height : Int32) -> @core.TextureImage {
   textures_data_image(Some(textures_seq(n)), width, height)
 }
 
 ///|
+#cfg(target = "js")
 test "diff textures_kinds" {
   let env = textures_env()
   let gl = env.gl
@@ -426,6 +436,7 @@ test "diff textures_kinds" {
 }
 
 ///|
+#cfg(target = "js")
 fn textures_faces(
   f : (Int32) -> @core.TextureImage,
 ) -> Array[@core.TextureImage] {
@@ -433,6 +444,7 @@ fn textures_faces(
 }
 
 ///|
+#cfg(target = "js")
 test "diff textures_cube" {
   let env = textures_env()
   let gl = env.gl
@@ -546,6 +558,7 @@ test "diff textures_cube" {
 }
 
 ///|
+#cfg(target = "js")
 test "diff textures_render_targets" {
   let env = textures_env()
   let gl = env.gl
@@ -735,6 +748,7 @@ test "diff textures_render_targets" {
 }
 
 ///|
+#cfg(target = "js")
 let textures_default_extensions : Array[String] = [
   "EXT_color_buffer_float", "EXT_color_buffer_half_float", "OES_texture_float_linear",
   "EXT_texture_filter_anisotropic", "WEBGL_multi_draw", "KHR_parallel_shader_compile",
@@ -743,18 +757,21 @@ let textures_default_extensions : Array[String] = [
 ]
 
 ///|
+#cfg(target = "js")
 fn textures_extensions_option(names : Array[String]) -> String {
   let list : Json = Json::array(names.map(Json::string))
   ({ "extensions": list } : Json).stringify()
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_mock_log_push(
   gl : @webgl.WebGL2RenderingContext,
   entries : FixedArray[String],
 ) -> Unit = "(gl, e) => { gl.__log.push(...e); }"
 
 ///|
+#cfg(target = "js")
 test "diff textures_formats" {
   let formats = [
     @core.RedFormat,
@@ -883,6 +900,7 @@ test "diff textures_formats" {
 }
 
 ///|
+#cfg(target = "js")
 test "diff textures_msrtt" {
   let env = textures_env(
     options=textures_extensions_option(
@@ -939,6 +957,7 @@ test "diff textures_msrtt" {
 }
 
 ///|
+#cfg(target = "js")
 test "diff textures_dispose" {
   let env = textures_env()
   let gl = env.gl
@@ -1002,6 +1021,7 @@ test "diff textures_dispose" {
 
 ///|
 /// Gives the mock canvas the HTML-in-Canvas methods, recording into the log.
+#cfg(target = "js")
 extern "js" fn textures_html_canvas(gl : @webgl.WebGL2RenderingContext) -> Unit =
   #|(gl) => {
   #|  const attrs = {};
@@ -1014,29 +1034,35 @@ extern "js" fn textures_html_canvas(gl : @webgl.WebGL2RenderingContext) -> Unit 
 
 ///|
 /// `canvas.onpaint( { changedElements } )`.
+#cfg(target = "js")
 extern "js" fn textures_html_paint(
   gl : @webgl.WebGL2RenderingContext,
   changed : FixedArray[@core.JsValue],
 ) -> Unit = "(gl, c) => gl.canvas.onpaint({ changedElements: Array.from(c) })"
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_html_three_arg(
   gl : @webgl.WebGL2RenderingContext,
 ) -> Unit =
   #|(gl) => { gl.texElementImage2D = function (a, b, c) { gl.__log.push('texElementImage2D(' + a + ', ' + b + ', ' + c.id + ')'); }; }
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_html_remove(gl : @webgl.WebGL2RenderingContext) -> Unit = "(gl) => { delete gl.texElementImage2D; }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_html_onpaint(
   gl : @webgl.WebGL2RenderingContext,
 ) -> String = "(gl) => gl.canvas.onpaint === null ? 'null' : typeof gl.canvas.onpaint"
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_html_element(id : Int32, size : Int32) -> @core.JsValue = "(id, s) => ({ id, width: s, height: s, parentNode: null })"
 
 ///|
+#cfg(target = "js")
 test "diff textures_html" {
   let gl = mock_gl()
   textures_html_canvas(gl)
@@ -1104,6 +1130,7 @@ test "diff textures_html" {
 ///|
 /// Installs fake DOM classes recording into the log; the same source as
 /// harness/scenarios/textures_dom.mjs.
+#cfg(target = "js")
 extern "js" fn textures_install_dom(
   gl : @webgl.WebGL2RenderingContext,
 ) -> @core.JsValue =
@@ -1131,6 +1158,7 @@ extern "js" fn textures_install_dom(
   #|}
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_dom_make(
   dom : @core.JsValue,
   kind : String,
@@ -1138,9 +1166,11 @@ extern "js" fn textures_dom_make(
 ) -> @core.JsValue = "(d, k, a) => d[k](...a)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_dom_uninstall(dom : @core.JsValue) -> Unit = "(d) => d.uninstall()"
 
 ///|
+#cfg(target = "js")
 test "diff textures_dom" {
   let env = textures_env(
     options="{\"parameters\":{\"MAX_TEXTURE_SIZE\":4,\"MAX_CUBE_MAP_TEXTURE_SIZE\":2}}",
@@ -1198,6 +1228,7 @@ test "diff textures_dom" {
 
 ///|
 /// Constructs `WebGLTextures` while `navigator.userAgent` names the Oculus browser.
+#cfg(target = "js")
 extern "js" fn textures_with_oculus_agent(f : () -> Unit) -> Unit =
   #|(f) => {
   #|  const saved = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
@@ -1206,6 +1237,7 @@ extern "js" fn textures_with_oculus_agent(f : () -> Unit) -> Unit =
   #|}
 
 ///|
+#cfg(target = "js")
 test "diff textures_oculus" {
   let logs : Array[String] = []
   let mut last = mock_gl()

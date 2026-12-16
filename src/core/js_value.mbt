@@ -799,3 +799,203 @@ pub impl JsUnbox for @math.SphericalHarmonics3 with fn js_unbox(
 ) -> @math.SphericalHarmonics3 {
   jsbox_unwrap_value(_spherical_harmonics3_box_store, v)
 }
+
+///|
+/// Native identity boxing for core attribute/uniform types (see jsbox_wrap_value).
+///|
+#cfg(target = "native")
+let _bufferattribute_box_store : Array[BufferAttribute] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for BufferAttribute with fn js_box(self : BufferAttribute) -> JsValue {
+  jsbox_wrap_value(_bufferattribute_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for BufferAttribute with fn js_unbox(v : JsValue) -> BufferAttribute {
+  jsbox_unwrap_value(_bufferattribute_box_store, v)
+}
+
+///|
+#cfg(target = "native")
+let _glbufferattribute_box_store : Array[GLBufferAttribute] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for GLBufferAttribute with fn js_box(self : GLBufferAttribute) -> JsValue {
+  jsbox_wrap_value(_glbufferattribute_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for GLBufferAttribute with fn js_unbox(v : JsValue) -> GLBufferAttribute {
+  jsbox_unwrap_value(_glbufferattribute_box_store, v)
+}
+
+///|
+#cfg(target = "native")
+let _interleavedbuffer_box_store : Array[InterleavedBuffer] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for InterleavedBuffer with fn js_box(self : InterleavedBuffer) -> JsValue {
+  jsbox_wrap_value(_interleavedbuffer_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for InterleavedBuffer with fn js_unbox(v : JsValue) -> InterleavedBuffer {
+  jsbox_unwrap_value(_interleavedbuffer_box_store, v)
+}
+
+///|
+#cfg(target = "native")
+let _interleavedbufferattribute_box_store : Array[InterleavedBufferAttribute] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for InterleavedBufferAttribute with fn js_box(self : InterleavedBufferAttribute) -> JsValue {
+  jsbox_wrap_value(_interleavedbufferattribute_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for InterleavedBufferAttribute with fn js_unbox(v : JsValue) -> InterleavedBufferAttribute {
+  jsbox_unwrap_value(_interleavedbufferattribute_box_store, v)
+}
+
+///|
+#cfg(target = "native")
+let _uniformvalue_box_store : Array[UniformValue] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for UniformValue with fn js_box(self : UniformValue) -> JsValue {
+  jsbox_wrap_value(_uniformvalue_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for UniformValue with fn js_unbox(v : JsValue) -> UniformValue {
+  jsbox_unwrap_value(_uniformvalue_box_store, v)
+}
+
+///|
+/// Native identity boxing for geometry/texture-source/uniform types.
+///|
+#cfg(target = "native")
+let _bufferGeometry_box_store : Array[BufferGeometry] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for BufferGeometry with fn js_box(self : BufferGeometry) -> JsValue {
+  jsbox_wrap_value(_bufferGeometry_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for BufferGeometry with fn js_unbox(v : JsValue) -> BufferGeometry {
+  jsbox_unwrap_value(_bufferGeometry_box_store, v)
+}
+
+///|
+#cfg(target = "native")
+let _textureSource_box_store : Array[TextureSource] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for TextureSource with fn js_box(self : TextureSource) -> JsValue {
+  jsbox_wrap_value(_textureSource_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for TextureSource with fn js_unbox(v : JsValue) -> TextureSource {
+  jsbox_unwrap_value(_textureSource_box_store, v)
+}
+
+///|
+#cfg(target = "native")
+let _uniform_box_store : Array[Uniform] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for Uniform with fn js_box(self : Uniform) -> JsValue {
+  jsbox_wrap_value(_uniform_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for Uniform with fn js_unbox(v : JsValue) -> Uniform {
+  jsbox_unwrap_value(_uniform_box_store, v)
+}
+
+///|
+#cfg(target = "native")
+let _uniformsGroup_box_store : Array[UniformsGroup] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for UniformsGroup with fn js_box(self : UniformsGroup) -> JsValue {
+  jsbox_wrap_value(_uniformsGroup_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for UniformsGroup with fn js_unbox(v : JsValue) -> UniformsGroup {
+  jsbox_unwrap_value(_uniformsGroup_box_store, v)
+}
+
+///|
+/// Native identity boxing for RenderTarget.
+///|
+#cfg(target = "native")
+let _renderTarget_box_store : Array[RenderTarget] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for RenderTarget with fn js_box(self : RenderTarget) -> JsValue {
+  jsbox_wrap_value(_renderTarget_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for RenderTarget with fn js_unbox(v : JsValue) -> RenderTarget {
+  jsbox_unwrap_value(_renderTarget_box_store, v)
+}
+
+///|
+#cfg(target = "native")
+let _skeleton_box_store : Array[Skeleton] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for Skeleton with fn js_box(self : Skeleton) -> JsValue {
+  jsbox_wrap_value(_skeleton_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for Skeleton with fn js_unbox(v : JsValue) -> Skeleton {
+  jsbox_unwrap_value(_skeleton_box_store, v)
+}
+
+///|
+#cfg(target = "native")
+pub impl[T : JsBox] JsBox for T? with fn js_box(self : T?) -> JsValue {
+  match self {
+    Some(v) => v.js_box()
+    None => JsValue::Null
+  }
+}
+
+///|
+#cfg(target = "native")
+pub impl[T : JsUnbox] JsUnbox for T? with fn js_unbox(v : JsValue) -> T? {
+  match v {
+    JsValue::Null | JsValue::Undefined => None
+    other => Some(JsUnbox::js_unbox(other))
+  }
+}

@@ -2,6 +2,7 @@
 // objects; here they are meshes, and items are compared field by field.
 
 ///|
+#cfg(target = "js")
 test "WebGLRenderLists get" {
   let render_lists = @webgl.WebGLRenderLists::new()
   let scene_a = @core.Scene::new()
@@ -16,6 +17,7 @@ test "WebGLRenderLists get" {
 }
 
 ///|
+#cfg(target = "js")
 fn render_list_mesh(
   name : String,
   transparent : Bool,
@@ -29,6 +31,7 @@ fn render_list_mesh(
 }
 
 ///|
+#cfg(target = "js")
 fn check_render_item(
   item : @webgl.RenderItem,
   object : @core.Object3D,
@@ -49,6 +52,7 @@ fn check_render_item(
 }
 
 ///|
+#cfg(target = "js")
 test "WebGLRenderList init" {
   let list = @webgl.WebGLRenderList::new()
   let camera = @core.Camera::new()
@@ -66,6 +70,7 @@ test "WebGLRenderList init" {
 }
 
 ///|
+#cfg(target = "js")
 test "WebGLRenderList push" {
   let list = @webgl.WebGLRenderList::new()
   let camera = @core.Camera::new()
@@ -92,6 +97,7 @@ test "WebGLRenderList push" {
 }
 
 ///|
+#cfg(target = "js")
 test "WebGLRenderList unshift" {
   let list = @webgl.WebGLRenderList::new()
   let (obj_a, geo_a, mat_a) = render_list_mesh("A", true)
@@ -115,6 +121,7 @@ test "WebGLRenderList unshift" {
 }
 
 ///|
+#cfg(target = "js")
 test "WebGLRenderList sort" {
   let list = @webgl.WebGLRenderList::new()
   let camera = @core.Camera::new()

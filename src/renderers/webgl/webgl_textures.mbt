@@ -88,6 +88,7 @@ fn textures_lookup(table : Map[Int32, Int32], key : Int32) -> Int32 {
 
 ///|
 /// An optional handle as JS sees it, with `None` as `undefined`.
+#cfg(target = "js")
 fn[T] textures_undefined_or(value : T?) -> @core.JsValue {
   match value {
     Some(v) => @core.JsValue::of(v)
@@ -96,18 +97,21 @@ fn[T] textures_undefined_or(value : T?) -> @core.JsValue {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_ffi_delete_framebuffer(
   gl : WebGL2RenderingContext,
   framebuffer : @core.JsValue,
 ) -> Unit = "(gl, f) => gl.deleteFramebuffer(f)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_ffi_delete_renderbuffer(
   gl : WebGL2RenderingContext,
   renderbuffer : @core.JsValue,
 ) -> Unit = "(gl, r) => gl.deleteRenderbuffer(r)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_ffi_delete_texture(
   gl : WebGL2RenderingContext,
   texture : @core.JsValue,
@@ -115,6 +119,7 @@ extern "js" fn textures_ffi_delete_texture(
 
 ///|
 /// `data.subarray( layerIndex * layerByteLength / data.BYTES_PER_ELEMENT, ... )`.
+#cfg(target = "js")
 extern "js" fn textures_layer_data(
   data : @core.JsValue,
   layer_byte_length : Double,
@@ -124,72 +129,89 @@ extern "js" fn textures_layer_data(
 
 ///|
 /// `image.complete === false`.
+#cfg(target = "js")
 extern "js" fn textures_image_incomplete(image : @core.JsValue) -> Bool = "(i) => i.complete === false"
 
 ///|
 /// `image.naturalWidth || image.width`.
+#cfg(target = "js")
 extern "js" fn textures_natural_width(image : @core.JsValue) -> Double = "(i) => i.naturalWidth || i.width"
 
 ///|
 /// `image.naturalHeight || image.height`.
+#cfg(target = "js")
 extern "js" fn textures_natural_height(image : @core.JsValue) -> Double = "(i) => i.naturalHeight || i.height"
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_display_width(image : @core.JsValue) -> Double = "(i) => i.displayWidth"
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_display_height(image : @core.JsValue) -> Double = "(i) => i.displayHeight"
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_js_width(image : @core.JsValue) -> Double = "(i) => i.width"
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_js_height(image : @core.JsValue) -> Double = "(i) => i.height"
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_canvas_has_attribute(
   canvas : HTMLCanvasElement,
   name : String,
 ) -> Bool = "(c, n) => c.hasAttribute(n)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_parent_is(
   image : @core.JsValue,
   canvas : HTMLCanvasElement,
 ) -> Bool = "(i, c) => i.parentNode === c"
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_append_child(
   canvas : HTMLCanvasElement,
   image : @core.JsValue,
 ) -> Unit = "(c, i) => { c.appendChild(i); }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_set_onpaint(
   canvas : HTMLCanvasElement,
   callback : (@core.JsValue) -> Unit,
 ) -> Unit = "(c, f) => { c.onpaint = f; }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_request_paint(canvas : HTMLCanvasElement) -> Unit = "(c) => { c.requestPaint(); }"
 
 ///|
 /// `event.changedElements.includes( image )`.
+#cfg(target = "js")
 extern "js" fn textures_changed_includes(
   event : @core.JsValue,
   image : @core.JsValue,
 ) -> Bool = "(e, i) => e.changedElements.includes(i)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_math_log2(x : Double) -> Double = "Math.log2"
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_math_floor(x : Double) -> Double = "Math.floor"
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_math_ceil(x : Double) -> Double = "Math.ceil"
 
 ///|
+#cfg(target = "js")
 extern "js" fn textures_js_array_items(
   value : @core.JsValue,
 ) -> FixedArray[@core.JsValue] = "(a) => Array.from(a)"
@@ -3633,5 +3655,14 @@ fn textures_wrap_r(texture : @core.Texture) -> Int32? {
     Some(texture.wrap_r)
   } else {
     None
+  }
+}
+
+///|
+#cfg(target = "native")
+fn[T : @core.JsBox] textures_undefined_or(value : T?) -> @core.JsValue {
+  match value {
+    Some(v) => @core.JsValue::of(v)
+    None => @core.JsValue::undefined()
   }
 }

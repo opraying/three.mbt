@@ -4,38 +4,60 @@
 ///|
 /// `HTMLCanvasElement` or `OffscreenCanvas`; the renderer uses only what both share,
 /// plus `style` and `setAttribute` guarded as upstream guards them.
+#cfg(target = "js")
 #external
 pub type HTMLCanvasElement
 
+#cfg(target = "native")
+pub struct HTMLCanvasElement {
+  handle : @core.JsValue
+}
+
 ///|
 /// `CanvasRenderingContext2D` / `OffscreenCanvasRenderingContext2D`.
+#cfg(target = "js")
 #external
 pub type CanvasRenderingContext2D
+
+#cfg(target = "native")
+pub struct CanvasRenderingContext2D {
+  handle : @core.JsValue
+}
 
 ///|
 /// Something with `requestAnimationFrame` / `cancelAnimationFrame`: `self` (the window or
 /// worker global) or an `XRSession`.
+#cfg(target = "js")
 #external
 pub type AnimationFrameProvider
+
+#cfg(target = "native")
+pub struct AnimationFrameProvider {
+  handle : @core.JsValue
+}
 
 ///|
 /// `createElementNS( 'canvas' )` with `style.display = 'block'`, upstream's
 /// `createCanvasElement` from src/utils.js.
+#cfg(target = "js")
 pub extern "js" fn create_canvas_element() -> HTMLCanvasElement =
   #|() => { const c = document.createElementNS('http://www.w3.org/1999/xhtml', 'canvas'); c.style.display = 'block'; return c; }
 
 ///|
 /// `document.createElementNS( 'http://www.w3.org/1999/xhtml', name )`.
+#cfg(target = "js")
 pub extern "js" fn create_element_ns(name : String) -> @core.JsValue = "(n) => document.createElementNS('http://www.w3.org/1999/xhtml', n)"
 
 ///|
 /// `typeof OffscreenCanvas !== 'undefined' && new OffscreenCanvas( 1, 1 ).getContext( '2d' ) !== null`,
 /// with exceptions read as `false`.
+#cfg(target = "js")
 pub extern "js" fn offscreen_canvas_2d_supported() -> Bool =
   #|() => { try { return typeof OffscreenCanvas !== 'undefined' && (new OffscreenCanvas(1, 1).getContext('2d')) !== null; } catch (e) { return false; } }
 
 ///|
 /// `new OffscreenCanvas( width, height )`.
+#cfg(target = "js")
 pub extern "js" fn new_offscreen_canvas(
   width : Int32,
   height : Int32,
@@ -43,14 +65,17 @@ pub extern "js" fn new_offscreen_canvas(
 
 ///|
 /// `canvas.width`.
+#cfg(target = "js")
 pub extern "js" fn HTMLCanvasElement::width(self : HTMLCanvasElement) -> Int32 = "(c) => c.width"
 
 ///|
 /// `canvas.height`.
+#cfg(target = "js")
 pub extern "js" fn HTMLCanvasElement::height(self : HTMLCanvasElement) -> Int32 = "(c) => c.height"
 
 ///|
 /// `canvas.width = value`.
+#cfg(target = "js")
 pub extern "js" fn HTMLCanvasElement::set_width(
   self : HTMLCanvasElement,
   value : Int32,
@@ -58,6 +83,7 @@ pub extern "js" fn HTMLCanvasElement::set_width(
 
 ///|
 /// `canvas.height = value`.
+#cfg(target = "js")
 pub extern "js" fn HTMLCanvasElement::set_height(
   self : HTMLCanvasElement,
   value : Int32,
@@ -65,6 +91,7 @@ pub extern "js" fn HTMLCanvasElement::set_height(
 
 ///|
 /// `canvas.style.width = value`.
+#cfg(target = "js")
 pub extern "js" fn HTMLCanvasElement::set_style_width(
   self : HTMLCanvasElement,
   value : String,
@@ -72,6 +99,7 @@ pub extern "js" fn HTMLCanvasElement::set_style_width(
 
 ///|
 /// `canvas.style.height = value`.
+#cfg(target = "js")
 pub extern "js" fn HTMLCanvasElement::set_style_height(
   self : HTMLCanvasElement,
   value : String,
@@ -79,12 +107,14 @@ pub extern "js" fn HTMLCanvasElement::set_style_height(
 
 ///|
 /// `'setAttribute' in canvas`; `OffscreenCanvas` has none (#22811).
+#cfg(target = "js")
 pub extern "js" fn HTMLCanvasElement::has_set_attribute(
   self : HTMLCanvasElement,
 ) -> Bool = "(c) => 'setAttribute' in c"
 
 ///|
 /// `canvas.setAttribute( name, value )`.
+#cfg(target = "js")
 pub extern "js" fn HTMLCanvasElement::set_attribute(
   self : HTMLCanvasElement,
   name : String,
@@ -93,6 +123,7 @@ pub extern "js" fn HTMLCanvasElement::set_attribute(
 
 ///|
 /// `canvas.addEventListener( type, listener, false )`. Keep the closure to remove it.
+#cfg(target = "js")
 pub extern "js" fn HTMLCanvasElement::add_event_listener(
   self : HTMLCanvasElement,
   type_ : String,
@@ -101,6 +132,7 @@ pub extern "js" fn HTMLCanvasElement::add_event_listener(
 
 ///|
 /// `canvas.removeEventListener( type, listener, false )`.
+#cfg(target = "js")
 pub extern "js" fn HTMLCanvasElement::remove_event_listener(
   self : HTMLCanvasElement,
   type_ : String,
@@ -108,6 +140,7 @@ pub extern "js" fn HTMLCanvasElement::remove_event_listener(
 ) -> Unit = "(c, t, l) => c.removeEventListener(t, l, false)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_canvas_get_context(
   canvas : HTMLCanvasElement,
   name : String,
@@ -133,6 +166,7 @@ pub fn HTMLCanvasElement::get_context_2d(
 
 ///|
 /// `context.drawImage( image, dx, dy, dWidth, dHeight )`.
+#cfg(target = "js")
 pub extern "js" fn CanvasRenderingContext2D::draw_image(
   self : CanvasRenderingContext2D,
   image : @core.JsValue,
@@ -149,10 +183,12 @@ pub fn global_self() -> AnimationFrameProvider? {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_global_self() -> @core.JsValue = "() => typeof self !== 'undefined' ? self : null"
 
 ///|
 /// `context.requestAnimationFrame( callback )`; `frame` is `undefined` outside WebXR.
+#cfg(target = "js")
 pub extern "js" fn AnimationFrameProvider::request_animation_frame(
   self : AnimationFrameProvider,
   callback : (Double, @core.JsValue) -> Unit,
@@ -160,6 +196,7 @@ pub extern "js" fn AnimationFrameProvider::request_animation_frame(
 
 ///|
 /// `context.cancelAnimationFrame( requestId )`.
+#cfg(target = "js")
 pub extern "js" fn AnimationFrameProvider::cancel_animation_frame(
   self : AnimationFrameProvider,
   request_id : @core.JsValue,
@@ -167,6 +204,7 @@ pub extern "js" fn AnimationFrameProvider::cancel_animation_frame(
 
 ///|
 /// `setTimeout( callback, delay )`.
+#cfg(target = "js")
 pub extern "js" fn set_timeout(callback : () -> Unit, delay : Double) -> Unit = "(f, d) => { setTimeout(f, d); }"
 
 ///|
@@ -176,38 +214,47 @@ pub fn navigator_user_agent() -> String? {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_navigator_user_agent() -> @core.JsValue = "() => typeof navigator === 'undefined' ? undefined : navigator.userAgent"
 
 ///|
 /// `event.preventDefault()`.
+#cfg(target = "js")
 pub extern "js" fn dom_event_prevent_default(event : @core.JsValue) -> Unit = "(e) => e.preventDefault()"
 
 ///|
 /// `typeof HTMLImageElement !== 'undefined' && value instanceof HTMLImageElement`.
+#cfg(target = "js")
 pub extern "js" fn is_html_image_element(value : @core.JsValue) -> Bool = "(v) => typeof HTMLImageElement !== 'undefined' && v instanceof HTMLImageElement"
 
 ///|
 /// `typeof HTMLCanvasElement !== 'undefined' && value instanceof HTMLCanvasElement`.
+#cfg(target = "js")
 pub extern "js" fn is_html_canvas_element(value : @core.JsValue) -> Bool = "(v) => typeof HTMLCanvasElement !== 'undefined' && v instanceof HTMLCanvasElement"
 
 ///|
 /// `typeof ImageBitmap !== 'undefined' && value instanceof ImageBitmap`.
+#cfg(target = "js")
 pub extern "js" fn is_image_bitmap(value : @core.JsValue) -> Bool = "(v) => typeof ImageBitmap !== 'undefined' && v instanceof ImageBitmap"
 
 ///|
 /// `typeof VideoFrame !== 'undefined' && value instanceof VideoFrame`.
+#cfg(target = "js")
 pub extern "js" fn is_video_frame(value : @core.JsValue) -> Bool = "(v) => typeof VideoFrame !== 'undefined' && v instanceof VideoFrame"
 
 ///|
 /// `typeof WebGLRenderingContext !== 'undefined' && value instanceof WebGLRenderingContext`
 /// (a WebGL 1 context, which the renderer rejects).
+#cfg(target = "js")
 pub extern "js" fn is_webgl1_context(value : @core.JsValue) -> Bool = "(v) => typeof WebGLRenderingContext !== 'undefined' && v instanceof WebGLRenderingContext"
 
 ///|
 /// `key in value` for a JS object.
+#cfg(target = "js")
 pub extern "js" fn js_has_key(value : @core.JsValue, key : String) -> Bool = "(v, k) => v !== null && v !== undefined && (k in v)"
 
 ///|
 /// `__THREE_DEVTOOLS__.dispatchEvent( new CustomEvent( 'observe', { detail } ) )` when the
 /// devtools hook is installed.
+#cfg(target = "js")
 pub extern "js" fn three_devtools_observe(detail : @core.JsValue) -> Unit = "(d) => { if (typeof __THREE_DEVTOOLS__ !== 'undefined') __THREE_DEVTOOLS__.dispatchEvent(new CustomEvent('observe', { detail: d })); }"

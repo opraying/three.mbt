@@ -20,11 +20,13 @@ pub fn WebGLProperties::new() -> WebGLProperties {
 
 ///|
 /// `properties.has( object )`.
+#cfg(target = "js")
 pub fn[T] WebGLProperties::has(self : WebGLProperties, object : T) -> Bool {
   self.properties.has(@core.JsValue::of(object))
 }
 
 ///|
+#cfg(target = "js")
 fn[T, R] WebGLProperties::get_or_create(
   self : WebGLProperties,
   object : T,
@@ -79,6 +81,7 @@ pub fn WebGLProperties::get_source(
 
 ///|
 /// `properties.remove( object )`.
+#cfg(target = "js")
 pub fn[T] WebGLProperties::remove(self : WebGLProperties, object : T) -> Unit {
   self.properties.delete(@core.JsValue::of(object))
 }
@@ -280,4 +283,40 @@ pub(all) struct SourceProperties {
 ///|
 pub fn SourceProperties::new() -> SourceProperties {
   { __version: None, }
+}
+
+///|
+#cfg(target = "native")
+pub fn[T : @core.JsBox] WebGLProperties::has(
+  self : WebGLProperties,
+  object : T,
+) -> Bool {
+  self.properties.has(@core.JsValue::of(object))
+}
+
+///|
+#cfg(target = "native")
+fn[T : @core.JsBox, R : @core.JsBox + @core.JsUnbox] WebGLProperties::get_or_create(
+  self : WebGLProperties,
+  object : T,
+  create : () -> R,
+) -> R {
+  let key = @core.JsValue::of(object)
+  match self.properties.get(key) {
+    Some(map) => map.cast()
+    None => {
+      let map = create()
+      self.properties.set(key, @core.JsValue::of(map))
+      map
+    }
+  }
+}
+
+///|
+#cfg(target = "native")
+pub fn[T : @core.JsBox] WebGLProperties::remove(
+  self : WebGLProperties,
+  object : T,
+) -> Unit {
+  self.properties.delete(@core.JsValue::of(object))
 }

@@ -71,10 +71,12 @@ fn[T] stable_sort_range(
 
 ///|
 /// JS `Math.min`, which propagates NaN.
+#cfg(target = "js")
 pub extern "js" fn js_math_min(a : Double, b : Double) -> Double = "Math.min"
 
 ///|
 /// JS `Math.max`, which propagates NaN.
+#cfg(target = "js")
 pub extern "js" fn js_math_max(a : Double, b : Double) -> Double = "Math.max"
 
 ///|
@@ -90,11 +92,13 @@ pub fn[T] truncate_array(array : Array[T], n : Int32) -> Unit {
 /// upstream also leaves `undefined` until a later initialization step assigns them, such
 /// as the modules `WebGLRenderer` creates in `initGLContext`. Reading one before it is
 /// assigned fails as upstream would.
+#cfg(target = "js")
 pub fn[T] uninitialized() -> T {
   @core.JsValue::undefined().cast()
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ffi_js_try(f : () -> Unit) -> @core.JsValue =
   #|(f) => { try { f(); return undefined; } catch (e) { return String(e); } }
 
@@ -104,4 +108,12 @@ extern "js" fn ffi_js_try(f : () -> Unit) -> @core.JsValue =
 /// uploads in this.
 pub fn js_try(f : () -> Unit) -> String? {
   gl_option(ffi_js_try(f))
+}
+
+///|
+/// Native twin: `undefined` has no generic native inhabitant, and the
+/// WebGL renderer that consumes these fields is JS-only on native.
+#cfg(target = "native")
+pub fn[T] uninitialized() -> T {
+  abort("three: uninitialized() has no native inhabitant; WebGLRenderer is JS-only on native")
 }

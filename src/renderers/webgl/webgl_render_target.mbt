@@ -10,24 +10,48 @@
 
 ///|
 /// Marker for `WebGLRenderTarget::new`; values are core `RenderTarget`s.
+#cfg(target = "js")
 #external
 pub type WebGLRenderTarget
 
+#cfg(target = "native")
+pub struct WebGLRenderTarget {
+  handle : @core.JsValue
+}
+
 ///|
 /// Marker for `WebGL3DRenderTarget::new`.
+#cfg(target = "js")
 #external
 pub type WebGL3DRenderTarget
 
+#cfg(target = "native")
+pub struct WebGL3DRenderTarget {
+  handle : @core.JsValue
+}
+
 ///|
 /// Marker for `WebGLArrayRenderTarget::new`.
+#cfg(target = "js")
 #external
 pub type WebGLArrayRenderTarget
+
+#cfg(target = "native")
+pub struct WebGLArrayRenderTarget {
+  handle : @core.JsValue
+}
 
 ///|
 /// Marker for `WebGLCubeRenderTarget::new` and its methods, which take the core
 /// `RenderTarget` as `self`.
+#cfg(target = "js")
 #external
 pub type WebGLCubeRenderTarget
+
+#cfg(target = "native")
+pub struct WebGLCubeRenderTarget {
+  handle : @core.JsValue
+}
 
 ///|
 #derive(Eq)
