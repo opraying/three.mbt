@@ -5,9 +5,12 @@
 
 ///|
 /// `buffer.byteLength`.
+#cfg(target = "js")
+#cfg(target = "js")
 extern "js" fn gltf_byte_length(buffer : JsValue) -> Int32 = "(b) => b.byteLength"
 
 ///|
+#cfg(target = "js")
 fn gltf_test_json(text : String) -> JsValue {
   gltf_json_parse(gltf_js_string(text))
 }
@@ -72,6 +75,7 @@ async test "AddonPromise all preserves mixed values and nested arrays" {
 }
 
 ///|
+#cfg(target = "js")
 test "child credentials" {
   let loader = GLTFLoader::new()
   loader.set_with_credentials(true) |> ignore
@@ -95,11 +99,13 @@ test "child credentials" {
 priv struct GLTFMeshQuantizationTestPlugin {}
 
 ///|
+#cfg(target = "js")
 impl GLTFPlugin for GLTFMeshQuantizationTestPlugin with fn name(_) {
   "TEST"
 }
 
 ///|
+#cfg(target = "js")
 test "register and unregister compare callbacks by identity" {
   let loader = GLTFLoader::new()
   inspect(loader.plugin_callbacks.length(), content="19")
@@ -113,6 +119,7 @@ test "register and unregister compare callbacks by identity" {
 }
 
 ///|
+#cfg(target = "js")
 test "CUBICSPLINE animations can be made additive at an interpolated frame" {
   let json = gltf_test_json("{\"asset\":{\"version\":\"2.0\"},\"nodes\":[{}]}")
   let parser = GLTFParser::new(json, {
@@ -167,6 +174,7 @@ test "CUBICSPLINE animations can be made additive at an interpolated frame" {
 }
 
 ///|
+#cfg(target = "js")
 test "cubic spline quaternion interpolant normalizes" {
   let times = [0.0, 1.0]
   let values = [
@@ -184,6 +192,8 @@ test "cubic spline quaternion interpolant normalizes" {
 
 ///|
 /// A minimal `.glb` with the given JSON text and an 8-byte BIN chunk.
+#cfg(target = "js")
+#cfg(target = "js")
 extern "js" fn gltf_test_glb(json : String, version : Int32) -> JsValue =
   #|(json, version) => {
   #|  const text = new TextEncoder().encode(json);
@@ -197,6 +207,7 @@ extern "js" fn gltf_test_glb(json : String, version : Int32) -> JsValue =
   #|}
 
 ///|
+#cfg(target = "js")
 test "binary glTF container" {
   let glb = GLTFBinaryExtension::new(gltf_test_glb("{\"asset\":{}}", 2))
   inspect(glb.header.magic, content="glTF")
@@ -218,9 +229,12 @@ test "binary glTF container" {
 }
 
 ///|
+#cfg(target = "js")
+#cfg(target = "js")
 extern "js" fn gltf_error_message(e : JsValue) -> JsValue = "(e) => e.message"
 
 ///|
+#cfg(target = "js")
 test "unsupported assets reach onError" {
   let errors = []
   GLTFLoader::new().parse(
@@ -238,6 +252,7 @@ test "unsupported assets reach onError" {
 }
 
 ///|
+#cfg(target = "js")
 test "primitive keys" {
   inspect(
     gltf_create_primitive_key(
@@ -258,6 +273,7 @@ test "primitive keys" {
 }
 
 ///|
+#cfg(target = "js")
 test "unique names" {
   let parser = GLTFParser::new(gltf_test_json("{}"), {
     path: "",
@@ -286,6 +302,7 @@ test "unique names" {
 }
 
 ///|
+#cfg(target = "js")
 test "texture transform" {
   let ext = GLTFTextureTransformExtension::new()
   let texture = @core.Texture::new()

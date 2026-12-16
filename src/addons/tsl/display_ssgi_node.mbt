@@ -31,16 +31,20 @@ let _ssgi_node_temporal_rotations : Array[Double] = [60, 300, 180, 240, 120, 0]
 let _ssgi_node_spatial_offsets : Array[Double] = [0, 0.5, 0.25, 0.75]
 
 ///|
+#cfg(target = "js")
 extern "js" fn ssgi_node_math_round(x : Double) -> Double = "Math.round"
 
 ///|
 /// `console.error( message )`.
+#cfg(target = "js")
 extern "js" fn ssgi_node_console_error(message : String) -> Unit = "(m) => console.error( m )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ssgi_node_nan() -> Double = "() => NaN"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ssgi_node_math_tan(x : Double) -> Double = "Math.tan"
 
 ///|

@@ -25,10 +25,12 @@ pub fn load_display_smaa_node() -> Unit {
 
 ///|
 /// `new Image()` (an `HTMLImageElement`).
+#cfg(target = "js")
 extern "js" fn smaa_node_new_image() -> @core.JsValue = "() => new Image()"
 
 ///|
 /// `image.src = src`.
+#cfg(target = "js")
 extern "js" fn smaa_node_set_image_src(
   image : @core.JsValue,
   src : String,
@@ -36,6 +38,7 @@ extern "js" fn smaa_node_set_image_src(
 
 ///|
 /// `image.onload = function () { f() }`.
+#cfg(target = "js")
 extern "js" fn smaa_node_set_image_onload(
   image : @core.JsValue,
   f : () -> Unit,

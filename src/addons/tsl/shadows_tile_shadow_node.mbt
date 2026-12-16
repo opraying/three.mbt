@@ -38,9 +38,11 @@ let _tile_shadow_node_look_target : @math.Vector3 = @math.Vector3::new(
 )
 
 ///|
+#cfg(target = "js")
 extern "js" fn tile_shadow_node_js_and(a : Double, b : Double) -> Double = "(a, b) => a & b"
 
 ///|
+#cfg(target = "js")
 extern "js" fn tile_shadow_node_js_or(a : Double, b : Double) -> Double = "(a, b) => a | b"
 
 ///|

@@ -54,6 +54,7 @@ const ORBIT_STATE_TOUCH_DOLLY_ROTATE : Int32 = 6
 let _orbit_eps : Double = 0.000001
 
 ///|
+#cfg(target = "js")
 extern "js" fn orbit_default_keys() -> @core.JsValue = "() => ({ LEFT: 'ArrowLeft', UP: 'ArrowUp', RIGHT: 'ArrowRight', BOTTOM: 'ArrowDown' })"
 
 ///|

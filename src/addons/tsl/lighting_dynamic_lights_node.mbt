@@ -1,6 +1,7 @@
 // examples/jsm/tsl/lighting/DynamicLightsNode.js
 
 ///|
+#cfg(target = "js")
 extern "js" fn dynamic_lights_node_js_compare(a : String, b : String) -> Int32 = "(a, b) => a < b ? -1 : a > b ? 1 : 0"
 
 ///|

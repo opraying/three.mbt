@@ -33,6 +33,7 @@ pub fn load_display_ssr_node() -> Unit {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ssr_node_math_round(x : Double) -> Double = "Math.round"
 
 ///|
@@ -398,6 +399,7 @@ pub impl @nodes.NodeClass for SSRNode with fn update_before(self, _, frame) {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ssr_node_js_mod(a : Double, b : Double) -> Double = "(a, b) => a % b"
 
 ///|

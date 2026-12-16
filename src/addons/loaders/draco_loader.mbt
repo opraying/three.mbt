@@ -33,13 +33,21 @@ pub(all) struct DRACODecoderPaths {
 }
 
 ///|
+#cfg(target = "js")
 #external
 priv type DracoJsWorker
 
+#cfg(target = "native")
+priv struct DracoJsWorker {
+  handle : @core.JsValue
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn draco_new_worker(url : String) -> DracoJsWorker = "(u) => new Worker(u)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn draco_worker_post_init(
   worker : DracoJsWorker,
   decoder_config : JsValue,
@@ -47,6 +55,7 @@ extern "js" fn draco_worker_post_init(
   #|(w, c) => { w.postMessage({ type: 'init', decoderConfig: c }); }
 
 ///|
+#cfg(target = "js")
 extern "js" fn draco_worker_post_decode(
   worker : DracoJsWorker,
   id : Int32,
@@ -56,6 +65,7 @@ extern "js" fn draco_worker_post_decode(
   #|(w, id, taskConfig, buffer) => { w.postMessage({ type: 'decode', id: id, taskConfig, buffer }, [buffer]); }
 
 ///|
+#cfg(target = "js")
 extern "js" fn draco_worker_set_onmessage(
   worker : DracoJsWorker,
   f : (JsValue) -> Unit,
@@ -63,6 +73,7 @@ extern "js" fn draco_worker_set_onmessage(
   #|(w, f) => { w.onmessage = function (e) { f(e.data); }; }
 
 ///|
+#cfg(target = "js")
 extern "js" fn draco_worker_terminate(worker : DracoJsWorker) -> Unit = "(w) => w.terminate()"
 
 ///|
@@ -93,42 +104,54 @@ priv struct DracoCachedTask {
 let draco_task_cache : @webgl.WeakMap[JsValue, DracoCachedTask] = @webgl.WeakMap::new()
 
 ///|
+#cfg(target = "js")
 extern "js" fn draco_json_stringify(value : JsValue) -> String = "(v) => JSON.stringify(v)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn draco_byte_length(buffer : JsValue) -> Int32 = "(b) => b.byteLength"
 
 ///|
+#cfg(target = "js")
 extern "js" fn draco_use_js(decoder_config : JsValue) -> Bool =
   #|(c) => typeof WebAssembly !== 'object' || c.type === 'js'
 
 ///|
+#cfg(target = "js")
 extern "js" fn draco_create_object_url(body : String) -> String =
   #|(body) => URL.createObjectURL(new Blob([body]))
 
 ///|
+#cfg(target = "js")
 extern "js" fn draco_revoke_object_url(url : String) -> Unit = "(u) => URL.revokeObjectURL(u)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn draco_is_float32_array(array : JsValue) -> Bool = "(a) => a instanceof Float32Array"
 
 ///|
+#cfg(target = "js")
 extern "js" fn draco_truthy(value : JsValue) -> Bool = "(v) => !!v"
 
 ///|
+#cfg(target = "js")
 extern "js" fn draco_console_warn(message : String) -> Unit = "(m) => console.warn(m)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn draco_console_error(message : String) -> Unit = "(m) => console.error(m)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn draco_console_log(message : String, value : JsValue) -> Unit = "(m, v) => console.log(m, v)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn draco_type_error(message : String) -> JsValue = "(m) => new TypeError(m)"
 
 ///|
 /// `workerPool.sort( f )`: JS's sort, as upstream's comparator never returns 0.
+#cfg(target = "js")
 extern "js" fn draco_sort_raw(
   array : FixedArray[DracoWorker],
   f : (DracoWorker, DracoWorker) -> Double,
@@ -148,6 +171,7 @@ fn draco_sort_workers(
 
 ///|
 /// `{ attributeIDs, attributeTypes, useUniqueIDs, vertexColorSpace }`.
+#cfg(target = "js")
 extern "js" fn draco_task_config(
   attribute_ids : JsValue,
   attribute_types : JsValue,
@@ -158,6 +182,7 @@ extern "js" fn draco_task_config(
 
 ///|
 /// A JS object with the map's keys in insertion order.
+#cfg(target = "js")
 fn[V] draco_object(map : Map[String, V]) -> JsValue {
   let object = JsValue::object()
   for key, value in map {
@@ -897,3 +922,13 @@ let draco_worker_body : String =
   #|	}
   #|
   #|
+
+///|
+#cfg(target = "native")
+fn[V : @core.JsBox] draco_object(map : Map[String, V]) -> JsValue {
+  let object = JsValue::object()
+  for key, value in map {
+    object.set(key, JsValue::of(value))
+  }
+  object
+}

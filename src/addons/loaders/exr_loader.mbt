@@ -110,16 +110,24 @@ pub fn EXRLoader::set_part(self : EXRLoader, value : Int32) -> EXRLoader {
 
 ///|
 /// A JS `DataView`.
+#cfg(target = "js")
 #external
 priv type ExrDataView
 
+#cfg(target = "native")
+priv struct ExrDataView {
+  handle : @core.JsValue
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn ExrDataView::of_buffer(
   buffer : @core.ArrayBuffer,
 ) -> ExrDataView = "(b) => new DataView(b)"
 
 ///|
 /// `new DataView( buffer, offset, length )`.
+#cfg(target = "js")
 extern "js" fn ExrDataView::new(
   buffer : @core.ArrayBuffer,
   offset : Int32,
@@ -127,9 +135,11 @@ extern "js" fn ExrDataView::new(
 ) -> ExrDataView = "(b, o, l) => new DataView(b, o, l)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ExrDataView::buffer(self : ExrDataView) -> @core.ArrayBuffer = "(v) => v.buffer"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ExrDataView::get_uint32(
   self : ExrDataView,
   offset : Int32,
@@ -137,6 +147,7 @@ extern "js" fn ExrDataView::get_uint32(
 ) -> Double = "(v, o, l) => v.getUint32(o, l)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ExrDataView::get_int32(
   self : ExrDataView,
   offset : Int32,
@@ -144,6 +155,7 @@ extern "js" fn ExrDataView::get_int32(
 ) -> Int32 = "(v, o, l) => v.getInt32(o, l)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ExrDataView::get_uint16(
   self : ExrDataView,
   offset : Int32,
@@ -151,18 +163,21 @@ extern "js" fn ExrDataView::get_uint16(
 ) -> Int32 = "(v, o, l) => v.getUint16(o, l)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ExrDataView::get_uint8(
   self : ExrDataView,
   offset : Int32,
 ) -> Int32 = "(v, o) => v.getUint8(o)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ExrDataView::get_int8(
   self : ExrDataView,
   offset : Int32,
 ) -> Int32 = "(v, o) => v.getInt8(o)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ExrDataView::get_float32(
   self : ExrDataView,
   offset : Int32,
@@ -171,6 +186,7 @@ extern "js" fn ExrDataView::get_float32(
 
 ///|
 /// `Number( dataView.getBigInt64( offset, littleEndian ) )`.
+#cfg(target = "js")
 extern "js" fn ExrDataView::get_big_int64_number(
   self : ExrDataView,
   offset : Int32,
@@ -178,6 +194,7 @@ extern "js" fn ExrDataView::get_big_int64_number(
 ) -> Double = "(v, o, l) => Number(v.getBigInt64(o, l))"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ExrDataView::set_uint16(
   self : ExrDataView,
   offset : Int32,
@@ -186,6 +203,7 @@ extern "js" fn ExrDataView::set_uint16(
 ) -> Unit = "(v, o, x, l) => v.setUint16(o, x, l)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ExrDataView::set_uint32(
   self : ExrDataView,
   offset : Int32,
@@ -194,6 +212,7 @@ extern "js" fn ExrDataView::set_uint32(
 ) -> Unit = "(v, o, x, l) => v.setUint32(o, x, l)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ExrDataView::set_float32(
   self : ExrDataView,
   offset : Int32,
@@ -202,12 +221,14 @@ extern "js" fn ExrDataView::set_float32(
 ) -> Unit = "(v, o, x, l) => v.setFloat32(o, x, l)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_array_buffer_byte_length(
   buffer : @core.ArrayBuffer,
 ) -> Int32 = "(b) => b.byteLength"
 
 ///|
 /// `buffer.slice( start, end )`.
+#cfg(target = "js")
 extern "js" fn exr_array_buffer_slice(
   buffer : @core.ArrayBuffer,
   start : Int32,
@@ -216,6 +237,7 @@ extern "js" fn exr_array_buffer_slice(
 
 ///|
 /// `array.slice( start, end )` with an end that may exceed the `Int` range.
+#cfg(target = "js")
 extern "js" fn exr_typed_slice(
   array : @core.TypedArray,
   start : Int32,
@@ -224,6 +246,7 @@ extern "js" fn exr_typed_slice(
 
 ///|
 /// `new globalThis[ name ]( length )`, with a length that may be fractional or huge.
+#cfg(target = "js")
 extern "js" fn exr_new_typed(
   name : String,
   length : Double,
@@ -231,6 +254,7 @@ extern "js" fn exr_new_typed(
 
 ///|
 /// `new globalThis[ name ]( buffer, byteOffset, length )`.
+#cfg(target = "js")
 extern "js" fn exr_typed_view(
   name : String,
   buffer : @core.ArrayBuffer,
@@ -239,6 +263,7 @@ extern "js" fn exr_typed_view(
 ) -> @core.TypedArray = "(n, b, o, l) => new globalThis[n](b, o, l)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_typed_of_buffer(
   name : String,
   buffer : @core.ArrayBuffer,
@@ -246,6 +271,7 @@ extern "js" fn exr_typed_of_buffer(
 
 ///|
 /// `array.fill( value )` with `start`/`end`.
+#cfg(target = "js")
 extern "js" fn exr_typed_fill(
   array : @core.TypedArray,
   value : Double,
@@ -255,64 +281,83 @@ extern "js" fn exr_typed_fill(
 
 ///|
 /// `new TextDecoder().decode( bytes )`.
+#cfg(target = "js")
 extern "js" fn exr_text_decode(bytes : @core.TypedArray) -> String = "(b) => new TextDecoder().decode(b)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_new_uint8_from_buffer(
   buffer : @core.JsValue,
 ) -> @core.TypedArray = "(b) => new Uint8Array(b)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_data_view_from_js(buffer : @core.JsValue) -> ExrDataView = "(b) => new DataView(b)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_throw_error(message : String) -> Unit = "(m) => { throw new Error(m); }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_throw_type_error(message : String) -> Unit = "(m) => { throw new TypeError(m); }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_console_warn(message : String) -> Unit = "(m) => console.warn(m)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_console_error(message : String, value : Int32) -> Unit = "(m, v) => console.error(m, v)"
 
 ///|
 /// JS `String( number )`, for numbers in error messages.
+#cfg(target = "js")
 extern "js" fn exr_number_string(value : Double) -> String = "(v) => String(v)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_math_pow(x : Double, y : Double) -> Double = "Math.pow"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_math_log(x : Double) -> Double = "Math.log"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_math_log2(x : Double) -> Double = "Math.log2"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_math_cos(x : Double) -> Double = "Math.cos"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_math_abs(x : Double) -> Double = "Math.abs"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_math_max(x : Double, y : Double) -> Double = "Math.max"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_math_min(x : Double, y : Double) -> Double = "Math.min"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_math_floor(x : Double) -> Double = "Math.floor"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_math_ceil(x : Double) -> Double = "Math.ceil"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_math_trunc(x : Double) -> Double = "Math.trunc"
 
 ///|
 /// `x | 0`.
+#cfg(target = "js")
 extern "js" fn exr_to_int32(x : Double) -> Int32 = "(x) => x | 0"
 
 // --- constants -----------------------------------------------------------------------
@@ -451,9 +496,11 @@ priv struct ExrHeader {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_js_object() -> @core.JsValue = "() => ({})"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_js_set(
   o : @core.JsValue,
   k : String,
@@ -461,11 +508,13 @@ extern "js" fn exr_js_set(
 ) -> Unit = "(o, k, v) => { o[k] = v; }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_js_array(
   values : FixedArray[@core.JsValue],
 ) -> @core.JsValue = "(a) => Array.from(a)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_js_bool(value : Bool) -> @core.JsValue = "(b) => b"
 
 ///|
@@ -573,6 +622,7 @@ fn ExrHeader::compression(self : ExrHeader) -> String {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_js_string_of(value : @core.JsValue) -> String = "(v) => String(v)"
 
 ///|
@@ -2391,12 +2441,15 @@ fn exr_uncompress_dwa(state : ExrParse, info : ExrDecoder) -> ExrDataView {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_string_length(s : String) -> Int32 = "(s) => s.length"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_last_index_of_dot(s : String) -> Int32 = "(s) => s.lastIndexOf('.')"
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_substring_from(s : String, start : Int32) -> String = "(s, i) => s.substring(i)"
 
 // --- primitive readers ---------------------------------------------------------------------
@@ -2424,6 +2477,7 @@ fn exr_parse_null_terminated_string(
 
 ///|
 /// `array[ index ]` with a JS number index (`undefined` past the end).
+#cfg(target = "js")
 extern "js" fn exr_typed_get_number(
   array : @core.TypedArray,
   index : Double,
@@ -2765,6 +2819,7 @@ fn ExrDecoder::store(
 
 ///|
 /// `array[ index ] = value` for a JS number index (out-of-range writes are dropped).
+#cfg(target = "js")
 extern "js" fn exr_typed_set_at(
   array : @core.TypedArray,
   index : Double,
@@ -3565,6 +3620,7 @@ fn ExrParse::decode(self : ExrParse, decoder : ExrDecoder) -> Unit {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn exr_tex_extra(header : @core.JsValue) -> @core.JsValue = "(h) => ({ header: h })"
 
 ///|

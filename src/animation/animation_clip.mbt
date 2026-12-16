@@ -345,13 +345,13 @@ let _animation_clip_box_store : Array[AnimationClip] = []
 
 ///|
 #cfg(target = "native")
-impl @core.JsBox for AnimationClip with fn js_box(self : AnimationClip) -> @core.JsValue {
+pub impl @core.JsBox for AnimationClip with fn js_box(self : AnimationClip) -> @core.JsValue {
   @core.jsbox_wrap_value(_animation_clip_box_store, self)
 }
 
 ///|
 #cfg(target = "native")
-impl @core.JsUnbox for AnimationClip with fn js_unbox(v : @core.JsValue) -> AnimationClip {
+pub impl @core.JsUnbox for AnimationClip with fn js_unbox(v : @core.JsValue) -> AnimationClip {
   @core.jsbox_unwrap_value(_animation_clip_box_store, v)
 }
 

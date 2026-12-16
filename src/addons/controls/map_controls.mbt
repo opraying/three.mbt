@@ -15,8 +15,14 @@ let _map_pan_current : @math.Vector3 = @math.Vector3::new(0.0, 0.0, 0.0)
 
 ///|
 /// Marker for the `MapControls` constructor, which returns an `OrbitControls`.
+#cfg(target = "js")
 #external
 pub type MapControls
+
+#cfg(target = "native")
+pub struct MapControls {
+  handle : @core.JsValue
+}
 
 ///|
 /// `new MapControls( object, domElement )`.

@@ -73,6 +73,7 @@ fn tile_shadow_node_helper_material(mesh : @core.Object3D) -> @core.Material {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn tile_shadow_node_helper_math_floor(x : Double) -> Double = "Math.floor"
 
 ///|

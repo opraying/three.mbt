@@ -1,9 +1,11 @@
 // examples/jsm/tsl/display/BilateralBlurNode.js
 
 ///|
+#cfg(target = "js")
 extern "js" fn bilateral_blur_node_math_exp(x : Double) -> Double = "Math.exp"
 
 ///|
+#cfg(target = "js")
 extern "js" fn bilateral_blur_node_math_round(x : Double) -> Double = "Math.round"
 
 ///|

@@ -10,12 +10,15 @@
 // material; with `glsl=true` the same again through GLSLNodeBuilder (`<name>_glsl`).
 
 ///|
+#cfg(target = "js")
 extern "js" fn a4_shader_diff_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.SHADER_DIFF === '1'"
 
 ///|
+#cfg(target = "js")
 extern "js" fn a4_only() -> String = "() => (typeof process !== 'undefined' && process.env.A4_ONLY) || ''"
 
 ///|
+#cfg(target = "js")
 extern "js" fn a4_flow_json(
   code : String,
   result : String,
@@ -30,6 +33,7 @@ extern "js" fn a4_flow_json(
 ///|
 /// The recording mock WebGL 2 context (`createMockGL( { extensions } )`), loaded from
 /// diff/core/webgl/harness/mock_gl.cjs as upstream_a4.mjs does.
+#cfg(target = "js")
 extern "js" fn a4_mock_gl_js(extensions : FixedArray[String]) -> @core.JsValue =
   #|(extensions) => {
   #|  const { createRequire } = process.getBuiltinModule( 'node:module' );
@@ -48,9 +52,11 @@ extern "js" fn a4_mock_gl_js(extensions : FixedArray[String]) -> @core.JsValue =
   #|}
 
 ///|
+#cfg(target = "js")
 extern "js" fn a4_stub_canvas() -> @core.JsValue = "() => ({ style: {}, width: 300, height: 150, addEventListener() {}, removeEventListener() {}, getContext() { return null; } })"
 
 ///|
+#cfg(target = "js")
 let a4_default_extensions : Array[String] = [
   "EXT_color_buffer_float", "EXT_color_buffer_half_float", "OES_texture_float_linear",
   "EXT_texture_filter_anisotropic", "WEBGL_multi_draw", "KHR_parallel_shader_compile",
@@ -64,26 +70,31 @@ let a4_default_extensions : Array[String] = [
 priv struct A4Backend {}
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for A4Backend with fn class_name(_) {
   "WebGPUBackend"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for A4Backend with fn has_flag(_, flag) {
   flag == "isWebGPUBackend"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for A4Backend with fn coordinate_system(_, _) {
   @core.WebGPUCoordinateSystem
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for A4Backend with fn has_compatibility(_, _, name) {
   name == @core.Compatibility_TEXTURE_COMPARE
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for A4Backend with fn has_feature(_, backend, name) {
   @webgpu.wgsl_backend_state(backend).features.contains(
     @webgpu.wgsl_gpu_feature_name(name),
@@ -92,6 +103,7 @@ impl @nodes.BackendClass for A4Backend with fn has_feature(_, backend, name) {
 
 ///|
 /// `new WebGPURenderer( { canvas } )`, `_bindings = undefined`, marked initialized.
+#cfg(target = "js")
 fn a4_wgsl_renderer() -> @nodes.Renderer {
   let r = @nodes.Renderer::foundation_stub()
   r.backend.class_ = A4Backend::{ }
@@ -104,6 +116,7 @@ fn a4_wgsl_renderer() -> @nodes.Renderer {
 ///|
 /// `new WebGPURenderer( { canvas, forceWebGL: true } )` with the mock `gl` and a
 /// `WebGLExtensions` over it, as G10's renderer `a`.
+#cfg(target = "js")
 fn a4_glsl_renderer() -> @nodes.Renderer {
   let parameters = @core.JsValue::object()
   parameters.set("canvas", a4_stub_canvas())
@@ -122,6 +135,7 @@ fn a4_glsl_renderer() -> @nodes.Renderer {
 }
 
 ///|
+#cfg(target = "js")
 fn a4_attribute(n : Int32, item_size : Int32) -> @core.GeometryAttribute {
   Buffer(
     @core.BufferAttribute::new(
@@ -133,6 +147,7 @@ fn a4_attribute(n : Int32, item_size : Int32) -> @core.GeometryAttribute {
 
 ///|
 /// The mesh geometry of the scenarios (position, normal, uv).
+#cfg(target = "js")
 fn a4_geometry() -> @core.BufferGeometry {
   let g = @core.BufferGeometry::new()
   g.set_attribute("position", a4_attribute(24, 3)) |> ignore
@@ -143,6 +158,7 @@ fn a4_geometry() -> @core.BufferGeometry {
 
 ///|
 /// `bindingsOf( builder )`: each bind group's bindings with their visibility.
+#cfg(target = "js")
 fn a4_bindings(b : @nodes.NodeBuilder) -> String {
   b
   .get_bindings()
@@ -159,6 +175,7 @@ fn a4_bindings(b : @nodes.NodeBuilder) -> String {
 
 ///|
 /// A named texture, as upstream_a4.mjs's `tex( name )`.
+#cfg(target = "js")
 fn a4_tex(name : String) -> @core.Texture {
   let t = @core.Texture::new()
   t.name = name
@@ -167,6 +184,7 @@ fn a4_tex(name : String) -> @core.Texture {
 
 ///|
 /// A depth texture of size 4x4 named `name`.
+#cfg(target = "js")
 fn a4_depth_tex(name : String) -> @core.Texture {
   let t = @core.DepthTexture::new(width=4, height=4)
   t.name = name
@@ -194,11 +212,13 @@ priv struct A4Scenarios {
 }
 
 ///|
+#cfg(target = "js")
 fn A4Scenarios::new() -> A4Scenarios {
   { list: [], }
 }
 
 ///|
+#cfg(target = "js")
 fn A4Scenarios::flow(
   self : A4Scenarios,
   name : String,
@@ -222,6 +242,7 @@ fn A4Scenarios::flow(
 
 ///|
 /// A full `build()` of a mesh with `material`, as the renderer builds a pass's quad.
+#cfg(target = "js")
 fn a4_build_material(
   material : @core.Material,
   renderer : @nodes.Renderer,
@@ -247,6 +268,7 @@ fn a4_build_material(
 }
 
 ///|
+#cfg(target = "js")
 fn a4_run_one(
   s : A4Scenario,
   renderer : @nodes.Renderer,
@@ -316,6 +338,7 @@ fn a4_run_one(
 
 ///|
 /// Runs a group's scenarios and prints each record (`@@SHADER <name> <json>`).
+#cfg(target = "js")
 fn a4_run(scenarios : A4Scenarios) -> Unit {
   let wgsl = a4_wgsl_renderer()
   let glsl = if a4_shader_diff_enabled() {
@@ -345,6 +368,7 @@ fn a4_run(scenarios : A4Scenarios) -> Unit {
 ///|
 /// Group `basic`: the add-ons without internal passes (a4/basic.mjs). The modules are
 /// loaded first, in the upstream group's `modules` order.
+#cfg(target = "js")
 test "a4 basic shader scenarios (compared with upstream by run.mjs)" {
   @tsl.load_display_bleach_bypass()
   @tsl.load_display_crt()
@@ -552,4 +576,16 @@ test "a4 basic shader scenarios (compared with upstream by run.mjs)" {
     glsl=true,
   )
   a4_run(s)
+}
+
+///|
+#cfg(target = "js")
+impl @core.JsBox for A4Backend with fn js_box(self : A4Backend) -> @core.JsValue {
+  @core.JsValue::of(self)
+}
+
+///|
+#cfg(target = "js")
+impl @core.JsUnbox for A4Backend with fn js_unbox(v : @core.JsValue) -> A4Backend {
+  v.cast()
 }

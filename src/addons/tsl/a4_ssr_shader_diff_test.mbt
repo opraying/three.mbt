@@ -2,6 +2,7 @@
 // RecurrentDenoiseNode, through WGSLNodeBuilder (and GLSLNodeBuilder for `glsl=true`).
 
 ///|
+#cfg(target = "js")
 fn a4_ssr_persp() -> @core.Object3D {
   let c = @core.PerspectiveCamera::new(fov=50.0, aspect=1.5, near=0.1, far=20.0)
   c.position.set(0.0, 1.0, 3.0) |> ignore
@@ -10,6 +11,7 @@ fn a4_ssr_persp() -> @core.Object3D {
 }
 
 ///|
+#cfg(target = "js")
 fn a4_ssr_ortho() -> @core.Object3D {
   let c = @core.OrthographicCamera::new(
     left=-2.0,
@@ -26,6 +28,7 @@ fn a4_ssr_ortho() -> @core.Object3D {
 
 ///|
 /// An equirectangular half-float HDR (4x2) with CPU-side data.
+#cfg(target = "js")
 fn a4_ssr_hdr() -> @core.Texture {
   let data = @core.TypedArray::uint16(4 * 2 * 4)
   for i = 0; i < data.length(); i = i + 1 {
@@ -51,6 +54,7 @@ priv struct A4SSRInputs {
 }
 
 ///|
+#cfg(target = "js")
 fn a4_ssr_inputs() -> A4SSRInputs {
   let color = @nodes.texture(a4_tex("color"))
   let depth = @nodes.texture(a4_depth_tex("depth"))
@@ -60,6 +64,7 @@ fn a4_ssr_inputs() -> A4SSRInputs {
 }
 
 ///|
+#cfg(target = "js")
 fn a4_ssr_internals(n : @nodes.Node) -> Array[(String, @core.Material)] {
   let p = @tsl.SSRNode::of(n).unwrap()
   let list = [("ssr", p._ssr_material)]
@@ -71,16 +76,19 @@ fn a4_ssr_internals(n : @nodes.Node) -> Array[(String, @core.Material)] {
 }
 
 ///|
+#cfg(target = "js")
 fn a4_rd_internals(n : @nodes.Node) -> Array[(String, @core.Material)] {
   [("denoise", @tsl.RecurrentDenoiseNode::of(n).unwrap()._material)]
 }
 
 ///|
+#cfg(target = "js")
 fn a4_ssr_set(node : @nodes.Node, value : Double) -> Unit {
   @nodes.InputNode::set_value(node, Number(value))
 }
 
 ///|
+#cfg(target = "js")
 test "a4 ssr shader scenarios (compared with upstream by run.mjs)" {
   // the upstream group imports SSRNode.js, then RecurrentDenoiseNode.js
   @tsl.load_display_ssr_node()

@@ -69,9 +69,11 @@ let _trackball_move_direction : @math.Vector3 = @math.Vector3::new(
 )
 
 ///|
+#cfg(target = "js")
 extern "js" fn trackball_default_keys() -> @core.JsValue = "() => [ 'KeyA', 'KeyS', 'KeyD' ]"
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_index(value : @core.JsValue, index : Int32) -> @core.JsValue = "(v, i) => v[i]"
 
 ///|
@@ -560,6 +562,7 @@ fn TrackballControls::_roll_camera(self : TrackballControls) -> Unit {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn trackball_pointer_ids(
   first : @core.JsValue,
   second : @core.JsValue,

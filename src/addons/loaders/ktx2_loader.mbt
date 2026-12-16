@@ -5,6 +5,12 @@
 // functions go through `@utils.AddonPromise` with upstream's microtask steps.
 
 ///|
+/// A boxed `(JsValue) -> Unit` callback (fn types cannot carry trait impls).
+pub struct Ktx2Callback {
+  f : (@core.JsValue) -> Unit
+}
+
+///|
 /// Base URL of the Basis transcoder; upstream resolves `../libs/basis/` against its module.
 pub const KTX2_LIBS_URL : String = "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/basis/"
 
@@ -15,25 +21,35 @@ let ktx2_wasm_bin_url : String = KTX2_LIBS_URL + "basis_transcoder.wasm"
 let ktx2_wasm_js_url : String = KTX2_LIBS_URL + "basis_transcoder.js"
 
 ///|
+#cfg(target = "js")
 #external
 priv type Ktx2WeakMap
 
+#cfg(target = "native")
+priv struct Ktx2WeakMap {
+  handle : @core.JsValue
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn ktx2_weak_map_new() -> Ktx2WeakMap = "() => new WeakMap()"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ktx2_weak_map_has(
   map : Ktx2WeakMap,
   key : @core.JsValue,
 ) -> Bool = "(m, k) => m.has(k)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ktx2_weak_map_get(
   map : Ktx2WeakMap,
   key : @core.JsValue,
 ) -> @core.JsValue = "(m, k) => m.get(k)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ktx2_weak_map_set(
   map : Ktx2WeakMap,
   key : @core.JsValue,
@@ -59,45 +75,55 @@ let ktx2_active_loaders : Ref[Int32] = Ref(0)
 let ktx2_zstd : Ref[@utils.AddonPromise?] = Ref(None)
 
 ///|
+#cfg(target = "js")
 extern "js" fn ktx2_console_warn(message : String) -> Unit = "(m) => console.warn(m)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ktx2_has_msc_transcoder() -> Bool = "() => typeof MSC_TRANSCODER !== 'undefined'"
 
 ///|
 /// `typeof navigator !== 'undefined' && ...`: a desktop Linux browser.
+#cfg(target = "js")
 extern "js" fn ktx2_navigator_is_linux_desktop() -> Bool =
   #|() => typeof navigator !== 'undefined' &&
   #|  typeof navigator.platform !== 'undefined' && typeof navigator.userAgent !== 'undefined' &&
   #|  navigator.platform.indexOf( 'Linux' ) >= 0 && navigator.userAgent.indexOf( 'Android' ) < 0
 
 ///|
+#cfg(target = "js")
 extern "js" fn ktx2_astc_has_hdr_profile(
   extension : @webgl.GLExtension,
 ) -> Bool =
   #|(e) => e.getSupportedProfiles().includes( 'hdr' )
 
 ///|
+#cfg(target = "js")
 extern "js" fn ktx2_create_object_url(body : String) -> String = "(b) => URL.createObjectURL( new Blob( [ b ] ) )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ktx2_revoke_object_url(url : String) -> Unit = "(u) => URL.revokeObjectURL( u )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ktx2_array_buffer_slice0(
   buffer : @core.JsValue,
 ) -> @core.JsValue = "(b) => b.slice( 0 )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ktx2_new_uint8_array(buffer : @core.JsValue) -> @core.TypedArray = "(b) => new Uint8Array( b )"
 
 ///|
 /// `fn.substring( fn.indexOf( '{' ) + 1, fn.lastIndexOf( '}' ) )`.
+#cfg(target = "js")
 extern "js" fn ktx2_function_body(source : String) -> String =
   #|(fn) => fn.substring( fn.indexOf( '{' ) + 1, fn.lastIndexOf( '}' ) )
 
 ///|
 /// `new <name>( levelData.buffer, levelData.byteOffset, levelData.byteLength / <name>.BYTES_PER_ELEMENT )`.
+#cfg(target = "js")
 extern "js" fn ktx2_level_view(
   name : String,
   level_data : @core.TypedArray,
@@ -105,6 +131,7 @@ extern "js" fn ktx2_level_view(
   #|(name, d) => { const C = globalThis[ name ]; return new C( d.buffer, d.byteOffset, d.byteLength / C.BYTES_PER_ELEMENT ); }
 
 ///|
+#cfg(target = "js")
 extern "js" fn ktx2_subarray(
   data : @core.TypedArray,
   start : Double,
@@ -113,6 +140,7 @@ extern "js" fn ktx2_subarray(
 
 ///|
 /// `promise.then( f )` with `f` possibly `undefined`.
+#cfg(target = "js")
 extern "js" fn ktx2_promise_then(
   promise : @utils.AddonPromise,
   f : @core.JsValue,
@@ -120,6 +148,7 @@ extern "js" fn ktx2_promise_then(
 
 ///|
 /// `promise.catch( f )` with `f` possibly `undefined`.
+#cfg(target = "js")
 extern "js" fn ktx2_promise_catch(
   promise : @utils.AddonPromise,
   f : @core.JsValue,
@@ -127,6 +156,7 @@ extern "js" fn ktx2_promise_catch(
 
 ///|
 /// `_createTextureFrom`'s destructuring, which throws a `TypeError` without `data`.
+#cfg(target = "js")
 extern "js" fn ktx2_destructure_transcode_result(
   transcode_result : @core.JsValue,
 ) -> @core.JsValue =
@@ -136,12 +166,15 @@ extern "js" fn ktx2_destructure_transcode_result(
   #|}
 
 ///|
+#cfg(target = "js")
 extern "js" fn ktx2_js_length(array : @core.JsValue) -> Int32 = "(a) => a.length"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ktx2_js_at(array : @core.JsValue, i : Int32) -> @core.JsValue = "(a, i) => a[ i ]"
 
 ///|
+#cfg(target = "js")
 extern "js" fn ktx2_js_int(value : @core.JsValue) -> Int32 = "(v) => v"
 
 ///|
@@ -466,7 +499,7 @@ pub fn KTX2Loader::parse(
     )
   }
   let on_error_js = match on_error {
-    Some(f) => @core.JsValue::of(f)
+    Some(f) => @core.JsValue::of({ f, })
     None => @core.JsValue::undefined()
   }
 
@@ -476,8 +509,10 @@ pub fn KTX2Loader::parse(
     let cached_task : Ktx2Task = ktx2_weak_map_get(ktx2_task_cache, buffer).cast()
     let on_load_js = match on_load {
       Some(f) =>
-        @core.JsValue::of(fn(texture : @core.JsValue) -> Unit {
-          f(texture.cast())
+        @core.JsValue::of({
+          f: fn(texture : @core.JsValue) -> Unit {
+            f(texture.cast())
+          },
         })
       None => @core.JsValue::undefined()
     }

@@ -52,6 +52,7 @@ pub fn load_display_anaglyph_pass_node() -> Unit {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn anaglyph_pass_node_math_tan(x : Double) -> Double = "Math.tan"
 
 ///|

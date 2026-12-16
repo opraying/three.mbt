@@ -659,7 +659,7 @@ let _animation_action_box_store : Array[AnimationAction] = []
 
 ///|
 #cfg(target = "native")
-impl @core.JsBox for AnimationAction with fn js_box(
+pub impl @core.JsBox for AnimationAction with fn js_box(
   self : AnimationAction,
 ) -> @core.JsValue {
   @core.jsbox_wrap_value(_animation_action_box_store, self)
@@ -667,7 +667,7 @@ impl @core.JsBox for AnimationAction with fn js_box(
 
 ///|
 #cfg(target = "native")
-impl @core.JsUnbox for AnimationAction with fn js_unbox(
+pub impl @core.JsUnbox for AnimationAction with fn js_unbox(
   v : @core.JsValue,
 ) -> AnimationAction {
   @core.jsbox_unwrap_value(_animation_action_box_store, v)

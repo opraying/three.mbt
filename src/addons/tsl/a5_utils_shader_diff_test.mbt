@@ -3,26 +3,31 @@
 // SoftParticles) and tsl/math (Bayer, curlNoise, voronoiNoise).
 
 ///|
+#cfg(target = "js")
 fn a5_fv(v : Double, name : String) -> @nodes.Node {
   @nodes.float(v).to_var(name~)
 }
 
 ///|
+#cfg(target = "js")
 fn a5_v2(name : String) -> @nodes.Node {
   @nodes.vec2_of([0.25, 0.5]).to_var(name~)
 }
 
 ///|
+#cfg(target = "js")
 fn a5_v3(name : String) -> @nodes.Node {
   @nodes.vec3_of([0.1, 0.2, 0.3]).to_var(name~)
 }
 
 ///|
+#cfg(target = "js")
 fn a5_v4(name : String) -> @nodes.Node {
   @nodes.vec4_of([0.1, 0.2, 0.3, 0.4]).to_var(name~)
 }
 
 ///|
+#cfg(target = "js")
 test "a5 utils shader scenarios (compared with upstream by run.mjs)" {
   a5_run(
     fn() {

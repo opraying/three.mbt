@@ -1,6 +1,7 @@
 // examples/jsm/tsl/display/SSAONode.js
 
 ///|
+#cfg(target = "js")
 extern "js" fn ssao_node_math_round(x : Double) -> Double = "Math.round"
 
 ///|

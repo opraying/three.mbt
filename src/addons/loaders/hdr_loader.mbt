@@ -77,39 +77,55 @@ pub fn HDRLoader::set_data_type(self : HDRLoader, value : Int32) -> HDRLoader {
 
 ///|
 /// A JS `RegExp`.
+#cfg(target = "js")
 #external
 priv type HdrRegExp
 
+#cfg(target = "native")
+priv struct HdrRegExp {
+  handle : @core.JsValue
+}
+
 ///|
+#cfg(target = "js")
 extern "js" fn HdrRegExp::new(source : String) -> HdrRegExp = "(s) => new RegExp(s)"
 
 ///|
 /// `line.match( re )`: the match array or `null`.
+#cfg(target = "js")
 extern "js" fn hdr_match(line : String, re : HdrRegExp) -> @core.JsValue = "(l, r) => l.match(r)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn hdr_match_group(m : @core.JsValue, i : Int32) -> String = "(m, i) => m[i]"
 
 ///|
+#cfg(target = "js")
 extern "js" fn hdr_index_of_newline(s : String) -> Int32 = "(s) => s.indexOf(String.fromCharCode(10))"
 
 ///|
+#cfg(target = "js")
 extern "js" fn hdr_slice(s : String, start : Int32, end : Int32) -> String = "(s, a, b) => s.slice(a, b)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn hdr_string_length(s : String) -> Int32 = "(s) => s.length"
 
 ///|
+#cfg(target = "js")
 extern "js" fn hdr_char_at0(s : String) -> String = "(s) => s.charAt(0)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn hdr_parse_float(s : String) -> Double = "(s) => parseFloat(s)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn hdr_parse_int(s : String) -> Double = "(s) => parseInt(s, 10)"
 
 ///|
 /// `String.fromCharCode.apply( null, new Uint16Array( buffer.subarray( p, p + n ) ) )`.
+#cfg(target = "js")
 extern "js" fn hdr_chunk_string(
   buffer : @core.TypedArray,
   p : Int32,
@@ -117,15 +133,19 @@ extern "js" fn hdr_chunk_string(
 ) -> String = "(b, p, n) => String.fromCharCode.apply(null, new Uint16Array(b.subarray(p, p + n)))"
 
 ///|
+#cfg(target = "js")
 extern "js" fn hdr_throw_error(message : String) -> Unit = "(m) => { throw new Error(m); }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn hdr_math_pow(x : Double, y : Double) -> Double = "Math.pow"
 
 ///|
+#cfg(target = "js")
 extern "js" fn hdr_math_min(x : Double, y : Double) -> Double = "Math.min"
 
 ///|
+#cfg(target = "js")
 extern "js" fn hdr_tex_extra(
   header : String,
   gamma : Double,
@@ -451,12 +471,14 @@ fn hdr_rgbe_byte_to_rgb_half(
 
 ///|
 /// `new globalThis[ name ]( length )` with a length that may not be an integer.
+#cfg(target = "js")
 extern "js" fn hdr_new_typed_array(
   name : String,
   length : Double,
 ) -> @core.TypedArray = "(t, n) => new globalThis[t](n)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn hdr_new_uint8(buffer : @core.JsValue) -> @core.TypedArray = "(b) => new Uint8Array(b)"
 
 ///|

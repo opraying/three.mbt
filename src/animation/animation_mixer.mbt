@@ -841,7 +841,7 @@ let _animation_mixer_box_store : Array[AnimationMixer] = []
 
 ///|
 #cfg(target = "native")
-impl @core.JsBox for AnimationMixer with fn js_box(
+pub impl @core.JsBox for AnimationMixer with fn js_box(
   self : AnimationMixer,
 ) -> @core.JsValue {
   @core.jsbox_wrap_value(_animation_mixer_box_store, self)
@@ -849,7 +849,7 @@ impl @core.JsBox for AnimationMixer with fn js_box(
 
 ///|
 #cfg(target = "native")
-impl @core.JsUnbox for AnimationMixer with fn js_unbox(
+pub impl @core.JsUnbox for AnimationMixer with fn js_unbox(
   v : @core.JsValue,
 ) -> AnimationMixer {
   @core.jsbox_unwrap_value(_animation_mixer_box_store, v)

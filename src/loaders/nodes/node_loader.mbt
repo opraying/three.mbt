@@ -31,12 +31,15 @@ pub impl @loaders.LoaderLike for NodeLoader with fn loader(self) {
 pub impl @loaders.LoaderSettings for NodeLoader
 
 ///|
+#cfg(target = "js")
 extern "js" fn node_loader_json_parse(text : String) -> @core.JsValue = "(t) => JSON.parse(t)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn node_loader_delete(object : @core.JsValue, key : String) -> Unit = "(o, k) => { delete o[k]; }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn node_loader_array(
   value : @core.JsValue,
 ) -> FixedArray[@core.JsValue] = "(v) => v"
@@ -189,5 +192,40 @@ pub fn NodeLoader::create_node_from_type(
       @core.error("NodeLoader: Node type not found: " + type_)
       @tsl.float_of([])
     }
+  }
+}
+
+///|
+#cfg(target = "native")
+fn node_loader_json_parse(text : String) -> @core.JsValue {
+  let ok = Ref(true)
+  let parsed = @json.parse(text) catch {
+    _ => {
+      ok.val = false
+      @json.Json::null()
+    }
+  }
+  if ok.val {
+    @core.JsValue::from_json(parsed)
+  } else {
+    abort("SyntaxError: JSON.parse failed")
+  }
+}
+
+///|
+#cfg(target = "native")
+fn node_loader_delete(object : @core.JsValue, key : String) -> Unit {
+  match object {
+    @core.JsValue::ObjV(m) => ignore(m.remove(key))
+    _ => ()
+  }
+}
+
+///|
+#cfg(target = "native")
+fn node_loader_array(value : @core.JsValue) -> FixedArray[@core.JsValue] {
+  match value {
+    @core.JsValue::ArrV(items) => FixedArray::from_array(items)
+    _ => abort("TypeError: node_loader_array: value is not an array")
   }
 }

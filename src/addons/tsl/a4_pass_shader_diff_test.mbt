@@ -3,16 +3,19 @@
 // AnaglyphPassNode. See a4_shader_diff_test.mbt for the scenario kinds.
 
 ///|
+#cfg(target = "js")
 fn a4_pass_scene() -> @core.Object3D {
   @core.Scene::new()
 }
 
 ///|
+#cfg(target = "js")
 fn a4_pass_camera() -> @core.Object3D {
   @core.PerspectiveCamera::new()
 }
 
 ///|
+#cfg(target = "js")
 test "a4 pass shader scenarios (compared with upstream by run.mjs)" {
   // the upstream group's module imports, in order
   @tsl.load_display_retro_pass_node()

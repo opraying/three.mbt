@@ -2,33 +2,43 @@
 // properties upstream reads off `this.object` without knowing its class.
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_pow(x : Double, y : Double) -> Double = "Math.pow"
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_tan(x : Double) -> Double = "Math.tan"
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_atan(x : Double) -> Double = "Math.atan"
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_atan2(y : Double, x : Double) -> Double = "Math.atan2"
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_sin(x : Double) -> Double = "Math.sin"
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_cos(x : Double) -> Double = "Math.cos"
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_sqrt(x : Double) -> Double = "Math.sqrt"
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_abs(x : Double) -> Double = "Math.abs"
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_round(x : Double) -> Double = "Math.round"
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_is_finite(x : Double) -> Bool = "isFinite"
 
 ///|
@@ -46,10 +56,12 @@ let js_pi : Double = 3.141592653589793
 
 ///|
 /// `undefined` read as a number, so arithmetic gives `NaN` as in JS.
+#cfg(target = "js")
 extern "js" fn js_undefined_number() -> Double = "() => undefined"
 
 ///|
 /// JS truthiness of a number (`0` and `NaN` are falsy).
+#cfg(target = "js")
 extern "js" fn js_number_truthy(x : Double) -> Bool = "(x) => !!x"
 
 // Events: a DOM event is a `JsValue`; these read its properties.
@@ -57,14 +69,17 @@ extern "js" fn js_number_truthy(x : Double) -> Bool = "(x) => !!x"
 ///|
 /// `event[ key ]` as a number. Missing properties stay `undefined`, which behaves as in
 /// JS in arithmetic and comparisons.
+#cfg(target = "js")
 extern "js" fn ev_num(event : @core.JsValue, key : String) -> Double = "(e, k) => e[k]"
 
 ///|
 /// The truthiness of `event[ key ]`.
+#cfg(target = "js")
 extern "js" fn ev_bool(event : @core.JsValue, key : String) -> Bool = "(e, k) => !!e[k]"
 
 ///|
 /// `event[ key ] === value`.
+#cfg(target = "js")
 extern "js" fn ev_is(
   event : @core.JsValue,
   key : String,
@@ -72,6 +87,7 @@ extern "js" fn ev_is(
 ) -> Bool = "(e, k, v) => e[k] === v"
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_typeof_string(value : @core.JsValue) -> Bool = "(v) => typeof v === 'string'"
 
 ///|
@@ -93,6 +109,7 @@ fn prevent_default(event : @core.JsValue) -> Unit {
 
 ///|
 /// `{ pointerId, pageX, pageY }`.
+#cfg(target = "js")
 extern "js" fn make_pointer_event(
   pointer_id : Double,
   page_x : Double,
@@ -101,6 +118,7 @@ extern "js" fn make_pointer_event(
 
 ///|
 /// `{ clientX, clientY, deltaY }`.
+#cfg(target = "js")
 extern "js" fn make_wheel_event(
   client_x : Double,
   client_y : Double,
@@ -118,6 +136,7 @@ fn noop_listener(_event : @core.JsValue) -> Unit {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn dom_add_event_listener(
   target : @core.JsValue,
   type_ : String,
@@ -125,6 +144,7 @@ extern "js" fn dom_add_event_listener(
 ) -> Unit = "(t, n, l) => t.addEventListener(n, l)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn dom_remove_event_listener(
   target : @core.JsValue,
   type_ : String,
@@ -133,6 +153,7 @@ extern "js" fn dom_remove_event_listener(
 
 ///|
 /// `addEventListener( type, listener, { passive: false } )`.
+#cfg(target = "js")
 extern "js" fn dom_add_event_listener_not_passive(
   target : @core.JsValue,
   type_ : String,
@@ -141,6 +162,7 @@ extern "js" fn dom_add_event_listener_not_passive(
 
 ///|
 /// `addEventListener( type, listener, { passive: true, capture: true } )`.
+#cfg(target = "js")
 extern "js" fn dom_add_event_listener_passive_capture(
   target : @core.JsValue,
   type_ : String,
@@ -149,6 +171,7 @@ extern "js" fn dom_add_event_listener_passive_capture(
 
 ///|
 /// `removeEventListener( type, listener, { capture: true } )`.
+#cfg(target = "js")
 extern "js" fn dom_remove_event_listener_capture(
   target : @core.JsValue,
   type_ : String,
@@ -157,6 +180,7 @@ extern "js" fn dom_remove_event_listener_capture(
 
 ///|
 /// `removeEventListener( type, listener, { passive: true, capture: true } )`.
+#cfg(target = "js")
 extern "js" fn dom_remove_event_listener_passive_capture(
   target : @core.JsValue,
   type_ : String,
@@ -164,35 +188,42 @@ extern "js" fn dom_remove_event_listener_passive_capture(
 ) -> Unit = "(t, n, l) => t.removeEventListener(n, l, { passive: true, capture: true })"
 
 ///|
+#cfg(target = "js")
 extern "js" fn dom_owner_document(element : @core.JsValue) -> @core.JsValue = "(e) => e.ownerDocument"
 
 ///|
 /// The global `window`.
+#cfg(target = "js")
 extern "js" fn dom_window() -> @core.JsValue = "() => window"
 
 ///|
 /// The global `document`.
+#cfg(target = "js")
 extern "js" fn dom_document() -> @core.JsValue = "() => document"
 
 ///|
+#cfg(target = "js")
 extern "js" fn dom_set_pointer_capture(
   element : @core.JsValue,
   pointer_id : Double,
 ) -> Unit = "(e, i) => e.setPointerCapture(i)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn dom_release_pointer_capture(
   element : @core.JsValue,
   pointer_id : Double,
 ) -> Unit = "(e, i) => e.releasePointerCapture(i)"
 
 ///|
+#cfg(target = "js")
 extern "js" fn dom_get_bounding_client_rect(
   element : @core.JsValue,
 ) -> @core.JsValue = "(e) => e.getBoundingClientRect()"
 
 ///|
 /// `element.style[ key ] = value`.
+#cfg(target = "js")
 extern "js" fn dom_set_style(
   element : @core.JsValue,
   key : String,
@@ -200,42 +231,51 @@ extern "js" fn dom_set_style(
 ) -> Unit = "(e, k, v) => { e.style[k] = v; }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn dom_focus(element : @core.JsValue) -> Unit = "(e) => e.focus()"
 
 ///|
 /// `element.requestPointerLock( { unadjustedMovement } )`.
+#cfg(target = "js")
 extern "js" fn dom_request_pointer_lock(
   element : @core.JsValue,
   unadjusted_movement : Bool,
 ) -> Unit = "(e, u) => e.requestPointerLock({ unadjustedMovement: u })"
 
 ///|
+#cfg(target = "js")
 extern "js" fn dom_exit_pointer_lock(document : @core.JsValue) -> Unit = "(d) => d.exitPointerLock()"
 
 ///|
 /// `performance.now()`.
+#cfg(target = "js")
 extern "js" fn performance_now() -> Double = "() => performance.now()"
 
 ///|
 /// `window.requestAnimationFrame( callback )`.
+#cfg(target = "js")
 extern "js" fn window_request_animation_frame(
   callback : (Double) -> Unit,
 ) -> Double = "(f) => window.requestAnimationFrame(f)"
 
 ///|
 /// `window.cancelAnimationFrame( id )`.
+#cfg(target = "js")
 extern "js" fn window_cancel_animation_frame(id : Double) -> Unit = "(i) => window.cancelAnimationFrame(i)"
 
 ///|
 /// The global `cancelAnimationFrame( id )`.
+#cfg(target = "js")
 extern "js" fn global_cancel_animation_frame(id : Double) -> Unit = "(i) => cancelAnimationFrame(i)"
 
 ///|
 /// `navigator.clipboard.writeText( text )`.
+#cfg(target = "js")
 extern "js" fn clipboard_write_text(text : String) -> Unit = "(t) => { navigator.clipboard.writeText(t); }"
 
 ///|
 /// `navigator.clipboard.readText().then( callback )`.
+#cfg(target = "js")
 extern "js" fn clipboard_read_text(callback : (String) -> Unit) -> Unit = "(f) => { navigator.clipboard.readText().then(f); }"
 
 ///|

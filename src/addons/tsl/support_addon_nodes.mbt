@@ -73,6 +73,7 @@ pub fn[T] AddonModule::is_loaded(self : AddonModule[T]) -> Bool {
 
 ///|
 /// The class payload `name` of `node`'s class chain, cast to `T` (`X::of`).
+#cfg(target = "js")
 pub fn[T] addon_class_of(node : @nodes.Node, name : String) -> T? {
   match node.class_payload(name) {
     Some(p) => Some(p.cast())
@@ -157,6 +158,7 @@ pub fn addon_object3d_arg(
 
 ///|
 /// JS `a ** b` (as upstream's constant folding computes it).
+#cfg(target = "js")
 pub extern "js" fn addon_js_pow(a : Double, b : Double) -> Double =
   #|(a, b) => a ** b
 
@@ -165,6 +167,18 @@ pub extern "js" fn addon_js_pow(a : Double, b : Double) -> Double =
 pub fn addon_texture_uv_node(node : @nodes.Node) -> @nodes.Node? {
   match @nodes.TextureNode::of(node) {
     Some(t) => t.uv_node
+    None => None
+  }
+}
+
+///|
+#cfg(target = "native")
+pub fn[T : @core.JsUnbox] addon_class_of(
+  node : @nodes.Node,
+  name : String,
+) -> T? {
+  match node.class_payload(name) {
+    Some(p) => Some(p.cast())
     None => None
   }
 }

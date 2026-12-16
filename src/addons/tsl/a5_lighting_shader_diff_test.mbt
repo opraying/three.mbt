@@ -3,24 +3,29 @@
 // LightProbeGridNode) and tsl/shadows (TileShadowNode, TileShadowNodeHelper).
 
 ///|
+#cfg(target = "js")
 extern "js" fn a5_lighting_num(x : Double) -> String = "(x) => String(x)"
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_vec4(v : @math.Vector4) -> String {
   [v.x, v.y, v.z, v.w].map(a5_lighting_num).join(",")
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_vec3(v : @math.Vector3) -> String {
   [v.x, v.y, v.z].map(a5_lighting_num).join(",")
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_col(c : @math.Color) -> String {
   [c.r, c.g, c.b].map(a5_lighting_num).join(",")
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_point(x : Double, cast_shadow~ : Bool = false) -> @core.Object3D {
   let l = @core.PointLight::new(
     color=@math.Color::new(1.0, 0.5, 0.25),
@@ -35,6 +40,7 @@ fn a5_lighting_point(x : Double, cast_shadow~ : Bool = false) -> @core.Object3D 
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_spot(x : Double, map? : @core.Texture) -> @core.Object3D {
   let l = @core.SpotLight::new(
     color=@math.Color::new(0.25, 0.75, 1.0),
@@ -55,6 +61,7 @@ fn a5_lighting_spot(x : Double, map? : @core.Texture) -> @core.Object3D {
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_directional(x : Double) -> @core.Object3D {
   let l = @core.DirectionalLight::new(
     color=@math.Color::new(1.0, 1.0, 0.5),
@@ -67,6 +74,7 @@ fn a5_lighting_directional(x : Double) -> @core.Object3D {
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_hemisphere() -> @core.Object3D {
   let l = @core.HemisphereLight::new(
     sky_color=@math.Color::new(0.5, 0.75, 1.0),
@@ -79,6 +87,7 @@ fn a5_lighting_hemisphere() -> @core.Object3D {
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_ambient(i : Int32) -> @core.Object3D {
   @core.AmbientLight::new(
     color=@math.Color::new(0.1 * i.to_double(), 0.2, 0.3),
@@ -87,6 +96,7 @@ fn a5_lighting_ambient(i : Int32) -> @core.Object3D {
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_camera() -> @core.Object3D {
   let c = @core.PerspectiveCamera::new(fov=60.0, aspect=1.5, near=0.5, far=80.0)
   c.position.set(1.0, 2.0, 8.0) |> ignore
@@ -97,6 +107,7 @@ fn a5_lighting_camera() -> @core.Object3D {
 
 ///|
 /// `custom( name, ( r, isGLSL ) => buildMaterial( material, r, isGLSL, { lightsNode } ) )`.
+#cfg(target = "js")
 fn A5Scenarios::lit(
   self : A5Scenarios,
   name : String,
@@ -119,6 +130,7 @@ fn A5Scenarios::lit(
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_set(
   node : @nodes.Node,
   lights : Array[@core.Object3D],
@@ -127,6 +139,7 @@ fn a5_lighting_set(
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_dynamic_dump(
   out : Array[String],
   type_name : String,
@@ -179,21 +192,25 @@ fn a5_lighting_dynamic_dump(
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_ids(a : Array[@core.Object3D], base : @core.Object3D) -> String {
   a.map(fn(l) { (l.id - base.id).to_string() }).join(",")
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_typed(t : @core.TypedArray) -> String {
   t.to_array().map(a5_lighting_num).join(",")
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_vec2(v : @math.Vector2) -> String {
   [v.x, v.y].map(a5_lighting_num).join(",")
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_clustered_mix() -> Array[@core.Object3D] {
   [
     a5_lighting_point(1.0),
@@ -208,12 +225,14 @@ fn a5_lighting_clustered_mix() -> Array[@core.Object3D] {
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_spot_payload(l : @core.Object3D) -> @core.SpotLight {
   guard l.as_light().kind is SpotLight(spot) else { abort("spot") }
   spot
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_point_payload(l : @core.Object3D) -> @core.PointLight {
   guard l.as_light().kind is PointLight(point) else { abort("point") }
   point
@@ -230,26 +249,31 @@ priv struct A5ProbeGrid {
 }
 
 ///|
+#cfg(target = "js")
 impl @webgl.LightProbeGridSource for A5ProbeGrid with fn texture(self) {
   self.texture
 }
 
 ///|
+#cfg(target = "js")
 impl @webgl.LightProbeGridSource for A5ProbeGrid with fn bounding_box(self) {
   self.bounding_box
 }
 
 ///|
+#cfg(target = "js")
 impl @webgl.LightProbeGridSource for A5ProbeGrid with fn resolution(self) {
   self.resolution
 }
 
 ///|
+#cfg(target = "js")
 impl @webgl.LightProbeGridSource for A5ProbeGrid with fn priority(self) {
   self.priority
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_grid(
   priority~ : Double = 0.0,
   x~ : Double = 0.0,
@@ -273,6 +297,7 @@ fn a5_lighting_grid(
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_grid_light(
   priority~ : Double = 0.0,
   x~ : Double = 0.0,
@@ -281,6 +306,7 @@ fn a5_lighting_grid_light(
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_tile_light() -> @core.Object3D {
   let l = @core.DirectionalLight::new(
     color=@math.Color::new(1.0, 1.0, 0.8),
@@ -308,6 +334,7 @@ fn a5_lighting_tile_light() -> @core.Object3D {
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_tile_mesh(material : @core.Material) -> @core.Object3D {
   let m = @core.Mesh::new(geometry=a5_geometry(), material=Single(material))
   m.receive_shadow = true
@@ -315,6 +342,7 @@ fn a5_lighting_tile_mesh(material : @core.Material) -> @core.Object3D {
 }
 
 ///|
+#cfg(target = "js")
 fn[T] a5_lighting_with_shadows(
   r : @nodes.Renderer,
   type_ : Int32,
@@ -337,6 +365,7 @@ fn[T] a5_lighting_with_shadows(
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_tile_build(
   r : @nodes.Renderer,
   is_glsl : Bool,
@@ -365,17 +394,20 @@ fn a5_lighting_tile_build(
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_ortho(camera : @core.Object3D) -> @core.OrthographicCamera {
   guard camera.as_camera().kind is OrthographicCamera(c) else { abort("ortho") }
   c
 }
 
 ///|
+#cfg(target = "js")
 fn a5_lighting_matrix(m : @math.Matrix4) -> String {
   m.elements.map(a5_lighting_num).join(",")
 }
 
 ///|
+#cfg(target = "js")
 test "a5 lighting shader scenarios (compared with upstream by run.mjs)" {
   a5_run(
     fn() {

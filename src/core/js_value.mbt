@@ -1059,3 +1059,58 @@ pub impl JsUnbox for FogExp2 with fn js_unbox(v : JsValue) -> FogExp2 {
   jsbox_unwrap_value(_fogExp2_box_store, v)
 }
 
+
+///|
+#cfg(target = "native")
+pub impl[A : JsBox, B : JsBox] JsBox for (A, B) with fn js_box(
+  self : (A, B),
+) -> JsValue {
+  ArrV([self.0.js_box(), self.1.js_box()])
+}
+
+///|
+#cfg(target = "native")
+pub impl[A : JsUnbox, B : JsUnbox] JsUnbox for (A, B) with fn js_unbox(
+  v : JsValue,
+) -> (A, B) {
+  match v {
+    ArrV(pair) =>
+      match pair {
+        [a, b] => (JsUnbox::js_unbox(a), JsUnbox::js_unbox(b))
+        _ => abort("JsValue cast: bad tuple pair")
+      }
+    _ => abort("JsValue cast: expected tuple array, got " + v.kind_name())
+  }
+}
+
+///|
+#cfg(target = "native")
+pub impl JsBox for Unit with fn js_box(self : Unit) -> JsValue {
+  JsValue::Undefined
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for Unit with fn js_unbox(v : JsValue) -> Unit {
+  ()
+}
+
+///|
+#cfg(target = "native")
+let _geometry_attribute_box_store : Array[GeometryAttribute] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for GeometryAttribute with fn js_box(
+  self : GeometryAttribute,
+) -> JsValue {
+  jsbox_wrap_value(_geometry_attribute_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for GeometryAttribute with fn js_unbox(
+  v : JsValue,
+) -> GeometryAttribute {
+  jsbox_unwrap_value(_geometry_attribute_box_store, v)
+}

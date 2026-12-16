@@ -129,6 +129,7 @@ pub fn gltf_cubic_spline_interpolant(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn gltf_is_float32_array(v : @core.JsValue) -> Bool = "(v) => v.buf instanceof Float32Array"
 
 ///|

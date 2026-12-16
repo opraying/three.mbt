@@ -15,12 +15,15 @@
 // - whole: a material through a full `build()` (`whole_glsl=true` adds `<name>_glsl`).
 
 ///|
+#cfg(target = "js")
 extern "js" fn a5_shader_diff_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.SHADER_DIFF === '1'"
 
 ///|
+#cfg(target = "js")
 extern "js" fn a5_only() -> String = "() => (typeof process !== 'undefined' && process.env.A5_ONLY) || ''"
 
 ///|
+#cfg(target = "js")
 extern "js" fn a5_flow_json(
   code : String,
   result : String,
@@ -33,9 +36,11 @@ extern "js" fn a5_flow_json(
 ) -> String = "(code, result, vars, uniforms, codes, decl, bindings, internals) => JSON.stringify({ code, result, vars, uniforms, codes, decl, bindings, internals })"
 
 ///|
+#cfg(target = "js")
 extern "js" fn a5_whole_json(shader : String) -> String = "(shader) => JSON.stringify({ shader })"
 
 ///|
+#cfg(target = "js")
 extern "js" fn a5_mock_gl_js(extensions : FixedArray[String]) -> @core.JsValue =
   #|(extensions) => {
   #|  const { createRequire } = process.getBuiltinModule( 'node:module' );
@@ -54,9 +59,11 @@ extern "js" fn a5_mock_gl_js(extensions : FixedArray[String]) -> @core.JsValue =
   #|}
 
 ///|
+#cfg(target = "js")
 extern "js" fn a5_stub_canvas() -> @core.JsValue = "() => ({ style: {}, width: 300, height: 150, addEventListener() {}, removeEventListener() {}, getContext() { return null; } })"
 
 ///|
+#cfg(target = "js")
 let a5_default_extensions : Array[String] = [
   "EXT_color_buffer_float", "EXT_color_buffer_half_float", "OES_texture_float_linear",
   "EXT_texture_filter_anisotropic", "WEBGL_multi_draw", "KHR_parallel_shader_compile",
@@ -69,26 +76,31 @@ let a5_default_extensions : Array[String] = [
 priv struct A5Backend {}
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for A5Backend with fn class_name(_) {
   "WebGPUBackend"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for A5Backend with fn has_flag(_, flag) {
   flag == "isWebGPUBackend"
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for A5Backend with fn coordinate_system(_, _) {
   @core.WebGPUCoordinateSystem
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for A5Backend with fn has_compatibility(_, _, name) {
   name == @core.Compatibility_TEXTURE_COMPARE
 }
 
 ///|
+#cfg(target = "js")
 impl @nodes.BackendClass for A5Backend with fn has_feature(_, backend, name) {
   @webgpu.wgsl_backend_state(backend).features.contains(
     @webgpu.wgsl_gpu_feature_name(name),
@@ -96,6 +108,7 @@ impl @nodes.BackendClass for A5Backend with fn has_feature(_, backend, name) {
 }
 
 ///|
+#cfg(target = "js")
 fn a5_wgsl_renderer() -> @nodes.Renderer {
   let r = @nodes.Renderer::foundation_stub()
   r.backend.class_ = A5Backend::{ }
@@ -106,6 +119,7 @@ fn a5_wgsl_renderer() -> @nodes.Renderer {
 }
 
 ///|
+#cfg(target = "js")
 fn a5_glsl_renderer() -> @nodes.Renderer {
   let parameters = @core.JsValue::object()
   parameters.set("canvas", a5_stub_canvas())
@@ -125,6 +139,7 @@ fn a5_glsl_renderer() -> @nodes.Renderer {
 
 ///|
 /// The counters the scenarios start from (the upstream child aligns to the same).
+#cfg(target = "js")
 fn a5_align_counters() -> Unit {
   fn advance(name : String, target : Int32, f : () -> Int32) -> Unit {
     let mut id = f()
@@ -166,6 +181,7 @@ fn a5_align_counters() -> Unit {
 }
 
 ///|
+#cfg(target = "js")
 fn a5_attribute(n : Int32, item_size : Int32) -> @core.GeometryAttribute {
   Buffer(
     @core.BufferAttribute::new(
@@ -177,6 +193,7 @@ fn a5_attribute(n : Int32, item_size : Int32) -> @core.GeometryAttribute {
 
 ///|
 /// The mesh geometry of the scenarios (position, normal, uv).
+#cfg(target = "js")
 fn a5_geometry() -> @core.BufferGeometry {
   let g = @core.BufferGeometry::new()
   g.set_attribute("position", a5_attribute(24, 3)) |> ignore
@@ -186,6 +203,7 @@ fn a5_geometry() -> @core.BufferGeometry {
 }
 
 ///|
+#cfg(target = "js")
 fn a5_bindings(b : @nodes.NodeBuilder) -> String {
   b
   .get_bindings()
@@ -202,6 +220,7 @@ fn a5_bindings(b : @nodes.NodeBuilder) -> String {
 
 ///|
 /// A named texture (`tex( name )`).
+#cfg(target = "js")
 fn a5_tex(name : String) -> @core.Texture {
   let t = @core.Texture::new()
   t.name = name
@@ -210,6 +229,7 @@ fn a5_tex(name : String) -> @core.Texture {
 
 ///|
 /// A 4x4 depth texture named `name` (`depthTex( name )`).
+#cfg(target = "js")
 fn a5_depth_tex(name : String) -> @core.Texture {
   let t = @core.DepthTexture::new(width=4, height=4)
   t.name = name
@@ -239,12 +259,14 @@ priv struct A5Scenarios {
 }
 
 ///|
+#cfg(target = "js")
 fn A5Scenarios::new() -> A5Scenarios {
   { list: [], }
 }
 
 ///|
 /// `flow( name, make, { stage, mesh, glsl, internals } )`.
+#cfg(target = "js")
 fn A5Scenarios::flow(
   self : A5Scenarios,
   name : String,
@@ -265,6 +287,7 @@ fn A5Scenarios::flow(
 
 ///|
 /// `whole( name, material, { glsl } )`.
+#cfg(target = "js")
 fn A5Scenarios::whole(
   self : A5Scenarios,
   name : String,
@@ -282,6 +305,7 @@ fn A5Scenarios::whole(
 
 ///|
 /// `custom( name, run, { glsl } )`: `run( renderer, isGLSL )` returns the record text.
+#cfg(target = "js")
 fn A5Scenarios::custom(
   self : A5Scenarios,
   name : String,
@@ -298,9 +322,11 @@ fn A5Scenarios::custom(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn a5_text_json(text : String) -> String = "(text) => JSON.stringify({ text })"
 
 ///|
+#cfg(target = "js")
 fn a5_builder(
   object : @nodes.BuilderObject,
   renderer : @nodes.Renderer,
@@ -316,6 +342,7 @@ fn a5_builder(
 ///|
 /// A full `build()` of a mesh with `material` (`lights_node` defaults to an empty
 /// `LightsNode`; `object` defaults to a mesh of `a5_geometry()`).
+#cfg(target = "js")
 fn a5_build_material(
   material : @core.Material,
   renderer : @nodes.Renderer,
@@ -351,6 +378,7 @@ fn a5_build_material(
 }
 
 ///|
+#cfg(target = "js")
 fn a5_run_one(
   s : A5Scenario,
   renderer : @nodes.Renderer,
@@ -423,6 +451,7 @@ fn a5_run_one(
 /// Runs a group: makes the renderers, aligns the counters, loads the group's add-on
 /// modules (`load`, in upstream's import order), then lists and builds the scenarios,
 /// printing each record (`@@SHADER <name> <json>`).
+#cfg(target = "js")
 fn a5_run(load : () -> Unit, scenarios : () -> A5Scenarios) -> Unit {
   let enabled = a5_shader_diff_enabled()
   let wgsl = a5_wgsl_renderer()
@@ -446,4 +475,16 @@ fn a5_run(load : () -> Unit, scenarios : () -> A5Scenarios) -> Unit {
       }
     }
   }
+}
+
+///|
+#cfg(target = "js")
+impl @core.JsBox for A5Backend with fn js_box(self : A5Backend) -> @core.JsValue {
+  @core.JsValue::of(self)
+}
+
+///|
+#cfg(target = "js")
+impl @core.JsUnbox for A5Backend with fn js_unbox(v : @core.JsValue) -> A5Backend {
+  v.cast()
 }

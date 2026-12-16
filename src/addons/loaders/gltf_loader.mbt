@@ -469,6 +469,7 @@ pub fn GLTFLoader::parse(
 
 ///|
 /// `array.indexOf( value )`.
+#cfg(target = "js")
 extern "js" fn gltf_index_of(array : @core.JsValue, value : String) -> Int32 = "(a, v) => a.indexOf(v)"
 
 // --- registry -------------------------------------------------------------------

@@ -1,9 +1,11 @@
 // examples/jsm/tsl/display/GaussianBlurNode.js
 
 ///|
+#cfg(target = "js")
 extern "js" fn gaussian_blur_node_math_round(x : Double) -> Double = "Math.round"
 
 ///|
+#cfg(target = "js")
 extern "js" fn gaussian_blur_node_math_exp(x : Double) -> Double = "Math.exp"
 
 ///|

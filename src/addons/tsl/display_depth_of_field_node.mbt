@@ -1,15 +1,19 @@
 // examples/jsm/tsl/display/DepthOfFieldNode.js
 
 ///|
+#cfg(target = "js")
 extern "js" fn depth_of_field_node_math_round(x : Double) -> Double = "Math.round"
 
 ///|
+#cfg(target = "js")
 extern "js" fn depth_of_field_node_math_sqrt(x : Double) -> Double = "Math.sqrt"
 
 ///|
+#cfg(target = "js")
 extern "js" fn depth_of_field_node_math_cos(x : Double) -> Double = "Math.cos"
 
 ///|
+#cfg(target = "js")
 extern "js" fn depth_of_field_node_math_sin(x : Double) -> Double = "Math.sin"
 
 ///|

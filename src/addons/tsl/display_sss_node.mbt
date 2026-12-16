@@ -27,6 +27,7 @@ pub fn load_display_sss_node() -> Unit {
 let _sss_node_spatial_offsets : Array[Double] = [0, 0.5, 0.25, 0.75]
 
 ///|
+#cfg(target = "js")
 extern "js" fn sss_node_math_round(x : Double) -> Double = "Math.round"
 
 ///|

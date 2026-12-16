@@ -40,24 +40,31 @@ const CLUSTERED_LIGHTS_NODE_BOUNDS_ROW : Int32 = 3
 const CLUSTERED_LIGHTS_NODE_ROWS : Int32 = 4
 
 ///|
+#cfg(target = "js")
 extern "js" fn clustered_lights_node_math_cos(x : Double) -> Double = "Math.cos"
 
 ///|
+#cfg(target = "js")
 extern "js" fn clustered_lights_node_math_sin(x : Double) -> Double = "Math.sin"
 
 ///|
+#cfg(target = "js")
 extern "js" fn clustered_lights_node_math_min(a : Double, b : Double) -> Double = "Math.min"
 
 ///|
+#cfg(target = "js")
 extern "js" fn clustered_lights_node_math_max(a : Double, b : Double) -> Double = "Math.max"
 
 ///|
+#cfg(target = "js")
 extern "js" fn clustered_lights_node_math_pow(a : Double, b : Double) -> Double = "Math.pow"
 
 ///|
+#cfg(target = "js")
 extern "js" fn clustered_lights_node_math_ceil(x : Double) -> Double = "Math.ceil"
 
 ///|
+#cfg(target = "js")
 extern "js" fn clustered_lights_node_math_floor(x : Double) -> Double = "Math.floor"
 
 ///|

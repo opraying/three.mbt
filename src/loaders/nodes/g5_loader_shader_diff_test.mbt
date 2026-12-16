@@ -3,9 +3,11 @@
 // upstream_g5.mjs by run.mjs (uuids normalized to their order of appearance).
 
 ///|
+#cfg(target = "js")
 extern "js" fn g5_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.SHADER_DIFF === '1'"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g5_json3(
   code : String,
   result : String,
@@ -13,9 +15,11 @@ extern "js" fn g5_json3(
 ) -> String = "(code, result, vars) => JSON.stringify({ code, result, vars })"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g5_json_code_result(code : String, result : String) -> String = "(code, result) => JSON.stringify({ code, result })"
 
 ///|
+#cfg(target = "js")
 extern "js" fn g5_normalize(text : String) -> String =
   #|(s) => {
   #|  const ids = new Map();
@@ -27,6 +31,7 @@ extern "js" fn g5_normalize(text : String) -> String =
   #|}
 
 ///|
+#cfg(target = "js")
 fn g5_emit(name : String, record : String) -> Unit {
   if g5_enabled() {
     println("@@SHADER \{name} \{record}")
@@ -34,11 +39,13 @@ fn g5_emit(name : String, record : String) -> Unit {
 }
 
 ///|
+#cfg(target = "js")
 fn g5_nm(m : @core.Material) -> @tsl.NodeMaterial {
   @tsl.NodeMaterial::of(m).unwrap()
 }
 
 ///|
+#cfg(target = "js")
 fn g5_parse_node_material(json : Json) -> @core.Material {
   let loader = @nodes.NodeMaterialLoader::new()
   loader.set_node_materials(@tsl.node_materials()) |> ignore
@@ -48,9 +55,11 @@ fn g5_parse_node_material(json : Json) -> @core.Material {
 ///|
 /// The error upstream's `NodeLoader` throws for any node (`node.uuid` has only a
 /// getter); the MoonBit loader aborts with it, so these records do not run it.
+#cfg(target = "js")
 let g5_uuid_error : String = "TypeError: Cannot set property uuid of #<Node> which has only a getter"
 
 ///|
+#cfg(target = "js")
 fn g5_has_nodes(json : Json) -> Bool {
   match json {
     Object(o) => o.get("nodes") is Some(Array(a)) && a.length() > 0
@@ -59,6 +68,7 @@ fn g5_has_nodes(json : Json) -> Bool {
 }
 
 ///|
+#cfg(target = "js")
 test "g5 JSON records" {
   let cases : Array[(String, () -> @core.Material)] = [
     (
@@ -139,6 +149,7 @@ test "g5 JSON records" {
 }
 
 ///|
+#cfg(target = "js")
 test "g5 object loader records" {
   // a scene whose node material has node slots: upstream's NodeLoader throws
   let m = @tsl.MeshPhongNodeMaterial::new()

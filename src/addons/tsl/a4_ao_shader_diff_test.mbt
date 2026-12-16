@@ -2,11 +2,13 @@
 // SSGINode, SSSNode and GodraysNode, each flowed and its internal material built.
 
 ///|
+#cfg(target = "js")
 fn a4_ao_persp() -> @core.Object3D {
   @core.PerspectiveCamera::new(fov=60, aspect=1.5, near=0.1, far=50)
 }
 
 ///|
+#cfg(target = "js")
 fn a4_ao_ortho() -> @core.Object3D {
   @core.OrthographicCamera::new(
     left=-2,
@@ -19,11 +21,13 @@ fn a4_ao_ortho() -> @core.Object3D {
 }
 
 ///|
+#cfg(target = "js")
 fn a4_ao_gtao_internals(n : @nodes.Node) -> Array[(String, @core.Material)] {
   [("ao", @tsl.GTAONode::of(n).unwrap()._material)]
 }
 
 ///|
+#cfg(target = "js")
 test "a4 ao shader scenarios (compared with upstream by run.mjs)" {
   @tsl.load_display_gtao_node()
   @tsl.load_display_ssgi_node()
@@ -263,6 +267,7 @@ test "a4 ao shader scenarios (compared with upstream by run.mjs)" {
 }
 
 ///|
+#cfg(target = "js")
 fn a4_ao_dir_light() -> @core.Object3D {
   let l = @core.DirectionalLight::new(
     color=@math.Color::from_hex(0xffffff),
@@ -274,6 +279,7 @@ fn a4_ao_dir_light() -> @core.Object3D {
 }
 
 ///|
+#cfg(target = "js")
 fn a4_ao_point_light() -> @core.Object3D {
   let l = @core.PointLight::new(
     color=@math.Color::from_hex(0xffffff),
@@ -288,6 +294,7 @@ fn a4_ao_point_light() -> @core.Object3D {
 
 ///|
 /// `light.shadow.map = new RenderTarget( 4, 4, { depthTexture } )`.
+#cfg(target = "js")
 fn a4_ao_with_shadow_map(
   l : @core.Object3D,
   depth_texture : @core.Texture,

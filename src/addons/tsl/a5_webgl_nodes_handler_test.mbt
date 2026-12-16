@@ -7,9 +7,11 @@
 // between), each from its own counter base.
 
 ///|
+#cfg(target = "js")
 extern "js" fn wnh_diff_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.WEBGL_DIFF === '1'"
 
 ///|
+#cfg(target = "js")
 extern "js" fn wnh_mock() -> @core.JsValue =
   #|() => {
   #|  const { createRequire } = process.getBuiltinModule( 'node:module' );
@@ -26,9 +28,11 @@ extern "js" fn wnh_mock() -> @core.JsValue =
   #|}
 
 ///|
+#cfg(target = "js")
 let wnh_module : @core.JsValue = wnh_mock()
 
 ///|
+#cfg(target = "js")
 extern "js" fn wnh_create_gl(
   m : @core.JsValue,
   width : Int32,
@@ -36,6 +40,7 @@ extern "js" fn wnh_create_gl(
 ) -> @webgl.WebGL2RenderingContext = "(m, width, height) => m.createGL( { canvas: { width, height } } )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn wnh_create_canvas(
   m : @core.JsValue,
   gl : @webgl.WebGL2RenderingContext,
@@ -44,6 +49,7 @@ extern "js" fn wnh_create_canvas(
 ) -> @webgl.HTMLCanvasElement = "(m, gl, width, height) => m.createMockCanvas( gl, width, height )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn wnh_note_string(
   gl : @webgl.WebGL2RenderingContext,
   label : String,
@@ -51,6 +57,7 @@ extern "js" fn wnh_note_string(
 ) -> Unit = "(gl, label, value) => gl.__note( label, value )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn wnh_note_number(
   gl : @webgl.WebGL2RenderingContext,
   label : String,
@@ -58,12 +65,15 @@ extern "js" fn wnh_note_number(
 ) -> Unit = "(gl, label, value) => gl.__note( label, value )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn wnh_log_json(gl : @webgl.WebGL2RenderingContext) -> String = "(gl) => JSON.stringify( gl.__log )"
 
 ///|
+#cfg(target = "js")
 extern "js" fn wnh_log_length(gl : @webgl.WebGL2RenderingContext) -> Int32 = "(gl) => gl.__log.length"
 
 ///|
+#cfg(target = "js")
 extern "js" fn wnh_set_timeout(f : () -> Unit) -> Unit = "(f) => setTimeout( f, 0 )"
 
 ///|
@@ -75,6 +85,7 @@ priv struct WnhScenario {
 
 ///|
 /// The counters each scenario starts from: scenario `k` aligns to base + k * step.
+#cfg(target = "js")
 fn wnh_align(k : Int32) -> Unit {
   fn advance(name : String, target : Int32, f : () -> Int32) -> Unit {
     let mut id = f()
@@ -116,6 +127,7 @@ fn wnh_align(k : Int32) -> Unit {
 ///|
 /// `setup( k, options )`: a mock context and canvas, a WebGLRenderer with the handler,
 /// then the counters.
+#cfg(target = "js")
 fn wnh_setup(
   k : Int32,
   width~ : Int32 = 64,
@@ -137,11 +149,13 @@ fn wnh_setup(
 }
 
 ///|
+#cfg(target = "js")
 fn wnh_nm(m : @core.Material) -> @nodes.NodeMaterial {
   @nodes.NodeMaterial::of(m).unwrap()
 }
 
 ///|
+#cfg(target = "js")
 fn wnh_camera() -> @core.Object3D {
   let camera = @core.PerspectiveCamera::new(
     fov=45.0,
@@ -156,6 +170,7 @@ fn wnh_camera() -> @core.Object3D {
 
 ///|
 /// A chain of steps, each run on a later tick.
+#cfg(target = "js")
 fn wnh_steps(steps : Array[() -> Unit], done : () -> Unit) -> Unit {
   fn go(i : Int32) -> Unit {
     if i >= steps.length() {
@@ -170,6 +185,7 @@ fn wnh_steps(steps : Array[() -> Unit], done : () -> Unit) -> Unit {
 }
 
 ///|
+#cfg(target = "js")
 fn wnh_basic(k : Int32, done : (@webgl.WebGL2RenderingContext) -> Unit) -> Unit {
   let (gl, renderer) = wnh_setup(k)
   let scene = @core.Scene::new()
@@ -207,6 +223,7 @@ fn wnh_basic(k : Int32, done : (@webgl.WebGL2RenderingContext) -> Unit) -> Unit 
 }
 
 ///|
+#cfg(target = "js")
 fn wnh_set_material(object : @core.Object3D, material : @core.Material) -> Unit {
   match object.kind {
     Mesh(mesh) => mesh.material = Single(material)
@@ -215,6 +232,7 @@ fn wnh_set_material(object : @core.Object3D, material : @core.Material) -> Unit 
 }
 
 ///|
+#cfg(target = "js")
 fn wnh_color_value(node : @nodes.Node) -> @math.Color {
   match @nodes.InputNode::get_value(node) {
     Color(c) => c
@@ -226,6 +244,7 @@ fn wnh_color_value(node : @nodes.Node) -> @math.Color {
 /// webgl_tsl_clearcoat: standard / physical node materials under ambient, directional and
 /// point lights with fog and tone mapping; uniform and light updates over frames; a fog
 /// change picked up after material.dispose(); a material swap.
+#cfg(target = "js")
 fn wnh_lit(k : Int32, done : (@webgl.WebGL2RenderingContext) -> Unit) -> Unit {
   let (gl, renderer) = wnh_setup(k)
   renderer.tone_mapping = @core.ACESFilmicToneMapping
@@ -324,6 +343,7 @@ fn wnh_lit(k : Int32, done : (@webgl.WebGL2RenderingContext) -> Unit) -> Unit {
 ///|
 /// scene.environment: an equirectangular float DataTexture, prefiltered by the WebGL
 /// PMREMGenerator the builder gives the PMREMNode (a nested render during the build).
+#cfg(target = "js")
 fn wnh_env(k : Int32, done : (@webgl.WebGL2RenderingContext) -> Unit) -> Unit {
   let (gl, renderer) = wnh_setup(k)
   let scene = @core.Scene::new()
@@ -370,6 +390,7 @@ fn wnh_env(k : Int32, done : (@webgl.WebGL2RenderingContext) -> Unit) -> Unit {
 }
 
 ///|
+#cfg(target = "js")
 fn wnh_instance_matrix(mesh : @core.Object3D) -> @core.BufferAttribute {
   match mesh.kind {
     Mesh({ kind: InstancedMesh(im), .. }) => im.instance_matrix
@@ -380,6 +401,7 @@ fn wnh_instance_matrix(mesh : @core.Object3D) -> @core.BufferAttribute {
 ///|
 /// webgl_tsl_instancing: an InstancedMesh with a phong node material whose colorNode
 /// reads positionWorld and a uniform; instance matrix / color updates over frames.
+#cfg(target = "js")
 fn wnh_instancing(
   k : Int32,
   done : (@webgl.WebGL2RenderingContext) -> Unit,
@@ -448,6 +470,7 @@ fn wnh_instancing(
 
 ///|
 /// webgl_tsl_skinning: a SkinnedMesh with a standard node material; bone updates.
+#cfg(target = "js")
 fn wnh_skinning(
   k : Int32,
   done : (@webgl.WebGL2RenderingContext) -> Unit,
@@ -531,6 +554,7 @@ fn wnh_skinning(
 /// webgl_tsl_shadowmap: directional and spot light shadows (WebGLRenderer's shadow maps
 /// read by the node shadows), a maskNode material clone, receiveShadow changes forcing
 /// program updates, fog.
+#cfg(target = "js")
 fn wnh_shadow(
   k : Int32,
   done : (@webgl.WebGL2RenderingContext) -> Unit,
@@ -658,6 +682,7 @@ fn wnh_shadow(
 
 ///|
 /// renderer.compile, then frames, then disposing materials, geometries and the renderer.
+#cfg(target = "js")
 fn wnh_compile_dispose(
   k : Int32,
   done : (@webgl.WebGL2RenderingContext) -> Unit,
@@ -721,6 +746,7 @@ fn wnh_compile_dispose(
 /// Buffer uniforms (uniformArray: a UniformsGroup per buffer, named by the builder),
 /// int / uint uniforms in the groups, a texture node (a sampler uniform) whose value
 /// changes, a mesh shared by two scenes.
+#cfg(target = "js")
 fn wnh_arrays(
   k : Int32,
   done : (@webgl.WebGL2RenderingContext) -> Unit,
@@ -808,6 +834,7 @@ fn wnh_arrays(
 ///|
 /// A cube texture environment (cubeTexture node, PMREM from a cube map), changed after
 /// dispose; MeshPhysicalNodeMaterial sheen / iridescence.
+#cfg(target = "js")
 fn wnh_cube_env(
   k : Int32,
   done : (@webgl.WebGL2RenderingContext) -> Unit,
@@ -870,6 +897,7 @@ fn wnh_cube_env(
 ///|
 /// A point light shadow (PointShadowNode reading WebGLRenderer's cube shadow map), soft
 /// shadows, renderer.compile with a target scene, a second camera.
+#cfg(target = "js")
 fn wnh_point_shadow(
   k : Int32,
   done : (@webgl.WebGL2RenderingContext) -> Unit,
@@ -938,6 +966,7 @@ fn wnh_point_shadow(
 }
 
 ///|
+#cfg(target = "js")
 fn wnh_scenarios() -> Array[WnhScenario] {
   let all : Array[
     (String, (Int32, (@webgl.WebGL2RenderingContext) -> Unit) -> Unit),
@@ -958,6 +987,7 @@ fn wnh_scenarios() -> Array[WnhScenario] {
 }
 
 ///|
+#cfg(target = "js")
 test "webgl nodes handler scenarios" {
   let scenarios = wnh_scenarios()
   fn go(i : Int32) -> Unit {

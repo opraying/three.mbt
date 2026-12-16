@@ -2,12 +2,14 @@
 // GaussianBlurNode, DepthOfFieldNode, SharpenNode and their internal pass materials.
 
 ///|
+#cfg(target = "js")
 fn a4_blur_gauss(n : @nodes.Node) -> Array[(String, @core.Material)] {
   let g = @tsl.GaussianBlurNode::of(n).unwrap()
   [("horizontal", g._h_material.unwrap()), ("vertical", g._v_material.unwrap())]
 }
 
 ///|
+#cfg(target = "js")
 fn a4_blur_dof_internals(n : @nodes.Node) -> Array[(String, @core.Material)] {
   let d = @tsl.DepthOfFieldNode::of(n).unwrap()
   [
@@ -20,16 +22,19 @@ fn a4_blur_dof_internals(n : @nodes.Node) -> Array[(String, @core.Material)] {
 }
 
 ///|
+#cfg(target = "js")
 fn a4_blur_rtt_material(texture_node : @nodes.Node) -> @core.Material {
   @nodes.RTTNode::of(texture_node).unwrap()._quad_mesh.material()
 }
 
 ///|
+#cfg(target = "js")
 fn a4_blur_color() -> @nodes.Node {
   @nodes.texture(a4_tex("color"))
 }
 
 ///|
+#cfg(target = "js")
 test "a4 blur shader scenarios (compared with upstream by run.mjs)" {
   @tsl.load_display_gaussian_blur_node()
   @tsl.load_display_depth_of_field_node()

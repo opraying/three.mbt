@@ -1,6 +1,7 @@
 // examples/jsm/tsl/display/BloomNode.js
 
 ///|
+#cfg(target = "js")
 extern "js" fn bloom_node_math_exp(x : Double) -> Double = "Math.exp"
 
 ///|
