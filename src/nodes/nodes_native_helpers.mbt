@@ -642,7 +642,11 @@ fn uniforms_group_set_value(
 ) -> Unit {
   match value {
     @core.JsValue::NumV(v) => array.set(index, v)
-    _ => abort("three uniforms_group_set_value: non-numeric value over native typed arrays")
+    @core.JsValue::BoolV(true) => array.set(index, 1.0)
+    @core.JsValue::BoolV(false) => array.set(index, 0.0)
+    @core.JsValue::StrV(s) => array.set(index, node_utils_js_number(s))
+    @core.JsValue::Undefined | @core.JsValue::Null => array.set(index, 0.0)
+    _ => abort("three uniforms_group_set_value: non-numeric (" + value.kind_name() + ")")
   }
 }
 
@@ -655,19 +659,24 @@ fn node_frame_performance_now() -> Double {
 ///|
 #cfg(target = "native")
 fn js_xor(a : Double, b : Double) -> Double {
-  (a.to_int() ^ b.to_int()).to_double()
+  let ai = ((a.trunc().to_int64() & 0xFFFFFFFFL).to_int() : Int32)
+  let bi = ((b.trunc().to_int64() & 0xFFFFFFFFL).to_int() : Int32)
+  (ai ^ bi).to_double()
 }
 
 ///|
 #cfg(target = "native")
 fn js_and(a : Double, b : Double) -> Double {
-  (a.to_int() & b.to_int()).to_double()
+  let ai = ((a.trunc().to_int64() & 0xFFFFFFFFL).to_int() : Int32)
+  let bi = ((b.trunc().to_int64() & 0xFFFFFFFFL).to_int() : Int32)
+  (ai & bi).to_double()
 }
 
 ///|
 #cfg(target = "native")
 fn js_ushr(a : Double, b : Int32) -> Double {
-  (a.to_uint() >> (b & 31)).to_double()
+  let au = a.trunc().to_int64() & 0xFFFFFFFFL
+  (au >> (b & 31)).to_double()
 }
 
 ///|
@@ -1287,7 +1296,23 @@ fn node_library_assign_fields_fixed(
   source : @core.Material,
   _skip : FixedArray[String],
 ) -> Unit {
+  // The JS original copies defined keys minus the skip list (which
+  // includes "lights"), preserving the node material's own `lights`
+  // flag; `Material.copy` would clobber it with the source's None and
+  // silently disable lighting. Save/restore it (and env_map, the other
+  // field whose absence on the source is meaningful).
+  let saved_lights = target.lights
+  let saved_env_map = target.env_map
   ignore(target.copy(source))
+  match source.lights {
+    Some(_) => ()
+    None => target.lights = saved_lights
+  }
+  match source.env_map {
+    Some(_) => ()
+    None => target.env_map = saved_env_map
+  }
+  ignore(_skip)
 }
 
 ///|
@@ -1625,7 +1650,19 @@ fn node_material_instance_copy_properties(
   target : @core.Material,
   source : @core.Material,
 ) -> Unit {
+  // JS copies own keys minus identity fields; preserve `lights` exactly
+  // like node_library_assign_fields_fixed (see there).
+  let saved_lights = target.lights
+  let saved_env_map = target.env_map
   ignore(target.copy(source))
+  match source.lights {
+    Some(_) => ()
+    None => target.lights = saved_lights
+  }
+  match source.env_map {
+    Some(_) => ()
+    None => target.env_map = saved_env_map
+  }
 }
 
 ///|

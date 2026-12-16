@@ -1355,9 +1355,9 @@ fn ffi_gpu_device_create_render_pipeline(
     o.device.create_render_pipeline(
       layout?=npipeline_layout_arg(nget(descriptor, "layout")),
       vertex_module.module_,
-      vertex_entry_point=nstr(vertex, "entryPoint", "vs"),
+      vertex_entry_point=nstr(vertex, "entryPoint", "mainVS"),
       fragment_module?=fragment_module,
-      fragment_entry_point=nstr(fragment, "entryPoint", "fs"),
+      fragment_entry_point=nstr(fragment, "entryPoint", "main"),
       targets=ncolor_targets(fragment),
       vertex_buffers=nvertex_buffers(vertex),
       topology=topology,
