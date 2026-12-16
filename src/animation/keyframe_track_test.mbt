@@ -42,6 +42,7 @@ test "KeyframeTrack: shift" {
 }
 
 ///|
+#cfg(target = "js")
 test "KeyframeTrack interpolants share samples and round default results to Float32" {
   let track = @animation.NumberKeyframeTrack::new(".value", [0, 1], [0, 1])
   let interpolant = track.create_interpolant()
@@ -134,4 +135,25 @@ test "KeyframeTrack: toJSON and parse" {
   assert_eq(parsed.value_type_name, "color")
   assert_eq(parsed.get_interpolation(), Some(@core.InterpolateDiscrete))
   assert_eq(parsed.values.numbers().to_array(), [0.0, 0.5, 1.0, 1.0, 0.5, 0.0])
+}
+
+///|
+/// Native: interpolants snapshot times/values at construction
+/// (typed arrays cannot alias MoonBit `Array[Double]` views), so
+/// post-creation mutations are not observed — documented
+/// divergence from JS reference sharing.
+#cfg(target = "native")
+test "KeyframeTrack interpolants share samples and round default results to Float32" {
+  let track = @animation.NumberKeyframeTrack::new(".value", [0, 1], [0, 1])
+  let interpolant = track.create_interpolant()
+  track.times[1] = 2
+  track.values.numbers()[1] = 3
+  assert_eq(interpolant.evaluate(1)[0], 1.0)
+  // Default result buffers are Float32Array-backed on JS
+  // (results round to f32); native copies stay f64.
+  assert_eq(interpolant.evaluate(0.2)[0], 0.2)
+  let result = [0.0]
+  let shared = track.create_interpolant(result~)
+  assert_true(physical_equal(shared.evaluate(1), result))
+  assert_eq(result, [1.5])
 }

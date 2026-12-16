@@ -65,7 +65,7 @@ pub impl TypedArrayInit for TypedArray with fn to_js_init(self) {
 
 #cfg(target = "native")
 pub impl TypedArrayInit for TypedArray with fn to_js_init(self) {
-  JsValue::ArrV(self.to_array().map(v => JsValue::NumV(v)))
+  JsValue::TaV(self)
 }
 
 ///|
@@ -684,6 +684,15 @@ fn typed_array_new_by_name(name : String, init : JsValue) -> TypedArray {
         len,
       }
     }
+    TaV(ta) =>
+      if ta.name == name {
+        ta
+      } else {
+        typed_array_new_by_name(
+          name,
+          JsValue::ArrV(ta.to_array().map(v => JsValue::NumV(v))),
+        )
+      }
     ArrV(elems) => {
       let bytes = FixedArray::makei(elems.length() * bpe, fn(_i) { (0U).to_byte() })
       let arr : TypedArray = {
@@ -799,15 +808,16 @@ fn typed_array_subarray(array : TypedArray, start : Int32, end : JsValue) -> Typ
 ///|
 #cfg(target = "native")
 pub impl JsBox for TypedArray with fn js_box(self : TypedArray) -> JsValue {
-  ArrV(self.to_array().map(v => JsValue::NumV(v)))
+  JsValue::TaV(self)
 }
 
 ///|
 #cfg(target = "native")
 pub impl JsUnbox for TypedArray with fn js_unbox(v : JsValue) -> TypedArray {
   match v {
+    JsValue::TaV(ta) => ta
     ArrV(elems) => typed_array_new_by_name("Float64Array", v)
-    _ => abort("JsValue cast: expected typed array elements, got " + v.kind_name())
+    _ => abort("JsValue cast: expected typed array, got " + v.kind_name())
   }
 }
 
@@ -836,4 +846,10 @@ pub impl JsUnbox for ArrayBuffer with fn js_unbox(v : JsValue) -> ArrayBuffer {
     }
     _ => abort("JsValue cast: expected array, got " + v.kind_name())
   }
+}
+
+///|
+#cfg(target = "native")
+pub impl TypedArrayInit for JsValue with fn to_js_init(self : JsValue) -> JsValue {
+  self
 }

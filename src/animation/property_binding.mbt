@@ -899,6 +899,7 @@ fn Target::to_from_array(
 
 ///|
 /// Upstream's `_trackRe`, built from the same source strings.
+#cfg(target = "js")
 extern "js" fn js_track_re_exec(track_name : String) -> @core.JsValue =
   #|(() => {
   #|  const _RESERVED_CHARS_RE = '\\[\\]\\.:\\/';
@@ -920,7 +921,22 @@ extern "js" fn js_track_re_exec(track_name : String) -> @core.JsValue =
   #|})()
 
 ///|
+#cfg(target = "native")
+fn js_match_group(matches : @core.JsValue, index : Int32) -> @core.JsValue {
+  match matches {
+    @core.JsValue::ArrV(a) =>
+      if index >= 0 && index < a.length() {
+        a[index]
+      } else {
+        @core.JsValue::Undefined
+      }
+    _ => @core.JsValue::Undefined
+  }
+}
+
+///|
 /// Upstream's `sanitizeNodeName` with its `_reservedRe`.
+#cfg(target = "js")
 extern "js" fn js_sanitize_node_name(name : String) -> String =
   #|(() => {
   #|  const _RESERVED_CHARS_RE = '\\[\\]\\.:\\/';
@@ -998,6 +1014,7 @@ pub fn PropertyBinding::sanitize_node_name(name : String) -> String {
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_match_group(
   matches : @core.JsValue,
   index : Int32,
@@ -1647,4 +1664,200 @@ pub fn PropertyBinding::target_object_kind(self : PropertyBinding) -> String? {
         },
       )
   }
+}
+
+///|
+/// Native `PropertyBinding` track-name parser mirroring the
+/// upstream `_trackRe` grammar:
+/// `^((?:WC+[\/:])*)(WCOD+)?(?:\.(WC+)(?:\[(.+)\])?)?\.(WC+)(?:\[(.+)\])?$`
+/// with WC = word chars except `[ ] . : /`, WCOD additionally
+/// allowing `.`. Returns the match array as JsValue (full match
+/// followed by groups 1-6, `undefined` for unmatched), or null.
+#cfg(target = "native")
+fn js_track_re_exec(track_name : String) -> @core.JsValue {
+  let cs : Array[Char] = track_name.iter().collect()
+  let n = cs.length()
+  let is_word = fn(c : Char) -> Bool {
+    c != '[' && c != ']' && c != '.' && c != ':' && c != '/'
+  }
+  let is_word_or_dot = fn(c : Char) -> Bool {
+    c != '[' && c != ']' && c != ':' && c != '/'
+  }
+  // Directory: (WC+[/:])*
+  let mut pos = 0
+  var dir_end = 0
+  dir_end = pos
+  for ;; {
+    let seg_lo = pos
+    while pos < n && is_word(cs[pos]) {
+      pos += 1
+    }
+    if pos > seg_lo && pos < n && (cs[pos] == '/' || cs[pos] == ':') {
+      pos += 1
+      dir_end = pos
+    } else {
+      pos = dir_end
+      break
+    }
+  }
+  let directory = substring_range(cs, 0, dir_end)
+  // Try node lengths longest-first (regex greediness), then the
+  // optional object part, then the required property part.
+  let node_max = {
+    let mut e = pos
+    while e < n && is_word_or_dot(cs[e]) {
+      e += 1
+    }
+    e
+  }
+  let mut node_end = node_max
+  for ;; {
+    match track_try_object_property(cs, pos, node_end) {
+      Some(groups) =>
+        return @core.JsValue::ArrV([
+          @core.JsValue::StrV(track_name),
+          @core.JsValue::StrV(directory),
+          if node_end > pos {
+            @core.JsValue::StrV(substring_range(cs, pos, node_end))
+          } else {
+            @core.JsValue::Undefined
+          },
+          groups.0,
+          groups.1,
+          groups.2,
+          groups.3,
+        ])
+      None =>
+        if node_end > pos {
+          node_end -= 1
+        } else {
+          return @core.JsValue::null()
+        }
+    }
+  }
+}
+
+///|
+#cfg(target = "native")
+fn substring_range(cs : Array[Char], lo : Int32, hi : Int32) -> String {
+  let b = StringBuilder()
+  for i in lo..<hi {
+    b.write_char(cs[i])
+  }
+  b.to_string()
+}
+
+///|
+#cfg(target = "native")
+fn track_parse_property_part(
+  cs : Array[Char],
+  start : Int32,
+) -> (String, @core.JsValue)? {
+  let n = cs.length()
+  let is_word = fn(c : Char) -> Bool {
+    c != '[' && c != ']' && c != '.' && c != ':' && c != '/'
+  }
+  if start >= n || cs[start] != '.' {
+    return None
+  }
+  var pos = start + 1
+  let lo = pos
+  while pos < n && is_word(cs[pos]) {
+    pos += 1
+  }
+  if pos == lo {
+    return None
+  }
+  let name = substring_range(cs, lo, pos)
+  if pos == n {
+    return Some((name, @core.JsValue::Undefined))
+  }
+  if cs[pos] == '[' && n > pos + 1 && cs[n - 1] == ']' {
+    let index = substring_range(cs, pos + 1, n - 1)
+    return Some((name, @core.JsValue::StrV(index)))
+  }
+  None
+}
+
+///|
+#cfg(target = "native")
+fn track_try_object_property(
+  cs : Array[Char],
+  _node_start : Int32,
+  node_end : Int32,
+) -> (@core.JsValue, @core.JsValue, @core.JsValue, @core.JsValue)? {
+  let n = cs.length()
+  let is_word = fn(c : Char) -> Bool {
+    c != '[' && c != ']' && c != '.' && c != ':' && c != '/'
+  }
+  // With-object first (regex preference), index closers tried
+  // from the last ']' backwards so the property part can match.
+  if node_end < n && cs[node_end] == '.' {
+    var pos = node_end + 1
+    let lo = pos
+    while pos < n && is_word(cs[pos]) {
+      pos += 1
+    }
+    if pos > lo {
+      let obj_name = substring_range(cs, lo, pos)
+      if pos < n && cs[pos] == '[' {
+        let mut close = n - 1
+        while close > pos + 1 {
+          if cs[close] == ']' {
+            match track_parse_property_part(cs, close + 1) {
+              Some((prop_name, prop_index)) =>
+                return Some((
+                  @core.JsValue::StrV(obj_name),
+                  @core.JsValue::StrV(substring_range(cs, pos + 1, close)),
+                  @core.JsValue::StrV(prop_name),
+                  prop_index,
+                ))
+              None => ()
+            }
+          }
+          close -= 1
+        }
+      } else {
+        match track_parse_property_part(cs, pos) {
+          Some((prop_name, prop_index)) =>
+            return Some((
+              @core.JsValue::StrV(obj_name),
+              @core.JsValue::Undefined,
+              @core.JsValue::StrV(prop_name),
+              prop_index,
+            ))
+          None => ()
+        }
+      }
+    }
+  }
+  // Without the optional object part.
+  match track_parse_property_part(cs, node_end) {
+    Some((prop_name, prop_index)) =>
+      Some((
+        @core.JsValue::Undefined,
+        @core.JsValue::Undefined,
+        @core.JsValue::StrV(prop_name),
+        prop_index,
+      ))
+    None => None
+  }
+}
+
+///|
+#cfg(target = "native")
+fn js_sanitize_node_name(name : String) -> String {
+  let b = StringBuilder()
+  for c in name.iter() {
+    if c == '[' || c == ']' || c == '.' || c == ':' || c == '/' {
+      continue
+    }
+    if c == ' ' || c == '\t' || c == '\n' || c == '\r' ||
+      c == '\u{000C}' || c == '\u{000B}' {
+      b.write_char('_')
+    } else {
+      b.write_char(c)
+    }
+  }
+  b.to_string()
 }

@@ -245,6 +245,7 @@ pub fn AnimationClip::find_by_name_in_object(
 }
 
 ///|
+#cfg(target = "js")
 extern "js" fn js_morph_sequence_name(name : String) -> @core.JsValue =
   #|(s) => { const parts = s.match(/^([\w-]*?)([\d]+)$/); return parts && parts.length > 1 ? parts[1] : undefined; }
 
@@ -352,4 +353,28 @@ impl @core.JsBox for AnimationClip with fn js_box(self : AnimationClip) -> @core
 #cfg(target = "native")
 impl @core.JsUnbox for AnimationClip with fn js_unbox(v : @core.JsValue) -> AnimationClip {
   @core.jsbox_unwrap_value(_animation_clip_box_store, v)
+}
+
+///|
+#cfg(target = "native")
+fn js_morph_sequence_name(name : String) -> @core.JsValue {
+  let cs : Array[Char] = name.iter().collect()
+  let mut i = cs.length()
+  while i > 0 && cs[i - 1] >= '0' && cs[i - 1] <= '9' {
+    i -= 1
+  }
+  if i == cs.length() {
+    return @core.JsValue::undefined()
+  }
+  let b = StringBuilder()
+  for j in 0..<i {
+    let c = cs[j]
+    let word = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+      (c >= '0' && c <= '9') || c == '_'
+    if !word && c != '-' {
+      return @core.JsValue::undefined()
+    }
+    b.write_char(c)
+  }
+  @core.JsValue::StrV(b.to_string())
 }

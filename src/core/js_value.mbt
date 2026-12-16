@@ -22,6 +22,8 @@ pub(all) enum JsValue {
   // Native-only: unit callbacks stored by `Timer` visibility
   // handlers (see timer.mbt).
   UnitFnV(() -> Unit)
+  // Native-only: typed arrays keep identity (see typed_array.mbt).
+  TaV(TypedArray)
 }
 
 ///|
@@ -184,6 +186,7 @@ pub fn JsValue::strict_equal(self : JsValue, other : JsValue) -> Bool {
     (ObjV(a), ObjV(b)) => physical_equal(a, b)
     (JsonFnV(a), JsonFnV(b)) => physical_equal(a, b)
     (UnitFnV(a), UnitFnV(b)) => physical_equal(a, b)
+    (TaV(a), TaV(b)) => physical_equal(a, b)
     _ => false
   }
 }
@@ -284,6 +287,7 @@ pub fn JsValue::to_json(self : JsValue) -> Json {
     }
     JsonFnV(_) | UnitFnV(_) =>
       abort("JsValue::to_json: value is not JSON serializable")
+    TaV(ta) => Json::array(ta.to_array().map(v => Json::number(v)))
   }
 }
 
@@ -319,6 +323,7 @@ pub fn JsValue::kind_name(self : JsValue) -> String {
     ObjV(_) => "object"
     JsonFnV(_) => "function"
     UnitFnV(_) => "function"
+    TaV(_) => "object"
   }
 }
 
@@ -549,4 +554,248 @@ pub impl JsUnbox for @math.Vector3 with fn js_unbox(v : JsValue) -> @math.Vector
     ArrV(a) => @math.Vector3::new(JsUnbox::js_unbox(a[0]), JsUnbox::js_unbox(a[1]), JsUnbox::js_unbox(a[2]))
     _ => abort("JsValue cast: expected Vector3 array, got " + v.kind_name())
   }
+}
+
+///|
+/// Native identity boxing for the core handle types by their
+/// three.js `id`: the registry holds the most recently boxed
+/// copy, so `cast()` after `of()` round-trips the current value.
+/// (JS identity is by object reference; MoonBit structs are
+/// values, so aliasing through a boxed copy is approximate —
+/// documented divergence for graph-mutation paths.)
+#cfg(target = "native")
+let _object3d_box_store : Map[Int32, Object3D] = Map([])
+
+///|
+#cfg(target = "native")
+pub impl JsBox for Object3D with fn js_box(self : Object3D) -> JsValue {
+  _object3d_box_store[self.id] = self
+  let obj : Map[String, JsValue] = Map([])
+  obj["$oid"] = NumV(self.id.to_double())
+  ObjV(obj)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for Object3D with fn js_unbox(v : JsValue) -> Object3D {
+  match v {
+    ObjV(m) =>
+      match m.get("$oid") {
+        Some(NumV(n)) =>
+          match _object3d_box_store.get(n.to_int()) {
+            Some(o) => o
+            None => abort("JsValue cast: unknown Object3D id")
+          }
+        _ => abort("JsValue cast: expected Object3D box")
+      }
+    _ => abort("JsValue cast: expected Object3D box, got " + v.kind_name())
+  }
+}
+
+///|
+#cfg(target = "native")
+let _material_box_store : Map[Int32, Material] = Map([])
+
+///|
+#cfg(target = "native")
+pub impl JsBox for Material with fn js_box(self : Material) -> JsValue {
+  _material_box_store[self.id] = self
+  let obj : Map[String, JsValue] = Map([])
+  obj["$oid"] = NumV(self.id.to_double())
+  ObjV(obj)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for Material with fn js_unbox(v : JsValue) -> Material {
+  match v {
+    ObjV(m) =>
+      match m.get("$oid") {
+        Some(NumV(n)) =>
+          match _material_box_store.get(n.to_int()) {
+            Some(o) => o
+            None => abort("JsValue cast: unknown Material id")
+          }
+        _ => abort("JsValue cast: expected Material box")
+      }
+    _ => abort("JsValue cast: expected Material box, got " + v.kind_name())
+  }
+}
+
+///|
+#cfg(target = "native")
+let _texture_box_store : Map[Int32, Texture] = Map([])
+
+///|
+#cfg(target = "native")
+pub impl JsBox for Texture with fn js_box(self : Texture) -> JsValue {
+  _texture_box_store[self.id] = self
+  let obj : Map[String, JsValue] = Map([])
+  obj["$oid"] = NumV(self.id.to_double())
+  ObjV(obj)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for Texture with fn js_unbox(v : JsValue) -> Texture {
+  match v {
+    ObjV(m) =>
+      match m.get("$oid") {
+        Some(NumV(n)) =>
+          match _texture_box_store.get(n.to_int()) {
+            Some(o) => o
+            None => abort("JsValue cast: unknown Texture id")
+          }
+        _ => abort("JsValue cast: expected Texture box")
+      }
+    _ => abort("JsValue cast: expected Texture box, got " + v.kind_name())
+  }
+}
+
+///|
+#cfg(target = "native")
+let _vector4_box_store : Array[@math.Vector4] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for @math.Vector4 with fn js_box(self : @math.Vector4) -> JsValue {
+  jsbox_wrap_value(_vector4_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for @math.Vector4 with fn js_unbox(v : JsValue) -> @math.Vector4 {
+  jsbox_unwrap_value(_vector4_box_store, v)
+}
+
+///|
+#cfg(target = "native")
+let _quaternion_box_store : Array[@math.Quaternion] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for @math.Quaternion with fn js_box(self : @math.Quaternion) -> JsValue {
+  jsbox_wrap_value(_quaternion_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for @math.Quaternion with fn js_unbox(v : JsValue) -> @math.Quaternion {
+  jsbox_unwrap_value(_quaternion_box_store, v)
+}
+
+///|
+#cfg(target = "native")
+let _euler_box_store : Array[@math.Euler] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for @math.Euler with fn js_box(self : @math.Euler) -> JsValue {
+  jsbox_wrap_value(_euler_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for @math.Euler with fn js_unbox(v : JsValue) -> @math.Euler {
+  jsbox_unwrap_value(_euler_box_store, v)
+}
+
+///|
+#cfg(target = "native")
+let _color_box_store : Array[@math.Color] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for @math.Color with fn js_box(self : @math.Color) -> JsValue {
+  jsbox_wrap_value(_color_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for @math.Color with fn js_unbox(v : JsValue) -> @math.Color {
+  jsbox_unwrap_value(_color_box_store, v)
+}
+
+///|
+#cfg(target = "native")
+let _scene_fog_box_store : Array[SceneFog] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for SceneFog with fn js_box(self : SceneFog) -> JsValue {
+  jsbox_wrap_value(_scene_fog_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for SceneFog with fn js_unbox(v : JsValue) -> SceneFog {
+  jsbox_unwrap_value(_scene_fog_box_store, v)
+}
+
+///|
+#cfg(target = "native")
+let _light_shadow_box_store : Array[LightShadow] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for LightShadow with fn js_box(self : LightShadow) -> JsValue {
+  jsbox_wrap_value(_light_shadow_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for LightShadow with fn js_unbox(v : JsValue) -> LightShadow {
+  jsbox_unwrap_value(_light_shadow_box_store, v)
+}
+
+///|
+#cfg(target = "native")
+let _matrix3_box_store : Array[@math.Matrix3] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for @math.Matrix3 with fn js_box(self : @math.Matrix3) -> JsValue {
+  jsbox_wrap_value(_matrix3_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for @math.Matrix3 with fn js_unbox(v : JsValue) -> @math.Matrix3 {
+  jsbox_unwrap_value(_matrix3_box_store, v)
+}
+
+///|
+#cfg(target = "native")
+let _matrix4_box_store : Array[@math.Matrix4] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for @math.Matrix4 with fn js_box(self : @math.Matrix4) -> JsValue {
+  jsbox_wrap_value(_matrix4_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for @math.Matrix4 with fn js_unbox(v : JsValue) -> @math.Matrix4 {
+  jsbox_unwrap_value(_matrix4_box_store, v)
+}
+
+///|
+#cfg(target = "native")
+let _spherical_harmonics3_box_store : Array[@math.SphericalHarmonics3] = []
+
+///|
+#cfg(target = "native")
+pub impl JsBox for @math.SphericalHarmonics3 with fn js_box(
+  self : @math.SphericalHarmonics3,
+) -> JsValue {
+  jsbox_wrap_value(_spherical_harmonics3_box_store, self)
+}
+
+///|
+#cfg(target = "native")
+pub impl JsUnbox for @math.SphericalHarmonics3 with fn js_unbox(
+  v : JsValue,
+) -> @math.SphericalHarmonics3 {
+  jsbox_unwrap_value(_spherical_harmonics3_box_store, v)
 }
