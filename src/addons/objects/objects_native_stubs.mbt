@@ -18,35 +18,10 @@ fn a6_json_programs_uniforms(options : String) -> String {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
-///|
-#cfg(target = "native")
-fn objects_math_sign(x : Double) -> Double {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn objects_math_sqrt(x : Double) -> Double {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn objects_math_floor(x : Double) -> Double {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn objects_math_abs(x : Double) -> Double {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
-///|
-#cfg(target = "native")
-fn objects_math_min(a : Double, b : Double) -> Double {
-  abort("three: this JS-interop helper has no native twin yet")
-}
 
 ///|
 #cfg(target = "native")
