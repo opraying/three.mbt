@@ -6,6 +6,8 @@ import {
   "moonbit-community/three/helpers",
   "moonbit-community/three/renderers/webgl",
   "moonbitlang/core/double",
+  "moonbitlang/core/math" @cmath,
+  "moonbitlang/core/json" @json,
 }
 
 warnings = "-79"
