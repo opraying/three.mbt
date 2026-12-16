@@ -15,3 +15,7 @@ description = "A faithful port of three.js (r187) to MoonBit's JS backend: WebGL
 source = "src"
 
 preferred_target = "js"
+
+import {
+  "opraying/webgpu@0.6.7",
+}

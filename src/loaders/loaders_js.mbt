@@ -3385,3 +3385,43 @@ fn js_normalize_nfc_impl(s : String) -> String {
   }
   sb.to_string()
 }
+
+///|
+/// A fulfilled native promise as a JS value (for cross-package interop).
+#cfg(target = "native")
+pub fn promise_fulfilled_value(value : JsValue) -> JsValue {
+  promise_box({ state: Ref(Fulfilled(value)), })
+}
+
+///|
+/// A rejected native promise as a JS value.
+#cfg(target = "native")
+pub fn promise_rejected_value(error : JsValue) -> JsValue {
+  promise_box({ state: Ref(Rejected(error)), })
+}
+
+///|
+/// `p.then( ok, on_error )` for a boxed native promise value.
+#cfg(target = "native")
+pub fn promise_then_value(
+  p : JsValue,
+  ok : (JsValue) -> Unit,
+  on_error : ((JsValue) -> Unit)?,
+) -> Unit {
+  let pr = promise_from_js(p)
+  ignore(
+    pr.then2(
+      v => {
+        ok(v)
+        JsValue::undefined()
+      },
+      e => {
+        match on_error {
+          Some(f) => f(e)
+          None => ()
+        }
+        JsValue::undefined()
+      },
+    ),
+  )
+}

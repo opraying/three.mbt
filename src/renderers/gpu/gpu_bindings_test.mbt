@@ -3,19 +3,24 @@
 // thenables, so callbacks have run when the binding returns.
 
 ///|
+#cfg(target = "js")
 extern "js" fn mock_install(mock : @core.JsValue) -> Unit = "(m) => { m.install(globalThis); }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn mock_log_text(mock : @core.JsValue) -> String = "(m) => m.logText()"
 
 ///|
+#cfg(target = "js")
 extern "js" fn mock_clear_log(mock : @core.JsValue) -> Unit = "(m) => { m.log.length = 0; }"
 
 ///|
+#cfg(target = "js")
 extern "js" fn mock_canvas(mock : @core.JsValue) -> @core.JsValue = "(m) => m.createCanvas({ width: 8, height: 8 })"
 
 ///|
 /// A fresh mock installed as `navigator.gpu`, and a device from it.
+#cfg(target = "js")
 fn setup() -> (@core.JsValue, @gpu.GPUDevice) {
   let mock = ffi_mock_gpu_create(@core.JsValue::object())
   mock_install(mock)
@@ -42,6 +47,7 @@ fn setup() -> (@core.JsValue, @gpu.GPUDevice) {
 }
 
 ///|
+#cfg(target = "js")
 test "adapter and device come through the callbacks" {
   let (mock, device) = setup()
   inspect(device.features().has("core-features-and-limits"), content="true")
@@ -63,6 +69,7 @@ test "adapter and device come through the callbacks" {
 }
 
 ///|
+#cfg(target = "js")
 test "buffers, textures and a render pass are logged with their descriptors" {
   let (mock, device) = setup()
   mock_clear_log(mock)
@@ -139,6 +146,7 @@ test "buffers, textures and a render pass are logged with their descriptors" {
 }
 
 ///|
+#cfg(target = "js")
 test "descriptor defaults match upstream's classes" {
   // JSON.stringify( new GPUXxx() ) of the upstream classes
   inspect(
@@ -176,6 +184,7 @@ test "descriptor defaults match upstream's classes" {
 }
 
 ///|
+#cfg(target = "js")
 test "promise methods call back synchronously against the mock" {
   let (mock, device) = setup()
   mock_clear_log(mock)
@@ -258,6 +267,7 @@ test "promise methods call back synchronously against the mock" {
 }
 
 ///|
+#cfg(target = "js")
 test "canvas context, bind groups and feature tests" {
   let (mock, device) = setup()
   mock_clear_log(mock)
