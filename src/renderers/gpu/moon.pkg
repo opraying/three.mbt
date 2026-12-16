@@ -1,5 +1,7 @@
 import {
   "moonbit-community/three/core",
+  "moonbit-community/three/math",
   "moonbit-community/three/loaders",
   "opraying/webgpu/WebGPU" @gpu,
+  "moonbitlang/core/json" @json,
 }

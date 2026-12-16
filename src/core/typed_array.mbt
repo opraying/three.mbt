@@ -861,3 +861,28 @@ pub impl JsUnbox for ArrayBuffer with fn js_unbox(v : JsValue) -> ArrayBuffer {
 pub impl TypedArrayInit for JsValue with fn to_js_init(self : JsValue) -> JsValue {
   self
 }
+
+///|
+#cfg(target = "native")
+pub fn ArrayBuffer::to_bytes_copy(self : ArrayBuffer) -> Bytes {
+  let raw = self.bytes.val
+  let out : Array[Byte] = []
+  for i in 0..<raw.length() {
+    out.push(raw[i])
+  }
+  Bytes::from_array(out)
+}
+
+///|
+#cfg(target = "native")
+pub fn ArrayBuffer::u64_at(self : ArrayBuffer, index : Int32) -> UInt64 {
+  let raw = self.bytes.val
+  let base = index * 8
+  let mut result = 0UL
+  let mut i = 0
+  while i < 8 {
+    result = result | (raw[base + i].to_uint64() << (8 * i))
+    i += 1
+  }
+  result
+}

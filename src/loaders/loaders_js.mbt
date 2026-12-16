@@ -20,6 +20,7 @@ priv type JsPromise
 priv enum PromiseState {
   Fulfilled(JsValue)
   Rejected(JsValue)
+  Pending
 }
 
 ///|
@@ -691,6 +692,7 @@ fn promise_then(
         Some(cb) => promise_adopt(cb(e))
         None => { state: Ref(Rejected(e)), }
       }
+    Pending => { state: Ref(Pending), }
   }
 }
 
@@ -1780,8 +1782,13 @@ fn JsPromise::finally_(
   self : JsPromise,
   on_finally : () -> Unit,
 ) -> JsPromise {
-  on_finally()
-  self
+  match self.state.val {
+    Pending => self
+    _ => {
+      on_finally()
+      self
+    }
+  }
 }
 
 ///|
@@ -3490,6 +3497,8 @@ pub fn promise_all_value(values : JsValue) -> JsValue {
             if failure.val is None {
               failure.val = Some(e)
             }
+          Pending =>
+            abort("Promise.all: pending promise in the sync promise model")
         }
       }
       match failure.val {
@@ -3515,4 +3524,11 @@ pub fn promise_new_value(
   }
   executor(resolve, reject)
   promise_box({ state, })
+}
+
+///|
+/// A promise that never settles in the sync model (e.g. `device.lost`).
+#cfg(target = "native")
+pub fn promise_pending_value() -> JsValue {
+  promise_box({ state: Ref(Pending), })
 }
