@@ -13,3 +13,5 @@ import {
 }
 
 warnings = "-79"
+
+supported_targets = "native"
