@@ -12,3 +12,6 @@ diff/.out/
 __pycache__/
 *.pyc
 _site/
+
+# Agent scratch (logs, fixtures, probes)
+scratchpad/
