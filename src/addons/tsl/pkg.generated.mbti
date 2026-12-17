@@ -319,6 +319,8 @@ pub fn AfterImageNode::get_texture_node(Self) -> @nodes.Node
 pub fn AfterImageNode::new(@nodes.Node, damp? : @nodes.Node) -> @nodes.Node
 pub fn AfterImageNode::of(@nodes.Node) -> Self?
 pub fn AfterImageNode::set_size(Self, Double, Double) -> Unit
+pub impl @core.JsBox for AfterImageNode
+pub impl @core.JsUnbox for AfterImageNode
 pub impl @nodes.NodeClass for AfterImageNode
 
 pub(all) struct AmbientLightDataNode {
@@ -330,6 +332,8 @@ pub fn AmbientLightDataNode::construct(@nodes.Node) -> Self
 pub fn AmbientLightDataNode::new() -> @nodes.Node
 pub fn AmbientLightDataNode::of(@nodes.Node) -> Self?
 pub fn AmbientLightDataNode::set_lights(@nodes.Node, Array[@core.Object3D]) -> @nodes.Node
+pub impl @core.JsBox for AmbientLightDataNode
+pub impl @core.JsUnbox for AmbientLightDataNode
 pub impl @nodes.NodeClass for AmbientLightDataNode
 
 #derive(Eq)
@@ -342,6 +346,8 @@ pub(all) enum AnaglyphAlgorithm {
   Optimised
   Compromise
 }
+pub impl @core.JsBox for AnaglyphAlgorithm
+pub impl @core.JsUnbox for AnaglyphAlgorithm
 
 #derive(Eq)
 pub(all) enum AnaglyphColorMode {
@@ -349,6 +355,8 @@ pub(all) enum AnaglyphColorMode {
   MagentaCyan
   MagentaGreen
 }
+pub impl @core.JsBox for AnaglyphColorMode
+pub impl @core.JsUnbox for AnaglyphColorMode
 
 pub(all) struct AnaglyphPassNode {
   stereo : StereoCompositePassNode
@@ -366,6 +374,8 @@ pub fn AnaglyphPassNode::of(@nodes.Node) -> Self?
 pub fn AnaglyphPassNode::set_algorithm(Self, AnaglyphAlgorithm) -> Unit
 pub fn AnaglyphPassNode::set_color_mode(Self, AnaglyphColorMode) -> Unit
 pub impl StereoCompositePassNodeClass for AnaglyphPassNode
+pub impl @core.JsBox for AnaglyphPassNode
+pub impl @core.JsUnbox for AnaglyphPassNode
 pub impl @nodes.NodeClass for AnaglyphPassNode
 pub impl @nodes.PassNodeClass for AnaglyphPassNode
 
@@ -386,6 +396,8 @@ pub fn BilateralBlurNode::get_texture_node(Self) -> @nodes.Node
 pub fn BilateralBlurNode::new(@nodes.Node, direction_node? : &@nodes.IntoTsl, sigma? : Double, sigma_color? : Double) -> @nodes.Node
 pub fn BilateralBlurNode::of(@nodes.Node) -> Self?
 pub fn BilateralBlurNode::set_size(Self, Double, Double) -> Unit
+pub impl @core.JsBox for BilateralBlurNode
+pub impl @core.JsUnbox for BilateralBlurNode
 pub impl @nodes.NodeClass for BilateralBlurNode
 
 pub(all) struct BloomNode {
@@ -418,6 +430,8 @@ pub fn BloomNode::new(@nodes.Node, strength? : &@nodes.IntoTsl, radius? : &@node
 pub fn BloomNode::of(@nodes.Node) -> Self?
 pub fn BloomNode::set_resolution_scale(Self, Double) -> Self
 pub fn BloomNode::set_size(Self, Double, Double) -> Unit
+pub impl @core.JsBox for BloomNode
+pub impl @core.JsUnbox for BloomNode
 pub impl @nodes.NodeClass for BloomNode
 
 pub(all) struct BloomSeparableBlurMaterial {
@@ -426,6 +440,8 @@ pub(all) struct BloomSeparableBlurMaterial {
   direction : @nodes.Node
   inv_size : @nodes.Node
 }
+pub impl @core.JsBox for BloomSeparableBlurMaterial
+pub impl @core.JsUnbox for BloomSeparableBlurMaterial
 
 pub(all) struct ChromaticAberrationNode {
   mut texture_node : @nodes.Node
@@ -435,6 +451,8 @@ pub(all) struct ChromaticAberrationNode {
 }
 pub fn ChromaticAberrationNode::new(@nodes.Node, @nodes.Node, @nodes.Node?, @nodes.Node) -> @nodes.Node
 pub fn ChromaticAberrationNode::of(@nodes.Node) -> Self?
+pub impl @core.JsBox for ChromaticAberrationNode
+pub impl @core.JsUnbox for ChromaticAberrationNode
 pub impl @nodes.NodeClass for ChromaticAberrationNode
 
 pub(all) struct ClusteredLightsNode {
@@ -474,6 +492,8 @@ pub fn ClusteredLightsNode::new(max_lights? : Int32, tile_size? : Int32, z_slice
 pub fn ClusteredLightsNode::of(@nodes.Node) -> Self?
 pub fn ClusteredLightsNode::set_size(@nodes.Node, Double, Double) -> @nodes.Node
 pub fn ClusteredLightsNode::update_size(@nodes.Node) -> Unit
+pub impl @core.JsBox for ClusteredLightsNode
+pub impl @core.JsUnbox for ClusteredLightsNode
 pub impl @nodes.LightsNodeClass for ClusteredLightsNode
 pub impl @nodes.NodeClass for ClusteredLightsNode
 
@@ -494,6 +514,8 @@ pub(all) struct DenoiseNode {
 }
 pub fn DenoiseNode::new(@nodes.Node, @nodes.Node, @nodes.Node?, @core.Object3D) -> @nodes.Node
 pub fn DenoiseNode::of(@nodes.Node) -> Self?
+pub impl @core.JsBox for DenoiseNode
+pub impl @core.JsUnbox for DenoiseNode
 pub impl @nodes.NodeClass for DenoiseNode
 
 pub(all) struct DepthOfFieldNode {
@@ -525,6 +547,8 @@ pub fn DepthOfFieldNode::get_texture_node(Self) -> @nodes.Node
 pub fn DepthOfFieldNode::new(@nodes.Node, @nodes.Node, @nodes.Node, @nodes.Node, @nodes.Node) -> @nodes.Node
 pub fn DepthOfFieldNode::of(@nodes.Node) -> Self?
 pub fn DepthOfFieldNode::set_size(Self, Double, Double) -> Unit
+pub impl @core.JsBox for DepthOfFieldNode
+pub impl @core.JsUnbox for DepthOfFieldNode
 pub impl @nodes.NodeClass for DepthOfFieldNode
 
 pub(all) struct DirectionalLightDataNode {
@@ -540,6 +564,8 @@ pub fn DirectionalLightDataNode::construct(@nodes.Node, Int32) -> Self
 pub fn DirectionalLightDataNode::new(max_count? : Int32) -> @nodes.Node
 pub fn DirectionalLightDataNode::of(@nodes.Node) -> Self?
 pub fn DirectionalLightDataNode::set_lights(@nodes.Node, Array[@core.Object3D]) -> @nodes.Node
+pub impl @core.JsBox for DirectionalLightDataNode
+pub impl @core.JsUnbox for DirectionalLightDataNode
 pub impl @nodes.NodeClass for DirectionalLightDataNode
 
 pub(all) struct DotScreenNode {
@@ -549,6 +575,8 @@ pub(all) struct DotScreenNode {
 }
 pub fn DotScreenNode::new(@nodes.Node, angle? : &@nodes.IntoTsl, scale? : &@nodes.IntoTsl) -> @nodes.Node
 pub fn DotScreenNode::of(@nodes.Node) -> Self?
+pub impl @core.JsBox for DotScreenNode
+pub impl @core.JsUnbox for DotScreenNode
 pub impl @nodes.NodeClass for DotScreenNode
 
 pub(all) struct DynamicLightsNode {
@@ -564,6 +592,8 @@ pub fn DynamicLightsNode::construct(@nodes.Node, Int32, Int32, Int32, Int32) -> 
 pub fn DynamicLightsNode::data_node(@nodes.Node, String) -> @nodes.Node?
 pub fn DynamicLightsNode::new(max_directional_lights? : Int32, max_point_lights? : Int32, max_spot_lights? : Int32, max_hemisphere_lights? : Int32) -> @nodes.Node
 pub fn DynamicLightsNode::of(@nodes.Node) -> Self?
+pub impl @core.JsBox for DynamicLightsNode
+pub impl @core.JsUnbox for DynamicLightsNode
 pub impl @nodes.LightsNodeClass for DynamicLightsNode
 pub impl @nodes.NodeClass for DynamicLightsNode
 
@@ -581,6 +611,8 @@ pub fn FSR1Node::get_texture_node(Self) -> @nodes.Node
 pub fn FSR1Node::new(@nodes.Node, sharpness? : &@nodes.IntoTsl, denoise? : &@nodes.IntoTsl) -> @nodes.Node
 pub fn FSR1Node::of(@nodes.Node) -> Self?
 pub fn FSR1Node::set_size(Self, Double, Double) -> Unit
+pub impl @core.JsBox for FSR1Node
+pub impl @core.JsUnbox for FSR1Node
 pub impl @nodes.NodeClass for FSR1Node
 
 pub(all) struct FXAANode {
@@ -589,6 +621,8 @@ pub(all) struct FXAANode {
 }
 pub fn FXAANode::new(@nodes.Node) -> @nodes.Node
 pub fn FXAANode::of(@nodes.Node) -> Self?
+pub impl @core.JsBox for FXAANode
+pub impl @core.JsUnbox for FXAANode
 pub impl @nodes.NodeClass for FXAANode
 
 pub(all) struct FilmNode {
@@ -598,6 +632,8 @@ pub(all) struct FilmNode {
 }
 pub fn FilmNode::new(@nodes.Node, intensity_node? : @nodes.Node, uv_node? : @nodes.Node) -> @nodes.Node
 pub fn FilmNode::of(@nodes.Node) -> Self?
+pub impl @core.JsBox for FilmNode
+pub impl @core.JsUnbox for FilmNode
 pub impl @nodes.NodeClass for FilmNode
 
 pub(all) struct GTAONode {
@@ -633,6 +669,8 @@ pub fn GTAONode::get_texture_node(Self) -> @nodes.Node
 pub fn GTAONode::new(@nodes.Node, @nodes.Node?, @core.Object3D) -> @nodes.Node
 pub fn GTAONode::of(@nodes.Node) -> Self?
 pub fn GTAONode::set_size(Self, Double, Double) -> Unit
+pub impl @core.JsBox for GTAONode
+pub impl @core.JsUnbox for GTAONode
 pub impl @nodes.NodeClass for GTAONode
 
 pub(all) struct GaussianBlurNode {
@@ -652,6 +690,8 @@ pub fn GaussianBlurNode::get_texture_node(Self) -> @nodes.Node
 pub fn GaussianBlurNode::new(@nodes.Node, direction_node? : &@nodes.IntoTsl, sigma? : Double, resolution_scale? : Double, premultiplied_alpha? : Bool) -> @nodes.Node
 pub fn GaussianBlurNode::of(@nodes.Node) -> Self?
 pub fn GaussianBlurNode::set_size(Self, Double, Double) -> Unit
+pub impl @core.JsBox for GaussianBlurNode
+pub impl @core.JsUnbox for GaussianBlurNode
 pub impl @nodes.NodeClass for GaussianBlurNode
 
 pub(all) struct GodraysNode {
@@ -681,6 +721,8 @@ pub fn GodraysNode::get_texture_node(Self) -> @nodes.Node
 pub fn GodraysNode::new(@nodes.Node, @core.Object3D, @core.Object3D) -> @nodes.Node
 pub fn GodraysNode::of(@nodes.Node) -> Self?
 pub fn GodraysNode::set_size(Self, Double, Double) -> Unit
+pub impl @core.JsBox for GodraysNode
+pub impl @core.JsUnbox for GodraysNode
 pub impl @nodes.NodeClass for GodraysNode
 
 pub(all) struct HemisphereLightDataNode {
@@ -698,6 +740,8 @@ pub fn HemisphereLightDataNode::construct(@nodes.Node, Int32) -> Self
 pub fn HemisphereLightDataNode::new(max_count? : Int32) -> @nodes.Node
 pub fn HemisphereLightDataNode::of(@nodes.Node) -> Self?
 pub fn HemisphereLightDataNode::set_lights(@nodes.Node, Array[@core.Object3D]) -> @nodes.Node
+pub impl @core.JsBox for HemisphereLightDataNode
+pub impl @core.JsUnbox for HemisphereLightDataNode
 pub impl @nodes.NodeClass for HemisphereLightDataNode
 
 pub struct ImportanceSampledEnvironment {
@@ -711,6 +755,8 @@ pub fn ImportanceSampledEnvironment::sample_environment_brdf(Self, camera_world_
 pub fn ImportanceSampledEnvironment::sample_environment_mis(Self, camera_world_matrix~ : @nodes.Node, view_reflect_dir~ : @nodes.Node, n~ : @nodes.Node, v~ : @nodes.Node, alpha~ : @nodes.Node, f0~ : @nodes.Node, f90? : @nodes.Node, xi2~ : @nodes.Node) -> @nodes.Node
 pub fn ImportanceSampledEnvironment::sample_reflect(Self, camera_world_matrix~ : @nodes.Node, view_reflect_dir~ : @nodes.Node, sample_weight? : @nodes.Node) -> @nodes.Node
 pub fn ImportanceSampledEnvironment::update_from(Self, @core.Texture) -> Unit
+pub impl @core.JsBox for ImportanceSampledEnvironment
+pub impl @core.JsUnbox for ImportanceSampledEnvironment
 
 pub(all) struct LensflareNode {
   mut texture_node : @nodes.Node
@@ -728,6 +774,8 @@ pub fn LensflareNode::get_texture_node(Self) -> @nodes.Node
 pub fn LensflareNode::new(@nodes.Node, ghost_tint? : &@nodes.IntoTsl, threshold? : &@nodes.IntoTsl, ghost_samples? : &@nodes.IntoTsl, ghost_spacing? : &@nodes.IntoTsl, ghost_attenuation_factor? : &@nodes.IntoTsl, down_sample_ratio? : Double) -> @nodes.Node
 pub fn LensflareNode::of(@nodes.Node) -> Self?
 pub fn LensflareNode::set_size(Self, Double, Double) -> Unit
+pub impl @core.JsBox for LensflareNode
+pub impl @core.JsUnbox for LensflareNode
 pub impl @nodes.NodeClass for LensflareNode
 
 pub(all) struct LightProbeGridNode {
@@ -742,6 +790,8 @@ pub fn LightProbeGridNode::construct(@nodes.Node, @core.Object3D?) -> Self
 pub fn LightProbeGridNode::new(light? : @core.Object3D) -> @nodes.Node
 pub fn LightProbeGridNode::node_class() -> @core.JsValue
 pub fn LightProbeGridNode::of(@nodes.Node) -> Self?
+pub impl @core.JsBox for LightProbeGridNode
+pub impl @core.JsUnbox for LightProbeGridNode
 pub impl @nodes.AnalyticLightNodeClass for LightProbeGridNode
 pub impl @nodes.NodeClass for LightProbeGridNode
 
@@ -753,6 +803,8 @@ pub(all) struct Lut3DNode {
 }
 pub fn Lut3DNode::new(@nodes.Node, @nodes.Node, &@nodes.IntoTsl, @nodes.Node) -> @nodes.Node
 pub fn Lut3DNode::of(@nodes.Node) -> Self?
+pub impl @core.JsBox for Lut3DNode
+pub impl @core.JsUnbox for Lut3DNode
 pub impl @nodes.NodeClass for Lut3DNode
 
 pub(all) struct OITPassNode {
@@ -768,6 +820,8 @@ pub fn OITPassNode::_get_mrt_node(Self) -> @nodes.Node
 pub fn OITPassNode::construct(@nodes.Node, @core.Object3D, @core.Object3D, @nodes.PassNodeOptions) -> Self
 pub fn OITPassNode::new(@core.Object3D, @core.Object3D, options? : @nodes.PassNodeOptions) -> @nodes.Node
 pub fn OITPassNode::of(@nodes.Node) -> Self?
+pub impl @core.JsBox for OITPassNode
+pub impl @core.JsUnbox for OITPassNode
 pub impl @nodes.NodeClass for OITPassNode
 pub impl @nodes.PassNodeClass for OITPassNode
 
@@ -819,6 +873,8 @@ pub fn OutlineNode::new(@core.Object3D, @core.Object3D, selected_objects? : Arra
 pub fn OutlineNode::of(@nodes.Node) -> Self?
 pub fn OutlineNode::set_size(Self, Double, Double) -> Unit
 pub fn OutlineNode::visible_edge(@nodes.Node) -> @nodes.Node
+pub impl @core.JsBox for OutlineNode
+pub impl @core.JsUnbox for OutlineNode
 pub impl @nodes.NodeClass for OutlineNode
 
 pub(all) struct ParallaxBarrierPassNode {
@@ -826,6 +882,8 @@ pub(all) struct ParallaxBarrierPassNode {
 }
 pub fn ParallaxBarrierPassNode::new(@core.Object3D, @core.Object3D) -> @nodes.Node
 pub fn ParallaxBarrierPassNode::of(@nodes.Node) -> Self?
+pub impl @core.JsBox for ParallaxBarrierPassNode
+pub impl @core.JsUnbox for ParallaxBarrierPassNode
 pub impl @nodes.NodeClass for ParallaxBarrierPassNode
 
 pub(all) struct PixelationPassNode {
@@ -836,6 +894,8 @@ pub(all) struct PixelationPassNode {
 }
 pub fn PixelationPassNode::new(@core.Object3D, @core.Object3D, pixel_size? : Double, normal_edge_strength? : &@nodes.IntoTsl, depth_edge_strength? : &@nodes.IntoTsl) -> @nodes.Node
 pub fn PixelationPassNode::of(@nodes.Node) -> Self?
+pub impl @core.JsBox for PixelationPassNode
+pub impl @core.JsUnbox for PixelationPassNode
 pub impl @nodes.NodeClass for PixelationPassNode
 pub impl @nodes.PassNodeClass for PixelationPassNode
 
@@ -854,6 +914,8 @@ pub fn PointLightDataNode::construct(@nodes.Node, Int32) -> Self
 pub fn PointLightDataNode::new(max_count? : Int32) -> @nodes.Node
 pub fn PointLightDataNode::of(@nodes.Node) -> Self?
 pub fn PointLightDataNode::set_lights(@nodes.Node, Array[@core.Object3D]) -> @nodes.Node
+pub impl @core.JsBox for PointLightDataNode
+pub impl @core.JsUnbox for PointLightDataNode
 pub impl @nodes.NodeClass for PointLightDataNode
 
 pub(all) struct RGBShiftNode {
@@ -863,6 +925,8 @@ pub(all) struct RGBShiftNode {
 }
 pub fn RGBShiftNode::new(@nodes.Node, amount? : &@nodes.IntoTsl, angle? : &@nodes.IntoTsl) -> @nodes.Node
 pub fn RGBShiftNode::of(@nodes.Node) -> Self?
+pub impl @core.JsBox for RGBShiftNode
+pub impl @core.JsUnbox for RGBShiftNode
 pub impl @nodes.NodeClass for RGBShiftNode
 
 pub(all) struct RecurrentDenoiseNode {
@@ -904,6 +968,8 @@ pub fn RecurrentDenoiseNode::get_texture_node(Self) -> @nodes.Node
 pub fn RecurrentDenoiseNode::new(@nodes.Node, @core.Object3D, depth? : &@nodes.IntoTsl, normal? : &@nodes.IntoTsl, metal_roughness? : &@nodes.IntoTsl, diffuse? : &@nodes.IntoTsl, raw? : &@nodes.IntoTsl, mode? : String, accumulate? : Bool) -> @nodes.Node
 pub fn RecurrentDenoiseNode::of(@nodes.Node) -> Self?
 pub fn RecurrentDenoiseNode::set_size(Self, Double, Double) -> Unit
+pub impl @core.JsBox for RecurrentDenoiseNode
+pub impl @core.JsUnbox for RecurrentDenoiseNode
 pub impl @nodes.NodeClass for RecurrentDenoiseNode
 
 pub(all) struct RetroPassNode {
@@ -914,6 +980,8 @@ pub(all) struct RetroPassNode {
 }
 pub fn RetroPassNode::new(@core.Object3D, @core.Object3D, affine_distortion? : @nodes.Node, filter_textures? : Bool) -> @nodes.Node
 pub fn RetroPassNode::of(@nodes.Node) -> Self?
+pub impl @core.JsBox for RetroPassNode
+pub impl @core.JsUnbox for RetroPassNode
 pub impl @nodes.NodeClass for RetroPassNode
 pub impl @nodes.PassNodeClass for RetroPassNode
 
@@ -938,6 +1006,8 @@ pub fn SMAANode::get_texture_node(Self) -> @nodes.Node
 pub fn SMAANode::new(@nodes.Node) -> @nodes.Node
 pub fn SMAANode::of(@nodes.Node) -> Self?
 pub fn SMAANode::set_size(Self, Double, Double) -> Unit
+pub impl @core.JsBox for SMAANode
+pub impl @core.JsUnbox for SMAANode
 pub impl @nodes.NodeClass for SMAANode
 
 pub(all) struct SSAAPassNode {
@@ -950,6 +1020,8 @@ pub(all) struct SSAAPassNode {
 }
 pub fn SSAAPassNode::new(@core.Object3D, @core.Object3D) -> @nodes.Node
 pub fn SSAAPassNode::of(@nodes.Node) -> Self?
+pub impl @core.JsBox for SSAAPassNode
+pub impl @core.JsUnbox for SSAAPassNode
 pub impl @nodes.NodeClass for SSAAPassNode
 pub impl @nodes.PassNodeClass for SSAAPassNode
 
@@ -981,6 +1053,8 @@ pub fn SSAONode::get_texture_node(Self) -> @nodes.Node
 pub fn SSAONode::new(@nodes.Node, @nodes.Node, @core.Object3D) -> @nodes.Node
 pub fn SSAONode::of(@nodes.Node) -> Self?
 pub fn SSAONode::set_size(Self, Double, Double) -> Unit
+pub impl @core.JsBox for SSAONode
+pub impl @core.JsUnbox for SSAONode
 pub impl @nodes.NodeClass for SSAONode
 
 pub(all) struct SSGINode {
@@ -1019,6 +1093,8 @@ pub fn SSGINode::get_gi_node(Self) -> @nodes.Node
 pub fn SSGINode::new(@nodes.Node, @nodes.Node, @nodes.Node?, @core.Object3D) -> @nodes.Node
 pub fn SSGINode::of(@nodes.Node) -> Self?
 pub fn SSGINode::set_size(Self, Double, Double) -> Unit
+pub impl @core.JsBox for SSGINode
+pub impl @core.JsUnbox for SSGINode
 pub impl @nodes.NodeClass for SSGINode
 
 pub(all) struct SSRNode {
@@ -1090,6 +1166,8 @@ pub fn SSRNode::set_screen_edge_fade_black(Self, Bool) -> Unit
 pub fn SSRNode::set_size(Self, Double, Double) -> Unit
 pub fn SSRNode::set_step_exponent(Self, Double) -> Unit
 pub fn SSRNode::step_exponent(Self) -> Double
+pub impl @core.JsBox for SSRNode
+pub impl @core.JsUnbox for SSRNode
 pub impl @nodes.NodeClass for SSRNode
 
 pub(all) struct SSSNode {
@@ -1118,6 +1196,8 @@ pub fn SSSNode::get_texture_node(Self) -> @nodes.Node
 pub fn SSSNode::new(@nodes.Node, @core.Object3D, @core.Object3D) -> @nodes.Node
 pub fn SSSNode::of(@nodes.Node) -> Self?
 pub fn SSSNode::set_size(Self, Double, Double) -> Unit
+pub impl @core.JsBox for SSSNode
+pub impl @core.JsUnbox for SSSNode
 pub impl @nodes.NodeClass for SSSNode
 
 pub(all) struct SharpenNode {
@@ -1132,6 +1212,8 @@ pub fn SharpenNode::get_texture_node(Self) -> @nodes.Node
 pub fn SharpenNode::new(@nodes.Node, sharpness? : &@nodes.IntoTsl, denoise? : &@nodes.IntoTsl) -> @nodes.Node
 pub fn SharpenNode::of(@nodes.Node) -> Self?
 pub fn SharpenNode::set_size(Self, Double, Double) -> Unit
+pub impl @core.JsBox for SharpenNode
+pub impl @core.JsUnbox for SharpenNode
 pub impl @nodes.NodeClass for SharpenNode
 
 pub(all) struct SobelOperatorNode {
@@ -1140,6 +1222,8 @@ pub(all) struct SobelOperatorNode {
 }
 pub fn SobelOperatorNode::new(@nodes.Node) -> @nodes.Node
 pub fn SobelOperatorNode::of(@nodes.Node) -> Self?
+pub impl @core.JsBox for SobelOperatorNode
+pub impl @core.JsUnbox for SobelOperatorNode
 pub impl @nodes.NodeClass for SobelOperatorNode
 
 pub(all) struct SpotLightDataNode {
@@ -1159,6 +1243,8 @@ pub fn SpotLightDataNode::construct(@nodes.Node, Int32) -> Self
 pub fn SpotLightDataNode::new(max_count? : Int32) -> @nodes.Node
 pub fn SpotLightDataNode::of(@nodes.Node) -> Self?
 pub fn SpotLightDataNode::set_lights(@nodes.Node, Array[@core.Object3D]) -> @nodes.Node
+pub impl @core.JsBox for SpotLightDataNode
+pub impl @core.JsUnbox for SpotLightDataNode
 pub impl @nodes.NodeClass for SpotLightDataNode
 
 pub(all) struct StereoCompositePassNode {
@@ -1176,6 +1262,8 @@ pub fn StereoCompositePassNode::new(@core.Object3D, @core.Object3D) -> @nodes.No
 pub fn StereoCompositePassNode::of(@nodes.Node) -> Self?
 pub fn StereoCompositePassNode::update_stereo_camera_base(Self, Int32) -> Unit
 pub impl StereoCompositePassNodeClass for StereoCompositePassNode
+pub impl @core.JsBox for StereoCompositePassNode
+pub impl @core.JsUnbox for StereoCompositePassNode
 pub impl @nodes.NodeClass for StereoCompositePassNode
 pub impl @nodes.PassNodeClass for StereoCompositePassNode
 
@@ -1185,6 +1273,8 @@ pub(all) struct StereoPassNode {
 }
 pub fn StereoPassNode::new(@core.Object3D, @core.Object3D) -> @nodes.Node
 pub fn StereoPassNode::of(@nodes.Node) -> Self?
+pub impl @core.JsBox for StereoPassNode
+pub impl @core.JsUnbox for StereoPassNode
 pub impl @nodes.NodeClass for StereoPassNode
 pub impl @nodes.PassNodeClass for StereoPassNode
 
@@ -1221,6 +1311,8 @@ pub fn TAAUNode::new(@nodes.Node, @nodes.Node, @nodes.Node, @core.Object3D) -> @
 pub fn TAAUNode::of(@nodes.Node) -> Self?
 pub fn TAAUNode::set_size(Self, Double, Double) -> Unit
 pub fn TAAUNode::set_view_offset(Self, Double, Double) -> Unit
+pub impl @core.JsBox for TAAUNode
+pub impl @core.JsUnbox for TAAUNode
 pub impl @nodes.NodeClass for TAAUNode
 
 pub(all) struct TRAANode {
@@ -1257,6 +1349,8 @@ pub fn TRAANode::new(@nodes.Node, @nodes.Node, @nodes.Node, @core.Object3D) -> @
 pub fn TRAANode::of(@nodes.Node) -> Self?
 pub fn TRAANode::set_size(Self, Double, Double) -> Unit
 pub fn TRAANode::set_view_offset(Self, Double, Double) -> Unit
+pub impl @core.JsBox for TRAANode
+pub impl @core.JsUnbox for TRAANode
 pub impl @nodes.NodeClass for TRAANode
 
 pub(all) struct TemporalReprojectCameraUniforms {
@@ -1271,11 +1365,15 @@ pub(all) struct TemporalReprojectCameraUniforms {
   previous_projection_matrix_inverse : @nodes.Node
 }
 pub fn TemporalReprojectCameraUniforms::update_from_camera(Self, @core.Object3D) -> Unit
+pub impl @core.JsBox for TemporalReprojectCameraUniforms
+pub impl @core.JsUnbox for TemporalReprojectCameraUniforms
 
 pub(all) enum TemporalReprojectHistorySource {
   Texture(@core.Texture)
   RenderTargetSource(() -> @core.RenderTarget)
 }
+pub impl @core.JsBox for TemporalReprojectHistorySource
+pub impl @core.JsUnbox for TemporalReprojectHistorySource
 
 pub(all) struct TemporalReprojectNode {
   mut beauty_node : @nodes.Node
@@ -1314,6 +1412,8 @@ pub fn TemporalReprojectNode::of(@nodes.Node) -> Self?
 pub fn TemporalReprojectNode::set_history_texture(Self, TemporalReprojectHistorySource?) -> Unit
 pub fn TemporalReprojectNode::set_size(Self, Double, Double) -> Unit
 pub fn TemporalReprojectNode::set_view_offset(Self) -> Unit
+pub impl @core.JsBox for TemporalReprojectNode
+pub impl @core.JsUnbox for TemporalReprojectNode
 pub impl @nodes.NodeClass for TemporalReprojectNode
 
 pub(all) struct TileShadowNode {
@@ -1343,6 +1443,8 @@ pub fn TileShadowNode::sync_light_transformation(@core.Object3D, @core.Object3D)
 pub fn TileShadowNode::update_light_direction(Self) -> Unit
 pub fn TileShadowNode::update_shadow(@nodes.Node, @nodes.NodeFrame) -> Unit
 pub fn TileShadowNode::update_tiles(Self, @nodes.Node) -> Unit
+pub impl @core.JsBox for TileShadowNode
+pub impl @core.JsUnbox for TileShadowNode
 pub impl @nodes.NodeClass for TileShadowNode
 
 pub(all) struct TileShadowNodeConfig {
@@ -1352,6 +1454,8 @@ pub(all) struct TileShadowNodeConfig {
   depth_type : Int32
   debug : Bool
 }
+pub impl @core.JsBox for TileShadowNodeConfig
+pub impl @core.JsUnbox for TileShadowNodeConfig
 
 pub(all) struct TileShadowNodeHelper {
   tile_shadow_node : @nodes.Node
@@ -1384,12 +1488,16 @@ pub(all) struct TileShadowNodeShadowSize {
   left : Double
   right : Double
 }
+pub impl @core.JsBox for TileShadowNodeShadowSize
+pub impl @core.JsUnbox for TileShadowNodeShadowSize
 
 pub(all) struct TileShadowNodeTile {
   x : (Double, Double)
   y : (Double, Double)
   index : Int32
 }
+pub impl @core.JsBox for TileShadowNodeTile
+pub impl @core.JsUnbox for TileShadowNodeTile
 
 pub(all) struct TransitionNode {
   mut texture_node_a : @nodes.Node
@@ -1401,6 +1509,8 @@ pub(all) struct TransitionNode {
 }
 pub fn TransitionNode::new(@nodes.Node, @nodes.Node, @nodes.Node, @nodes.Node, @nodes.Node, @nodes.Node) -> @nodes.Node
 pub fn TransitionNode::of(@nodes.Node) -> Self?
+pub impl @core.JsBox for TransitionNode
+pub impl @core.JsUnbox for TransitionNode
 pub impl @nodes.NodeClass for TransitionNode
 
 pub(all) struct WebGLNodesHandler {
@@ -1422,6 +1532,8 @@ pub fn WebGLNodesHandler::update_geometry_attributes(Self, @nodes.NodeBuilder, @
 pub fn WebGLNodesHandler::update_lights(Self, Array[@core.Object3D]) -> Unit
 pub fn WebGLNodesHandler::update_nodes(Self, Array[@nodes.Node]) -> Unit
 pub fn WebGLNodesHandler::update_shader_parameters(Self, @nodes.NodeBuilder, @webgl.WebGLProgramParameters) -> Unit
+pub impl @core.JsBox for WebGLNodesHandler
+pub impl @core.JsUnbox for WebGLNodesHandler
 pub impl @webgl.WebGLNodesHandler for WebGLNodesHandler
 
 // Type aliases

@@ -22,11 +22,15 @@ pub fn glsl_attribute_pbo_node(@core.BufferAttribute) -> @nodes.Node?
 pub type DualAttributeData
 pub fn DualAttributeData::new(@core.JsValue, @webgl.GLBuffer) -> @core.JsValue
 pub fn DualAttributeData::switch_buffers(@core.JsValue) -> Unit
+pub impl @core.JsBox for DualAttributeData
+pub impl @core.JsUnbox for DualAttributeData
 
 pub(all) struct GLSLExtension {
   name : String
   behavior : String
 }
+pub impl @core.JsBox for GLSLExtension
+pub impl @core.JsUnbox for GLSLExtension
 
 pub(all) struct GLSLNodeBuilder {
   uniform_groups : Map[String, @nodes.Binding]
@@ -43,12 +47,16 @@ pub fn GLSLNodeBuilder::get_uniform_buffer_name(Self, @nodes.NodeBuilder, @nodes
 pub fn GLSLNodeBuilder::new(@nodes.BuilderObject, @nodes.Renderer) -> @nodes.NodeBuilder
 pub fn GLSLNodeBuilder::of(@nodes.NodeBuilder) -> Self?
 pub fn GLSLNodeBuilder::uniform_gpu(@nodes.NodeBuilder, @nodes.Node, String) -> GLSLUniformGPU?
+pub impl @core.JsBox for GLSLNodeBuilder
+pub impl @core.JsUnbox for GLSLNodeBuilder
 pub impl @nodes.NodeBuilderClass for GLSLNodeBuilder
 
 pub(all) enum GLSLUniformGPU {
   Binding(@nodes.Binding)
   Uniform(@nodes.Uniform)
 }
+pub impl @core.JsBox for GLSLUniformGPU
+pub impl @core.JsUnbox for GLSLUniformGPU
 
 pub(all) struct WebGLAttributeUtils {
   backend : WebGLBackend
@@ -58,6 +66,8 @@ pub fn WebGLAttributeUtils::destroy_attribute(Self, @nodes.AttributeBuffer) -> U
 pub fn WebGLAttributeUtils::get_array_buffer_async(Self, @nodes.AttributeBuffer, @nodes.ReadbackBuffer?, Int32, Int32, (@core.JsValue) -> Unit) -> Unit
 pub fn WebGLAttributeUtils::new(WebGLBackend) -> Self
 pub fn WebGLAttributeUtils::update_attribute(Self, @nodes.AttributeBuffer) -> Unit
+pub impl @core.JsBox for WebGLAttributeUtils
+pub impl @core.JsUnbox for WebGLAttributeUtils
 
 pub(all) struct WebGLBackend {
   mut base : @nodes.Backend
@@ -98,6 +108,8 @@ pub fn WebGLBackend::renderer(Self) -> @nodes.Renderer
 pub fn WebGLBackend::resolve_occluded_async(Self, @nodes.Backend, @nodes.RenderContext) -> Unit
 pub fn WebGLBackend::set(Self, @core.JsValue, @core.JsValue) -> Unit
 pub fn WebGLBackend::update_scissor(Self, @nodes.RenderContext) -> Unit
+pub impl @core.JsBox for WebGLBackend
+pub impl @core.JsUnbox for WebGLBackend
 pub impl @nodes.BackendClass for WebGLBackend
 
 pub(all) struct WebGLBufferRenderer {
@@ -113,6 +125,8 @@ pub fn WebGLBufferRenderer::new(WebGLBackend) -> Self
 pub fn WebGLBufferRenderer::render(Self, Int32, Int32) -> Unit
 pub fn WebGLBufferRenderer::render_instances(Self, Int32, Int32, Int32) -> Unit
 pub fn WebGLBufferRenderer::render_multi_draw(Self, @core.TypedArray, @core.TypedArray, Int32) -> Unit
+pub impl @core.JsBox for WebGLBufferRenderer
+pub impl @core.JsUnbox for WebGLBufferRenderer
 
 pub(all) struct WebGLCapabilities {
   backend : WebGLBackend
@@ -122,6 +136,8 @@ pub(all) struct WebGLCapabilities {
 pub fn WebGLCapabilities::get_max_anisotropy(Self) -> Int32
 pub fn WebGLCapabilities::get_uniform_buffer_limit(Self) -> Int32
 pub fn WebGLCapabilities::new(WebGLBackend) -> Self
+pub impl @core.JsBox for WebGLCapabilities
+pub impl @core.JsUnbox for WebGLCapabilities
 
 pub(all) struct WebGLExtensions {
   backend : WebGLBackend
@@ -133,6 +149,8 @@ pub(all) struct WebGLExtensions {
 pub fn WebGLExtensions::get(Self, String) -> @webgl.GLExtension?
 pub fn WebGLExtensions::has(Self, String) -> Bool
 pub fn WebGLExtensions::new(WebGLBackend) -> Self
+pub impl @core.JsBox for WebGLExtensions
+pub impl @core.JsUnbox for WebGLExtensions
 
 #derive(Eq)
 pub(all) enum WebGLQueryState {
@@ -140,6 +158,8 @@ pub(all) enum WebGLQueryState {
   Started
   Ended
 }
+pub impl @core.JsBox for WebGLQueryState
+pub impl @core.JsUnbox for WebGLQueryState
 
 pub(all) struct WebGLState {
   backend : WebGLBackend
@@ -223,6 +243,8 @@ pub fn WebGLState::set_vertex_state(Self, @webgl.GLVertexArrayObject?, index_buf
 pub fn WebGLState::unbind_texture(Self) -> Unit
 pub fn WebGLState::use_program(Self, @webgl.GLProgram?) -> Bool
 pub fn WebGLState::viewport(Self, Double, Double, Double, Double) -> Unit
+pub impl @core.JsBox for WebGLState
+pub impl @core.JsUnbox for WebGLState
 
 pub(all) struct WebGLTextureUtils {
   backend : WebGLBackend
@@ -250,6 +272,8 @@ pub fn WebGLTextureUtils::new(WebGLBackend) -> Self
 pub fn WebGLTextureUtils::set_texture_parameters(Self, Int32, @core.Texture) -> Unit
 pub fn WebGLTextureUtils::setup_render_buffer_storage(Self, @webgl.GLRenderbuffer, @nodes.FramebufferSource, Int32, use_multisampled_rtt? : Bool) -> Unit
 pub fn WebGLTextureUtils::update_texture(Self, @core.Texture, @nodes.TextureOptions) -> Unit
+pub impl @core.JsBox for WebGLTextureUtils
+pub impl @core.JsUnbox for WebGLTextureUtils
 
 pub(all) struct WebGLTimestampQueryPool {
   mut base : @nodes.TimestampQueryPool
@@ -264,6 +288,8 @@ pub fn WebGLTimestampQueryPool::begin_query(Self, String) -> Unit
 pub fn WebGLTimestampQueryPool::end_query(Self, String) -> Unit
 pub fn WebGLTimestampQueryPool::new(@webgl.WebGL2RenderingContext, String, max_queries? : Int32) -> @nodes.TimestampQueryPool
 pub fn WebGLTimestampQueryPool::of(@nodes.TimestampQueryPool) -> Self?
+pub impl @core.JsBox for WebGLTimestampQueryPool
+pub impl @core.JsUnbox for WebGLTimestampQueryPool
 pub impl @nodes.TimestampQueryPoolClass for WebGLTimestampQueryPool
 
 pub(all) struct WebGLUtils {
@@ -274,12 +300,16 @@ pub(all) struct WebGLUtils {
 pub fn WebGLUtils::_client_wait_async(Self, (Bool) -> Unit) -> Unit
 pub fn WebGLUtils::convert(Self, Int32, color_space? : String) -> Int32?
 pub fn WebGLUtils::new(WebGLBackend) -> Self
+pub impl @core.JsBox for WebGLUtils
+pub impl @core.JsUnbox for WebGLUtils
 
 pub(all) struct WebGLVAOEntry {
   vaos : Map[String, @webgl.GLVertexArrayObject]
   buffers_data : Array[@core.JsValue]
   mut used_times : Int32
 }
+pub impl @core.JsBox for WebGLVAOEntry
+pub impl @core.JsUnbox for WebGLVAOEntry
 
 pub(all) struct WebGLVertexArrayUtils {
   backend : WebGLBackend
@@ -290,6 +320,8 @@ pub fn WebGLVertexArrayUtils::get_vao(Self, @core.JsValue, Array[@core.GeometryA
 pub fn WebGLVertexArrayUtils::new(WebGLBackend) -> Self
 pub fn WebGLVertexArrayUtils::release_buffer(Self, @core.JsValue) -> Unit
 pub fn WebGLVertexArrayUtils::release_vao(Self, @core.JsValue) -> Unit
+pub impl @core.JsBox for WebGLVertexArrayUtils
+pub impl @core.JsUnbox for WebGLVertexArrayUtils
 
 // Type aliases
 

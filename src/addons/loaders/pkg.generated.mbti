@@ -37,6 +37,8 @@ pub(all) struct DRACODecoderPaths {
   mut wasm : String
   mut dep_js : String?
 }
+pub impl @core.JsBox for DRACODecoderPaths
+pub impl @core.JsUnbox for DRACODecoderPaths
 
 pub struct DRACOLoader {
   base : @moonbit-community/three/loaders.Loader
@@ -70,6 +72,8 @@ pub fn DRACOLoader::set_request_header(Self, Map[String, String]) -> Self
 pub fn DRACOLoader::set_resource_path(Self, String) -> Self
 pub fn DRACOLoader::set_with_credentials(Self, Bool) -> Self
 pub fn DRACOLoader::set_worker_limit(Self, Int32) -> Self
+pub impl @core.JsBox for DRACOLoader
+pub impl @core.JsUnbox for DRACOLoader
 pub impl @moonbit-community/three/loaders.LoaderLike for DRACOLoader
 pub impl @moonbit-community/three/loaders.LoaderSettings for DRACOLoader
 
@@ -77,6 +81,8 @@ pub(all) struct DRACOPathConfig {
   js : String
   wasm : String
 }
+pub impl @core.JsBox for DRACOPathConfig
+pub impl @core.JsUnbox for DRACOPathConfig
 
 pub(all) struct EXRLoader {
   mut base : @moonbit-community/three/loaders.DataTextureLoader
@@ -100,6 +106,8 @@ pub fn EXRLoader::set_priority(Self, String) -> Self
 pub fn EXRLoader::set_request_header(Self, Map[String, String]) -> Self
 pub fn EXRLoader::set_resource_path(Self, String) -> Self
 pub fn EXRLoader::set_with_credentials(Self, Bool) -> Self
+pub impl @core.JsBox for EXRLoader
+pub impl @core.JsUnbox for EXRLoader
 pub impl @moonbit-community/three/loaders.LoaderLike for EXRLoader
 pub impl @moonbit-community/three/loaders.LoaderSettings for EXRLoader
 
@@ -108,6 +116,8 @@ pub(all) enum GLTFAssociationKey {
   Material(@core.Material)
   Texture(@core.Texture)
 }
+pub impl @core.JsBox for GLTFAssociationKey
+pub impl @core.JsUnbox for GLTFAssociationKey
 
 pub struct GLTFAssociations {
   // private fields
@@ -121,6 +131,8 @@ pub fn GLTFAssociations::has(Self, GLTFAssociationKey) -> Bool
 pub fn GLTFAssociations::new() -> Self
 pub fn GLTFAssociations::set(Self, GLTFAssociationKey, GLTFReference?) -> Unit
 pub fn GLTFAssociations::size(Self) -> Int32
+pub impl @core.JsBox for GLTFAssociations
+pub impl @core.JsUnbox for GLTFAssociations
 
 pub struct GLTFBinaryExtension {
   name : String
@@ -129,12 +141,16 @@ pub struct GLTFBinaryExtension {
   header : GLTFBinaryHeader
 }
 pub fn GLTFBinaryExtension::new(@core.JsValue) -> Self
+pub impl @core.JsBox for GLTFBinaryExtension
+pub impl @core.JsUnbox for GLTFBinaryExtension
 
 pub(all) struct GLTFBinaryHeader {
   magic : String
   version : Double
   length : Double
 }
+pub impl @core.JsBox for GLTFBinaryHeader
+pub impl @core.JsUnbox for GLTFBinaryHeader
 
 pub struct GLTFDracoMeshCompressionExtension {
   name : String
@@ -143,6 +159,8 @@ pub struct GLTFDracoMeshCompressionExtension {
 }
 pub fn GLTFDracoMeshCompressionExtension::decode_primitive(Self, @core.JsValue, GLTFParser) -> @utils.AddonPromise
 pub fn GLTFDracoMeshCompressionExtension::new(@core.JsValue, DRACOLoader?) -> Self
+pub impl @core.JsBox for GLTFDracoMeshCompressionExtension
+pub impl @core.JsUnbox for GLTFDracoMeshCompressionExtension
 
 pub enum GLTFExtension {
   Plugin
@@ -152,12 +170,16 @@ pub enum GLTFExtension {
   TextureTransform(GLTFTextureTransformExtension)
   MeshQuantization(GLTFMeshQuantizationExtension)
 }
+pub impl @core.JsBox for GLTFExtension
+pub impl @core.JsUnbox for GLTFExtension
 
 pub enum GLTFImageLoader {
   TextureLoader(@moonbit-community/three/loaders.TextureLoader)
   ImageBitmapLoader(@moonbit-community/three/loaders.ImageBitmapLoader)
   KTX2Loader(KTX2Loader)
 }
+pub impl @core.JsBox for GLTFImageLoader
+pub impl @core.JsUnbox for GLTFImageLoader
 
 pub struct GLTFLightsExtension {
   parser : GLTFParser
@@ -165,6 +187,8 @@ pub struct GLTFLightsExtension {
   cache : GLTFNodeRefCache
 }
 pub fn GLTFLightsExtension::new(GLTFParser) -> &GLTFPlugin
+pub impl @core.JsBox for GLTFLightsExtension
+pub impl @core.JsUnbox for GLTFLightsExtension
 
 pub struct GLTFLoader {
   base : @moonbit-community/three/loaders.Loader
@@ -189,6 +213,8 @@ pub fn GLTFLoader::set_request_header(Self, Map[String, String]) -> Self
 pub fn GLTFLoader::set_resource_path(Self, String) -> Self
 pub fn GLTFLoader::set_with_credentials(Self, Bool) -> Self
 pub fn GLTFLoader::unregister(Self, (GLTFParser) -> &GLTFPlugin) -> Self
+pub impl @core.JsBox for GLTFLoader
+pub impl @core.JsUnbox for GLTFLoader
 pub impl @moonbit-community/three/loaders.LoaderLike for GLTFLoader
 pub impl @moonbit-community/three/loaders.LoaderSettings for GLTFLoader
 
@@ -200,72 +226,96 @@ pub(all) enum GLTFMaterialType {
 }
 pub fn GLTFMaterialType::create(Self) -> @core.Material
 pub fn GLTFMaterialType::same(Self, Self) -> Bool
+pub impl @core.JsBox for GLTFMaterialType
+pub impl @core.JsUnbox for GLTFMaterialType
 
 pub struct GLTFMaterialsAnisotropyExtension {
   parser : GLTFParser
   name : String
 }
 pub fn GLTFMaterialsAnisotropyExtension::new(GLTFParser) -> &GLTFPlugin
+pub impl @core.JsBox for GLTFMaterialsAnisotropyExtension
+pub impl @core.JsUnbox for GLTFMaterialsAnisotropyExtension
 
 pub struct GLTFMaterialsBumpExtension {
   parser : GLTFParser
   name : String
 }
 pub fn GLTFMaterialsBumpExtension::new(GLTFParser) -> &GLTFPlugin
+pub impl @core.JsBox for GLTFMaterialsBumpExtension
+pub impl @core.JsUnbox for GLTFMaterialsBumpExtension
 
 pub struct GLTFMaterialsClearcoatExtension {
   parser : GLTFParser
   name : String
 }
 pub fn GLTFMaterialsClearcoatExtension::new(GLTFParser) -> &GLTFPlugin
+pub impl @core.JsBox for GLTFMaterialsClearcoatExtension
+pub impl @core.JsUnbox for GLTFMaterialsClearcoatExtension
 
 pub struct GLTFMaterialsDiffuseRoughnessExtension {
   parser : GLTFParser
   name : String
 }
 pub fn GLTFMaterialsDiffuseRoughnessExtension::new(GLTFParser) -> &GLTFPlugin
+pub impl @core.JsBox for GLTFMaterialsDiffuseRoughnessExtension
+pub impl @core.JsUnbox for GLTFMaterialsDiffuseRoughnessExtension
 
 pub struct GLTFMaterialsDispersionExtension {
   parser : GLTFParser
   name : String
 }
 pub fn GLTFMaterialsDispersionExtension::new(GLTFParser) -> &GLTFPlugin
+pub impl @core.JsBox for GLTFMaterialsDispersionExtension
+pub impl @core.JsUnbox for GLTFMaterialsDispersionExtension
 
 pub struct GLTFMaterialsEmissiveStrengthExtension {
   parser : GLTFParser
   name : String
 }
 pub fn GLTFMaterialsEmissiveStrengthExtension::new(GLTFParser) -> &GLTFPlugin
+pub impl @core.JsBox for GLTFMaterialsEmissiveStrengthExtension
+pub impl @core.JsUnbox for GLTFMaterialsEmissiveStrengthExtension
 
 pub struct GLTFMaterialsIorExtension {
   parser : GLTFParser
   name : String
 }
 pub fn GLTFMaterialsIorExtension::new(GLTFParser) -> &GLTFPlugin
+pub impl @core.JsBox for GLTFMaterialsIorExtension
+pub impl @core.JsUnbox for GLTFMaterialsIorExtension
 
 pub struct GLTFMaterialsIridescenceExtension {
   parser : GLTFParser
   name : String
 }
 pub fn GLTFMaterialsIridescenceExtension::new(GLTFParser) -> &GLTFPlugin
+pub impl @core.JsBox for GLTFMaterialsIridescenceExtension
+pub impl @core.JsUnbox for GLTFMaterialsIridescenceExtension
 
 pub struct GLTFMaterialsSheenExtension {
   parser : GLTFParser
   name : String
 }
 pub fn GLTFMaterialsSheenExtension::new(GLTFParser) -> &GLTFPlugin
+pub impl @core.JsBox for GLTFMaterialsSheenExtension
+pub impl @core.JsUnbox for GLTFMaterialsSheenExtension
 
 pub struct GLTFMaterialsSpecularExtension {
   parser : GLTFParser
   name : String
 }
 pub fn GLTFMaterialsSpecularExtension::new(GLTFParser) -> &GLTFPlugin
+pub impl @core.JsBox for GLTFMaterialsSpecularExtension
+pub impl @core.JsUnbox for GLTFMaterialsSpecularExtension
 
 pub struct GLTFMaterialsTransmissionExtension {
   parser : GLTFParser
   name : String
 }
 pub fn GLTFMaterialsTransmissionExtension::new(GLTFParser) -> &GLTFPlugin
+pub impl @core.JsBox for GLTFMaterialsTransmissionExtension
+pub impl @core.JsUnbox for GLTFMaterialsTransmissionExtension
 
 pub struct GLTFMaterialsUnlitExtension {
   name : String
@@ -273,35 +323,47 @@ pub struct GLTFMaterialsUnlitExtension {
 pub fn GLTFMaterialsUnlitExtension::extend_params(Self, Map[String, @core.MaterialValue], @core.JsValue, GLTFParser) -> @utils.AddonPromise
 pub fn GLTFMaterialsUnlitExtension::get_material_type(Self) -> GLTFMaterialType
 pub fn GLTFMaterialsUnlitExtension::new() -> Self
+pub impl @core.JsBox for GLTFMaterialsUnlitExtension
+pub impl @core.JsUnbox for GLTFMaterialsUnlitExtension
 
 pub struct GLTFMaterialsVolumeExtension {
   parser : GLTFParser
   name : String
 }
 pub fn GLTFMaterialsVolumeExtension::new(GLTFParser) -> &GLTFPlugin
+pub impl @core.JsBox for GLTFMaterialsVolumeExtension
+pub impl @core.JsUnbox for GLTFMaterialsVolumeExtension
 
 pub struct GLTFMeshGpuInstancing {
   name : String
   parser : GLTFParser
 }
 pub fn GLTFMeshGpuInstancing::new(GLTFParser) -> &GLTFPlugin
+pub impl @core.JsBox for GLTFMeshGpuInstancing
+pub impl @core.JsUnbox for GLTFMeshGpuInstancing
 
 pub struct GLTFMeshQuantizationExtension {
   name : String
 }
 pub fn GLTFMeshQuantizationExtension::new() -> Self
+pub impl @core.JsBox for GLTFMeshQuantizationExtension
+pub impl @core.JsUnbox for GLTFMeshQuantizationExtension
 
 pub struct GLTFMeshoptCompression {
   name : String
   parser : GLTFParser
 }
 pub fn GLTFMeshoptCompression::new(GLTFParser, String) -> &GLTFPlugin
+pub impl @core.JsBox for GLTFMeshoptCompression
+pub impl @core.JsUnbox for GLTFMeshoptCompression
 
 pub struct GLTFNodeRefCache {
   refs : Map[Int32, Int32]
   uses : Map[Int32, Int32]
 }
 pub fn GLTFNodeRefCache::new() -> Self
+pub impl @core.JsBox for GLTFNodeRefCache
+pub impl @core.JsUnbox for GLTFNodeRefCache
 
 pub struct GLTFParser {
   json : @core.JsValue
@@ -334,6 +396,8 @@ pub fn GLTFParser::new(@core.JsValue, GLTFParserOptions) -> Self
 pub fn GLTFParser::parse(Self, (GLTFResult) -> Unit, on_error? : (@core.JsValue) -> Unit) -> Unit
 pub fn GLTFParser::set_extensions(Self, Map[String, GLTFExtension]) -> Unit
 pub fn GLTFParser::set_plugins(Self, Map[String, &GLTFPlugin]) -> Unit
+pub impl @core.JsBox for GLTFParser
+pub impl @core.JsUnbox for GLTFParser
 
 pub(all) struct GLTFParserOptions {
   path : String
@@ -346,6 +410,8 @@ pub(all) struct GLTFParserOptions {
   ktx2_loader : KTX2Loader?
   meshopt_decoder : @core.JsValue?
 }
+pub impl @core.JsBox for GLTFParserOptions
+pub impl @core.JsUnbox for GLTFParserOptions
 
 pub(all) struct GLTFReference {
   mut materials : Int32?
@@ -356,6 +422,8 @@ pub(all) struct GLTFReference {
 }
 pub fn GLTFReference::copy(Self) -> Self
 pub fn GLTFReference::new(materials? : Int32, textures? : Int32, meshes? : Int32, nodes? : Int32, primitives? : Int32) -> Self
+pub impl @core.JsBox for GLTFReference
+pub impl @core.JsUnbox for GLTFReference
 
 pub struct GLTFRegistry {
   mut objects : Map[String, @core.JsValue]
@@ -365,6 +433,8 @@ pub fn GLTFRegistry::add(Self, String, @core.JsValue) -> Unit
 pub fn GLTFRegistry::get(Self, String) -> @core.JsValue
 pub fn GLTFRegistry::remove(Self, String) -> Unit
 pub fn GLTFRegistry::remove_all(Self) -> Unit
+pub impl @core.JsBox for GLTFRegistry
+pub impl @core.JsUnbox for GLTFRegistry
 
 pub struct GLTFResult {
   scene : @core.Object3D?
@@ -375,30 +445,40 @@ pub struct GLTFResult {
   parser : GLTFParser
   user_data : @core.JsValue
 }
+pub impl @core.JsBox for GLTFResult
+pub impl @core.JsUnbox for GLTFResult
 
 pub struct GLTFTextureAVIFExtension {
   parser : GLTFParser
   name : String
 }
 pub fn GLTFTextureAVIFExtension::new(GLTFParser) -> &GLTFPlugin
+pub impl @core.JsBox for GLTFTextureAVIFExtension
+pub impl @core.JsUnbox for GLTFTextureAVIFExtension
 
 pub struct GLTFTextureBasisUExtension {
   parser : GLTFParser
   name : String
 }
 pub fn GLTFTextureBasisUExtension::new(GLTFParser) -> &GLTFPlugin
+pub impl @core.JsBox for GLTFTextureBasisUExtension
+pub impl @core.JsUnbox for GLTFTextureBasisUExtension
 
 pub struct GLTFTextureTransformExtension {
   name : String
 }
 pub fn GLTFTextureTransformExtension::extend_texture(Self, @core.Texture, @core.JsValue) -> @core.Texture
 pub fn GLTFTextureTransformExtension::new() -> Self
+pub impl @core.JsBox for GLTFTextureTransformExtension
+pub impl @core.JsUnbox for GLTFTextureTransformExtension
 
 pub struct GLTFTextureWebPExtension {
   parser : GLTFParser
   name : String
 }
 pub fn GLTFTextureWebPExtension::new(GLTFParser) -> &GLTFPlugin
+pub impl @core.JsBox for GLTFTextureWebPExtension
+pub impl @core.JsUnbox for GLTFTextureWebPExtension
 
 pub(all) struct HDRCubeTextureLoader {
   base : @moonbit-community/three/loaders.Loader
@@ -418,6 +498,8 @@ pub fn HDRCubeTextureLoader::set_priority(Self, String) -> Self
 pub fn HDRCubeTextureLoader::set_request_header(Self, Map[String, String]) -> Self
 pub fn HDRCubeTextureLoader::set_resource_path(Self, String) -> Self
 pub fn HDRCubeTextureLoader::set_with_credentials(Self, Bool) -> Self
+pub impl @core.JsBox for HDRCubeTextureLoader
+pub impl @core.JsUnbox for HDRCubeTextureLoader
 pub impl @moonbit-community/three/loaders.LoaderLike for HDRCubeTextureLoader
 pub impl @moonbit-community/three/loaders.LoaderSettings for HDRCubeTextureLoader
 
@@ -439,6 +521,8 @@ pub fn HDRLoader::set_priority(Self, String) -> Self
 pub fn HDRLoader::set_request_header(Self, Map[String, String]) -> Self
 pub fn HDRLoader::set_resource_path(Self, String) -> Self
 pub fn HDRLoader::set_with_credentials(Self, Bool) -> Self
+pub impl @core.JsBox for HDRLoader
+pub impl @core.JsUnbox for HDRLoader
 pub impl @moonbit-community/three/loaders.LoaderLike for HDRLoader
 pub impl @moonbit-community/three/loaders.LoaderSettings for HDRLoader
 
@@ -469,6 +553,8 @@ pub fn KTX2Loader::set_resource_path(Self, String) -> Self
 pub fn KTX2Loader::set_transcoder_path(Self, String) -> Self
 pub fn KTX2Loader::set_with_credentials(Self, Bool) -> Self
 pub fn KTX2Loader::set_worker_limit(Self, Int32) -> Self
+pub impl @core.JsBox for KTX2Loader
+pub impl @core.JsUnbox for KTX2Loader
 pub impl @moonbit-community/three/loaders.LoaderLike for KTX2Loader
 pub impl @moonbit-community/three/loaders.LoaderSettings for KTX2Loader
 
@@ -482,10 +568,20 @@ pub(all) struct KTX2WorkerConfig {
   mut pvrtc_supported : Bool
 }
 pub fn KTX2WorkerConfig::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for KTX2WorkerConfig
+pub impl @core.JsUnbox for KTX2WorkerConfig
+
+pub struct Ktx2Callback {
+  f : (@core.JsValue) -> Unit
+}
+pub impl @core.JsBox for Ktx2Callback
+pub impl @core.JsUnbox for Ktx2Callback
 
 #external
 pub type RGBELoader
 pub fn RGBELoader::new(manager? : @moonbit-community/three/loaders.LoadingManager) -> HDRLoader
+pub impl @core.JsBox for RGBELoader
+pub impl @core.JsUnbox for RGBELoader
 
 pub(all) struct UltraHDRLoader {
   base : @moonbit-community/three/loaders.Loader
@@ -505,6 +601,8 @@ pub fn UltraHDRLoader::set_priority(Self, String) -> Self
 pub fn UltraHDRLoader::set_request_header(Self, Map[String, String]) -> Self
 pub fn UltraHDRLoader::set_resource_path(Self, String) -> Self
 pub fn UltraHDRLoader::set_with_credentials(Self, Bool) -> Self
+pub impl @core.JsBox for UltraHDRLoader
+pub impl @core.JsUnbox for UltraHDRLoader
 pub impl @moonbit-community/three/loaders.LoaderLike for UltraHDRLoader
 pub impl @moonbit-community/three/loaders.LoaderSettings for UltraHDRLoader
 

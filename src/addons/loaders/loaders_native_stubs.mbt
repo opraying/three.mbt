@@ -8,19 +8,30 @@ fn draco_new_worker(url : String) -> DracoJsWorker {
 
 ///|
 #cfg(target = "native")
-fn draco_worker_post_init( worker : DracoJsWorker, decoder_config : JsValue, ) -> Unit {
+fn draco_worker_post_init(
+  worker : DracoJsWorker,
+  decoder_config : JsValue,
+) -> Unit {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn draco_worker_post_decode( worker : DracoJsWorker, id : Int32, task_config : JsValue, buffer : JsValue, ) -> Unit {
+fn draco_worker_post_decode(
+  worker : DracoJsWorker,
+  id : Int32,
+  task_config : JsValue,
+  buffer : JsValue,
+) -> Unit {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn draco_worker_set_onmessage( worker : DracoJsWorker, f : (JsValue) -> Unit, ) -> Unit {
+fn draco_worker_set_onmessage(
+  worker : DracoJsWorker,
+  f : (JsValue) -> Unit,
+) -> Unit {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
@@ -98,25 +109,37 @@ fn draco_type_error(message : String) -> JsValue {
 
 ///|
 #cfg(target = "native")
-fn draco_sort_raw( array : FixedArray[DracoWorker], f : (DracoWorker, DracoWorker) -> Double, ) -> Unit {
+fn draco_sort_raw(
+  array : FixedArray[DracoWorker],
+  f : (DracoWorker, DracoWorker) -> Double,
+) -> Unit {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn draco_task_config( attribute_ids : JsValue, attribute_types : JsValue, use_unique_ids : Bool, vertex_color_space : String, ) -> JsValue {
+fn draco_task_config(
+  attribute_ids : JsValue,
+  attribute_types : JsValue,
+  use_unique_ids : Bool,
+  vertex_color_space : String,
+) -> JsValue {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn ExrDataView::of_buffer( buffer : @core.ArrayBuffer, ) -> ExrDataView {
+fn ExrDataView::of_buffer(buffer : @core.ArrayBuffer) -> ExrDataView {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn ExrDataView::new( buffer : @core.ArrayBuffer, offset : Int32, length : Double, ) -> ExrDataView {
+fn ExrDataView::new(
+  buffer : @core.ArrayBuffer,
+  offset : Int32,
+  length : Double,
+) -> ExrDataView {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
@@ -128,103 +151,159 @@ fn ExrDataView::buffer(self : ExrDataView) -> @core.ArrayBuffer {
 
 ///|
 #cfg(target = "native")
-fn ExrDataView::get_uint32( self : ExrDataView, offset : Int32, little_endian : Bool, ) -> Double {
+fn ExrDataView::get_uint32(
+  self : ExrDataView,
+  offset : Int32,
+  little_endian : Bool,
+) -> Double {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn ExrDataView::get_int32( self : ExrDataView, offset : Int32, little_endian : Bool, ) -> Int32 {
+fn ExrDataView::get_int32(
+  self : ExrDataView,
+  offset : Int32,
+  little_endian : Bool,
+) -> Int32 {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn ExrDataView::get_uint16( self : ExrDataView, offset : Int32, little_endian : Bool, ) -> Int32 {
+fn ExrDataView::get_uint16(
+  self : ExrDataView,
+  offset : Int32,
+  little_endian : Bool,
+) -> Int32 {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn ExrDataView::get_uint8( self : ExrDataView, offset : Int32, ) -> Int32 {
+fn ExrDataView::get_uint8(self : ExrDataView, offset : Int32) -> Int32 {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn ExrDataView::get_int8( self : ExrDataView, offset : Int32, ) -> Int32 {
+fn ExrDataView::get_int8(self : ExrDataView, offset : Int32) -> Int32 {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn ExrDataView::get_float32( self : ExrDataView, offset : Int32, little_endian : Bool, ) -> Double {
+fn ExrDataView::get_float32(
+  self : ExrDataView,
+  offset : Int32,
+  little_endian : Bool,
+) -> Double {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn ExrDataView::get_big_int64_number( self : ExrDataView, offset : Int32, little_endian : Bool, ) -> Double {
+fn ExrDataView::get_big_int64_number(
+  self : ExrDataView,
+  offset : Int32,
+  little_endian : Bool,
+) -> Double {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn ExrDataView::set_uint16( self : ExrDataView, offset : Int32, value : Double, little_endian : Bool, ) -> Unit {
+fn ExrDataView::set_uint16(
+  self : ExrDataView,
+  offset : Int32,
+  value : Double,
+  little_endian : Bool,
+) -> Unit {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn ExrDataView::set_uint32( self : ExrDataView, offset : Int32, value : Double, little_endian : Bool, ) -> Unit {
+fn ExrDataView::set_uint32(
+  self : ExrDataView,
+  offset : Int32,
+  value : Double,
+  little_endian : Bool,
+) -> Unit {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn ExrDataView::set_float32( self : ExrDataView, offset : Int32, value : Double, little_endian : Bool, ) -> Unit {
+fn ExrDataView::set_float32(
+  self : ExrDataView,
+  offset : Int32,
+  value : Double,
+  little_endian : Bool,
+) -> Unit {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn exr_array_buffer_byte_length( buffer : @core.ArrayBuffer, ) -> Int32 {
+fn exr_array_buffer_byte_length(buffer : @core.ArrayBuffer) -> Int32 {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn exr_array_buffer_slice( buffer : @core.ArrayBuffer, start : Int32, end : Double, ) -> @core.ArrayBuffer {
+fn exr_array_buffer_slice(
+  buffer : @core.ArrayBuffer,
+  start : Int32,
+  end : Double,
+) -> @core.ArrayBuffer {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn exr_typed_slice( array : @core.TypedArray, start : Int32, end : Double, ) -> @core.TypedArray {
+fn exr_typed_slice(
+  array : @core.TypedArray,
+  start : Int32,
+  end : Double,
+) -> @core.TypedArray {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn exr_new_typed( name : String, length : Double, ) -> @core.TypedArray {
+fn exr_new_typed(name : String, length : Double) -> @core.TypedArray {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn exr_typed_view( name : String, buffer : @core.ArrayBuffer, byte_offset : Int32, length : Int32, ) -> @core.TypedArray {
+fn exr_typed_view(
+  name : String,
+  buffer : @core.ArrayBuffer,
+  byte_offset : Int32,
+  length : Int32,
+) -> @core.TypedArray {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn exr_typed_of_buffer( name : String, buffer : @core.ArrayBuffer, ) -> @core.TypedArray {
+fn exr_typed_of_buffer(
+  name : String,
+  buffer : @core.ArrayBuffer,
+) -> @core.TypedArray {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn exr_typed_fill( array : @core.TypedArray, value : Double, start : Int32, end : Int32, ) -> Unit {
+fn exr_typed_fill(
+  array : @core.TypedArray,
+  value : Double,
+  start : Int32,
+  end : Int32,
+) -> Unit {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
@@ -236,7 +315,7 @@ fn exr_text_decode(bytes : @core.TypedArray) -> String {
 
 ///|
 #cfg(target = "native")
-fn exr_new_uint8_from_buffer( buffer : @core.JsValue, ) -> @core.TypedArray {
+fn exr_new_uint8_from_buffer(buffer : @core.JsValue) -> @core.TypedArray {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
@@ -350,13 +429,13 @@ fn exr_js_object() -> @core.JsValue {
 
 ///|
 #cfg(target = "native")
-fn exr_js_set( o : @core.JsValue, k : String, v : @core.JsValue, ) -> Unit {
+fn exr_js_set(o : @core.JsValue, k : String, v : @core.JsValue) -> Unit {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn exr_js_array( values : FixedArray[@core.JsValue], ) -> @core.JsValue {
+fn exr_js_array(values : FixedArray[@core.JsValue]) -> @core.JsValue {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
@@ -392,13 +471,17 @@ fn exr_substring_from(s : String, start : Int32) -> String {
 
 ///|
 #cfg(target = "native")
-fn exr_typed_get_number( array : @core.TypedArray, index : Double, ) -> Double {
+fn exr_typed_get_number(array : @core.TypedArray, index : Double) -> Double {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn exr_typed_set_at( array : @core.TypedArray, index : Double, value : Double, ) -> Unit {
+fn exr_typed_set_at(
+  array : @core.TypedArray,
+  index : Double,
+  value : Double,
+) -> Unit {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
@@ -416,35 +499,20 @@ fn exr_test_try(f : () -> Unit) -> String {
 
 ///|
 #cfg(target = "native")
-fn gltf_create_object_url( buffer : JsValue, mime_type : JsValue, ) -> String {
+fn gltf_create_object_url(buffer : JsValue, mime_type : JsValue) -> String {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ///|
 #cfg(target = "native")
-fn gltf_meshopt_decode_async( decoder : JsValue, count : JsValue, stride : JsValue, source : JsValue, mode : JsValue, filter : JsValue, ) -> AddonPromise {
+fn gltf_meshopt_decode_async(
+  decoder : JsValue,
+  count : JsValue,
+  stride : JsValue,
+  source : JsValue,
+  mode : JsValue,
+  filter : JsValue,
+) -> AddonPromise {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
@@ -1070,7 +1138,7 @@ fn ktx2_navigator_is_linux_desktop() -> Bool {
 
 ///|
 #cfg(target = "native")
-fn ktx2_astc_has_hdr_profile( extension : @webgl.GLExtension, ) -> Bool {
+fn ktx2_astc_has_hdr_profile(extension : @webgl.GLExtension) -> Bool {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
@@ -1088,7 +1156,7 @@ fn ktx2_revoke_object_url(url : String) -> Unit {
 
 ///|
 #cfg(target = "native")
-fn ktx2_array_buffer_slice0( buffer : @core.JsValue, ) -> @core.JsValue {
+fn ktx2_array_buffer_slice0(buffer : @core.JsValue) -> @core.JsValue {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
@@ -1106,31 +1174,46 @@ fn ktx2_function_body(source : String) -> String {
 
 ///|
 #cfg(target = "native")
-fn ktx2_level_view( name : String, level_data : @core.TypedArray, ) -> @core.TypedArray {
+fn ktx2_level_view(
+  name : String,
+  level_data : @core.TypedArray,
+) -> @core.TypedArray {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn ktx2_subarray( data : @core.TypedArray, start : Double, end : Double, ) -> @core.TypedArray {
+fn ktx2_subarray(
+  data : @core.TypedArray,
+  start : Double,
+  end : Double,
+) -> @core.TypedArray {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn ktx2_promise_then( promise : @utils.AddonPromise, f : @core.JsValue, ) -> @utils.AddonPromise {
+fn ktx2_promise_then(
+  promise : @utils.AddonPromise,
+  f : @core.JsValue,
+) -> @utils.AddonPromise {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn ktx2_promise_catch( promise : @utils.AddonPromise, f : @core.JsValue, ) -> @utils.AddonPromise {
+fn ktx2_promise_catch(
+  promise : @utils.AddonPromise,
+  f : @core.JsValue,
+) -> @utils.AddonPromise {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn ktx2_destructure_transcode_result( transcode_result : @core.JsValue, ) -> @core.JsValue {
+fn ktx2_destructure_transcode_result(
+  transcode_result : @core.JsValue,
+) -> @core.JsValue {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
@@ -1160,31 +1243,46 @@ fn rgbe_console_warn(message : String) -> Unit {
 
 ///|
 #cfg(target = "native")
-fn UhdrDataView::new( buffer : @core.ArrayBuffer, offset : Int32, length : Int32, ) -> UhdrDataView {
+fn UhdrDataView::new(
+  buffer : @core.ArrayBuffer,
+  offset : Int32,
+  length : Int32,
+) -> UhdrDataView {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn UhdrDataView::get_uint32( self : UhdrDataView, offset : Int32, little_endian : Bool, ) -> Double {
+fn UhdrDataView::get_uint32(
+  self : UhdrDataView,
+  offset : Int32,
+  little_endian : Bool,
+) -> Double {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn UhdrDataView::get_int32( self : UhdrDataView, offset : Int32, little_endian : Bool, ) -> Double {
+fn UhdrDataView::get_int32(
+  self : UhdrDataView,
+  offset : Int32,
+  little_endian : Bool,
+) -> Double {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn UhdrDataView::get_uint8( self : UhdrDataView, offset : Int32, ) -> Int32 {
+fn UhdrDataView::get_uint8(self : UhdrDataView, offset : Int32) -> Int32 {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn UhdrDataView::get_uint32_default( self : UhdrDataView, offset : Int32, ) -> Double {
+fn UhdrDataView::get_uint32_default(
+  self : UhdrDataView,
+  offset : Int32,
+) -> Double {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
@@ -1196,7 +1294,11 @@ fn uhdr_text_decode(bytes : @core.TypedArray) -> String {
 
 ///|
 #cfg(target = "native")
-fn uhdr_uint8_view( buffer : @core.JsValue, offset : Double, length : Double, ) -> @core.TypedArray {
+fn uhdr_uint8_view(
+  buffer : @core.JsValue,
+  offset : Double,
+  length : Double,
+) -> @core.TypedArray {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
@@ -1256,19 +1358,19 @@ fn uhdr_parse_xml(text : String) -> @core.JsValue {
 
 ///|
 #cfg(target = "native")
-fn uhdr_first_element( doc : @core.JsValue, tag : String, ) -> @core.JsValue {
+fn uhdr_first_element(doc : @core.JsValue, tag : String) -> @core.JsValue {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn uhdr_get_attribute( node : @core.JsValue, name : String, ) -> @core.JsValue {
+fn uhdr_get_attribute(node : @core.JsValue, name : String) -> @core.JsValue {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn uhdr_parse_float_or( value : @core.JsValue, fallback : Double, ) -> Double {
+fn uhdr_parse_float_or(value : @core.JsValue, fallback : Double) -> Double {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
@@ -1292,7 +1394,12 @@ fn uhdr_is_string_true(value : @core.JsValue) -> Bool {
 
 ///|
 #cfg(target = "native")
-fn uhdr_decode_images( a : @core.TypedArray, b : @core.TypedArray, on_images : (@core.JsValue, @core.JsValue) -> Unit, on_catch : (@core.JsValue) -> Unit, ) -> Unit {
+fn uhdr_decode_images(
+  a : @core.TypedArray,
+  b : @core.TypedArray,
+  on_images : (@core.JsValue, @core.JsValue) -> Unit,
+  on_catch : (@core.JsValue) -> Unit,
+) -> Unit {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
@@ -1316,25 +1423,36 @@ fn uhdr_get_context(canvas : @core.JsValue) -> @core.JsValue {
 
 ///|
 #cfg(target = "native")
-fn uhdr_set_size( canvas : @core.JsValue, w : Double, h : Double, ) -> Unit {
+fn uhdr_set_size(canvas : @core.JsValue, w : Double, h : Double) -> Unit {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn uhdr_draw_image_scaled( ctx : @core.JsValue, image : @core.JsValue, sw : Double, sh : Double, dw : Double, dh : Double, ) -> Unit {
+fn uhdr_draw_image_scaled(
+  ctx : @core.JsValue,
+  image : @core.JsValue,
+  sw : Double,
+  sh : Double,
+  dw : Double,
+  dh : Double,
+) -> Unit {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn uhdr_draw_image( ctx : @core.JsValue, image : @core.JsValue, ) -> Unit {
+fn uhdr_draw_image(ctx : @core.JsValue, image : @core.JsValue) -> Unit {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
 #cfg(target = "native")
-fn uhdr_get_image_data( ctx : @core.JsValue, w : Double, h : Double, ) -> @core.TypedArray {
+fn uhdr_get_image_data(
+  ctx : @core.JsValue,
+  w : Double,
+  h : Double,
+) -> @core.TypedArray {
   abort("three: this JS-interop helper has no native twin yet")
 }
 

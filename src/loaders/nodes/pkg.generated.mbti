@@ -25,6 +25,8 @@ pub fn NodeLoader::parse(Self, @json.Json) -> @moonbit-community/three/nodes.Nod
 pub fn NodeLoader::parse_nodes(Self, @json.Json?) -> Map[String, @moonbit-community/three/nodes.Node]
 pub fn NodeLoader::set_nodes(Self, Map[String, () -> @moonbit-community/three/nodes.Node]) -> Self
 pub fn NodeLoader::set_textures(Self, Map[String, @core.Texture]) -> Self
+pub impl @core.JsBox for NodeLoader
+pub impl @core.JsUnbox for NodeLoader
 pub impl @loaders.LoaderLike for NodeLoader
 pub impl @loaders.LoaderSettings for NodeLoader
 
@@ -39,6 +41,8 @@ pub fn NodeMaterialLoader::parse(Self, @json.Json) -> @core.Material
 pub fn NodeMaterialLoader::set_node_materials(Self, Map[String, () -> @core.Material]) -> Self
 pub fn NodeMaterialLoader::set_nodes(Self, Map[String, @moonbit-community/three/nodes.Node]) -> Self
 pub fn NodeMaterialLoader::set_textures(Self, Map[String, @core.Texture]) -> Self
+pub impl @core.JsBox for NodeMaterialLoader
+pub impl @core.JsUnbox for NodeMaterialLoader
 
 pub struct NodeObjectLoader {
   base : @loaders.ObjectLoader
@@ -53,6 +57,8 @@ pub fn NodeObjectLoader::parse_materials(Self, @json.Json?, Map[String, @core.Te
 pub fn NodeObjectLoader::parse_nodes(Self, @json.Json?, Map[String, @core.Texture]) -> Map[String, @moonbit-community/three/nodes.Node]
 pub fn NodeObjectLoader::set_node_materials(Self, Map[String, () -> @core.Material]) -> Self
 pub fn NodeObjectLoader::set_nodes(Self, Map[String, () -> @moonbit-community/three/nodes.Node]) -> Self
+pub impl @core.JsBox for NodeObjectLoader
+pub impl @core.JsUnbox for NodeObjectLoader
 
 // Type aliases
 

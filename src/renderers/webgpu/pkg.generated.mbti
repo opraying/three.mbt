@@ -521,21 +521,29 @@ pub fn wgsl_renderer_has_feature(@nodes.Renderer, String) -> Bool
 #external
 pub type BasicNodeLibrary
 pub fn BasicNodeLibrary::new() -> @nodes.NodeLibrary
+pub impl @core.JsBox for BasicNodeLibrary
+pub impl @core.JsUnbox for BasicNodeLibrary
 
 #external
 pub type StandardNodeLibrary
 pub fn StandardNodeLibrary::new() -> @nodes.NodeLibrary
+pub impl @core.JsBox for StandardNodeLibrary
+pub impl @core.JsUnbox for StandardNodeLibrary
 
 pub(all) struct WGSLBackendState {
   features : Array[String]
   mut compatibility_mode : Bool
 }
+pub impl @core.JsBox for WGSLBackendState
+pub impl @core.JsUnbox for WGSLBackendState
 
 pub(all) struct WGSLBuiltin {
   name : String
   property : String
   type_ : String
 }
+pub impl @core.JsBox for WGSLBuiltin
+pub impl @core.JsUnbox for WGSLBuiltin
 
 pub(all) struct WGSLNodeBuilder {
   uniform_groups : Map[String, @nodes.Binding]
@@ -565,6 +573,8 @@ pub fn WGSLNodeBuilder::is_unfilterable(Self, @nodes.NodeBuilder, @core.Texture)
 pub fn WGSLNodeBuilder::new(@nodes.BuilderObject, @nodes.Renderer) -> @nodes.NodeBuilder
 pub fn WGSLNodeBuilder::of(@nodes.NodeBuilder) -> Self?
 pub fn WGSLNodeBuilder::uniform_gpu(@nodes.NodeBuilder, @nodes.Node, String) -> WGSLUniformGPU?
+pub impl @core.JsBox for WGSLNodeBuilder
+pub impl @core.JsUnbox for WGSLNodeBuilder
 pub impl @nodes.NodeBuilderClass for WGSLNodeBuilder
 
 pub(all) struct WGSLNodeFunction {
@@ -574,10 +584,14 @@ pub(all) struct WGSLNodeFunction {
 }
 pub fn WGSLNodeFunction::new(String) -> @nodes.NodeFunction
 pub fn WGSLNodeFunction::of(@nodes.NodeFunction) -> Self
+pub impl @core.JsBox for WGSLNodeFunction
+pub impl @core.JsUnbox for WGSLNodeFunction
 
 #external
 pub type WGSLNodeParser
 pub fn WGSLNodeParser::new() -> @nodes.NodeParser
+pub impl @core.JsBox for WGSLNodeParser
+pub impl @core.JsUnbox for WGSLNodeParser
 
 pub(all) struct WGSLScopedArray {
   name : String
@@ -586,24 +600,32 @@ pub(all) struct WGSLScopedArray {
   buffer_count : Int32
   is_atomic : Bool
 }
+pub impl @core.JsBox for WGSLScopedArray
+pub impl @core.JsUnbox for WGSLScopedArray
 
 pub(all) struct WGSLTextureData {
   mut dimensions_snippet : Map[String, @nodes.Node]?
   mut array_layer_count : @nodes.Node?
   mut cube_face_count : @nodes.Node?
 }
+pub impl @core.JsBox for WGSLTextureData
+pub impl @core.JsUnbox for WGSLTextureData
 
 pub(all) struct WGSLTextureSampleData {
   samples : Int32
   primary_samples : Int32
   is_msaa : Bool
 }
+pub impl @core.JsBox for WGSLTextureSampleData
+pub impl @core.JsUnbox for WGSLTextureSampleData
 
 pub(all) enum WGSLUniformGPU {
   Textures(Array[@nodes.Binding])
   Buffer(@nodes.Binding)
   Uniform(@nodes.Uniform)
 }
+pub impl @core.JsBox for WGSLUniformGPU
+pub impl @core.JsUnbox for WGSLUniformGPU
 
 pub(all) struct WebGPUAttributeUtils {
   mut backend_ : WebGPUBackend?
@@ -614,6 +636,8 @@ pub fn WebGPUAttributeUtils::get_array_buffer_async(Self, @nodes.AttributeBuffer
 pub fn WebGPUAttributeUtils::get_vertex_buffer_layout(Self, @nodes.RenderObject) -> Array[@gpu.GPUVertexBufferLayout]
 pub fn WebGPUAttributeUtils::get_vertex_buffer_layout_cache_key(Self, @nodes.RenderObject) -> String
 pub fn WebGPUAttributeUtils::update_attribute(Self, @nodes.AttributeBuffer) -> Unit
+pub impl @core.JsBox for WebGPUAttributeUtils
+pub impl @core.JsUnbox for WebGPUAttributeUtils
 
 pub(all) struct WebGPUBackend {
   mut base_ : @nodes.Backend?
@@ -641,12 +665,16 @@ pub fn WebGPUBackend::of(@nodes.Backend) -> Self?
 pub fn WebGPUBackend::renderer(Self) -> @nodes.Renderer
 pub fn WebGPUBackend::resolve_occluded_async(Self, @nodes.RenderContext, @nodes.Backend) -> Unit
 pub fn WebGPUBackend::update_scissor(Self, @nodes.RenderContext) -> Unit
+pub impl @core.JsBox for WebGPUBackend
+pub impl @core.JsUnbox for WebGPUBackend
 pub impl @nodes.BackendClass for WebGPUBackend
 
 pub(all) struct WebGPUBindGroupLayout {
   layout_gpu : @gpu.GPUBindGroupLayout
   mut used_times : Int32
 }
+pub impl @core.JsBox for WebGPUBindGroupLayout
+pub impl @core.JsUnbox for WebGPUBindGroupLayout
 
 pub(all) struct WebGPUBindingUtils {
   mut backend_ : WebGPUBackend?
@@ -659,12 +687,16 @@ pub fn WebGPUBindingUtils::create_bindings_layout(Self, @nodes.BindGroup) -> @gp
 pub fn WebGPUBindingUtils::delete_bind_group_data(Self, @nodes.BindGroup) -> Unit
 pub fn WebGPUBindingUtils::dispose(Self) -> Unit
 pub fn WebGPUBindingUtils::update_binding(Self, @nodes.Binding) -> Unit
+pub impl @core.JsBox for WebGPUBindingUtils
+pub impl @core.JsUnbox for WebGPUBindingUtils
 
 pub(all) struct WebGPUCapabilities {
   mut backend_ : WebGPUBackend?
 }
 pub fn WebGPUCapabilities::get_max_anisotropy(Self) -> Int32
 pub fn WebGPUCapabilities::get_uniform_buffer_limit(Self) -> Int32
+pub impl @core.JsBox for WebGPUCapabilities
+pub impl @core.JsUnbox for WebGPUCapabilities
 
 pub(all) struct WebGPUCurrentSets {
   attributes : Map[Int32, @nodes.AttributeBuffer]
@@ -672,11 +704,15 @@ pub(all) struct WebGPUCurrentSets {
   mut pipeline : @gpu.GPURenderPipeline?
   mut index : @core.JsValue?
 }
+pub impl @core.JsBox for WebGPUCurrentSets
+pub impl @core.JsUnbox for WebGPUCurrentSets
 
 pub(all) enum WebGPUPassEncoder {
   Pass(@gpu.GPURenderPassEncoder)
   Bundle(@gpu.GPURenderBundleEncoder)
 }
+pub impl @core.JsBox for WebGPUPassEncoder
+pub impl @core.JsUnbox for WebGPUPassEncoder
 
 pub(all) struct WebGPUPipelineUtils {
   mut backend_ : WebGPUBackend?
@@ -684,20 +720,28 @@ pub(all) struct WebGPUPipelineUtils {
 pub fn WebGPUPipelineUtils::create_bundle_encoder(Self, @nodes.RenderContext, label? : String) -> @gpu.GPURenderBundleEncoder
 pub fn WebGPUPipelineUtils::create_compute_pipeline(Self, @nodes.Pipeline, Array[@nodes.BindGroup], Array[@core.JsValue]?) -> Unit
 pub fn WebGPUPipelineUtils::create_render_pipeline(Self, @nodes.RenderObject, Array[@core.JsValue]?) -> Unit
+pub impl @core.JsBox for WebGPUPipelineUtils
+pub impl @core.JsUnbox for WebGPUPipelineUtils
 
 pub(all) struct WebGPUProgramModule {
   module_ : @gpu.GPUShaderModule
   entry_point : String
 }
+pub impl @core.JsBox for WebGPUProgramModule
+pub impl @core.JsUnbox for WebGPUProgramModule
 
 #external
 pub type WebGPURenderer
 pub fn WebGPURenderer::from_parameters(@core.JsValue, library? : () -> @nodes.NodeLibrary) -> @nodes.Renderer
 pub fn WebGPURenderer::new(canvas? : @core.JsValue, context? : @gpu.GPUCanvasContext, logarithmic_depth_buffer? : Bool, reversed_depth_buffer? : Bool, alpha? : Bool, depth? : Bool, stencil? : Bool, antialias? : Bool, samples? : Int32, force_webgl? : Bool, multiview? : Bool, output_type? : Int32, output_buffer_type? : Int32, track_timestamp? : Bool, power_preference? : String, required_limits? : @core.JsValue, device? : @gpu.GPUDevice) -> @nodes.Renderer
+pub impl @core.JsBox for WebGPURenderer
+pub impl @core.JsUnbox for WebGPURenderer
 
 #external
 pub type WebGPURendererNodes
 pub fn WebGPURendererNodes::from_parameters(@core.JsValue) -> @nodes.Renderer
+pub impl @core.JsBox for WebGPURendererNodes
+pub impl @core.JsUnbox for WebGPURendererNodes
 
 pub(all) struct WebGPUTexturePassUtils {
   device : @gpu.GPUDevice
@@ -709,16 +753,20 @@ pub(all) struct WebGPUTexturePassUtils {
   mipmap_shader_module : @gpu.GPUShaderModule
   // private fields
 }
-pub fn WebGPUTexturePassUtils::flip_y(Self, @gpu.GPUTexture, @gpu.GPUTextureDescriptor, base_array_layer? : Int32) -> Unit
-pub fn WebGPUTexturePassUtils::generate_mipmaps(Self, @gpu.GPUTexture, encoder? : @gpu.GPUCommandEncoder) -> Unit
+pub fn WebGPUTexturePassUtils::flip_y(Self, @gpu.GPUTexture, @gpu.GPUTextureDescriptor, base_array_layer? : Int32, binding_dimension? : String) -> Unit
+pub fn WebGPUTexturePassUtils::generate_mipmaps(Self, @gpu.GPUTexture, encoder? : @gpu.GPUCommandEncoder, binding_dimension? : String) -> Unit
 pub fn WebGPUTexturePassUtils::get_transfer_pipeline(Self, String, String?) -> @gpu.GPURenderPipeline
 pub fn WebGPUTexturePassUtils::new(@gpu.GPUDevice) -> Self
+pub impl @core.JsBox for WebGPUTexturePassUtils
+pub impl @core.JsUnbox for WebGPUTexturePassUtils
 
 pub(all) struct WebGPUTextureSampleData {
   samples : Int32
   primary_samples : Int32
   is_msaa : Bool
 }
+pub impl @core.JsBox for WebGPUTextureSampleData
+pub impl @core.JsUnbox for WebGPUTextureSampleData
 
 pub(all) struct WebGPUTextureUtils {
   mut backend_ : WebGPUBackend?
@@ -739,6 +787,8 @@ pub fn WebGPUTextureUtils::get_color_buffer(Self) -> @gpu.GPUTexture
 pub fn WebGPUTextureUtils::get_depth_buffer(Self, depth? : Bool, stencil? : Bool) -> @gpu.GPUTexture
 pub fn WebGPUTextureUtils::update_sampler(Self, @nodes.Binding) -> String
 pub fn WebGPUTextureUtils::update_texture(Self, @core.Texture, @nodes.TextureOptions) -> Unit
+pub impl @core.JsBox for WebGPUTextureUtils
+pub impl @core.JsUnbox for WebGPUTextureUtils
 
 pub(all) struct WebGPUTimestampQueryPool {
   mut pool_ : @nodes.TimestampQueryPool?
@@ -751,6 +801,8 @@ pub(all) struct WebGPUTimestampQueryPool {
 }
 pub fn WebGPUTimestampQueryPool::new(@gpu.GPUDevice, String, max_queries? : Int32) -> @nodes.TimestampQueryPool
 pub fn WebGPUTimestampQueryPool::of(@nodes.TimestampQueryPool) -> Self
+pub impl @core.JsBox for WebGPUTimestampQueryPool
+pub impl @core.JsUnbox for WebGPUTimestampQueryPool
 pub impl @nodes.TimestampQueryPoolClass for WebGPUTimestampQueryPool
 
 pub(all) struct WebGPUUtils {
@@ -770,6 +822,8 @@ pub fn WebGPUUtils::get_sample_count_render_context(Self, @nodes.RenderContext) 
 pub fn WebGPUUtils::get_strip_index_format(Self, @core.Object3D, @core.BufferGeometry) -> String?
 pub fn WebGPUUtils::get_texture_format_gpu(Self, @core.Texture) -> String?
 pub fn WebGPUUtils::get_texture_sample_data(Self, @core.Texture) -> WebGPUTextureSampleData
+pub impl @core.JsBox for WebGPUUtils
+pub impl @core.JsUnbox for WebGPUUtils
 
 // Type aliases
 

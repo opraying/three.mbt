@@ -123,6 +123,8 @@ pub(all) struct KTX2BasicFormatSample {
   mut sample_lower : Double
   mut sample_upper : Double
 }
+pub impl @core.JsBox for KTX2BasicFormatSample
+pub impl @core.JsUnbox for KTX2BasicFormatSample
 
 pub(all) struct KTX2BasisLZImageDesc {
   mut image_flags : Int32
@@ -131,6 +133,8 @@ pub(all) struct KTX2BasisLZImageDesc {
   mut alpha_slice_byte_offset : Int32
   mut alpha_slice_byte_length : Int32
 }
+pub impl @core.JsBox for KTX2BasisLZImageDesc
+pub impl @core.JsUnbox for KTX2BasisLZImageDesc
 
 pub(all) struct KTX2Container {
   mut vk_format : Int32
@@ -147,6 +151,8 @@ pub(all) struct KTX2Container {
   mut key_value : Map[String, KTX2KeyValue]
   mut global_data : KTX2GlobalDataBasisLZ?
 }
+pub impl @core.JsBox for KTX2Container
+pub impl @core.JsUnbox for KTX2Container
 
 pub(all) struct KTX2DataFormatDescriptorBasicFormat {
   mut vendor_id : Int32
@@ -160,6 +166,8 @@ pub(all) struct KTX2DataFormatDescriptorBasicFormat {
   mut bytes_plane : Array[Int32]
   mut samples : Array[KTX2BasicFormatSample]
 }
+pub impl @core.JsBox for KTX2DataFormatDescriptorBasicFormat
+pub impl @core.JsUnbox for KTX2DataFormatDescriptorBasicFormat
 
 pub(all) struct KTX2GlobalDataBasisLZ {
   mut endpoint_count : Int32
@@ -170,22 +178,30 @@ pub(all) struct KTX2GlobalDataBasisLZ {
   mut tables_data : @core.TypedArray
   mut extended_data : @core.TypedArray
 }
+pub impl @core.JsBox for KTX2GlobalDataBasisLZ
+pub impl @core.JsUnbox for KTX2GlobalDataBasisLZ
 
 pub(all) enum KTX2KeyValue {
   Bytes(@core.TypedArray)
   Text(String)
 }
+pub impl @core.JsBox for KTX2KeyValue
+pub impl @core.JsUnbox for KTX2KeyValue
 
 pub(all) struct KTX2Level {
   mut level_data : @core.TypedArray
   mut uncompressed_byte_length : Double
 }
+pub impl @core.JsBox for KTX2Level
+pub impl @core.JsUnbox for KTX2Level
 
 #external
 pub type ZSTDDecoder
 pub fn ZSTDDecoder::decode(Self, @core.TypedArray, uncompressed_size? : Double) -> @core.TypedArray
 pub fn ZSTDDecoder::init(Self) -> @core.JsValue
 pub fn ZSTDDecoder::new() -> Self
+pub impl @core.JsBox for ZSTDDecoder
+pub impl @core.JsUnbox for ZSTDDecoder
 
 // Type aliases
 

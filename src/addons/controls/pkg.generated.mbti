@@ -186,6 +186,8 @@ pub fn ArcballControls::update_tb_state(Self, ArcballState, Bool) -> Unit
 pub fn ArcballControls::update_touch_event(Self, @core.JsValue) -> Unit
 pub fn ArcballControls::z_rotate(Self, @math.Vector3, Double) -> ArcballTransformation
 pub impl @core.EventSource for ArcballControls
+pub impl @core.JsBox for ArcballControls
+pub impl @core.JsUnbox for ArcballControls
 pub impl @extras.ControlsExtension for ArcballControls
 
 #derive(Eq)
@@ -197,12 +199,16 @@ pub(all) enum ArcballInput {
   MultFinger
   Cursor
 }
+pub impl @core.JsBox for ArcballInput
+pub impl @core.JsUnbox for ArcballInput
 
 #derive(Eq)
 pub(all) enum ArcballMouse {
   Button(Int32)
   Wheel
 }
+pub impl @core.JsBox for ArcballMouse
+pub impl @core.JsUnbox for ArcballMouse
 
 pub(all) struct ArcballMouseAction {
   operation : String
@@ -210,6 +216,8 @@ pub(all) struct ArcballMouseAction {
   key : String?
   state : ArcballState
 }
+pub impl @core.JsBox for ArcballMouseAction
+pub impl @core.JsUnbox for ArcballMouseAction
 
 #derive(Eq)
 pub(all) enum ArcballState {
@@ -224,11 +232,15 @@ pub(all) enum ArcballState {
   AnimationFocus
   AnimationRotate
 }
+pub impl @core.JsBox for ArcballState
+pub impl @core.JsUnbox for ArcballState
 
 pub(all) struct ArcballTransformation {
   mut camera : @math.Matrix4?
   mut gizmos : @math.Matrix4?
 }
+pub impl @core.JsBox for ArcballTransformation
+pub impl @core.JsUnbox for ArcballTransformation
 
 pub(all) struct DragControls {
   base : @extras.Controls
@@ -253,6 +265,8 @@ pub fn DragControls::has_event_listener(Self, String, (@core.Event) -> Unit) -> 
 pub fn DragControls::new(Array[@core.Object3D], @core.Object3D, dom_element? : @core.JsValue) -> Self
 pub fn DragControls::remove_event_listener(Self, String, (@core.Event) -> Unit) -> Unit
 pub impl @core.EventSource for DragControls
+pub impl @core.JsBox for DragControls
+pub impl @core.JsUnbox for DragControls
 pub impl @extras.ControlsExtension for DragControls
 
 pub(all) struct FirstPersonControls {
@@ -310,6 +324,8 @@ pub fn FirstPersonControls::new(@core.Object3D, dom_element? : @core.JsValue) ->
 pub fn FirstPersonControls::remove_event_listener(Self, String, (@core.Event) -> Unit) -> Unit
 pub fn FirstPersonControls::update(Self, Double) -> Unit
 pub impl @core.EventSource for FirstPersonControls
+pub impl @core.JsBox for FirstPersonControls
+pub impl @core.JsUnbox for FirstPersonControls
 pub impl @extras.ControlsExtension for FirstPersonControls
 
 pub(all) struct FlyControls {
@@ -345,6 +361,8 @@ pub fn FlyControls::new(@core.Object3D, dom_element? : @core.JsValue) -> Self
 pub fn FlyControls::remove_event_listener(Self, String, (@core.Event) -> Unit) -> Unit
 pub fn FlyControls::update(Self, Double) -> Unit
 pub impl @core.EventSource for FlyControls
+pub impl @core.JsBox for FlyControls
+pub impl @core.JsUnbox for FlyControls
 pub impl @extras.ControlsExtension for FlyControls
 
 pub(all) struct FlyMoveState {
@@ -361,10 +379,14 @@ pub(all) struct FlyMoveState {
   mut roll_left : Double
   mut roll_right : Double
 }
+pub impl @core.JsBox for FlyMoveState
+pub impl @core.JsUnbox for FlyMoveState
 
 #external
 pub type MapControls
 pub fn MapControls::new(@core.Object3D, dom_element? : @core.JsValue) -> OrbitControls
+pub impl @core.JsBox for MapControls
+pub impl @core.JsUnbox for MapControls
 
 pub(all) struct OrbitControls {
   base : @extras.Controls
@@ -464,6 +486,8 @@ pub fn OrbitControls::set_cursor_style(Self, String) -> Unit
 pub fn OrbitControls::stop_listen_to_key_events(Self) -> Unit
 pub fn OrbitControls::update(Self, delta_time? : Double) -> Bool
 pub impl @core.EventSource for OrbitControls
+pub impl @core.JsBox for OrbitControls
+pub impl @core.JsUnbox for OrbitControls
 pub impl @extras.ControlsExtension for OrbitControls
 
 pub(all) struct PointerLockControls {
@@ -492,6 +516,8 @@ pub fn PointerLockControls::new(@core.Object3D, dom_element? : @core.JsValue) ->
 pub fn PointerLockControls::remove_event_listener(Self, String, (@core.Event) -> Unit) -> Unit
 pub fn PointerLockControls::unlock(Self) -> Unit
 pub impl @core.EventSource for PointerLockControls
+pub impl @core.JsBox for PointerLockControls
+pub impl @core.JsUnbox for PointerLockControls
 pub impl @extras.ControlsExtension for PointerLockControls
 
 pub(all) struct TrackballControls {
@@ -565,6 +591,8 @@ pub fn TrackballControls::remove_event_listener(Self, String, (@core.Event) -> U
 pub fn TrackballControls::reset(Self) -> Unit
 pub fn TrackballControls::update(Self) -> Unit
 pub impl @core.EventSource for TrackballControls
+pub impl @core.JsBox for TrackballControls
+pub impl @core.JsUnbox for TrackballControls
 pub impl @extras.ControlsExtension for TrackballControls
 
 pub(all) struct TrackballScreen {
@@ -573,6 +601,8 @@ pub(all) struct TrackballScreen {
   mut width : Double
   mut height : Double
 }
+pub impl @core.JsBox for TrackballScreen
+pub impl @core.JsUnbox for TrackballScreen
 
 pub struct TransformControls {
   base : @extras.Controls
@@ -697,6 +727,8 @@ pub fn TransformControls::set_world_position_start(Self, @math.Vector3) -> Unit
 pub fn TransformControls::set_world_quaternion(Self, @math.Quaternion) -> Unit
 pub fn TransformControls::set_world_quaternion_start(Self, @math.Quaternion) -> Unit
 pub impl @core.EventSource for TransformControls
+pub impl @core.JsBox for TransformControls
+pub impl @core.JsUnbox for TransformControls
 pub impl @extras.ControlsExtension for TransformControls
 
 pub(all) struct TransformControlsGizmo {
@@ -747,6 +779,8 @@ pub(all) struct TransformControlsMaterialLib {
   z_axis_transparent : @core.Material
   active_transparent : @core.Material
 }
+pub impl @core.JsBox for TransformControlsMaterialLib
+pub impl @core.JsUnbox for TransformControlsMaterialLib
 
 pub(all) struct TransformControlsPlane {
   state : TransformControlsState
@@ -784,6 +818,8 @@ pub(all) struct TransformControlsPointer {
   y : Double
   button : Double
 }
+pub impl @core.JsBox for TransformControlsPointer
+pub impl @core.JsUnbox for TransformControlsPointer
 
 pub(all) struct TransformControlsState {
   mut camera : @core.Object3D?
@@ -823,6 +859,8 @@ pub(all) struct TransformControlsState {
   mut rotation_angle : Double
   mut eye : @math.Vector3
 }
+pub impl @core.JsBox for TransformControlsState
+pub impl @core.JsUnbox for TransformControlsState
 
 // Type aliases
 

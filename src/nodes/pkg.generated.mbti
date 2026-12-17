@@ -1810,6 +1810,8 @@ pub(all) struct AONode {
 }
 pub fn AONode::new(ao_node? : Node) -> Node
 pub fn AONode::of(Node) -> Self?
+pub impl @core.JsBox for AONode
+pub impl @core.JsUnbox for AONode
 pub impl NodeClass for AONode
 
 pub(all) struct AmbientLightNode {
@@ -1818,6 +1820,8 @@ pub(all) struct AmbientLightNode {
 pub fn AmbientLightNode::new(light? : @core.Object3D) -> Node
 pub fn AmbientLightNode::node_class() -> @core.JsValue
 pub fn AmbientLightNode::of(Node) -> Self?
+pub impl @core.JsBox for AmbientLightNode
+pub impl @core.JsUnbox for AmbientLightNode
 pub impl AnalyticLightNodeClass for AmbientLightNode
 pub impl NodeClass for AmbientLightNode
 
@@ -1841,6 +1845,8 @@ pub fn AnalyticLightNode::new(light? : @core.Object3D) -> Node
 pub fn AnalyticLightNode::of(Node) -> Self?
 pub fn AnalyticLightNode::setup_shadow_base(Node, NodeBuilder) -> Unit
 pub fn AnalyticLightNode::setup_shadow_node_base(Node) -> Node
+pub impl @core.JsBox for AnalyticLightNode
+pub impl @core.JsUnbox for AnalyticLightNode
 pub impl AnalyticLightNodeClass for AnalyticLightNode
 pub impl NodeClass for AnalyticLightNode
 
@@ -1858,6 +1864,8 @@ pub fn Animation::set_animation_loop(Self, ((Double, @core.JsValue) -> Unit)?) -
 pub fn Animation::set_context(Self, @webgl.AnimationFrameProvider?) -> Unit
 pub fn Animation::start(Self) -> Unit
 pub fn Animation::stop(Self) -> Unit
+pub impl @core.JsBox for Animation
+pub impl @core.JsUnbox for Animation
 
 pub(all) struct ArrayElementNode {
   mut node : Node
@@ -1866,6 +1874,8 @@ pub(all) struct ArrayElementNode {
 pub fn ArrayElementNode::construct(Node, Node, Node) -> Self
 pub fn ArrayElementNode::new(Node, Node) -> Node
 pub fn ArrayElementNode::of(Node) -> Self?
+pub impl @core.JsBox for ArrayElementNode
+pub impl @core.JsUnbox for ArrayElementNode
 pub impl NodeClass for ArrayElementNode
 
 pub(all) struct ArrayNode {
@@ -1875,6 +1885,8 @@ pub(all) struct ArrayNode {
 pub fn ArrayNode::construct(Node, Int32, Array[Node]?) -> Self
 pub fn ArrayNode::new(String?, Int32, values? : Array[Node]) -> Node
 pub fn ArrayNode::of(Node) -> Self?
+pub impl @core.JsBox for ArrayNode
+pub impl @core.JsUnbox for ArrayNode
 pub impl NodeClass for ArrayNode
 
 pub(all) struct AssignNode {
@@ -1885,6 +1897,8 @@ pub fn AssignNode::construct(Node, Node, Node) -> Self
 pub fn AssignNode::needs_split_assign(Node, NodeBuilder) -> Bool
 pub fn AssignNode::new(Node, Node) -> Node
 pub fn AssignNode::of(Node) -> Self?
+pub impl @core.JsBox for AssignNode
+pub impl @core.JsUnbox for AssignNode
 pub impl NodeClass for AssignNode
 
 pub(all) struct AtomicFunctionNode {
@@ -1904,6 +1918,8 @@ pub fn AtomicFunctionNode::atomic_xor() -> String
 pub fn AtomicFunctionNode::construct(Node, String, Node, Node?) -> Self
 pub fn AtomicFunctionNode::new(String, Node, Node?) -> Node
 pub fn AtomicFunctionNode::of(Node) -> Self?
+pub impl @core.JsBox for AtomicFunctionNode
+pub impl @core.JsUnbox for AtomicFunctionNode
 pub impl NodeClass for AtomicFunctionNode
 
 pub(all) enum AttributeBuffer {
@@ -1916,6 +1932,8 @@ pub fn AttributeBuffer::key(Self) -> @core.JsValue
 pub fn AttributeBuffer::same(Self, Self) -> Bool
 pub fn AttributeBuffer::usage(Self) -> Int32?
 pub fn AttributeBuffer::version(Self) -> Int32
+pub impl @core.JsBox for AttributeBuffer
+pub impl @core.JsUnbox for AttributeBuffer
 
 pub(all) struct AttributeData {
   mut version : Int32?
@@ -1923,6 +1941,8 @@ pub(all) struct AttributeData {
   mut on_dispose : ((@core.Event) -> Unit)?
   mut ref_ : @webgl.WeakRef[@core.BufferAttribute]?
 }
+pub impl @core.JsBox for AttributeData
+pub impl @core.JsUnbox for AttributeData
 
 pub(all) struct AttributeNode {
   mut _attribute_name : String
@@ -1933,6 +1953,8 @@ pub fn AttributeNode::get_attribute_name(Node, builder? : NodeBuilder) -> String
 pub fn AttributeNode::get_context_attribute(Node, NodeBuilder) -> Node?
 pub fn AttributeNode::new(String, node_type? : String) -> Node
 pub fn AttributeNode::of(Node) -> Self?
+pub impl @core.JsBox for AttributeNode
+pub impl @core.JsUnbox for AttributeNode
 pub impl AttributeNodeClass for AttributeNode
 pub impl NodeClass for AttributeNode
 
@@ -1944,6 +1966,8 @@ pub(all) enum AttributeType {
   INDIRECT
 }
 pub fn AttributeType::value(Self) -> Int32
+pub impl @core.JsBox for AttributeType
+pub impl @core.JsUnbox for AttributeType
 
 pub struct Attributes {
   backend : Backend
@@ -1957,6 +1981,8 @@ pub fn Attributes::get(Self, AttributeBuffer) -> AttributeData
 pub fn Attributes::has(Self, AttributeBuffer) -> Bool
 pub fn Attributes::new(Backend, Info) -> Self
 pub fn Attributes::update(Self, AttributeBuffer, AttributeType) -> Unit
+pub impl @core.JsBox for Attributes
+pub impl @core.JsUnbox for Attributes
 
 pub(all) struct Backend {
   mut class_ : &BackendClass
@@ -2052,6 +2078,8 @@ pub fn Backend::update_texture(Self, @core.Texture, TextureOptions) -> Unit
 pub fn Backend::update_time_stamp_uid(Self, RenderContext) -> Unit
 pub fn Backend::update_time_stamp_uid_compute(Self, ComputeGroup) -> Unit
 pub fn Backend::update_viewport(Self, RenderContext) -> Unit
+pub impl @core.JsBox for Backend
+pub impl @core.JsUnbox for Backend
 
 pub struct Background {
   renderer : Renderer
@@ -2061,12 +2089,16 @@ pub struct Background {
 pub fn Background::get(Self, @core.Object3D) -> BackgroundSceneData
 pub fn Background::new(Renderer, NodeManager) -> Self
 pub fn Background::update(Self, @core.Object3D, RenderList, RenderContext) -> Unit
+pub impl @core.JsBox for Background
+pub impl @core.JsUnbox for Background
 
 pub(all) struct BackgroundSceneData {
   mut background_mesh : @core.Object3D?
   mut background_mesh_node : Node?
   mut background_cache_key : Double?
 }
+pub impl @core.JsBox for BackgroundSceneData
+pub impl @core.JsUnbox for BackgroundSceneData
 
 pub(all) struct BarrierNode {
   mut scope : String
@@ -2074,34 +2106,50 @@ pub(all) struct BarrierNode {
 pub fn BarrierNode::construct(Node, String) -> Self
 pub fn BarrierNode::new(String) -> Node
 pub fn BarrierNode::of(Node) -> Self?
+pub impl @core.JsBox for BarrierNode
+pub impl @core.JsUnbox for BarrierNode
 pub impl NodeClass for BarrierNode
 
 pub(all) struct BaseBinding {
 }
+pub impl @core.JsBox for BaseBinding
+pub impl @core.JsUnbox for BaseBinding
 pub impl BindingClass for BaseBinding
 
 pub(all) struct BaseInspector {
 }
+pub impl @core.JsBox for BaseInspector
+pub impl @core.JsUnbox for BaseInspector
 pub impl InspectorBaseClass for BaseInspector
 
 pub(all) struct BaseLightingModel {
 }
+pub impl @core.JsBox for BaseLightingModel
+pub impl @core.JsUnbox for BaseLightingModel
 pub impl LightingModelClass for BaseLightingModel
 
 pub(all) struct BaseNode {
 }
+pub impl @core.JsBox for BaseNode
+pub impl @core.JsUnbox for BaseNode
 pub impl NodeClass for BaseNode
 
 pub(all) struct BaseNodeBuilder {
 }
+pub impl @core.JsBox for BaseNodeBuilder
+pub impl @core.JsUnbox for BaseNodeBuilder
 pub impl NodeBuilderClass for BaseNodeBuilder
 
 pub(all) struct BaseNodeMaterial {
 }
+pub impl @core.JsBox for BaseNodeMaterial
+pub impl @core.JsUnbox for BaseNodeMaterial
 pub impl NodeMaterialClass for BaseNodeMaterial
 
 pub(all) struct BaseUniform {
 }
+pub impl @core.JsBox for BaseUniform
+pub impl @core.JsUnbox for BaseUniform
 pub impl UniformClass for BaseUniform
 
 pub(all) struct BasicEnvironmentNode {
@@ -2110,6 +2158,8 @@ pub(all) struct BasicEnvironmentNode {
 }
 pub fn BasicEnvironmentNode::new(env_node? : Node) -> Node
 pub fn BasicEnvironmentNode::of(Node) -> Self?
+pub impl @core.JsBox for BasicEnvironmentNode
+pub impl @core.JsUnbox for BasicEnvironmentNode
 pub impl NodeClass for BasicEnvironmentNode
 
 pub(all) struct BasicLightMapNode {
@@ -2118,12 +2168,16 @@ pub(all) struct BasicLightMapNode {
 }
 pub fn BasicLightMapNode::new(light_map_node? : Node) -> Node
 pub fn BasicLightMapNode::of(Node) -> Self?
+pub impl @core.JsBox for BasicLightMapNode
+pub impl @core.JsUnbox for BasicLightMapNode
 pub impl NodeClass for BasicLightMapNode
 
 pub(all) struct BasicLightingModel {
 }
 pub fn BasicLightingModel::new() -> LightingModel
 pub fn BasicLightingModel::of(LightingModel) -> Self?
+pub impl @core.JsBox for BasicLightingModel
+pub impl @core.JsUnbox for BasicLightingModel
 pub impl LightingModelClass for BasicLightingModel
 
 pub(all) struct BindGroup {
@@ -2133,6 +2187,8 @@ pub(all) struct BindGroup {
 }
 pub fn BindGroup::clone(Self) -> Self
 pub fn BindGroup::new(name? : String, bindings? : Array[Binding]) -> Self
+pub impl @core.JsBox for BindGroup
+pub impl @core.JsUnbox for BindGroup
 
 pub(all) struct Binding {
   mut name : String
@@ -2183,6 +2239,8 @@ pub fn Binding::update_vector2(Self, Uniform) -> Bool
 pub fn Binding::update_vector3(Self, Uniform) -> Bool
 pub fn Binding::update_vector4(Self, Uniform) -> Bool
 pub fn Binding::values(Self) -> Array[@core.JsValue]
+pub impl @core.JsBox for Binding
+pub impl @core.JsUnbox for Binding
 
 pub struct Bindings {
   backend : Backend
@@ -2212,11 +2270,15 @@ pub fn Bindings::new(Backend, NodeManager, Textures, Attributes, Pipelines, Info
 pub fn Bindings::update_for_compute(Self, Node) -> Unit
 pub fn Bindings::update_for_render(Self, RenderObject) -> Unit
 pub fn Bindings::update_shared_for_render(Self, RenderObject) -> Unit
+pub impl @core.JsBox for Bindings
+pub impl @core.JsUnbox for Bindings
 
 pub(all) struct BindingsComputeData {
   mut initialized : Bool
   mut bindings : Array[BindGroup]?
 }
+pub impl @core.JsBox for BindingsComputeData
+pub impl @core.JsUnbox for BindingsComputeData
 
 pub(all) struct BindingsGroupData {
   mut bind_group : BindGroup?
@@ -2224,14 +2286,20 @@ pub(all) struct BindingsGroupData {
   mut render_context : @core.JsValue?
   mut cache_key : Double?
 }
+pub impl @core.JsBox for BindingsGroupData
+pub impl @core.JsUnbox for BindingsGroupData
 
 pub(all) struct BindingsRenderObjectData {
   mut initialized : Bool
 }
+pub impl @core.JsBox for BindingsRenderObjectData
+pub impl @core.JsUnbox for BindingsRenderObjectData
 
 pub(all) struct BindingsTextureData {
   mut needs_mipmap : Bool?
 }
+pub impl @core.JsBox for BindingsTextureData
+pub impl @core.JsUnbox for BindingsTextureData
 
 pub(all) struct BitcastNode {
   mut value_node : Node
@@ -2241,6 +2309,8 @@ pub(all) struct BitcastNode {
 pub fn BitcastNode::construct(Node, Node, String, String?) -> Self
 pub fn BitcastNode::new(Node, String, input_type? : String) -> Node
 pub fn BitcastNode::of(Node) -> Self?
+pub impl @core.JsBox for BitcastNode
+pub impl @core.JsUnbox for BitcastNode
 pub impl NodeClass for BitcastNode
 
 pub(all) struct BitcountNode {
@@ -2249,6 +2319,8 @@ pub(all) struct BitcountNode {
 pub fn BitcountNode::construct(Node, String, Node) -> Self
 pub fn BitcountNode::new(String, Node) -> Node
 pub fn BitcountNode::of(Node) -> Self?
+pub impl @core.JsBox for BitcountNode
+pub impl @core.JsUnbox for BitcountNode
 pub impl NodeClass for BitcountNode
 
 pub(all) struct BlendMode {
@@ -2264,6 +2336,8 @@ pub(all) struct BlendMode {
 pub fn BlendMode::clone(Self) -> Self
 pub fn BlendMode::copy(Self, Self) -> Self
 pub fn BlendMode::new(blending? : Int32) -> Self
+pub impl @core.JsBox for BlendMode
+pub impl @core.JsUnbox for BlendMode
 
 pub(all) struct Buffer {
   mut bytes_per_element : Int32
@@ -2274,6 +2348,8 @@ pub fn Buffer::construct(@core.TypedArray?) -> Self
 pub fn Buffer::copy_payload(Self) -> Self
 pub fn Buffer::new(String, buffer? : @core.TypedArray) -> Binding
 pub fn Buffer::of(Binding) -> Self?
+pub impl @core.JsBox for Buffer
+pub impl @core.JsUnbox for Buffer
 pub impl BindingClass for Buffer
 
 pub(all) struct BufferAttributeNode {
@@ -2292,6 +2368,8 @@ pub fn BufferAttributeNode::get_object_attribute(Node, BuilderObject) -> @core.G
 pub fn BufferAttributeNode::new(&IntoBufferAttributeValue, buffer_type? : String, buffer_stride? : Int32, buffer_offset? : Int32) -> Node
 pub fn BufferAttributeNode::of(Node) -> Self?
 pub fn BufferAttributeNode::setup_base(Self, Node, NodeBuilder) -> Unit
+pub impl @core.JsBox for BufferAttributeNode
+pub impl @core.JsUnbox for BufferAttributeNode
 pub impl BufferAttributeNodeClass for BufferAttributeNode
 pub impl InputNodeClass for BufferAttributeNode
 pub impl NodeClass for BufferAttributeNode
@@ -2302,6 +2380,8 @@ pub(all) enum BufferAttributeValue {
   Interleaved(@core.InterleavedBuffer)
   Array(@core.TypedArray)
 }
+pub impl @core.JsBox for BufferAttributeValue
+pub impl @core.JsUnbox for BufferAttributeValue
 pub impl IntoBufferAttributeValue for BufferAttributeValue
 
 pub(all) struct BufferNode {
@@ -2313,6 +2393,8 @@ pub(all) struct BufferNode {
 pub fn BufferNode::construct(Node, TslValue, String?, Int32) -> Self
 pub fn BufferNode::new(TslValue, String?, buffer_count? : Int32) -> Node
 pub fn BufferNode::of(Node) -> Self?
+pub impl @core.JsBox for BufferNode
+pub impl @core.JsUnbox for BufferNode
 pub impl InputNodeClass for BufferNode
 pub impl NodeClass for BufferNode
 
@@ -2323,6 +2405,8 @@ pub(all) enum BuildOutput {
 }
 pub fn BuildOutput::of_type(String?) -> Self
 pub fn BuildOutput::type_(Self) -> String?
+pub impl @core.JsBox for BuildOutput
+pub impl @core.JsUnbox for BuildOutput
 
 pub(all) enum BuildResult {
   Null
@@ -2331,24 +2415,32 @@ pub(all) enum BuildResult {
 }
 pub fn BuildResult::node(Self) -> Node?
 pub fn BuildResult::snippet(Self) -> String?
+pub impl @core.JsBox for BuildResult
+pub impl @core.JsUnbox for BuildResult
 
 pub(all) struct BuildStages {
   mut setup : Bool
   mut analyze : Bool
   mut generate : Bool
 }
+pub impl @core.JsBox for BuildStages
+pub impl @core.JsUnbox for BuildStages
 
 pub(all) enum BuilderObject {
   NoObject
   Object3D(@core.Object3D)
   Compute(Node)
 }
+pub impl @core.JsBox for BuilderObject
+pub impl @core.JsUnbox for BuilderObject
 
 pub(all) struct BuiltinNode {
 }
 pub fn BuiltinNode::construct(Node, String) -> Self
 pub fn BuiltinNode::new(String) -> Node
 pub fn BuiltinNode::of(Node) -> Self?
+pub impl @core.JsBox for BuiltinNode
+pub impl @core.JsUnbox for BuiltinNode
 pub impl NodeClass for BuiltinNode
 
 pub(all) struct BumpMapNode {
@@ -2359,6 +2451,8 @@ pub(all) struct BumpMapNode {
 pub fn BumpMapNode::construct(Node, Node, Node?, Node) -> Self
 pub fn BumpMapNode::new(Node, scale_node? : Node, normal_node? : Node) -> Node
 pub fn BumpMapNode::of(Node) -> Self?
+pub impl @core.JsBox for BumpMapNode
+pub impl @core.JsUnbox for BumpMapNode
 pub impl NodeClass for BumpMapNode
 
 pub(all) struct BundleGroup {
@@ -2377,6 +2471,8 @@ pub(all) struct BypassNode {
 pub fn BypassNode::construct(Node, Node, Node) -> Self
 pub fn BypassNode::new(Node, Node) -> Node
 pub fn BypassNode::of(Node) -> Self?
+pub impl @core.JsBox for BypassNode
+pub impl @core.JsUnbox for BypassNode
 pub impl NodeClass for BypassNode
 
 pub(all) struct CanvasTarget {
@@ -2415,6 +2511,8 @@ pub fn CanvasTarget::set_size(Self, Double, Double, update_style? : Bool) -> Uni
 pub fn CanvasTarget::set_viewport(Self, Double, Double, Double, Double, min_depth? : Double, max_depth? : Double) -> Unit
 pub fn CanvasTarget::set_viewport_vector(Self, @math.Vector4, min_depth? : Double, max_depth? : Double) -> Unit
 pub impl @core.EventSource for CanvasTarget
+pub impl @core.JsBox for CanvasTarget
+pub impl @core.JsUnbox for CanvasTarget
 
 pub struct ChainMap[V] {
   // private fields
@@ -2443,6 +2541,8 @@ pub fn ClippingContext::project_planes(Self, Array[@math.Plane], Array[@math.Vec
 pub fn ClippingContext::union_clipping_count(Self) -> Int32
 pub fn ClippingContext::update(Self, Self, @core.Object3D) -> Unit
 pub fn ClippingContext::update_global(Self, @core.Object3D, @core.Object3D) -> Unit
+pub impl @core.JsBox for ClippingContext
+pub impl @core.JsUnbox for ClippingContext
 
 pub(all) struct ClippingNode {
   mut scope : String
@@ -2458,6 +2558,8 @@ pub fn ClippingNode::of(Node) -> Self?
 pub fn ClippingNode::setup_alpha_to_coverage(Self, Array[@math.Vector4], Array[@math.Vector4]) -> Node
 pub fn ClippingNode::setup_default(Self, Array[@math.Vector4], Array[@math.Vector4]) -> Node
 pub fn ClippingNode::setup_hardware_clipping(Self, Array[@math.Vector4], NodeBuilder) -> Node
+pub impl @core.JsBox for ClippingNode
+pub impl @core.JsUnbox for ClippingNode
 pub impl NodeClass for ClippingNode
 
 pub(all) struct CodeNode {
@@ -2471,6 +2573,8 @@ pub fn CodeNode::get_includes(Self, NodeBuilder) -> Array[Node]
 pub fn CodeNode::new(code? : String, includes? : Array[Node], language? : String) -> Node
 pub fn CodeNode::of(Node) -> Self?
 pub fn CodeNode::set_includes(Self, Array[Node]) -> Self
+pub impl @core.JsBox for CodeNode
+pub impl @core.JsUnbox for CodeNode
 pub impl NodeClass for CodeNode
 
 pub(all) struct Color4 {
@@ -2484,6 +2588,8 @@ pub fn Color4::new(r? : Double, g? : Double, b? : Double, a? : Double) -> Self
 pub fn Color4::set(Self, Double, Double, Double, a? : Double) -> Self
 pub fn Color4::set_color(Self, @math.Color, a? : Double) -> Self
 pub fn Color4::set_hex(Self, Int32, a? : Double) -> Self
+pub impl @core.JsBox for Color4
+pub impl @core.JsUnbox for Color4
 
 pub(all) struct ColorNodeUniform {
   parent_ : ColorUniform
@@ -2491,6 +2597,8 @@ pub(all) struct ColorNodeUniform {
 }
 pub fn ColorNodeUniform::new(NodeUniform) -> Uniform
 pub fn ColorNodeUniform::of(Uniform) -> Self?
+pub impl @core.JsBox for ColorNodeUniform
+pub impl @core.JsUnbox for ColorNodeUniform
 pub impl UniformClass for ColorNodeUniform
 
 pub(all) struct ColorSpaceNode {
@@ -2502,17 +2610,23 @@ pub fn ColorSpaceNode::construct(Node, Node, String, String) -> Self
 pub fn ColorSpaceNode::new(Node, String, String) -> Node
 pub fn ColorSpaceNode::of(Node) -> Self?
 pub fn ColorSpaceNode::resolve_color_space(NodeBuilder, String) -> String
+pub impl @core.JsBox for ColorSpaceNode
+pub impl @core.JsUnbox for ColorSpaceNode
 pub impl NodeClass for ColorSpaceNode
 
 pub(all) struct ColorUniform {
 }
 pub fn ColorUniform::new(String, value? : TslValue) -> Uniform
+pub impl @core.JsBox for ColorUniform
+pub impl @core.JsUnbox for ColorUniform
 pub impl UniformClass for ColorUniform
 
 pub(all) enum CompilationItem {
   Object(CompileObjectItem)
   Compute(Array[Node])
 }
+pub impl @core.JsBox for CompilationItem
+pub impl @core.JsUnbox for CompilationItem
 
 pub(all) struct CompileObjectItem {
   object : @core.Object3D
@@ -2527,6 +2641,8 @@ pub(all) struct CompileObjectItem {
   render_context : RenderContext?
   precompilation_state : PrecompilationState
 }
+pub impl @core.JsBox for CompileObjectItem
+pub impl @core.JsUnbox for CompileObjectItem
 
 pub(all) struct ComputeBuiltinNode {
   mut _builtin_name : String
@@ -2534,6 +2650,8 @@ pub(all) struct ComputeBuiltinNode {
 pub fn ComputeBuiltinNode::construct(Node, String) -> Self
 pub fn ComputeBuiltinNode::new(String, String) -> Node
 pub fn ComputeBuiltinNode::of(Node) -> Self?
+pub impl @core.JsBox for ComputeBuiltinNode
+pub impl @core.JsUnbox for ComputeBuiltinNode
 pub impl NodeClass for ComputeBuiltinNode
 
 pub(all) enum ComputeDispatchSize {
@@ -2541,12 +2659,16 @@ pub(all) enum ComputeDispatchSize {
   Size(Array[Int32])
   Indirect(@core.BufferAttribute)
 }
+pub impl @core.JsBox for ComputeDispatchSize
+pub impl @core.JsUnbox for ComputeDispatchSize
 
 pub(all) enum ComputeGroup {
   Node(Node)
   Nodes(Array[Node])
 }
 pub fn ComputeGroup::key(Self) -> @core.JsValue
+pub impl @core.JsBox for ComputeGroup
+pub impl @core.JsUnbox for ComputeGroup
 
 pub(all) struct ComputeNode {
   mut compute_node : Node
@@ -2559,6 +2681,8 @@ pub(all) struct ComputeNode {
 pub fn ComputeNode::construct(Node, Node, Array[Int32]) -> Self
 pub fn ComputeNode::new(Node, Array[Int32]) -> Node
 pub fn ComputeNode::of(Node) -> Self?
+pub impl @core.JsBox for ComputeNode
+pub impl @core.JsUnbox for ComputeNode
 pub impl NodeClass for ComputeNode
 
 #external
@@ -2573,6 +2697,8 @@ pub(all) struct ConditionalNode {
 pub fn ConditionalNode::construct(Node, Node, Node, Node?) -> Self
 pub fn ConditionalNode::new(Node, Node, else_node? : Node) -> Node
 pub fn ConditionalNode::of(Node) -> Self?
+pub impl @core.JsBox for ConditionalNode
+pub impl @core.JsUnbox for ConditionalNode
 pub impl NodeClass for ConditionalNode
 
 pub(all) struct ConstNode {
@@ -2583,40 +2709,58 @@ pub fn ConstNode::construct(Node, TslValue) -> Self
 pub fn ConstNode::generate_const(Node, NodeBuilder) -> String
 pub fn ConstNode::new(TslValue, node_type? : String) -> Node
 pub fn ConstNode::of(Node) -> Self?
+pub impl @core.JsBox for ConstNode
+pub impl @core.JsUnbox for ConstNode
 pub impl InputNodeClass for ConstNode
 pub impl NodeClass for ConstNode
 
 pub(all) struct ContextGetAttribute {
   f : (String, NodeBuilder) -> Node?
 }
+pub impl @core.JsBox for ContextGetAttribute
+pub impl @core.JsUnbox for ContextGetAttribute
 
 pub(all) struct ContextGetLayer {
   f : (Node?, NodeBuilder) -> Node?
 }
+pub impl @core.JsBox for ContextGetLayer
+pub impl @core.JsUnbox for ContextGetLayer
 
 pub(all) struct ContextGetOutput {
   f : (Node, NodeBuilder) -> Node
 }
+pub impl @core.JsBox for ContextGetOutput
+pub impl @core.JsUnbox for ContextGetOutput
 
 pub(all) struct ContextGetShadow {
   f : (Node, NodeBuilder) -> Node
 }
+pub impl @core.JsBox for ContextGetShadow
+pub impl @core.JsUnbox for ContextGetShadow
 
 pub(all) struct ContextGetTextureGradient {
   f : (Node, NodeBuilder) -> Array[Node]?
 }
+pub impl @core.JsBox for ContextGetTextureGradient
+pub impl @core.JsUnbox for ContextGetTextureGradient
 
 pub(all) struct ContextGetTextureLevel {
   f : (Node) -> Node
 }
+pub impl @core.JsBox for ContextGetTextureLevel
+pub impl @core.JsUnbox for ContextGetTextureLevel
 
 pub(all) struct ContextGetUV {
   f : (Node, NodeBuilder) -> Node
 }
+pub impl @core.JsBox for ContextGetUV
+pub impl @core.JsUnbox for ContextGetUV
 
 pub(all) struct ContextGetViewZ {
   f : (Node?) -> Node?
 }
+pub impl @core.JsBox for ContextGetViewZ
+pub impl @core.JsUnbox for ContextGetViewZ
 
 pub(all) struct ContextNode {
   mut node : Node?
@@ -2626,11 +2770,15 @@ pub fn ContextNode::construct(Node, Node?, NodeContext) -> Self
 pub fn ContextNode::get_flow_context_data(Node) -> NodeContext
 pub fn ContextNode::new(node? : Node, value? : NodeContext) -> Node
 pub fn ContextNode::of(Node) -> Self?
+pub impl @core.JsBox for ContextNode
+pub impl @core.JsUnbox for ContextNode
 pub impl NodeClass for ContextNode
 
 pub(all) struct ContextSetup {
   f : () -> Node
 }
+pub impl @core.JsBox for ContextSetup
+pub impl @core.JsUnbox for ContextSetup
 
 pub(all) enum ContextValue {
   Undefined
@@ -2646,6 +2794,8 @@ pub(all) enum ContextValue {
 }
 pub fn[T] ContextValue::cast(Self) -> T?
 pub fn ContextValue::lighting_model(LightingModel) -> Self
+pub impl @core.JsBox for ContextValue
+pub impl @core.JsUnbox for ContextValue
 
 pub(all) struct ConvertNode {
   mut node : Node
@@ -2654,6 +2804,8 @@ pub(all) struct ConvertNode {
 pub fn ConvertNode::construct(Node, Node, String) -> Self
 pub fn ConvertNode::new(Node, String) -> Node
 pub fn ConvertNode::of(Node) -> Self?
+pub impl @core.JsBox for ConvertNode
+pub impl @core.JsUnbox for ConvertNode
 pub impl NodeClass for ConvertNode
 
 pub(all) struct CubeMapNode {
@@ -2666,6 +2818,8 @@ pub fn CubeMapNode::construct(Node, Node) -> Self
 pub fn CubeMapNode::new(Node) -> Node
 pub fn CubeMapNode::of(Node) -> Self?
 pub fn CubeMapNode::update_before_with(Self, Renderer?, @core.Material?) -> Unit
+pub impl @core.JsBox for CubeMapNode
+pub impl @core.JsUnbox for CubeMapNode
 pub impl NodeClass for CubeMapNode
 
 pub(all) struct CubeRenderTarget {
@@ -2674,6 +2828,8 @@ pub(all) struct CubeRenderTarget {
 pub fn CubeRenderTarget::clear(@core.RenderTarget, Renderer, color? : Bool, depth? : Bool, stencil? : Bool) -> Unit
 pub fn CubeRenderTarget::from_equirectangular_texture(@core.RenderTarget, Renderer, @core.Texture) -> @core.RenderTarget
 pub fn CubeRenderTarget::new(size? : Int32, options? : RenderTargetOptions) -> @core.RenderTarget
+pub impl @core.JsBox for CubeRenderTarget
+pub impl @core.JsUnbox for CubeRenderTarget
 
 pub(all) struct CubeRenderTargetExtension {
 }
@@ -2685,6 +2841,8 @@ pub(all) struct CubeTextureNode {
 pub fn CubeTextureNode::construct(Node, @core.Texture?, Node?, Node?, Node?) -> Self
 pub fn CubeTextureNode::new(@core.Texture?, uv_node? : Node, level_node? : Node, bias_node? : Node) -> Node
 pub fn CubeTextureNode::of(Node) -> Self?
+pub impl @core.JsBox for CubeTextureNode
+pub impl @core.JsUnbox for CubeTextureNode
 pub impl InputNodeClass for CubeTextureNode
 pub impl NodeClass for CubeTextureNode
 pub impl TextureNodeClass for CubeTextureNode
@@ -2706,6 +2864,8 @@ pub(all) struct DebugNode {
 pub fn DebugNode::construct(Node, Node, ((NodeBuilder, String) -> Unit)?) -> Self
 pub fn DebugNode::new(Node, callback? : (NodeBuilder, String) -> Unit) -> Node
 pub fn DebugNode::of(Node) -> Self?
+pub impl @core.JsBox for DebugNode
+pub impl @core.JsUnbox for DebugNode
 pub impl NodeClass for DebugNode
 
 pub(all) struct DirectRenderPipeline {
@@ -2716,6 +2876,8 @@ pub(all) struct DirectRenderPipeline {
 pub fn DirectRenderPipeline::new(Renderer, output_node? : Node) -> RenderPipeline
 pub fn DirectRenderPipeline::of(RenderPipeline) -> Self?
 pub fn DirectRenderPipeline::render(RenderPipeline, @core.Object3D, @core.Object3D) -> Unit
+pub impl @core.JsBox for DirectRenderPipeline
+pub impl @core.JsUnbox for DirectRenderPipeline
 pub impl RenderPipelineClass for DirectRenderPipeline
 
 pub(all) struct DirectionalLightNode {
@@ -2724,6 +2886,8 @@ pub(all) struct DirectionalLightNode {
 pub fn DirectionalLightNode::new(light? : @core.Object3D) -> Node
 pub fn DirectionalLightNode::node_class() -> @core.JsValue
 pub fn DirectionalLightNode::of(Node) -> Self?
+pub impl @core.JsBox for DirectionalLightNode
+pub impl @core.JsUnbox for DirectionalLightNode
 pub impl AnalyticLightNodeClass for DirectionalLightNode
 pub impl NodeClass for DirectionalLightNode
 
@@ -2733,6 +2897,8 @@ pub(all) struct DrawParameters {
   mut instance_count : Double
   mut first_instance : Int32
 }
+pub impl @core.JsBox for DrawParameters
+pub impl @core.JsUnbox for DrawParameters
 
 pub(all) struct EnvironmentNode {
   lighting : LightingNode
@@ -2741,12 +2907,16 @@ pub(all) struct EnvironmentNode {
 }
 pub fn EnvironmentNode::new(env_node? : Node) -> Node
 pub fn EnvironmentNode::of(Node) -> Self?
+pub impl @core.JsBox for EnvironmentNode
+pub impl @core.JsUnbox for EnvironmentNode
 pub impl NodeClass for EnvironmentNode
 
 pub(all) enum EventCallback {
   OnFrame((NodeFrame) -> Unit)
   OnPipeline(() -> Unit)
 }
+pub impl @core.JsBox for EventCallback
+pub impl @core.JsUnbox for EventCallback
 
 pub(all) struct EventNode {
   mut event_type : String
@@ -2764,6 +2934,8 @@ pub fn EventNode::material() -> String
 pub fn EventNode::new(String, EventCallback) -> Node
 pub fn EventNode::object() -> String
 pub fn EventNode::of(Node) -> Self?
+pub impl @core.JsBox for EventNode
+pub impl @core.JsUnbox for EventNode
 pub impl NodeClass for EventNode
 
 pub(all) struct ExpressionNode {
@@ -2772,6 +2944,8 @@ pub(all) struct ExpressionNode {
 pub fn ExpressionNode::construct(Node, String) -> Self
 pub fn ExpressionNode::new(snippet? : String, node_type? : String) -> Node
 pub fn ExpressionNode::of(Node) -> Self?
+pub impl @core.JsBox for ExpressionNode
+pub impl @core.JsUnbox for ExpressionNode
 pub impl NodeClass for ExpressionNode
 
 pub(all) struct FlipNode {
@@ -2781,12 +2955,16 @@ pub(all) struct FlipNode {
 pub fn FlipNode::construct(Node, Node, String) -> Self
 pub fn FlipNode::new(Node, String) -> Node
 pub fn FlipNode::of(Node) -> Self?
+pub impl @core.JsBox for FlipNode
+pub impl @core.JsUnbox for FlipNode
 pub impl NodeClass for FlipNode
 
 pub(all) struct FlowBlock {
   parent : FlowBlock?
   guard_ : String?
 }
+pub impl @core.JsBox for FlowBlock
+pub impl @core.JsUnbox for FlowBlock
 
 pub(all) struct FlowData {
   mut code : String
@@ -2795,6 +2973,8 @@ pub(all) struct FlowData {
 }
 pub fn FlowData::new() -> Self
 pub fn FlowData::result_snippet(Self) -> String
+pub impl @core.JsBox for FlowData
+pub impl @core.JsUnbox for FlowData
 
 pub(all) struct FnInputs {
   params : Array[TslValue]
@@ -2805,6 +2985,8 @@ pub fn FnInputs::length(Self) -> Int32
 pub fn FnInputs::named(Self, String) -> Node?
 pub fn FnInputs::new(Array[TslValue]) -> Self
 pub fn FnInputs::value(Self, Int32) -> TslValue
+pub impl @core.JsBox for FnInputs
+pub impl @core.JsUnbox for FnInputs
 
 pub(all) struct FnLayout {
   mut name : String
@@ -2813,6 +2995,8 @@ pub(all) struct FnLayout {
 }
 pub fn FnLayout::full(name~ : String, type_? : String, inputs~ : Array[(String, String)]) -> Self
 pub fn FnLayout::short(Array[(String, String)], return_? : String, upstream? : String) -> FnLayoutArg
+pub impl @core.JsBox for FnLayout
+pub impl @core.JsUnbox for FnLayout
 
 pub(all) enum FnLayoutArg {
   Full(FnLayout)
@@ -2820,6 +3004,8 @@ pub(all) enum FnLayoutArg {
   ReturnType(String)
   Library(String, Array[(String, String)], String?)
 }
+pub impl @core.JsBox for FnLayoutArg
+pub impl @core.JsUnbox for FnLayoutArg
 
 pub(all) struct FnLayoutInput {
   name : String
@@ -2827,6 +3013,8 @@ pub(all) struct FnLayoutInput {
   qualifier : String?
   count : Int32?
 }
+pub impl @core.JsBox for FnLayoutInput
+pub impl @core.JsUnbox for FnLayoutInput
 
 pub(all) struct FnNode {
   shader_node : Node
@@ -2835,6 +3023,8 @@ pub fn FnNode::call_params(Self, Array[TslValue]) -> Node
 pub fn FnNode::new(ShaderFn, layout? : FnLayoutArg) -> Node
 pub fn FnNode::of(Node) -> Self?
 pub fn FnNode::set_layout(Self, FnLayoutArg) -> Unit
+pub impl @core.JsBox for FnNode
+pub impl @core.JsUnbox for FnNode
 pub impl NodeClass for FnNode
 
 pub(all) enum FramebufferSource {
@@ -2842,11 +3032,15 @@ pub(all) enum FramebufferSource {
   TargetData(RenderTargetData)
   NoContext
 }
+pub impl @core.JsBox for FramebufferSource
+pub impl @core.JsUnbox for FramebufferSource
 
 pub(all) struct FrontFacingNode {
 }
 pub fn FrontFacingNode::new() -> Node
 pub fn FrontFacingNode::of(Node) -> Self?
+pub impl @core.JsBox for FrontFacingNode
+pub impl @core.JsUnbox for FrontFacingNode
 pub impl NodeClass for FrontFacingNode
 
 pub(all) struct FunctionCallNode {
@@ -2856,12 +3050,16 @@ pub(all) struct FunctionCallNode {
 pub fn FunctionCallNode::construct(Node, Node?, FunctionCallParameters) -> Self
 pub fn FunctionCallNode::new(function_node? : Node, parameters? : FunctionCallParameters) -> Node
 pub fn FunctionCallNode::of(Node) -> Self?
+pub impl @core.JsBox for FunctionCallNode
+pub impl @core.JsUnbox for FunctionCallNode
 pub impl NodeClass for FunctionCallNode
 
 pub(all) enum FunctionCallParameters {
   Positional(Array[TslValue])
   Named(Map[String, TslValue])
 }
+pub impl @core.JsBox for FunctionCallParameters
+pub impl @core.JsUnbox for FunctionCallParameters
 
 pub(all) struct FunctionNode {
   code_node : CodeNode
@@ -2870,6 +3068,8 @@ pub fn FunctionNode::get_inputs(Node, NodeBuilder) -> Array[NodeFunctionInput]
 pub fn FunctionNode::get_node_function(Node, NodeBuilder) -> NodeFunction
 pub fn FunctionNode::new(code? : String, includes? : Array[Node], language? : String) -> Node
 pub fn FunctionNode::of(Node) -> Self?
+pub impl @core.JsBox for FunctionNode
+pub impl @core.JsUnbox for FunctionNode
 pub impl NodeClass for FunctionNode
 
 pub(all) struct FunctionOverloadingNode {
@@ -2881,6 +3081,8 @@ pub fn FunctionOverloadingNode::construct(Node, Array[Node], Array[Node]) -> Sel
 pub fn FunctionOverloadingNode::get_candidate_fn(Self, NodeBuilder) -> Node?
 pub fn FunctionOverloadingNode::new(function_nodes? : Array[Node], parameters_nodes? : Array[Node]) -> Node
 pub fn FunctionOverloadingNode::of(Node) -> Self?
+pub impl @core.JsBox for FunctionOverloadingNode
+pub impl @core.JsUnbox for FunctionOverloadingNode
 pub impl NodeClass for FunctionOverloadingNode
 
 pub(all) struct GLSLNodeFunction {
@@ -2891,6 +3093,8 @@ pub(all) struct GLSLNodeFunction {
 pub fn GLSLNodeFunction::get_code(Self, NodeFunction, String) -> String
 pub fn GLSLNodeFunction::new(String) -> NodeFunction
 pub fn GLSLNodeFunction::of(NodeFunction) -> Self?
+pub impl @core.JsBox for GLSLNodeFunction
+pub impl @core.JsUnbox for GLSLNodeFunction
 
 #external
 pub type GLSLNodeParser
@@ -2916,18 +3120,24 @@ pub fn Geometries::new(Backend, Attributes, Info) -> Self
 pub fn Geometries::update_attribute(Self, @core.GeometryAttribute, AttributeType) -> Unit
 pub fn Geometries::update_attributes(Self, RenderObject) -> Unit
 pub fn Geometries::update_for_render(Self, RenderObject) -> Unit
+pub impl @core.JsBox for Geometries
+pub impl @core.JsUnbox for Geometries
 
 pub(all) struct GeometryData {
   mut initialized : Bool?
   mut on_dispose : ((@core.Event) -> Unit)?
   mut ref_ : @webgl.WeakRef[@core.BufferGeometry]?
 }
+pub impl @core.JsBox for GeometryData
+pub impl @core.JsUnbox for GeometryData
 
 #derive(Eq)
 pub(all) enum HandleObjectFunction {
   RenderObjectDirect
   CreateObjectPipeline
 }
+pub impl @core.JsBox for HandleObjectFunction
+pub impl @core.JsUnbox for HandleObjectFunction
 
 pub(all) struct HemisphereLightNode {
   analytic : AnalyticLightNode
@@ -2939,6 +3149,8 @@ pub(all) struct HemisphereLightNode {
 pub fn HemisphereLightNode::new(light? : @core.Object3D) -> Node
 pub fn HemisphereLightNode::node_class() -> @core.JsValue
 pub fn HemisphereLightNode::of(Node) -> Self?
+pub impl @core.JsBox for HemisphereLightNode
+pub impl @core.JsUnbox for HemisphereLightNode
 pub impl AnalyticLightNodeClass for HemisphereLightNode
 pub impl NodeClass for HemisphereLightNode
 
@@ -2949,6 +3161,8 @@ pub(all) struct IESSpotLightNode {
 pub fn IESSpotLightNode::new(light? : @core.Object3D) -> Node
 pub fn IESSpotLightNode::node_class() -> @core.JsValue
 pub fn IESSpotLightNode::of(Node) -> Self?
+pub impl @core.JsBox for IESSpotLightNode
+pub impl @core.JsUnbox for IESSpotLightNode
 pub impl AnalyticLightNodeClass for IESSpotLightNode
 pub impl NodeClass for IESSpotLightNode
 pub impl SpotLightNodeClass for IESSpotLightNode
@@ -2965,6 +3179,8 @@ pub fn IndexNode::new(String) -> Node
 pub fn IndexNode::of(Node) -> Self?
 pub fn IndexNode::subgroup() -> String
 pub fn IndexNode::vertex() -> String
+pub impl @core.JsBox for IndexNode
+pub impl @core.JsUnbox for IndexNode
 pub impl NodeClass for IndexNode
 
 #external
@@ -3001,12 +3217,16 @@ pub fn Info::memory_map_has(Self, @core.JsValue) -> Bool
 pub fn Info::new() -> Self
 pub fn Info::reset(Self) -> Unit
 pub fn Info::update(Self, @core.Object3D, Double, Double) -> Unit
+pub impl @core.JsBox for Info
+pub impl @core.JsUnbox for Info
 
 pub(all) struct InfoCompute {
   mut calls : Int32
   mut frame_calls : Int32
   mut timestamp : Double
 }
+pub impl @core.JsBox for InfoCompute
+pub impl @core.JsUnbox for InfoCompute
 
 pub(all) struct InfoMemory {
   mut attributes : Int32
@@ -3029,6 +3249,8 @@ pub(all) struct InfoMemory {
   mut uniform_buffers_size : Double
   mut total : Double
 }
+pub impl @core.JsBox for InfoMemory
+pub impl @core.JsUnbox for InfoMemory
 
 pub(all) struct InfoRender {
   mut calls : Int32
@@ -3039,6 +3261,8 @@ pub(all) struct InfoRender {
   mut lines : Double
   mut timestamp : Double
 }
+pub impl @core.JsBox for InfoRender
+pub impl @core.JsUnbox for InfoRender
 
 pub(all) struct InputNode {
   mut value : TslValue
@@ -3051,6 +3275,8 @@ pub fn InputNode::get_value(Node) -> TslValue
 pub fn InputNode::new(TslValue, node_type? : String) -> Node
 pub fn InputNode::of(Node) -> Self?
 pub fn InputNode::set_value(Node, TslValue) -> Unit
+pub impl @core.JsBox for InputNode
+pub impl @core.JsUnbox for InputNode
 pub impl InputNodeClass for InputNode
 pub impl NodeClass for InputNode
 
@@ -3078,6 +3304,8 @@ pub fn InspectorBase::is_base(Self) -> Bool
 pub fn InspectorBase::new(class_? : &InspectorBaseClass) -> Self
 pub fn InspectorBase::node_frame(Self) -> NodeFrame
 pub fn InspectorBase::set_renderer(Self, Renderer?) -> Self
+pub impl @core.JsBox for InspectorBase
+pub impl @core.JsUnbox for InspectorBase
 
 pub(all) struct InspectorNode {
   mut node : Node
@@ -3087,6 +3315,8 @@ pub fn InspectorNode::construct(Node, Node, String, ((Node) -> Node)?) -> Self
 pub fn InspectorNode::get_name(Node) -> String?
 pub fn InspectorNode::new(Node, name? : String, callback? : (Node) -> Node) -> Node
 pub fn InspectorNode::of(Node) -> Self?
+pub impl @core.JsBox for InspectorNode
+pub impl @core.JsUnbox for InspectorNode
 pub impl NodeClass for InspectorNode
 
 pub(all) struct IrradianceNode {
@@ -3095,6 +3325,8 @@ pub(all) struct IrradianceNode {
 }
 pub fn IrradianceNode::new(Node) -> Node
 pub fn IrradianceNode::of(Node) -> Self?
+pub impl @core.JsBox for IrradianceNode
+pub impl @core.JsUnbox for IrradianceNode
 pub impl NodeClass for IrradianceNode
 
 pub(all) struct IsolateNode {
@@ -3104,6 +3336,8 @@ pub(all) struct IsolateNode {
 pub fn IsolateNode::construct(Node, Node, Bool) -> Self
 pub fn IsolateNode::new(Node, parent? : Bool) -> Node
 pub fn IsolateNode::of(Node) -> Self?
+pub impl @core.JsBox for IsolateNode
+pub impl @core.JsUnbox for IsolateNode
 pub impl NodeClass for IsolateNode
 
 pub(all) struct JoinNode {
@@ -3112,6 +3346,8 @@ pub(all) struct JoinNode {
 pub fn JoinNode::construct(Node, Array[Node]) -> Self
 pub fn JoinNode::new(nodes? : Array[Node], node_type? : String) -> Node
 pub fn JoinNode::of(Node) -> Self?
+pub impl @core.JsBox for JoinNode
+pub impl @core.JsUnbox for JoinNode
 pub impl NodeClass for JoinNode
 
 pub(all) struct LightData {
@@ -3128,10 +3364,14 @@ pub(all) struct LightData {
 pub fn LightData::copy(Self) -> Self
 pub fn LightData::direct(Node, Node) -> Self
 pub fn LightData::from_js(@core.JsValue) -> Self
+pub impl @core.JsBox for LightData
+pub impl @core.JsUnbox for LightData
 
 pub(all) struct LightNodeClass {
   create : (@core.Object3D) -> Node
 }
+pub impl @core.JsBox for LightNodeClass
+pub impl @core.JsUnbox for LightNodeClass
 
 pub(all) struct LightProbeNode {
   analytic : AnalyticLightNode
@@ -3141,6 +3381,8 @@ pub(all) struct LightProbeNode {
 pub fn LightProbeNode::new(light? : @core.Object3D) -> Node
 pub fn LightProbeNode::node_class() -> @core.JsValue
 pub fn LightProbeNode::of(Node) -> Self?
+pub impl @core.JsBox for LightProbeNode
+pub impl @core.JsUnbox for LightProbeNode
 pub impl AnalyticLightNodeClass for LightProbeNode
 pub impl NodeClass for LightProbeNode
 
@@ -3158,6 +3400,8 @@ pub fn Lighting::dispose(Self) -> Unit
 pub fn Lighting::finish_render(Self, @core.Object3D) -> Unit
 pub fn Lighting::get_node(Self, @core.Object3D) -> Node
 pub fn Lighting::new(class_? : &LightingClass) -> Self
+pub impl @core.JsBox for Lighting
+pub impl @core.JsUnbox for Lighting
 
 pub(all) struct LightingContextNode {
   context : ContextNode
@@ -3171,6 +3415,8 @@ pub fn LightingContextNode::construct(Node, Node, LightingModel?, Array[Node], N
 pub fn LightingContextNode::get_context(Self) -> NodeContext
 pub fn LightingContextNode::new(Node, lighting_model? : LightingModel, material_lightings? : Array[Node], backdrop_node? : Node, backdrop_alpha_node? : Node) -> Node
 pub fn LightingContextNode::of(Node) -> Self?
+pub impl @core.JsBox for LightingContextNode
+pub impl @core.JsUnbox for LightingContextNode
 pub impl NodeClass for LightingContextNode
 
 pub(all) struct LightingModel {
@@ -3185,12 +3431,16 @@ pub fn LightingModel::indirect(Self, NodeBuilder) -> Unit
 pub fn LightingModel::new(class_? : &LightingModelClass) -> Self
 pub fn LightingModel::start(Self, NodeBuilder) -> Unit
 pub fn LightingModel::start_base(Self, NodeBuilder) -> Unit
+pub impl @core.JsBox for LightingModel
+pub impl @core.JsUnbox for LightingModel
 
 pub(all) struct LightingNode {
 }
 pub fn LightingNode::construct(Node) -> Self
 pub fn LightingNode::new() -> Node
 pub fn LightingNode::of(Node) -> Self?
+pub impl @core.JsBox for LightingNode
+pub impl @core.JsUnbox for LightingNode
 pub impl NodeClass for LightingNode
 
 pub(all) struct LightsNode {
@@ -3215,6 +3465,8 @@ pub fn LightsNode::setup_lights(Node, NodeBuilder, Array[Node]) -> Unit
 pub fn LightsNode::setup_lights_base(Node, NodeBuilder, Array[Node]) -> Unit
 pub fn LightsNode::setup_lights_node(Node, NodeBuilder) -> Array[Node]
 pub fn LightsNode::setup_lights_node_base(Node, NodeBuilder) -> Array[Node]
+pub impl @core.JsBox for LightsNode
+pub impl @core.JsUnbox for LightsNode
 pub impl LightsNodeClass for LightsNode
 pub impl NodeClass for LightsNode
 
@@ -3234,11 +3486,15 @@ pub fn Line2NodeMaterial::set_alpha_to_coverage(@core.Material, Bool) -> Unit
 pub fn Line2NodeMaterial::set_dashed(@core.Material, Bool) -> Unit
 pub fn Line2NodeMaterial::set_world_units(@core.Material, Bool) -> Unit
 pub fn Line2NodeMaterial::world_units(@core.Material) -> Bool
+pub impl @core.JsBox for Line2NodeMaterial
+pub impl @core.JsUnbox for Line2NodeMaterial
 pub impl NodeMaterialClass for Line2NodeMaterial
 
 pub(all) struct LineBasicNodeMaterial {
 }
 pub fn LineBasicNodeMaterial::new() -> @core.Material
+pub impl @core.JsBox for LineBasicNodeMaterial
+pub impl @core.JsUnbox for LineBasicNodeMaterial
 pub impl NodeMaterialClass for LineBasicNodeMaterial
 
 pub(all) struct LineDashedNodeMaterial {
@@ -3250,6 +3506,8 @@ pub(all) struct LineDashedNodeMaterial {
 }
 pub fn LineDashedNodeMaterial::new() -> @core.Material
 pub fn LineDashedNodeMaterial::of(@core.Material) -> Self?
+pub impl @core.JsBox for LineDashedNodeMaterial
+pub impl @core.JsUnbox for LineDashedNodeMaterial
 pub impl NodeMaterialClass for LineDashedNodeMaterial
 
 pub(all) struct LoopNode {
@@ -3260,6 +3518,8 @@ pub fn LoopNode::get_properties(Self, Node, NodeBuilder) -> NodeProperties
 pub fn LoopNode::get_var_name(Self, Int32) -> String
 pub fn LoopNode::new(params? : Array[TslValue]) -> Node
 pub fn LoopNode::of(Node) -> Self?
+pub impl @core.JsBox for LoopNode
+pub impl @core.JsUnbox for LoopNode
 pub impl NodeClass for LoopNode
 
 pub(all) struct MRTNode {
@@ -3276,6 +3536,8 @@ pub fn MRTNode::has(Self, String) -> Bool
 pub fn MRTNode::merge(Self, Self) -> Node
 pub fn MRTNode::new(Map[String, Node]) -> Node
 pub fn MRTNode::of(Node) -> Self?
+pub impl @core.JsBox for MRTNode
+pub impl @core.JsUnbox for MRTNode
 pub impl NodeClass for MRTNode
 
 pub(all) struct MaterialNode {
@@ -3327,6 +3589,8 @@ pub fn MaterialNode::specular_intensity() -> String
 pub fn MaterialNode::specular_strength() -> String
 pub fn MaterialNode::thickness() -> String
 pub fn MaterialNode::transmission() -> String
+pub impl @core.JsBox for MaterialNode
+pub impl @core.JsUnbox for MaterialNode
 pub impl NodeClass for MaterialNode
 
 pub(all) enum MaterialPropertyValue {
@@ -3338,6 +3602,8 @@ pub(all) enum MaterialPropertyValue {
   Object
   Texture(@core.Texture)
 }
+pub impl @core.JsBox for MaterialPropertyValue
+pub impl @core.JsUnbox for MaterialPropertyValue
 
 pub(all) struct MaterialReferenceNode {
   reference_node : ReferenceNode
@@ -3345,6 +3611,8 @@ pub(all) struct MaterialReferenceNode {
 }
 pub fn MaterialReferenceNode::new(String, String?, material? : @core.Material) -> Node
 pub fn MaterialReferenceNode::of(Node) -> Self?
+pub impl @core.JsBox for MaterialReferenceNode
+pub impl @core.JsUnbox for MaterialReferenceNode
 pub impl NodeClass for MaterialReferenceNode
 
 pub(all) struct MathNode {
@@ -3357,6 +3625,8 @@ pub fn MathNode::construct(Node, String, Node, Node?, Node?, Array[Node]) -> Sel
 pub fn MathNode::get_input_type(Self, NodeBuilder) -> String?
 pub fn MathNode::new(String, Node, b_node? : Node, c_node? : Node, params? : Array[Node]) -> Node
 pub fn MathNode::of(Node) -> Self?
+pub impl @core.JsBox for MathNode
+pub impl @core.JsUnbox for MathNode
 pub impl NodeClass for MathNode
 
 pub(all) struct Matrix2NodeUniform {
@@ -3365,11 +3635,15 @@ pub(all) struct Matrix2NodeUniform {
 }
 pub fn Matrix2NodeUniform::new(NodeUniform) -> Uniform
 pub fn Matrix2NodeUniform::of(Uniform) -> Self?
+pub impl @core.JsBox for Matrix2NodeUniform
+pub impl @core.JsUnbox for Matrix2NodeUniform
 pub impl UniformClass for Matrix2NodeUniform
 
 pub(all) struct Matrix2Uniform {
 }
 pub fn Matrix2Uniform::new(String, value? : TslValue) -> Uniform
+pub impl @core.JsBox for Matrix2Uniform
+pub impl @core.JsUnbox for Matrix2Uniform
 pub impl UniformClass for Matrix2Uniform
 
 pub(all) struct Matrix3NodeUniform {
@@ -3378,11 +3652,15 @@ pub(all) struct Matrix3NodeUniform {
 }
 pub fn Matrix3NodeUniform::new(NodeUniform) -> Uniform
 pub fn Matrix3NodeUniform::of(Uniform) -> Self?
+pub impl @core.JsBox for Matrix3NodeUniform
+pub impl @core.JsUnbox for Matrix3NodeUniform
 pub impl UniformClass for Matrix3NodeUniform
 
 pub(all) struct Matrix3Uniform {
 }
 pub fn Matrix3Uniform::new(String, value? : TslValue) -> Uniform
+pub impl @core.JsBox for Matrix3Uniform
+pub impl @core.JsUnbox for Matrix3Uniform
 pub impl UniformClass for Matrix3Uniform
 
 pub(all) struct Matrix4NodeUniform {
@@ -3391,11 +3669,15 @@ pub(all) struct Matrix4NodeUniform {
 }
 pub fn Matrix4NodeUniform::new(NodeUniform) -> Uniform
 pub fn Matrix4NodeUniform::of(Uniform) -> Self?
+pub impl @core.JsBox for Matrix4NodeUniform
+pub impl @core.JsUnbox for Matrix4NodeUniform
 pub impl UniformClass for Matrix4NodeUniform
 
 pub(all) struct Matrix4Uniform {
 }
 pub fn Matrix4Uniform::new(String, value? : TslValue) -> Uniform
+pub impl @core.JsBox for Matrix4Uniform
+pub impl @core.JsUnbox for Matrix4Uniform
 pub impl UniformClass for Matrix4Uniform
 
 pub(all) struct MaxMipLevelNode {
@@ -3407,6 +3689,8 @@ pub fn MaxMipLevelNode::new(Node) -> Node
 pub fn MaxMipLevelNode::of(Node) -> Self?
 pub fn MaxMipLevelNode::texture(Self) -> TslValue
 pub fn MaxMipLevelNode::texture_node(Self) -> Node
+pub impl @core.JsBox for MaxMipLevelNode
+pub impl @core.JsUnbox for MaxMipLevelNode
 pub impl InputNodeClass for MaxMipLevelNode
 pub impl NodeClass for MaxMipLevelNode
 
@@ -3418,11 +3702,15 @@ pub fn MemberNode::construct(Node, Node, String) -> Self
 pub fn MemberNode::has_member(Self, NodeBuilder) -> Bool
 pub fn MemberNode::new(Node, String) -> Node
 pub fn MemberNode::of(Node) -> Self?
+pub impl @core.JsBox for MemberNode
+pub impl @core.JsUnbox for MemberNode
 pub impl NodeClass for MemberNode
 
 pub(all) struct MeshBasicNodeMaterial {
 }
 pub fn MeshBasicNodeMaterial::new() -> @core.Material
+pub impl @core.JsBox for MeshBasicNodeMaterial
+pub impl @core.JsUnbox for MeshBasicNodeMaterial
 pub impl NodeMaterialClass for MeshBasicNodeMaterial
 
 pub(all) struct MeshLambertNodeMaterial {
@@ -3430,16 +3718,22 @@ pub(all) struct MeshLambertNodeMaterial {
 }
 pub fn MeshLambertNodeMaterial::new() -> @core.Material
 pub fn MeshLambertNodeMaterial::of(@core.Material) -> Self?
+pub impl @core.JsBox for MeshLambertNodeMaterial
+pub impl @core.JsUnbox for MeshLambertNodeMaterial
 pub impl NodeMaterialClass for MeshLambertNodeMaterial
 
 pub(all) struct MeshMatcapNodeMaterial {
 }
 pub fn MeshMatcapNodeMaterial::new() -> @core.Material
+pub impl @core.JsBox for MeshMatcapNodeMaterial
+pub impl @core.JsUnbox for MeshMatcapNodeMaterial
 pub impl NodeMaterialClass for MeshMatcapNodeMaterial
 
 pub(all) struct MeshNormalNodeMaterial {
 }
 pub fn MeshNormalNodeMaterial::new() -> @core.Material
+pub impl @core.JsBox for MeshNormalNodeMaterial
+pub impl @core.JsUnbox for MeshNormalNodeMaterial
 pub impl NodeMaterialClass for MeshNormalNodeMaterial
 
 pub(all) struct MeshPhongNodeMaterial {
@@ -3449,6 +3743,8 @@ pub(all) struct MeshPhongNodeMaterial {
 }
 pub fn MeshPhongNodeMaterial::new() -> @core.Material
 pub fn MeshPhongNodeMaterial::of(@core.Material) -> Self?
+pub impl @core.JsBox for MeshPhongNodeMaterial
+pub impl @core.JsUnbox for MeshPhongNodeMaterial
 pub impl NodeMaterialClass for MeshPhongNodeMaterial
 
 pub(all) struct MeshPhysicalNodeMaterial {
@@ -3487,6 +3783,8 @@ pub fn MeshPhysicalNodeMaterial::use_iridescence(Self) -> Bool
 pub fn MeshPhysicalNodeMaterial::use_retroreflection(Self) -> Bool
 pub fn MeshPhysicalNodeMaterial::use_sheen(Self) -> Bool
 pub fn MeshPhysicalNodeMaterial::use_transmission(Self) -> Bool
+pub impl @core.JsBox for MeshPhysicalNodeMaterial
+pub impl @core.JsUnbox for MeshPhysicalNodeMaterial
 pub impl NodeMaterialClass for MeshPhysicalNodeMaterial
 
 pub(all) struct MeshSSSNodeMaterial {
@@ -3501,6 +3799,8 @@ pub(all) struct MeshSSSNodeMaterial {
 pub fn MeshSSSNodeMaterial::new() -> @core.Material
 pub fn MeshSSSNodeMaterial::of(@core.Material) -> Self?
 pub fn MeshSSSNodeMaterial::use_sss(Self) -> Bool
+pub impl @core.JsBox for MeshSSSNodeMaterial
+pub impl @core.JsUnbox for MeshSSSNodeMaterial
 pub impl NodeMaterialClass for MeshSSSNodeMaterial
 
 pub(all) struct MeshStandardNodeMaterial {
@@ -3513,6 +3813,8 @@ pub fn MeshStandardNodeMaterial::init(@core.Material) -> Unit
 pub fn MeshStandardNodeMaterial::new() -> @core.Material
 pub fn MeshStandardNodeMaterial::of(@core.Material) -> Self?
 pub fn MeshStandardNodeMaterial::setup_variants_base(Self, @core.Material) -> Unit
+pub impl @core.JsBox for MeshStandardNodeMaterial
+pub impl @core.JsUnbox for MeshStandardNodeMaterial
 pub impl NodeMaterialClass for MeshStandardNodeMaterial
 
 pub(all) struct MeshToonNodeMaterial {
@@ -3520,6 +3822,8 @@ pub(all) struct MeshToonNodeMaterial {
 }
 pub fn MeshToonNodeMaterial::new() -> @core.Material
 pub fn MeshToonNodeMaterial::of(@core.Material) -> Self?
+pub impl @core.JsBox for MeshToonNodeMaterial
+pub impl @core.JsUnbox for MeshToonNodeMaterial
 pub impl NodeMaterialClass for MeshToonNodeMaterial
 
 pub(all) struct ModelNode {
@@ -3527,6 +3831,8 @@ pub(all) struct ModelNode {
 }
 pub fn ModelNode::new(String) -> Node
 pub fn ModelNode::of(Node) -> Self?
+pub impl @core.JsBox for ModelNode
+pub impl @core.JsUnbox for ModelNode
 pub impl NodeClass for ModelNode
 
 pub(all) struct Node {
@@ -7031,6 +7337,8 @@ pub fn Node::zzzw(Self) -> Self
 pub fn Node::zzzx(Self) -> Self
 pub fn Node::zzzy(Self) -> Self
 pub fn Node::zzzz(Self) -> Self
+pub impl @core.JsBox for Node
+pub impl @core.JsUnbox for Node
 pub impl IntoTsl for Node
 pub impl Eq for Node
 pub impl Hash for Node
@@ -7041,6 +7349,8 @@ pub(all) struct NodeAttribute {
   mut node : Node?
 }
 pub fn NodeAttribute::new(String, String, node? : Node) -> Self
+pub impl @core.JsBox for NodeAttribute
+pub impl @core.JsUnbox for NodeAttribute
 
 pub(all) struct NodeBlock {
   parent : NodeBlock?
@@ -7048,6 +7358,8 @@ pub(all) struct NodeBlock {
   stack : StackNode?
   node : Node?
 }
+pub impl @core.JsBox for NodeBlock
+pub impl @core.JsUnbox for NodeBlock
 
 pub(all) struct NodeBuilder {
   id : Int32
@@ -7296,11 +7608,15 @@ pub fn NodeBuilder::setup_pbo(Self, Node) -> Unit
 pub fn NodeBuilder::sort_binding_groups(Self) -> Unit
 pub fn NodeBuilder::sub_build(Self) -> String?
 pub fn NodeBuilder::transforms(Self) -> Array[NodeTransform]
+pub impl @core.JsBox for NodeBuilder
+pub impl @core.JsUnbox for NodeBuilder
 
 pub(all) enum NodeBuilderOwner {
   RenderObject(RenderObject)
   Compute(Node)
 }
+pub impl @core.JsBox for NodeBuilderOwner
+pub impl @core.JsUnbox for NodeBuilderOwner
 
 pub(all) struct NodeBuilderState {
   vertex_shader : String?
@@ -7318,6 +7634,8 @@ pub(all) struct NodeBuilderState {
 }
 pub fn NodeBuilderState::create_bindings(Self, Bindings?, RenderContext?) -> Array[BindGroup]
 pub fn NodeBuilderState::new(String?, String?, String?, Array[NodeAttribute], Array[BindGroup], Array[Node], Array[Node], Array[Node], NodeMaterialObserver?, Bool, transforms? : Array[NodeTransform]) -> Self
+pub impl @core.JsBox for NodeBuilderState
+pub impl @core.JsUnbox for NodeBuilderState
 
 pub(all) struct NodeCache {
   id : Int32
@@ -7327,18 +7645,24 @@ pub(all) struct NodeCache {
 pub fn NodeCache::get_data(Self, Node) -> Map[String, NodeData]?
 pub fn NodeCache::new(parent? : Self) -> Self
 pub fn NodeCache::set_data(Self, Node, Map[String, NodeData]) -> Unit
+pub impl @core.JsBox for NodeCache
+pub impl @core.JsUnbox for NodeCache
 
 pub(all) struct NodeChild {
   property : String
   index : NodeChildIndex?
   child_node : Node
 }
+pub impl @core.JsBox for NodeChild
+pub impl @core.JsUnbox for NodeChild
 
 #derive(Eq, @debug.Debug)
 pub(all) enum NodeChildIndex {
   Index(Int32)
   Key(String)
 }
+pub impl @core.JsBox for NodeChildIndex
+pub impl @core.JsUnbox for NodeChildIndex
 
 pub(all) struct NodeCode {
   mut name : String
@@ -7346,6 +7670,8 @@ pub(all) struct NodeCode {
   mut code : String
 }
 pub fn NodeCode::new(String, String, code? : String) -> Self
+pub impl @core.JsBox for NodeCode
+pub impl @core.JsUnbox for NodeCode
 
 pub(all) struct NodeContext {
   values : Map[String, ContextValue]
@@ -7376,6 +7702,8 @@ pub fn NodeContext::merge(Self, Self) -> Self
 pub fn NodeContext::new() -> Self
 pub fn NodeContext::reflected_light(Self) -> ReflectedLight?
 pub fn NodeContext::set(Self, String, ContextValue) -> Unit
+pub impl @core.JsBox for NodeContext
+pub impl @core.JsUnbox for NodeContext
 
 pub(all) struct NodeData {
   mut properties : NodeProperties?
@@ -7409,6 +7737,8 @@ pub(all) struct NodeData {
   extra : Map[String, @core.JsValue]
 }
 pub fn NodeData::new() -> Self
+pub impl @core.JsBox for NodeData
+pub impl @core.JsUnbox for NodeData
 
 pub(all) struct NodeFrame {
   mut time : Double
@@ -7431,11 +7761,15 @@ pub fn NodeFrame::update(Self) -> Unit
 pub fn NodeFrame::update_after_node(Self, Node) -> Unit
 pub fn NodeFrame::update_before_node(Self, Node) -> Unit
 pub fn NodeFrame::update_node(Self, Node) -> Unit
+pub impl @core.JsBox for NodeFrame
+pub impl @core.JsUnbox for NodeFrame
 
 pub(all) struct NodeFrameMaps {
   mut render_id : Int32
   mut frame_id : Int32
 }
+pub impl @core.JsBox for NodeFrameMaps
+pub impl @core.JsUnbox for NodeFrameMaps
 
 pub(all) struct NodeFunction {
   mut type_ : String
@@ -7447,6 +7781,8 @@ pub(all) struct NodeFunction {
 }
 pub fn NodeFunction::get_code(Self, name? : String) -> String
 pub fn NodeFunction::new(String, Array[NodeFunctionInput], name? : String, precision? : String) -> Self
+pub impl @core.JsBox for NodeFunction
+pub impl @core.JsUnbox for NodeFunction
 
 pub(all) struct NodeFunctionInput {
   mut type_ : String
@@ -7456,6 +7792,8 @@ pub(all) struct NodeFunctionInput {
   mut is_const : Bool
 }
 pub fn NodeFunctionInput::new(String, String, count? : Int32, qualifier? : String, is_const? : Bool) -> Self
+pub impl @core.JsBox for NodeFunctionInput
+pub impl @core.JsUnbox for NodeFunctionInput
 
 pub(all) struct NodeLibrary {
   material_nodes : Map[String, () -> @core.Material]
@@ -7467,6 +7805,8 @@ pub fn NodeLibrary::from_material(Self, @core.Material) -> @core.Material?
 pub fn NodeLibrary::get_material_node_class(Self, String) -> (() -> @core.Material)?
 pub fn NodeLibrary::get_tone_mapping_function(Self, Int32) -> Node?
 pub fn NodeLibrary::new() -> Self
+pub impl @core.JsBox for NodeLibrary
+pub impl @core.JsUnbox for NodeLibrary
 
 pub struct NodeManager {
   renderer : Renderer
@@ -7517,21 +7857,29 @@ pub fn NodeManager::update_fog(Self, @core.Object3D) -> Unit
 pub fn NodeManager::update_for_compute(Self, Node) -> Unit
 pub fn NodeManager::update_for_render(Self, RenderObject) -> Unit
 pub fn NodeManager::update_group(Self, Binding) -> Bool
+pub impl @core.JsBox for NodeManager
+pub impl @core.JsUnbox for NodeManager
 
 pub(all) struct NodeManagerComputeData {
   mut node_builder_state : NodeBuilderState?
   mut version : Int32?
 }
+pub impl @core.JsBox for NodeManagerComputeData
+pub impl @core.JsUnbox for NodeManagerComputeData
 
 pub(all) struct NodeManagerMaterialData {
   mut cache_key_version : Int32?
   mut cache_key : String?
 }
+pub impl @core.JsBox for NodeManagerMaterialData
+pub impl @core.JsUnbox for NodeManagerMaterialData
 
 pub(all) struct NodeManagerRenderObjectData {
   mut node_builder_state : NodeBuilderState?
   mut pending_build : Bool?
 }
+pub impl @core.JsBox for NodeManagerRenderObjectData
+pub impl @core.JsUnbox for NodeManagerRenderObjectData
 
 pub(all) struct NodeManagerSceneData {
   mut environment_node : Node?
@@ -7542,6 +7890,8 @@ pub(all) struct NodeManagerSceneData {
   mut fog_node : Node?
   mut fog : @core.SceneFog?
 }
+pub impl @core.JsBox for NodeManagerSceneData
+pub impl @core.JsUnbox for NodeManagerSceneData
 
 pub(all) struct NodeMaterial {
   mut class_ : &NodeMaterialClass
@@ -7619,12 +7969,16 @@ pub fn NodeMaterialObserver::needs_refresh(Self, RenderObject, NodeFrame) -> Int
 pub fn NodeMaterialObserver::needs_refresh_base(Self, RenderObject, NodeFrame) -> Int32
 pub fn NodeMaterialObserver::needs_velocity(Self, Renderer) -> Bool
 pub fn NodeMaterialObserver::new(NodeBuilder) -> Self
+pub impl @core.JsBox for NodeMaterialObserver
+pub impl @core.JsUnbox for NodeMaterialObserver
 
 pub(all) struct NodeParser {
   mut parse_function_impl : ((String) -> NodeFunction)?
 }
 pub fn NodeParser::new() -> Self
 pub fn NodeParser::parse_function(Self, String) -> NodeFunction?
+pub impl @core.JsBox for NodeParser
+pub impl @core.JsUnbox for NodeParser
 
 pub(all) struct NodeProperties {
   values : Map[String, NodePropertyValue]
@@ -7639,6 +7993,8 @@ pub fn NodeProperties::set(Self, String, NodePropertyValue) -> Unit
 pub fn NodeProperties::set_bool(Self, String, Bool) -> Unit
 pub fn NodeProperties::set_node(Self, String, Node) -> Unit
 pub fn NodeProperties::set_node_or_null(Self, String, Node?) -> Unit
+pub impl @core.JsBox for NodeProperties
+pub impl @core.JsUnbox for NodeProperties
 
 pub(all) enum NodePropertyValue {
   Null
@@ -7648,11 +8004,15 @@ pub(all) enum NodePropertyValue {
   Nodes(Array[Node])
   Other(@core.JsValue)
 }
+pub impl @core.JsBox for NodePropertyValue
+pub impl @core.JsUnbox for NodePropertyValue
 
 pub(all) struct NodeSampledCubeTexture {
   parent_ : NodeSampledTexture
 }
 pub fn NodeSampledCubeTexture::new(String, Node?, Node?, access? : String) -> Binding
+pub impl @core.JsBox for NodeSampledCubeTexture
+pub impl @core.JsUnbox for NodeSampledCubeTexture
 pub impl BindingClass for NodeSampledCubeTexture
 
 pub(all) struct NodeSampledTexture {
@@ -7665,12 +8025,16 @@ pub fn NodeSampledTexture::construct(Node?, Node?, String?) -> Self
 pub fn NodeSampledTexture::copy_payload(Self) -> Self
 pub fn NodeSampledTexture::new(String, Node?, Node?, access? : String) -> Binding
 pub fn NodeSampledTexture::of(Binding) -> Self?
+pub impl @core.JsBox for NodeSampledTexture
+pub impl @core.JsUnbox for NodeSampledTexture
 pub impl BindingClass for NodeSampledTexture
 
 pub(all) struct NodeSampledTexture3D {
   parent_ : NodeSampledTexture
 }
 pub fn NodeSampledTexture3D::new(String, Node?, Node?, access? : String) -> Binding
+pub impl @core.JsBox for NodeSampledTexture3D
+pub impl @core.JsUnbox for NodeSampledTexture3D
 pub impl BindingClass for NodeSampledTexture3D
 
 pub(all) struct NodeSampler {
@@ -7680,6 +8044,8 @@ pub(all) struct NodeSampler {
 }
 pub fn NodeSampler::new(String, Node?, Node?) -> Binding
 pub fn NodeSampler::of(Binding) -> Self?
+pub impl @core.JsBox for NodeSampler
+pub impl @core.JsUnbox for NodeSampler
 pub impl BindingClass for NodeSampler
 
 pub(all) struct NodeSet {
@@ -7692,9 +8058,13 @@ pub fn NodeSet::has(Self, Node) -> Bool
 pub fn NodeSet::new() -> Self
 pub fn NodeSet::size(Self) -> Int32
 pub fn NodeSet::values(Self) -> Array[Node]
+pub impl @core.JsBox for NodeSet
+pub impl @core.JsUnbox for NodeSet
 
 pub(all) struct NodeShaderStage {
 }
+pub impl @core.JsBox for NodeShaderStage
+pub impl @core.JsUnbox for NodeShaderStage
 
 pub(all) struct NodeStorageBuffer {
   parent_ : StorageBuffer
@@ -7704,12 +8074,16 @@ pub(all) struct NodeStorageBuffer {
 }
 pub fn NodeStorageBuffer::new(Node, Node?) -> Binding
 pub fn NodeStorageBuffer::of(Binding) -> Self?
+pub impl @core.JsBox for NodeStorageBuffer
+pub impl @core.JsUnbox for NodeStorageBuffer
 pub impl BindingClass for NodeStorageBuffer
 
 pub(all) struct NodeTransform {
   varying_name : String
   attribute_node : Node
 }
+pub impl @core.JsBox for NodeTransform
+pub impl @core.JsUnbox for NodeTransform
 
 pub(all) struct NodeUniform {
   mut name : String
@@ -7721,6 +8095,8 @@ pub fn NodeUniform::id(Self) -> Int32
 pub fn NodeUniform::new(String, String, Node) -> Self
 pub fn NodeUniform::set_value(Self, TslValue) -> Unit
 pub fn NodeUniform::value(Self) -> TslValue
+pub impl @core.JsBox for NodeUniform
+pub impl @core.JsUnbox for NodeUniform
 
 pub(all) struct NodeUniformBuffer {
   parent_ : UniformBuffer
@@ -7729,6 +8105,8 @@ pub(all) struct NodeUniformBuffer {
 }
 pub fn NodeUniformBuffer::new(Node, Node?) -> Binding
 pub fn NodeUniformBuffer::of(Binding) -> Self?
+pub impl @core.JsBox for NodeUniformBuffer
+pub impl @core.JsUnbox for NodeUniformBuffer
 pub impl BindingClass for NodeUniformBuffer
 
 pub(all) struct NodeUniformsGroup {
@@ -7738,12 +8116,16 @@ pub(all) struct NodeUniformsGroup {
 }
 pub fn NodeUniformsGroup::new(String, Node) -> Binding
 pub fn NodeUniformsGroup::of(Binding) -> Self?
+pub impl @core.JsBox for NodeUniformsGroup
+pub impl @core.JsUnbox for NodeUniformsGroup
 pub impl BindingClass for NodeUniformsGroup
 
 pub(all) enum NodeUpdateState {
   Builder(NodeBuilder)
   Frame(NodeFrame)
 }
+pub impl @core.JsBox for NodeUpdateState
+pub impl @core.JsUnbox for NodeUpdateState
 
 pub(all) struct NodeUpdateType {
 }
@@ -7751,6 +8133,8 @@ pub fn NodeUpdateType::frame() -> String
 pub fn NodeUpdateType::none() -> String
 pub fn NodeUpdateType::object() -> String
 pub fn NodeUpdateType::render() -> String
+pub impl @core.JsBox for NodeUpdateType
+pub impl @core.JsUnbox for NodeUpdateType
 
 pub(all) struct NodeVar {
   mut name : String
@@ -7760,6 +8144,8 @@ pub(all) struct NodeVar {
   mut count : Int32?
 }
 pub fn NodeVar::new(String, String, read_only? : Bool, count? : Int32, local_? : Bool) -> Self
+pub impl @core.JsBox for NodeVar
+pub impl @core.JsUnbox for NodeVar
 
 pub(all) enum NodeVariable {
   Var(NodeVar)
@@ -7772,6 +8158,8 @@ pub(all) enum NodeVariable {
 pub fn NodeVariable::name(Self) -> String
 pub fn NodeVariable::set_name(Self, String) -> Unit
 pub fn NodeVariable::type_(Self) -> String
+pub impl @core.JsBox for NodeVariable
+pub impl @core.JsUnbox for NodeVariable
 
 pub(all) struct NodeVarying {
   mut name : String
@@ -7784,6 +8172,8 @@ pub(all) struct NodeVarying {
   mut interpolation_sampling : String?
 }
 pub fn NodeVarying::new(String, String, interpolation_type? : String, interpolation_sampling? : String) -> Self
+pub impl @core.JsBox for NodeVarying
+pub impl @core.JsUnbox for NodeVarying
 
 pub(all) struct NormalMapNode {
   mut node : Node
@@ -7794,6 +8184,8 @@ pub(all) struct NormalMapNode {
 pub fn NormalMapNode::construct(Node, Node, Node?) -> Self
 pub fn NormalMapNode::new(Node, scale_node? : Node) -> Node
 pub fn NormalMapNode::of(Node) -> Self?
+pub impl @core.JsBox for NormalMapNode
+pub impl @core.JsUnbox for NormalMapNode
 pub impl NodeClass for NormalMapNode
 
 pub(all) struct NumberNodeUniform {
@@ -7802,11 +8194,15 @@ pub(all) struct NumberNodeUniform {
 }
 pub fn NumberNodeUniform::new(NodeUniform) -> Uniform
 pub fn NumberNodeUniform::of(Uniform) -> Self?
+pub impl @core.JsBox for NumberNodeUniform
+pub impl @core.JsUnbox for NumberNodeUniform
 pub impl UniformClass for NumberNodeUniform
 
 pub(all) struct NumberUniform {
 }
 pub fn NumberUniform::new(String, value? : TslValue) -> Uniform
+pub impl @core.JsBox for NumberUniform
+pub impl @core.JsUnbox for NumberUniform
 pub impl UniformClass for NumberUniform
 
 pub(all) struct Object3DNode {
@@ -7824,6 +8220,8 @@ pub fn Object3DNode::scale() -> String
 pub fn Object3DNode::update_base(Self, NodeFrame) -> Unit
 pub fn Object3DNode::view_position() -> String
 pub fn Object3DNode::world_matrix() -> String
+pub impl @core.JsBox for Object3DNode
+pub impl @core.JsUnbox for Object3DNode
 pub impl NodeClass for Object3DNode
 
 pub(all) struct OperatorNode {
@@ -7835,6 +8233,8 @@ pub fn OperatorNode::construct(Node, String, Node, Node?, Array[Node]) -> Self
 pub fn OperatorNode::get_operator_method(Self, NodeBuilder, String?) -> String
 pub fn OperatorNode::new(String, Node, b_node? : Node, params? : Array[Node]) -> Node
 pub fn OperatorNode::of(Node) -> Self?
+pub impl @core.JsBox for OperatorNode
+pub impl @core.JsUnbox for OperatorNode
 pub impl NodeClass for OperatorNode
 
 pub(all) struct OutputStructNode {
@@ -7843,12 +8243,16 @@ pub(all) struct OutputStructNode {
 pub fn OutputStructNode::construct(Node, Array[Node]) -> Self
 pub fn OutputStructNode::new(Array[Node]) -> Node
 pub fn OutputStructNode::of(Node) -> Self?
+pub impl @core.JsBox for OutputStructNode
+pub impl @core.JsUnbox for OutputStructNode
 pub impl NodeClass for OutputStructNode
 
 pub(all) struct OverrideCallback {
   f : (NodeBuilder) -> Node
 }
 pub fn OverrideCallback::of_node(Node) -> Self
+pub impl @core.JsBox for OverrideCallback
+pub impl @core.JsUnbox for OverrideCallback
 
 pub(all) struct OverrideContextNode {
   context : ContextNode
@@ -7856,6 +8260,8 @@ pub(all) struct OverrideContextNode {
 pub fn OverrideContextNode::construct(Node, OverrideNodes, Node?, String?) -> Self
 pub fn OverrideContextNode::new(OverrideNodes, flow_node? : Node, shader_stage? : String) -> Node
 pub fn OverrideContextNode::of(Node) -> Self?
+pub impl @core.JsBox for OverrideContextNode
+pub impl @core.JsUnbox for OverrideContextNode
 pub impl NodeClass for OverrideContextNode
 
 pub(all) struct OverrideNodes {
@@ -7863,6 +8269,8 @@ pub(all) struct OverrideNodes {
 }
 pub fn OverrideNodes::get(Self, Node) -> OverrideCallback?
 pub fn OverrideNodes::set(Self, Node, OverrideCallback) -> Unit
+pub impl @core.JsBox for OverrideNodes
+pub impl @core.JsUnbox for OverrideNodes
 
 pub(all) struct PMREMGenerator {
   _renderer : Renderer
@@ -7887,6 +8295,8 @@ pub fn PMREMGenerator::from_scene(Self, @core.Object3D, sigma? : Double, near? :
 pub fn PMREMGenerator::from_scene_async(Self, @core.Object3D, sigma? : Double, near? : Double, far? : Double, size? : Int32, position? : @math.Vector3, render_target? : @core.RenderTarget, (@core.RenderTarget) -> Unit) -> Unit
 pub fn PMREMGenerator::lod_to_roughness(Double, Double) -> Double
 pub fn PMREMGenerator::new(Renderer) -> Self
+pub impl @core.JsBox for PMREMGenerator
+pub impl @core.JsUnbox for PMREMGenerator
 
 pub(all) struct PMREMNode {
   mut _value : @core.Texture
@@ -7904,6 +8314,8 @@ pub fn PMREMNode::of(Node) -> Self?
 pub fn PMREMNode::set_value(Node, @core.Texture) -> Unit
 pub fn PMREMNode::update_from_texture(Self, @core.Texture) -> Unit
 pub fn PMREMNode::value(Node) -> @core.Texture
+pub impl @core.JsBox for PMREMNode
+pub impl @core.JsUnbox for PMREMNode
 pub impl NodeClass for PMREMNode
 
 pub(all) struct PMREMUniforms {
@@ -7914,6 +8326,8 @@ pub(all) struct PMREMUniforms {
   source_lod : Node?
   source_size : Node?
 }
+pub impl @core.JsBox for PMREMUniforms
+pub impl @core.JsUnbox for PMREMUniforms
 
 pub(all) struct PackFloatNode {
   mut vector_node : Node
@@ -7923,6 +8337,8 @@ pub(all) struct PackFloatNode {
 pub fn PackFloatNode::construct(Node, String, Node) -> Self
 pub fn PackFloatNode::new(String, Node) -> Node
 pub fn PackFloatNode::of(Node) -> Self?
+pub impl @core.JsBox for PackFloatNode
+pub impl @core.JsUnbox for PackFloatNode
 pub impl NodeClass for PackFloatNode
 
 pub(all) struct Packed4x8IntegerNode {
@@ -7934,6 +8350,8 @@ pub fn Packed4x8IntegerNode::construct(Node, String, Node, Node?) -> Self
 pub fn Packed4x8IntegerNode::get_input_type(Self) -> String
 pub fn Packed4x8IntegerNode::new(String, Node, b_node? : Node) -> Node
 pub fn Packed4x8IntegerNode::of(Node) -> Self?
+pub impl @core.JsBox for Packed4x8IntegerNode
+pub impl @core.JsUnbox for Packed4x8IntegerNode
 pub impl NodeClass for Packed4x8IntegerNode
 
 pub(all) struct ParameterNode {
@@ -7942,6 +8360,8 @@ pub(all) struct ParameterNode {
 pub fn ParameterNode::construct(Node, String?) -> Self
 pub fn ParameterNode::new(String, name? : String) -> Node
 pub fn ParameterNode::of(Node) -> Self?
+pub impl @core.JsBox for ParameterNode
+pub impl @core.JsUnbox for ParameterNode
 pub impl NodeClass for ParameterNode
 
 pub(all) struct PassMultipleTextureNode {
@@ -7951,6 +8371,8 @@ pub(all) struct PassMultipleTextureNode {
 }
 pub fn PassMultipleTextureNode::new(Node, String, previous_texture? : Bool) -> Node
 pub fn PassMultipleTextureNode::of(Node) -> Self?
+pub impl @core.JsBox for PassMultipleTextureNode
+pub impl @core.JsUnbox for PassMultipleTextureNode
 pub impl InputNodeClass for PassMultipleTextureNode
 pub impl NodeClass for PassMultipleTextureNode
 pub impl TextureNodeClass for PassMultipleTextureNode
@@ -7998,6 +8420,8 @@ pub fn PassNode::of(Node) -> Self?
 pub fn PassNode::set_size_base(Node, Double, Double) -> Unit
 pub fn PassNode::setup_base(Self, Node, NodeBuilder) -> Node?
 pub fn PassNode::update_before_base(Node, NodeFrame) -> Unit
+pub impl @core.JsBox for PassNode
+pub impl @core.JsUnbox for PassNode
 pub impl NodeClass for PassNode
 pub impl PassNodeClass for PassNode
 
@@ -8007,6 +8431,8 @@ pub(all) struct PassNodeContextCache {
   renderer_version : Int32
   context : Node
 }
+pub impl @core.JsBox for PassNodeContextCache
+pub impl @core.JsUnbox for PassNodeContextCache
 
 pub(all) struct PassNodeOptions {
   type_ : Int32?
@@ -8025,6 +8451,8 @@ pub(all) struct PassNodeOptions {
   auto_clear_stencil : Bool?
 }
 pub fn PassNodeOptions::default() -> Self
+pub impl @core.JsBox for PassNodeOptions
+pub impl @core.JsUnbox for PassNodeOptions
 
 pub(all) struct PassTextureNode {
   texture : TextureNode
@@ -8033,6 +8461,8 @@ pub(all) struct PassTextureNode {
 pub fn PassTextureNode::construct(Node, Node, @core.Texture?) -> Self
 pub fn PassTextureNode::new(Node, @core.Texture?) -> Node
 pub fn PassTextureNode::of(Node) -> Self?
+pub impl @core.JsBox for PassTextureNode
+pub impl @core.JsUnbox for PassTextureNode
 pub impl InputNodeClass for PassTextureNode
 pub impl NodeClass for PassTextureNode
 pub impl TextureNodeClass for PassTextureNode
@@ -8043,6 +8473,8 @@ pub(all) struct PhongLightingModel {
 }
 pub fn PhongLightingModel::new(specular? : Bool) -> LightingModel
 pub fn PhongLightingModel::of(LightingModel) -> Self?
+pub impl @core.JsBox for PhongLightingModel
+pub impl @core.JsUnbox for PhongLightingModel
 pub impl LightingModelClass for PhongLightingModel
 
 pub(all) struct PhysicalLightingModel {
@@ -8074,6 +8506,8 @@ pub fn PhysicalLightingModel::indirect_diffuse(Self, NodeBuilder) -> Unit
 pub fn PhysicalLightingModel::indirect_specular(Self, NodeBuilder) -> Unit
 pub fn PhysicalLightingModel::new(clearcoat? : Bool, sheen? : Bool, iridescence? : Bool, anisotropy? : Bool, transmission? : Bool, dispersion? : Bool, retroreflection? : Bool, diffuse_roughness? : Bool) -> LightingModel
 pub fn PhysicalLightingModel::of(LightingModel) -> Self?
+pub impl @core.JsBox for PhysicalLightingModel
+pub impl @core.JsUnbox for PhysicalLightingModel
 pub impl LightingModelClass for PhysicalLightingModel
 
 pub(all) struct Pipeline {
@@ -8086,23 +8520,31 @@ pub fn Pipeline::fragment_program(Self) -> ProgrammableStage
 pub fn Pipeline::is_compute_pipeline(Self) -> Bool
 pub fn Pipeline::new(String) -> Self
 pub fn Pipeline::vertex_program(Self) -> ProgrammableStage
+pub impl @core.JsBox for Pipeline
+pub impl @core.JsUnbox for Pipeline
 
 pub(all) struct PipelineData {
   mut pipeline : Pipeline?
   mut version : Int32?
 }
+pub impl @core.JsBox for PipelineData
+pub impl @core.JsUnbox for PipelineData
 
 pub(all) enum PipelineKind {
   Base
   RenderObject(vertex_program~ : ProgrammableStage, fragment_program~ : ProgrammableStage)
   Compute(compute_program~ : ProgrammableStage, transforms~ : Array[NodeTransform]?, attributes~ : Array[NodeAttribute]?)
 }
+pub impl @core.JsBox for PipelineKind
+pub impl @core.JsUnbox for PipelineKind
 
 pub(all) struct PipelinePrograms {
   vertex : Map[String, ProgrammableStage]
   fragment : Map[String, ProgrammableStage]
   compute : Map[String, ProgrammableStage]
 }
+pub impl @core.JsBox for PipelinePrograms
+pub impl @core.JsUnbox for PipelinePrograms
 
 pub struct Pipelines {
   backend : Backend
@@ -8132,6 +8574,8 @@ pub fn Pipelines::has_compute(Self, Node) -> Bool
 pub fn Pipelines::is_ready(Self, RenderObject) -> Bool
 pub fn Pipelines::new(Backend, NodeManager, Info) -> Self
 pub fn Pipelines::update_for_render(Self, RenderObject) -> Unit
+pub impl @core.JsBox for Pipelines
+pub impl @core.JsUnbox for Pipelines
 
 pub(all) struct PointLightNode {
   analytic : AnalyticLightNode
@@ -8141,6 +8585,8 @@ pub(all) struct PointLightNode {
 pub fn PointLightNode::new(light? : @core.Object3D) -> Node
 pub fn PointLightNode::node_class() -> @core.JsValue
 pub fn PointLightNode::of(Node) -> Self?
+pub impl @core.JsBox for PointLightNode
+pub impl @core.JsUnbox for PointLightNode
 pub impl AnalyticLightNodeClass for PointLightNode
 pub impl NodeClass for PointLightNode
 
@@ -8149,6 +8595,8 @@ pub(all) struct PointShadowNode {
 }
 pub fn PointShadowNode::new(@core.Object3D, shadow? : @core.LightShadow) -> Node
 pub fn PointShadowNode::of(Node) -> Self?
+pub impl @core.JsBox for PointShadowNode
+pub impl @core.JsUnbox for PointShadowNode
 pub impl NodeClass for PointShadowNode
 pub impl ShadowNodeClass for PointShadowNode
 
@@ -8156,6 +8604,8 @@ pub(all) struct PointUVNode {
 }
 pub fn PointUVNode::new() -> Node
 pub fn PointUVNode::of(Node) -> Self?
+pub impl @core.JsBox for PointUVNode
+pub impl @core.JsUnbox for PointUVNode
 pub impl NodeClass for PointUVNode
 
 pub(all) struct PointsNodeMaterial {
@@ -8166,12 +8616,16 @@ pub fn PointsNodeMaterial::new() -> @core.Material
 pub fn PointsNodeMaterial::of(@core.Material) -> Self?
 pub fn PointsNodeMaterial::set_alpha_to_coverage(@core.Material, Bool) -> Unit
 pub fn PointsNodeMaterial::setup_vertex_sprite(Self, @core.Material, NodeBuilder) -> Node
+pub impl @core.JsBox for PointsNodeMaterial
+pub impl @core.JsUnbox for PointsNodeMaterial
 pub impl NodeMaterialClass for PointsNodeMaterial
 
 pub(all) struct PostProcessing {
   mut _placeholder : Unit
 }
 pub fn PostProcessing::new(Renderer, output_node? : Node) -> RenderPipeline
+pub impl @core.JsBox for PostProcessing
+pub impl @core.JsUnbox for PostProcessing
 
 pub(all) struct PrecompilationState {
   mut use_frame_buffer_target : Bool
@@ -8186,11 +8640,15 @@ pub(all) struct PrecompilationState {
   mut render_context : RenderContext?
   mut previous_render_context : RenderContext?
 }
+pub impl @core.JsBox for PrecompilationState
+pub impl @core.JsUnbox for PrecompilationState
 
 pub(all) struct PreviousInstanceMatrixNode {
   reference_attribute : ReferenceAttributeNode
 }
 pub fn PreviousInstanceMatrixNode::new() -> Node
+pub impl @core.JsBox for PreviousInstanceMatrixNode
+pub impl @core.JsUnbox for PreviousInstanceMatrixNode
 pub impl NodeClass for PreviousInstanceMatrixNode
 pub impl ReferenceAttributeNodeClass for PreviousInstanceMatrixNode
 
@@ -8202,6 +8660,8 @@ pub(all) struct ProgrammableStage {
   mut used_times : Int32
 }
 pub fn ProgrammableStage::new(String, String, String) -> Self
+pub impl @core.JsBox for ProgrammableStage
+pub impl @core.JsUnbox for ProgrammableStage
 
 pub(all) struct ProjectorLightNode {
   spot : SpotLightNode
@@ -8209,6 +8669,8 @@ pub(all) struct ProjectorLightNode {
 pub fn ProjectorLightNode::new(light? : @core.Object3D) -> Node
 pub fn ProjectorLightNode::node_class() -> @core.JsValue
 pub fn ProjectorLightNode::of(Node) -> Self?
+pub impl @core.JsBox for ProjectorLightNode
+pub impl @core.JsUnbox for ProjectorLightNode
 pub impl AnalyticLightNodeClass for ProjectorLightNode
 pub impl NodeClass for ProjectorLightNode
 pub impl SpotLightNodeClass for ProjectorLightNode
@@ -8220,6 +8682,8 @@ pub(all) struct PropertyNode {
 pub fn PropertyNode::construct(Node, String?, TslValue, TslValue) -> Self
 pub fn PropertyNode::new(String, name? : String, varying? : TslValue, placeholder_node? : &IntoTsl) -> Node
 pub fn PropertyNode::of(Node) -> Self?
+pub impl @core.JsBox for PropertyNode
+pub impl @core.JsUnbox for PropertyNode
 pub impl NodeClass for PropertyNode
 
 pub(all) struct QuadMesh {
@@ -8231,6 +8695,8 @@ pub fn QuadMesh::material(Self) -> @core.Material
 pub fn QuadMesh::new(material? : @core.Material) -> Self
 pub fn QuadMesh::render(Self, Renderer) -> Unit
 pub fn QuadMesh::set_material(Self, @core.Material) -> Unit
+pub impl @core.JsBox for QuadMesh
+pub impl @core.JsUnbox for QuadMesh
 
 pub(all) struct QuadMeshExtension {
   mut camera : @core.Object3D
@@ -8255,6 +8721,8 @@ pub fn RTTNode::new(Node, width? : Double, height? : Double, auto_update? : Bool
 pub fn RTTNode::of(Node) -> Self?
 pub fn RTTNode::set_resolution_scale(Self, Double) -> Self
 pub fn RTTNode::set_size(Self, Double, Double) -> Unit
+pub impl @core.JsBox for RTTNode
+pub impl @core.JsUnbox for RTTNode
 pub impl InputNodeClass for RTTNode
 pub impl NodeClass for RTTNode
 pub impl TextureNodeClass for RTTNode
@@ -8269,6 +8737,8 @@ pub fn RangeNode::get_const_node(Self, Node) -> Node
 pub fn RangeNode::get_vector_length(Self, NodeBuilder) -> Int32
 pub fn RangeNode::new(min_node? : Node, max_node? : Node) -> Node
 pub fn RangeNode::of(Node) -> Self?
+pub impl @core.JsBox for RangeNode
+pub impl @core.JsUnbox for RangeNode
 pub impl NodeClass for RangeNode
 
 pub(all) struct ReadbackBuffer {
@@ -8286,6 +8756,8 @@ pub fn ReadbackBuffer::new(Int32) -> Self
 pub fn ReadbackBuffer::release(Self) -> Unit
 pub fn ReadbackBuffer::remove_event_listener(Self, String, (@core.Event) -> Unit) -> Unit
 pub impl @core.EventSource for ReadbackBuffer
+pub impl @core.JsBox for ReadbackBuffer
+pub impl @core.JsUnbox for ReadbackBuffer
 
 pub(all) struct RectAreaLightLtc {
   ltc_float_1 : @core.Texture
@@ -8293,6 +8765,8 @@ pub(all) struct RectAreaLightLtc {
   ltc_half_1 : @core.Texture
   ltc_half_2 : @core.Texture
 }
+pub impl @core.JsBox for RectAreaLightLtc
+pub impl @core.JsUnbox for RectAreaLightLtc
 
 pub(all) struct RectAreaLightNode {
   analytic : AnalyticLightNode
@@ -8305,6 +8779,8 @@ pub fn RectAreaLightNode::new(light? : @core.Object3D) -> Node
 pub fn RectAreaLightNode::node_class() -> @core.JsValue
 pub fn RectAreaLightNode::of(Node) -> Self?
 pub fn RectAreaLightNode::set_ltc(RectAreaLightLtc) -> Unit
+pub impl @core.JsBox for RectAreaLightNode
+pub impl @core.JsUnbox for RectAreaLightNode
 pub impl AnalyticLightNodeClass for RectAreaLightNode
 pub impl NodeClass for RectAreaLightNode
 
@@ -8329,6 +8805,8 @@ pub fn ReferenceAttributeNode::construct(Node, String, @core.Object3D?) -> Self
 pub fn ReferenceAttributeNode::get_attribute(Node, @core.Object3D?) -> @core.BufferAttribute?
 pub fn ReferenceAttributeNode::new(String, node_type? : String, object? : @core.Object3D) -> Node
 pub fn ReferenceAttributeNode::of(Node) -> Self?
+pub impl @core.JsBox for ReferenceAttributeNode
+pub impl @core.JsUnbox for ReferenceAttributeNode
 pub impl NodeClass for ReferenceAttributeNode
 pub impl ReferenceAttributeNodeClass for ReferenceAttributeNode
 
@@ -8349,6 +8827,8 @@ pub fn ReferenceBaseNode::of(Node) -> Self?
 pub fn ReferenceBaseNode::set_group(Node, Node) -> Node
 pub fn ReferenceBaseNode::set_node_type(Node, String?) -> Unit
 pub fn ReferenceBaseNode::update_value(Node) -> Unit
+pub impl @core.JsBox for ReferenceBaseNode
+pub impl @core.JsUnbox for ReferenceBaseNode
 pub impl NodeClass for ReferenceBaseNode
 
 pub(all) struct ReferenceBufferAttributeNode {
@@ -8357,6 +8837,8 @@ pub(all) struct ReferenceBufferAttributeNode {
 }
 pub fn ReferenceBufferAttributeNode::new(Node, String, Int32, Int32) -> Node
 pub fn ReferenceBufferAttributeNode::of(Node) -> Self?
+pub impl @core.JsBox for ReferenceBufferAttributeNode
+pub impl @core.JsUnbox for ReferenceBufferAttributeNode
 pub impl BufferAttributeNodeClass for ReferenceBufferAttributeNode
 pub impl InputNodeClass for ReferenceBufferAttributeNode
 pub impl NodeClass for ReferenceBufferAttributeNode
@@ -8367,6 +8849,8 @@ pub(all) struct ReferenceElementNode {
 }
 pub fn ReferenceElementNode::new(Node, Node) -> Node
 pub fn ReferenceElementNode::of(Node) -> Self?
+pub impl @core.JsBox for ReferenceElementNode
+pub impl @core.JsUnbox for ReferenceElementNode
 pub impl NodeClass for ReferenceElementNode
 
 pub(all) struct ReferenceNode {
@@ -8386,6 +8870,8 @@ pub fn ReferenceNode::of(Node) -> Self?
 pub fn ReferenceNode::set_group(Node, Node) -> Node
 pub fn ReferenceNode::set_node_type(Node, String?) -> Unit
 pub fn ReferenceNode::update_value(Node) -> Unit
+pub impl @core.JsBox for ReferenceNode
+pub impl @core.JsUnbox for ReferenceNode
 pub impl NodeClass for ReferenceNode
 
 pub(all) enum ReferenceObject {
@@ -8398,6 +8884,8 @@ pub(all) enum ReferenceObject {
   Custom(&ReferenceSource)
 }
 pub fn ReferenceObject::identity(Self) -> @core.JsValue
+pub impl @core.JsBox for ReferenceObject
+pub impl @core.JsUnbox for ReferenceObject
 
 pub(all) struct ReflectedLight {
   direct_diffuse : Node
@@ -8405,6 +8893,8 @@ pub(all) struct ReflectedLight {
   indirect_diffuse : Node
   indirect_specular : Node
 }
+pub impl @core.JsBox for ReflectedLight
+pub impl @core.JsUnbox for ReflectedLight
 
 pub(all) struct ReflectorBaseNode {
   mut texture_node : Node
@@ -8424,6 +8914,8 @@ pub fn ReflectorBaseNode::get_virtual_camera(Self, @core.Object3D) -> @core.Obje
 pub fn ReflectorBaseNode::new(Node, target? : @core.Object3D, resolution_scale? : Double, generate_mipmaps? : Bool, bounces? : Bool, depth? : Bool, samples? : Int32) -> Node
 pub fn ReflectorBaseNode::of(Node) -> Self?
 pub fn ReflectorBaseNode::update_before_base(Self, NodeFrame) -> Bool?
+pub impl @core.JsBox for ReflectorBaseNode
+pub impl @core.JsUnbox for ReflectorBaseNode
 pub impl NodeClass for ReflectorBaseNode
 
 pub(all) struct ReflectorNode {
@@ -8436,6 +8928,8 @@ pub fn ReflectorNode::new(target? : @core.Object3D, resolution_scale? : Double, 
 pub fn ReflectorNode::of(Node) -> Self?
 pub fn ReflectorNode::reflector(Node) -> Node
 pub fn ReflectorNode::target(Node) -> @core.Object3D
+pub impl @core.JsBox for ReflectorNode
+pub impl @core.JsUnbox for ReflectorNode
 pub impl InputNodeClass for ReflectorNode
 pub impl NodeClass for ReflectorNode
 pub impl TextureNodeClass for ReflectorNode
@@ -8446,6 +8940,8 @@ pub(all) struct RenderBundle {
   render_context : RenderContext
 }
 pub fn RenderBundle::new(@core.Object3D, @core.Object3D, RenderContext) -> Self
+pub impl @core.JsBox for RenderBundle
+pub impl @core.JsUnbox for RenderBundle
 
 pub struct RenderBundles {
   // private fields
@@ -8453,6 +8949,8 @@ pub struct RenderBundles {
 pub fn RenderBundles::dispose(Self) -> Unit
 pub fn RenderBundles::get(Self, @core.Object3D, @core.Object3D, RenderContext) -> RenderBundle
 pub fn RenderBundles::new() -> Self
+pub impl @core.JsBox for RenderBundles
+pub impl @core.JsUnbox for RenderBundles
 
 pub(all) struct RenderContext {
   id : Int32
@@ -8489,6 +8987,8 @@ pub(all) struct RenderContext {
 }
 pub fn RenderContext::get_cache_key(Self) -> Double
 pub fn RenderContext::new() -> Self
+pub impl @core.JsBox for RenderContext
+pub impl @core.JsUnbox for RenderContext
 
 pub(all) struct RenderContextClearColor {
   mut r : Double
@@ -8496,6 +8996,8 @@ pub(all) struct RenderContextClearColor {
   mut b : Double
   mut a : Double
 }
+pub impl @core.JsBox for RenderContextClearColor
+pub impl @core.JsUnbox for RenderContextClearColor
 
 pub struct RenderContexts {
   renderer : Renderer
@@ -8504,6 +9006,8 @@ pub struct RenderContexts {
 pub fn RenderContexts::dispose(Self) -> Unit
 pub fn RenderContexts::get(Self, render_target? : @core.RenderTarget, mrt? : Node, call_depth? : Int32, camera? : @core.Object3D) -> RenderContext
 pub fn RenderContexts::new(Renderer) -> Self
+pub impl @core.JsBox for RenderContexts
+pub impl @core.JsUnbox for RenderContexts
 
 pub(all) struct RenderItem {
   mut id : Int32?
@@ -8516,6 +9020,8 @@ pub(all) struct RenderItem {
   mut group : @core.GeometryGroup?
   mut clipping_context : ClippingContext?
 }
+pub impl @core.JsBox for RenderItem
+pub impl @core.JsUnbox for RenderItem
 
 pub struct RenderList {
   render_items : Array[RenderItem]
@@ -8544,12 +9050,16 @@ pub fn RenderList::push_light(Self, @core.Object3D) -> Unit
 pub fn RenderList::sort(Self, ((RenderItem, RenderItem) -> Double)?, ((RenderItem, RenderItem) -> Double)?) -> Unit
 pub fn RenderList::unshift(Self, @core.Object3D, @core.BufferGeometry, @core.Material, Int32, Double, @core.GeometryGroup?, ClippingContext?) -> Unit
 pub fn RenderList::with_lights_node(Lighting, Node, @core.Object3D, @core.Object3D) -> Self
+pub impl @core.JsBox for RenderList
+pub impl @core.JsUnbox for RenderList
 
 pub(all) struct RenderListBundle {
   bundle_group : @core.Object3D
   camera : @core.Object3D
   render_list : RenderList
 }
+pub impl @core.JsBox for RenderListBundle
+pub impl @core.JsUnbox for RenderListBundle
 
 pub struct RenderLists {
   // private fields
@@ -8558,6 +9068,8 @@ pub fn RenderLists::dispose(Self) -> Unit
 pub fn RenderLists::get(Self, @core.Object3D, @core.Object3D, Lighting) -> RenderList
 pub fn RenderLists::new() -> Self
 pub fn RenderLists::update(Self, Int32) -> Unit
+pub impl @core.JsBox for RenderLists
+pub impl @core.JsUnbox for RenderLists
 
 pub(all) struct RenderObject {
   id : Int32
@@ -8620,10 +9132,14 @@ pub fn RenderObject::needs_update(Self) -> Bool
 pub fn RenderObject::new(NodeManager, Geometries, Renderer, @core.Object3D, @core.Material, @core.Object3D, @core.Object3D, Node, RenderContext, ClippingContext?) -> Self
 pub fn RenderObject::set_geometry(Self, @core.BufferGeometry) -> Unit
 pub fn RenderObject::update_clipping(Self, ClippingContext?) -> Unit
+pub impl @core.JsBox for RenderObject
+pub impl @core.JsUnbox for RenderObject
 
 pub(all) struct RenderObjectFunction {
   f : (@core.Object3D, @core.Object3D, @core.Object3D, @core.BufferGeometry, @core.Material, @core.GeometryGroup?, Node, ClippingContext?, String?) -> Unit
 }
+pub impl @core.JsBox for RenderObjectFunction
+pub impl @core.JsUnbox for RenderObjectFunction
 
 #external
 pub type RenderObjectPipeline
@@ -8643,6 +9159,8 @@ pub fn RenderObjects::dispose(Self) -> Unit
 pub fn RenderObjects::get(Self, @core.Object3D, @core.Material, @core.Object3D, @core.Object3D, Node, RenderContext, ClippingContext?, pass_id? : String) -> RenderObject
 pub fn RenderObjects::get_chain_map(Self, pass_id? : String) -> ChainMap[RenderObject]
 pub fn RenderObjects::new(Renderer, NodeManager, Geometries, Pipelines, Bindings, Info) -> Self
+pub impl @core.JsBox for RenderObjects
+pub impl @core.JsUnbox for RenderObjects
 
 pub(all) struct RenderOutputNode {
   mut color_node : Node?
@@ -8653,6 +9171,8 @@ pub(all) struct RenderOutputNode {
 pub fn RenderOutputNode::construct(Node, Node?, Int32?, String?) -> Self
 pub fn RenderOutputNode::new(Node?, Int32?, String?) -> Node
 pub fn RenderOutputNode::of(Node) -> Self?
+pub impl @core.JsBox for RenderOutputNode
+pub impl @core.JsUnbox for RenderOutputNode
 pub impl NodeClass for RenderOutputNode
 
 pub(all) struct RenderPipeline {
@@ -8674,6 +9194,8 @@ pub fn RenderPipeline::dispose(Self) -> Unit
 pub fn RenderPipeline::new(Renderer, output_node? : Node, class_? : &RenderPipelineClass) -> Self
 pub fn RenderPipeline::render(Self) -> Unit
 pub fn RenderPipeline::render_async(Self, on_done? : () -> Unit) -> Unit
+pub impl @core.JsBox for RenderPipeline
+pub impl @core.JsUnbox for RenderPipeline
 
 pub(all) struct RenderPipelineContextData {
   render_pipeline : RenderPipeline
@@ -8684,10 +9206,14 @@ pub(all) struct RenderPipelineContextData {
   mut output_color_space : String?
 }
 pub fn RenderPipelineContextData::to_context(Self) -> NodeContext
+pub impl @core.JsBox for RenderPipelineContextData
+pub impl @core.JsUnbox for RenderPipelineContextData
 
 pub(all) struct RenderPipelineState {
   mut view_offset_owner : @core.JsValue?
 }
+pub impl @core.JsBox for RenderPipelineState
+pub impl @core.JsUnbox for RenderPipelineState
 
 pub(all) struct RenderTargetData {
   mut initialized : Bool?
@@ -8704,6 +9230,8 @@ pub(all) struct RenderTargetData {
   mut ref_ : @webgl.WeakRef[@core.RenderTarget]?
   mut depth_initialized : Bool?
 }
+pub impl @core.JsBox for RenderTargetData
+pub impl @core.JsUnbox for RenderTargetData
 
 pub(all) struct RenderTargetOptions {
   type_ : Int32?
@@ -8720,6 +9248,8 @@ pub(all) struct RenderTargetOptions {
   depth : Int32?
 }
 pub fn RenderTargetOptions::new(type_? : Int32, format? : Int32, depth_buffer? : Bool, stencil_buffer? : Bool, samples? : Int32, depth_texture? : @core.Texture, min_filter? : Int32, mag_filter? : Int32, generate_mipmaps? : Bool, color_space? : String, count? : Int32, depth? : Int32) -> Self
+pub impl @core.JsBox for RenderTargetOptions
+pub impl @core.JsUnbox for RenderTargetOptions
 
 pub(all) struct RenderTargetProps {
   mut is_post_processing_render_target : Bool?
@@ -8729,6 +9259,8 @@ pub(all) struct RenderTargetProps {
   mut _is_opaque_framebuffer : Bool?
   mut _xr_foveation_texture_gpu : @core.JsValue?
 }
+pub impl @core.JsBox for RenderTargetProps
+pub impl @core.JsUnbox for RenderTargetProps
 
 pub(all) struct Renderer {
   mut backend : Backend
@@ -8919,6 +9451,8 @@ pub fn Renderer::set_viewport_vector(Self, @math.Vector4, min_depth? : Double, m
 pub fn Renderer::wait_for_gpu(Self, on_done? : () -> Unit) -> Unit
 pub fn Renderer::xr_is_presenting(Self) -> Bool
 pub impl @core.CubeCameraRenderer for Renderer
+pub impl @core.JsBox for Renderer
+pub impl @core.JsUnbox for Renderer
 
 pub(all) struct RendererDebug {
   mut check_shader_errors : Bool
@@ -8926,10 +9460,14 @@ pub(all) struct RendererDebug {
   mut on_node_builder_created : ((NodeBuilder, NodeBuilderOwner) -> Unit)?
   mut on_shader_error : @core.JsValue?
 }
+pub impl @core.JsBox for RendererDebug
+pub impl @core.JsUnbox for RendererDebug
 
 pub(all) struct RendererDiagnostics {
   mut keywords : Bool
 }
+pub impl @core.JsBox for RendererDiagnostics
+pub impl @core.JsUnbox for RendererDiagnostics
 
 pub(all) struct RendererReferenceNode {
   reference_base : ReferenceBaseNode
@@ -8937,6 +9475,8 @@ pub(all) struct RendererReferenceNode {
 }
 pub fn RendererReferenceNode::new(String, String?, renderer? : Renderer) -> Node
 pub fn RendererReferenceNode::of(Node) -> Self?
+pub impl @core.JsBox for RendererReferenceNode
+pub impl @core.JsUnbox for RendererReferenceNode
 pub impl NodeClass for RendererReferenceNode
 
 pub(all) struct RendererShadowMap {
@@ -8944,6 +9484,8 @@ pub(all) struct RendererShadowMap {
   mut type_ : Int32
   mut transmitted : Bool
 }
+pub impl @core.JsBox for RendererShadowMap
+pub impl @core.JsUnbox for RendererShadowMap
 
 pub(all) struct RendererShadowNodes {
   version : Int32
@@ -8951,6 +9493,8 @@ pub(all) struct RendererShadowNodes {
   depth_node : Node?
   position_node : Node?
 }
+pub impl @core.JsBox for RendererShadowNodes
+pub impl @core.JsUnbox for RendererShadowNodes
 
 pub(all) struct RendererState {
   mut tone_mapping : Int32
@@ -8976,6 +9520,8 @@ pub(all) struct RendererState {
   mut override_material : @core.Material?
 }
 pub fn RendererState::new() -> Self
+pub impl @core.JsBox for RendererState
+pub impl @core.JsUnbox for RendererState
 
 pub(all) struct RotateNode {
   mut position_node : Node
@@ -8985,13 +9531,19 @@ pub(all) struct RotateNode {
 pub fn RotateNode::construct(Node, Node, Node, String) -> Self
 pub fn RotateNode::new(Node, Node, order? : String) -> Node
 pub fn RotateNode::of(Node) -> Self?
+pub impl @core.JsBox for RotateNode
+pub impl @core.JsUnbox for RotateNode
 pub impl NodeClass for RotateNode
+
+type RxToken
 
 pub(all) struct SSSLightingModel {
   physical : PhysicalLightingModel
   use_sss : Bool
 }
 pub fn SSSLightingModel::new(clearcoat? : Bool, sheen? : Bool, iridescence? : Bool, anisotropy? : Bool, transmission? : Bool, dispersion? : Bool, sss? : Bool) -> LightingModel
+pub impl @core.JsBox for SSSLightingModel
+pub impl @core.JsUnbox for SSSLightingModel
 pub impl LightingModelClass for SSSLightingModel
 
 pub(all) struct SampleNode {
@@ -9002,24 +9554,32 @@ pub fn SampleNode::construct(Node, (Node) -> Node, Node?) -> Self
 pub fn SampleNode::new((Node) -> Node, uv_node? : Node) -> Node
 pub fn SampleNode::of(Node) -> Self?
 pub fn SampleNode::sample(Self, Node) -> Node
+pub impl @core.JsBox for SampleNode
+pub impl @core.JsUnbox for SampleNode
 pub impl NodeClass for SampleNode
 
 pub(all) struct Sampled3DTexture {
   parent_ : SampledTexture
 }
 pub fn Sampled3DTexture::new(String, @core.Texture?) -> Binding
+pub impl @core.JsBox for Sampled3DTexture
+pub impl @core.JsUnbox for Sampled3DTexture
 pub impl BindingClass for Sampled3DTexture
 
 pub(all) struct SampledArrayTexture {
   parent_ : SampledTexture
 }
 pub fn SampledArrayTexture::new(String, @core.Texture?) -> Binding
+pub impl @core.JsBox for SampledArrayTexture
+pub impl @core.JsUnbox for SampledArrayTexture
 pub impl BindingClass for SampledArrayTexture
 
 pub(all) struct SampledCubeTexture {
   parent_ : SampledTexture
 }
 pub fn SampledCubeTexture::new(String, @core.Texture?) -> Binding
+pub impl @core.JsBox for SampledCubeTexture
+pub impl @core.JsUnbox for SampledCubeTexture
 pub impl BindingClass for SampledCubeTexture
 
 pub(all) struct SampledTexture {
@@ -9032,6 +9592,8 @@ pub fn SampledTexture::construct(@core.Texture?) -> Self
 pub fn SampledTexture::copy_payload(Self) -> Self
 pub fn SampledTexture::new(String, @core.Texture?) -> Binding
 pub fn SampledTexture::of(Binding) -> Self?
+pub impl @core.JsBox for SampledTexture
+pub impl @core.JsUnbox for SampledTexture
 pub impl BindingClass for SampledTexture
 
 pub(all) struct Sampler {
@@ -9044,6 +9606,8 @@ pub fn Sampler::construct(@core.Texture?) -> Self
 pub fn Sampler::copy_payload(Self) -> Self
 pub fn Sampler::new(String, @core.Texture?) -> Binding
 pub fn Sampler::of(Binding) -> Self?
+pub impl @core.JsBox for Sampler
+pub impl @core.JsUnbox for Sampler
 pub impl BindingClass for Sampler
 
 pub(all) struct ScreenNode {
@@ -9056,6 +9620,8 @@ pub fn ScreenNode::of(Node) -> Self?
 pub fn ScreenNode::size() -> String
 pub fn ScreenNode::uv() -> String
 pub fn ScreenNode::viewport() -> String
+pub impl @core.JsBox for ScreenNode
+pub impl @core.JsUnbox for ScreenNode
 pub impl NodeClass for ScreenNode
 
 pub(all) struct SetNode {
@@ -9066,6 +9632,8 @@ pub(all) struct SetNode {
 pub fn SetNode::construct(Node, Node, String, Node) -> Self
 pub fn SetNode::new(Node, String, Node) -> Node
 pub fn SetNode::of(Node) -> Self?
+pub impl @core.JsBox for SetNode
+pub impl @core.JsUnbox for SetNode
 pub impl NodeClass for SetNode
 
 pub(all) struct ShaderCallNodeInternal {
@@ -9078,11 +9646,15 @@ pub fn ShaderCallNodeInternal::get_output_node(Self, Node, NodeBuilder) -> Node
 pub fn ShaderCallNodeInternal::new(Node, Array[TslValue]?, layout_inputs? : Bool) -> Node
 pub fn ShaderCallNodeInternal::of(Node) -> Self?
 pub fn ShaderCallNodeInternal::setup_output(Self, Node, NodeBuilder) -> Node
+pub impl @core.JsBox for ShaderCallNodeInternal
+pub impl @core.JsUnbox for ShaderCallNodeInternal
 pub impl NodeClass for ShaderCallNodeInternal
 
 pub(all) struct ShaderFn {
   f : (FnInputs, NodeBuilder) -> Node?
 }
+pub impl @core.JsBox for ShaderFn
+pub impl @core.JsUnbox for ShaderFn
 pub impl IntoTsl for ShaderFn
 
 pub(all) struct ShaderNodeInternal {
@@ -9097,6 +9669,8 @@ pub fn ShaderNodeInternal::get_layout(Node) -> FnLayout?
 pub fn ShaderNodeInternal::new(ShaderFn, node_type? : String) -> Node
 pub fn ShaderNodeInternal::of(Node) -> Self?
 pub fn ShaderNodeInternal::set_layout(Node, FnLayout?) -> Node
+pub impl @core.JsBox for ShaderNodeInternal
+pub impl @core.JsUnbox for ShaderNodeInternal
 pub impl NodeClass for ShaderNodeInternal
 
 pub(all) struct ShadowBaseNode {
@@ -9109,6 +9683,8 @@ pub fn ShadowBaseNode::get_shadow_render_object_function(Self, Renderer, shadow?
 pub fn ShadowBaseNode::new(@core.Object3D) -> Node
 pub fn ShadowBaseNode::of(Node) -> Self?
 pub fn ShadowBaseNode::setup_shadow_position(Self, NodeBuilder) -> Unit
+pub impl @core.JsBox for ShadowBaseNode
+pub impl @core.JsUnbox for ShadowBaseNode
 pub impl NodeClass for ShadowBaseNode
 
 pub(all) struct ShadowFilterInputs {
@@ -9120,12 +9696,16 @@ pub(all) struct ShadowFilterInputs {
   depth_layer : Int32
 }
 pub fn ShadowFilterInputs::to_tsl_object(Self) -> TslValue
+pub impl @core.JsBox for ShadowFilterInputs
+pub impl @core.JsUnbox for ShadowFilterInputs
 
 pub(all) struct ShadowMaskModel {
   shadow_node : Node
 }
 pub fn ShadowMaskModel::new() -> LightingModel
 pub fn ShadowMaskModel::of(LightingModel) -> Self?
+pub impl @core.JsBox for ShadowMaskModel
+pub impl @core.JsUnbox for ShadowMaskModel
 pub impl LightingModelClass for ShadowMaskModel
 
 pub(all) struct ShadowNode {
@@ -9153,18 +9733,24 @@ pub fn ShadowNode::setup_shadow_coord_base(Node, NodeBuilder, Node) -> Node
 pub fn ShadowNode::setup_shadow_filter_base(Node, NodeBuilder, ShadowFilterInputs) -> Node
 pub fn ShadowNode::update_shadow_base(Node, NodeFrame) -> Unit
 pub fn ShadowNode::vsm_pass_base(Node, Renderer) -> Unit
+pub impl @core.JsBox for ShadowNode
+pub impl @core.JsUnbox for ShadowNode
 pub impl NodeClass for ShadowNode
 pub impl ShadowNodeClass for ShadowNode
 
 pub(all) struct ShadowNodeMaterial {
 }
 pub fn ShadowNodeMaterial::new() -> @core.Material
+pub impl @core.JsBox for ShadowNodeMaterial
+pub impl @core.JsUnbox for ShadowNodeMaterial
 pub impl NodeMaterialClass for ShadowNodeMaterial
 
 pub(all) struct ShadowRenderTarget {
   shadow_map : @core.RenderTarget
   depth_texture : @core.Texture
 }
+pub impl @core.JsBox for ShadowRenderTarget
+pub impl @core.JsUnbox for ShadowRenderTarget
 
 pub(all) struct SplitNode {
   mut node : Node
@@ -9175,6 +9761,8 @@ pub fn SplitNode::get_component_type(Self, NodeBuilder) -> String?
 pub fn SplitNode::get_vector_length(Self) -> Int32
 pub fn SplitNode::new(Node, components? : String) -> Node
 pub fn SplitNode::of(Node) -> Self?
+pub impl @core.JsBox for SplitNode
+pub impl @core.JsUnbox for SplitNode
 pub impl NodeClass for SplitNode
 
 pub(all) struct SpotLightNode {
@@ -9191,6 +9779,8 @@ pub fn SpotLightNode::get_spot_attenuation_base(Node, NodeBuilder, Node) -> Node
 pub fn SpotLightNode::new(light? : @core.Object3D) -> Node
 pub fn SpotLightNode::node_class() -> @core.JsValue
 pub fn SpotLightNode::of(Node) -> Self?
+pub impl @core.JsBox for SpotLightNode
+pub impl @core.JsUnbox for SpotLightNode
 pub impl AnalyticLightNodeClass for SpotLightNode
 pub impl NodeClass for SpotLightNode
 pub impl SpotLightNodeClass for SpotLightNode
@@ -9205,6 +9795,8 @@ pub fn SpriteNodeMaterial::new() -> @core.Material
 pub fn SpriteNodeMaterial::of(@core.Material) -> Self?
 pub fn SpriteNodeMaterial::set_size_attenuation(@core.Material, Bool) -> Unit
 pub fn SpriteNodeMaterial::size_attenuation(@core.Material) -> Bool
+pub impl @core.JsBox for SpriteNodeMaterial
+pub impl @core.JsUnbox for SpriteNodeMaterial
 pub impl NodeMaterialClass for SpriteNodeMaterial
 
 pub(all) struct StackFrame {
@@ -9213,6 +9805,8 @@ pub(all) struct StackFrame {
   line : Int32
   column : Int32
 }
+pub impl @core.JsBox for StackFrame
+pub impl @core.JsUnbox for StackFrame
 
 pub(all) struct StackNode {
   node : Node
@@ -9242,6 +9836,8 @@ pub fn StackNode::new(parent? : Self) -> Node
 pub fn StackNode::of(Node) -> Self?
 pub fn StackNode::set_sub_build(Self, String?) -> Unit
 pub fn StackNode::switch_(Self, &IntoTsl) -> Self
+pub impl @core.JsBox for StackNode
+pub impl @core.JsUnbox for StackNode
 pub impl NodeClass for StackNode
 
 pub(all) struct StackTrace {
@@ -9250,6 +9846,8 @@ pub(all) struct StackTrace {
 pub fn StackTrace::get_error(Self, String) -> String
 pub fn StackTrace::get_location(Self) -> String
 pub fn StackTrace::new(stack_message? : String) -> Self
+pub impl @core.JsBox for StackTrace
+pub impl @core.JsUnbox for StackTrace
 
 pub(all) struct StageArrays[T] {
   vertex : Array[T]
@@ -9280,6 +9878,8 @@ pub fn StandardDrawingPipeline::prepare_async(Self, @core.Object3D, @core.Object
 pub fn StandardDrawingPipeline::project(Self, @core.Object3D, @core.Object3D, Int32, RenderList, ClippingContext?) -> Unit
 pub fn StandardDrawingPipeline::project_base(Self, @core.Object3D, @core.Object3D, Int32, RenderList, ClippingContext?) -> Unit
 pub fn StandardDrawingPipeline::push_render_item(Self, RenderList, @core.Object3D, @core.BufferGeometry, @core.Material, Int32, Double, @core.GeometryGroup?, ClippingContext?) -> Unit
+pub impl @core.JsBox for StandardDrawingPipeline
+pub impl @core.JsUnbox for StandardDrawingPipeline
 
 pub(all) struct Storage3DTexture {
 }
@@ -9295,6 +9895,8 @@ pub fn StorageArrayElementNode::new(Node, Node) -> Node
 pub fn StorageArrayElementNode::of(Node) -> Self?
 pub fn StorageArrayElementNode::set_storage_buffer_node(Self, Node) -> Unit
 pub fn StorageArrayElementNode::storage_buffer_node(Self) -> Node
+pub impl @core.JsBox for StorageArrayElementNode
+pub impl @core.JsUnbox for StorageArrayElementNode
 pub impl NodeClass for StorageArrayElementNode
 
 pub(all) struct StorageArrayTexture {
@@ -9311,6 +9913,8 @@ pub fn StorageBuffer::construct(@core.BufferAttribute?) -> Self
 pub fn StorageBuffer::copy_payload(Self) -> Self
 pub fn StorageBuffer::new(String, @core.BufferAttribute?) -> Binding
 pub fn StorageBuffer::of(Binding) -> Self?
+pub impl @core.JsBox for StorageBuffer
+pub impl @core.JsUnbox for StorageBuffer
 pub impl BindingClass for StorageBuffer
 
 #external
@@ -9332,6 +9936,8 @@ pub fn StorageBufferNode::construct(Node, @core.BufferAttribute, StorageBufferTy
 pub fn StorageBufferNode::get_attribute_data(Node) -> (Node, Node)
 pub fn StorageBufferNode::new(@core.BufferAttribute, buffer_type? : StorageBufferType, buffer_count? : Int32) -> Node
 pub fn StorageBufferNode::of(Node) -> Self?
+pub impl @core.JsBox for StorageBufferNode
+pub impl @core.JsUnbox for StorageBufferNode
 pub impl InputNodeClass for StorageBufferNode
 pub impl NodeClass for StorageBufferNode
 
@@ -9340,6 +9946,8 @@ pub(all) enum StorageBufferType {
   Type(String)
   Struct(Node)
 }
+pub impl @core.JsBox for StorageBufferType
+pub impl @core.JsUnbox for StorageBufferType
 
 #external
 pub type StorageInstancedBufferAttribute
@@ -9350,6 +9958,8 @@ pub(all) struct StorageTexture {
 }
 pub fn StorageTexture::new(width? : Int32, height? : Int32) -> @core.Texture
 pub fn StorageTexture::set_size(@core.Texture, Int32, Int32) -> Unit
+pub impl @core.JsBox for StorageTexture
+pub impl @core.JsUnbox for StorageTexture
 pub impl @core.TextureExtension for StorageTexture
 
 pub(all) struct StorageTexture3DNode {
@@ -9357,6 +9967,8 @@ pub(all) struct StorageTexture3DNode {
 }
 pub fn StorageTexture3DNode::new(@core.Texture?, uv_node? : Node, store_node? : Node) -> Node
 pub fn StorageTexture3DNode::of(Node) -> Self?
+pub impl @core.JsBox for StorageTexture3DNode
+pub impl @core.JsUnbox for StorageTexture3DNode
 pub impl InputNodeClass for StorageTexture3DNode
 pub impl NodeClass for StorageTexture3DNode
 pub impl TextureNodeClass for StorageTexture3DNode
@@ -9371,6 +9983,8 @@ pub fn StorageTextureNode::construct(Node, @core.Texture?, Node?, Node?) -> Self
 pub fn StorageTextureNode::generate_store(Node, NodeBuilder) -> Unit
 pub fn StorageTextureNode::new(@core.Texture?, uv_node? : Node, store_node? : Node) -> Node
 pub fn StorageTextureNode::of(Node) -> Self?
+pub impl @core.JsBox for StorageTextureNode
+pub impl @core.JsUnbox for StorageTextureNode
 pub impl InputNodeClass for StorageTextureNode
 pub impl NodeClass for StorageTextureNode
 pub impl TextureNodeClass for StorageTextureNode
@@ -9381,6 +9995,8 @@ pub(all) struct StructFn {
 }
 pub fn StructFn::call(Self, Array[&IntoTsl]) -> Node
 pub fn StructFn::call_named(Self, Map[String, Node]) -> Node
+pub impl @core.JsBox for StructFn
+pub impl @core.JsUnbox for StructFn
 
 pub(all) struct StructMember {
   mut name : String
@@ -9390,6 +10006,8 @@ pub(all) struct StructMember {
   mut index : Int32?
 }
 pub fn StructMember::new(String, String, atomic_? : Bool, count? : Int32, index? : Int32) -> Self
+pub impl @core.JsBox for StructMember
+pub impl @core.JsUnbox for StructMember
 
 pub(all) struct StructNode {
   mut struct_type_node : Node
@@ -9398,6 +10016,8 @@ pub(all) struct StructNode {
 pub fn StructNode::construct(Node, Node, Map[String, Node]?) -> Self
 pub fn StructNode::new(Node, Map[String, Node]?) -> Node
 pub fn StructNode::of(Node) -> Self?
+pub impl @core.JsBox for StructNode
+pub impl @core.JsUnbox for StructNode
 pub impl NodeClass for StructNode
 
 pub(all) struct StructType {
@@ -9406,6 +10026,8 @@ pub(all) struct StructType {
   mut output : Bool
 }
 pub fn StructType::new(String, Array[StructMember]) -> Self
+pub impl @core.JsBox for StructType
+pub impl @core.JsUnbox for StructType
 
 pub(all) struct StructTypeNode {
   mut members_layout : Array[StructMember]
@@ -9414,6 +10036,8 @@ pub fn StructTypeNode::construct(Node, Array[StructMember], String?) -> Self
 pub fn StructTypeNode::get_length(Self) -> Int32
 pub fn StructTypeNode::new(Array[StructMember], name? : String) -> Node
 pub fn StructTypeNode::of(Node) -> Self?
+pub impl @core.JsBox for StructTypeNode
+pub impl @core.JsUnbox for StructTypeNode
 pub impl NodeClass for StructTypeNode
 
 pub(all) struct SubBuildNode {
@@ -9422,6 +10046,8 @@ pub(all) struct SubBuildNode {
 pub fn SubBuildNode::construct(Node, Node, String) -> Self
 pub fn SubBuildNode::new(Node, String, node_type? : String) -> Node
 pub fn SubBuildNode::of(Node) -> Self?
+pub impl @core.JsBox for SubBuildNode
+pub impl @core.JsUnbox for SubBuildNode
 pub impl NodeClass for SubBuildNode
 
 pub(all) struct SubgroupFunctionNode {
@@ -9457,6 +10083,8 @@ pub fn SubgroupFunctionNode::subgroup_shuffle_down() -> String
 pub fn SubgroupFunctionNode::subgroup_shuffle_up() -> String
 pub fn SubgroupFunctionNode::subgroup_shuffle_xor() -> String
 pub fn SubgroupFunctionNode::subgroup_xor() -> String
+pub impl @core.JsBox for SubgroupFunctionNode
+pub impl @core.JsUnbox for SubgroupFunctionNode
 pub impl NodeClass for SubgroupFunctionNode
 
 pub(all) struct TempNode {
@@ -9465,6 +10093,8 @@ pub fn TempNode::construct(Node) -> Self
 pub fn TempNode::has_dependencies(Node, NodeBuilder) -> Bool
 pub fn TempNode::new(node_type? : String) -> Node
 pub fn TempNode::of(Node) -> Self?
+pub impl @core.JsBox for TempNode
+pub impl @core.JsUnbox for TempNode
 pub impl NodeClass for TempNode
 
 pub(all) struct Texture3DNode {
@@ -9473,6 +10103,8 @@ pub(all) struct Texture3DNode {
 pub fn Texture3DNode::construct(Node, @core.Texture?, Node?, Node?) -> Self
 pub fn Texture3DNode::new(@core.Texture?, uv_node? : Node, level_node? : Node) -> Node
 pub fn Texture3DNode::of(Node) -> Self?
+pub impl @core.JsBox for Texture3DNode
+pub impl @core.JsUnbox for Texture3DNode
 pub impl InputNodeClass for Texture3DNode
 pub impl NodeClass for Texture3DNode
 pub impl TextureNodeClass for Texture3DNode
@@ -9481,11 +10113,15 @@ pub(all) enum TextureCopyPosition {
   Vec2(@math.Vector2)
   Vec3(@math.Vector3)
 }
+pub impl @core.JsBox for TextureCopyPosition
+pub impl @core.JsUnbox for TextureCopyPosition
 
 pub(all) enum TextureCopyRegion {
   Box2(@math.Box2)
   Box3(@math.Box3)
 }
+pub impl @core.JsBox for TextureCopyRegion
+pub impl @core.JsUnbox for TextureCopyRegion
 
 pub(all) struct TextureData {
   mut initialized : Bool?
@@ -9496,6 +10132,8 @@ pub(all) struct TextureData {
   mut on_dispose : ((@core.Event) -> Unit)?
   mut ref_ : @webgl.WeakRef[@core.Texture]?
 }
+pub impl @core.JsBox for TextureData
+pub impl @core.JsUnbox for TextureData
 
 pub(all) struct TextureNode {
   uniform : UniformNode
@@ -9537,6 +10175,8 @@ pub fn TextureNode::set_mergeable(Node, Bool) -> Unit
 pub fn TextureNode::set_value(Node, @core.Texture?) -> Unit
 pub fn TextureNode::set_value_base(Node, @core.Texture?) -> Unit
 pub fn TextureNode::setup_uv_base(Node, NodeBuilder, Node) -> Node
+pub impl @core.JsBox for TextureNode
+pub impl @core.JsUnbox for TextureNode
 pub impl InputNodeClass for TextureNode
 pub impl NodeClass for TextureNode
 pub impl TextureNodeClass for TextureNode
@@ -9553,12 +10193,16 @@ pub(all) struct TextureOptions {
   mut render_target : @core.RenderTarget?
 }
 pub fn TextureOptions::new(sample_count? : Int32) -> Self
+pub impl @core.JsBox for TextureOptions
+pub impl @core.JsUnbox for TextureOptions
 
 pub(all) struct TextureSize {
   mut width : Int32
   mut height : Int32
   mut depth : Int32
 }
+pub impl @core.JsBox for TextureSize
+pub impl @core.JsUnbox for TextureSize
 
 pub(all) struct TextureSizeNode {
   mut texture_node : Node
@@ -9567,6 +10211,8 @@ pub(all) struct TextureSizeNode {
 pub fn TextureSizeNode::construct(Node, Node, Node?) -> Self
 pub fn TextureSizeNode::new(Node, level_node? : Node) -> Node
 pub fn TextureSizeNode::of(Node) -> Self?
+pub impl @core.JsBox for TextureSizeNode
+pub impl @core.JsUnbox for TextureSizeNode
 pub impl NodeClass for TextureSizeNode
 
 pub struct Textures {
@@ -9591,6 +10237,8 @@ pub fn Textures::new(Renderer, Backend, Info) -> Self
 pub fn Textures::update_render_target(Self, @core.RenderTarget, active_mipmap_level? : Int32) -> Unit
 pub fn Textures::update_sampler(Self, Binding) -> String
 pub fn Textures::update_texture(Self, @core.Texture, options? : TextureOptions) -> Int32?
+pub impl @core.JsBox for Textures
+pub impl @core.JsUnbox for Textures
 
 pub(all) struct TimestampQueryPool {
   mut class_ : &TimestampQueryPoolClass
@@ -9611,6 +10259,8 @@ pub fn TimestampQueryPool::get_timestamp_frames(Self) -> Array[Int32]
 pub fn TimestampQueryPool::has_timestamp_query(Self, String) -> Bool
 pub fn TimestampQueryPool::new(max_queries? : Int32, class_? : &TimestampQueryPoolClass) -> Self
 pub fn TimestampQueryPool::resolve_queries_async(Self, (Double?) -> Unit) -> Unit
+pub impl @core.JsBox for TimestampQueryPool
+pub impl @core.JsUnbox for TimestampQueryPool
 
 pub(all) struct ToneMappingNode {
   mut _tone_mapping : Int32
@@ -9620,11 +10270,15 @@ pub(all) struct ToneMappingNode {
 pub fn ToneMappingNode::construct(Node, Int32, Node, Node?) -> Self
 pub fn ToneMappingNode::new(Int32, exposure_node? : Node, color_node? : Node) -> Node
 pub fn ToneMappingNode::of(Node) -> Self?
+pub impl @core.JsBox for ToneMappingNode
+pub impl @core.JsUnbox for ToneMappingNode
 pub impl NodeClass for ToneMappingNode
 
 pub(all) struct ToonLightingModel {
 }
 pub fn ToonLightingModel::new() -> LightingModel
+pub impl @core.JsBox for ToonLightingModel
+pub impl @core.JsUnbox for ToonLightingModel
 pub impl LightingModelClass for ToonLightingModel
 
 pub(all) struct ToonOutlinePassNode {
@@ -9638,8 +10292,14 @@ pub(all) struct ToonOutlinePassNode {
 }
 pub fn ToonOutlinePassNode::new(@core.Object3D, @core.Object3D, Node, Node, Node) -> Node
 pub fn ToonOutlinePassNode::of(Node) -> Self?
+pub impl @core.JsBox for ToonOutlinePassNode
+pub impl @core.JsUnbox for ToonOutlinePassNode
 pub impl NodeClass for ToonOutlinePassNode
 pub impl PassNodeClass for ToonOutlinePassNode
+
+pub struct TslThunk {
+  f : () -> TslValue
+}
 
 pub(all) enum TslValue {
   Undefined
@@ -9663,6 +10323,8 @@ pub(all) enum TslValue {
 }
 pub fn TslValue::as_node(Self) -> Node?
 pub fn TslValue::is_nullish(Self) -> Bool
+pub impl @core.JsBox for TslValue
+pub impl @core.JsUnbox for TslValue
 pub impl IntoTsl for TslValue
 
 pub(all) struct Uniform {
@@ -9680,12 +10342,16 @@ pub fn Uniform::get_value(Self) -> TslValue
 pub fn Uniform::has_flag(Self, String) -> Bool
 pub fn Uniform::new(String, TslValue) -> Self
 pub fn Uniform::set_value(Self, TslValue) -> Unit
+pub impl @core.JsBox for Uniform
+pub impl @core.JsUnbox for Uniform
 
 pub(all) struct UniformArrayElementNode {
   array_element : ArrayElementNode
 }
 pub fn UniformArrayElementNode::new(Node, Node) -> Node
 pub fn UniformArrayElementNode::of(Node) -> Self?
+pub impl @core.JsBox for UniformArrayElementNode
+pub impl @core.JsUnbox for UniformArrayElementNode
 pub impl NodeClass for UniformArrayElementNode
 
 pub(all) struct UniformArrayNode {
@@ -9698,6 +10364,8 @@ pub fn UniformArrayNode::get_padded_type(Node, NodeBuilder) -> String
 pub fn UniformArrayNode::new(TslValue, element_type? : String) -> Node
 pub fn UniformArrayNode::of(Node) -> Self?
 pub fn UniformArrayNode::update_buffer(Node) -> Unit
+pub impl @core.JsBox for UniformArrayNode
+pub impl @core.JsUnbox for UniformArrayNode
 pub impl NodeClass for UniformArrayNode
 
 pub(all) struct UniformBuffer {
@@ -9707,6 +10375,8 @@ pub fn UniformBuffer::construct(@core.TypedArray?) -> Self
 pub fn UniformBuffer::copy_payload(Self) -> Self
 pub fn UniformBuffer::new(String, buffer? : @core.TypedArray) -> Binding
 pub fn UniformBuffer::of(Binding) -> Self?
+pub impl @core.JsBox for UniformBuffer
+pub impl @core.JsUnbox for UniformBuffer
 pub impl BindingClass for UniformBuffer
 
 pub(all) struct UniformGroupNode {
@@ -9716,6 +10386,8 @@ pub(all) struct UniformGroupNode {
 pub fn UniformGroupNode::construct(Node, String, Bool, Int32, String?) -> Self
 pub fn UniformGroupNode::new(String, shared? : Bool, order? : Int32, update_type? : String) -> Node
 pub fn UniformGroupNode::of(Node) -> Self?
+pub impl @core.JsBox for UniformGroupNode
+pub impl @core.JsUnbox for UniformGroupNode
 pub impl NodeClass for UniformGroupNode
 
 pub(all) struct UniformNode {
@@ -9727,6 +10399,8 @@ pub fn UniformNode::get_shared_node(Node, NodeBuilder) -> Node
 pub fn UniformNode::get_uniform_hash(Node, NodeBuilder) -> String
 pub fn UniformNode::new(TslValue, node_type? : String) -> Node
 pub fn UniformNode::of(Node) -> Self?
+pub impl @core.JsBox for UniformNode
+pub impl @core.JsUnbox for UniformNode
 pub impl InputNodeClass for UniformNode
 pub impl NodeClass for UniformNode
 
@@ -9741,6 +10415,8 @@ pub fn UniformsGroup::construct() -> Self
 pub fn UniformsGroup::copy_payload(Self) -> Self
 pub fn UniformsGroup::new(String) -> Binding
 pub fn UniformsGroup::of(Binding) -> Self?
+pub impl @core.JsBox for UniformsGroup
+pub impl @core.JsUnbox for UniformsGroup
 pub impl BindingClass for UniformsGroup
 
 pub(all) struct UnpackFloatNode {
@@ -9751,6 +10427,8 @@ pub(all) struct UnpackFloatNode {
 pub fn UnpackFloatNode::construct(Node, String, Node) -> Self
 pub fn UnpackFloatNode::new(String, Node) -> Node
 pub fn UnpackFloatNode::of(Node) -> Self?
+pub impl @core.JsBox for UnpackFloatNode
+pub impl @core.JsUnbox for UnpackFloatNode
 pub impl NodeClass for UnpackFloatNode
 
 pub(all) struct UserDataNode {
@@ -9759,6 +10437,8 @@ pub(all) struct UserDataNode {
 }
 pub fn UserDataNode::new(String, String?, user_data? : @core.JsValue) -> Node
 pub fn UserDataNode::of(Node) -> Self?
+pub impl @core.JsBox for UserDataNode
+pub impl @core.JsUnbox for UserDataNode
 pub impl NodeClass for UserDataNode
 
 pub(all) struct VarNode {
@@ -9768,6 +10448,8 @@ pub(all) struct VarNode {
 pub fn VarNode::construct(Node, Node, String?, TslValue) -> Self
 pub fn VarNode::new(Node, name? : String, read_only? : TslValue) -> Node
 pub fn VarNode::of(Node) -> Self?
+pub impl @core.JsBox for VarNode
+pub impl @core.JsUnbox for VarNode
 pub impl NodeClass for VarNode
 
 pub(all) struct VaryingNode {
@@ -9779,6 +10461,8 @@ pub fn VaryingNode::construct(Node, Node, String?) -> Self
 pub fn VaryingNode::new(Node, name? : String) -> Node
 pub fn VaryingNode::of(Node) -> Self?
 pub fn VaryingNode::setup_varying(Node, NodeBuilder) -> NodeVarying
+pub impl @core.JsBox for VaryingNode
+pub impl @core.JsUnbox for VaryingNode
 pub impl NodeClass for VaryingNode
 
 pub(all) struct Vector2NodeUniform {
@@ -9787,11 +10471,15 @@ pub(all) struct Vector2NodeUniform {
 }
 pub fn Vector2NodeUniform::new(NodeUniform) -> Uniform
 pub fn Vector2NodeUniform::of(Uniform) -> Self?
+pub impl @core.JsBox for Vector2NodeUniform
+pub impl @core.JsUnbox for Vector2NodeUniform
 pub impl UniformClass for Vector2NodeUniform
 
 pub(all) struct Vector2Uniform {
 }
 pub fn Vector2Uniform::new(String, value? : TslValue) -> Uniform
+pub impl @core.JsBox for Vector2Uniform
+pub impl @core.JsUnbox for Vector2Uniform
 pub impl UniformClass for Vector2Uniform
 
 pub(all) struct Vector3NodeUniform {
@@ -9800,11 +10488,15 @@ pub(all) struct Vector3NodeUniform {
 }
 pub fn Vector3NodeUniform::new(NodeUniform) -> Uniform
 pub fn Vector3NodeUniform::of(Uniform) -> Self?
+pub impl @core.JsBox for Vector3NodeUniform
+pub impl @core.JsUnbox for Vector3NodeUniform
 pub impl UniformClass for Vector3NodeUniform
 
 pub(all) struct Vector3Uniform {
 }
 pub fn Vector3Uniform::new(String, value? : TslValue) -> Uniform
+pub impl @core.JsBox for Vector3Uniform
+pub impl @core.JsUnbox for Vector3Uniform
 pub impl UniformClass for Vector3Uniform
 
 pub(all) struct Vector4NodeUniform {
@@ -9813,11 +10505,15 @@ pub(all) struct Vector4NodeUniform {
 }
 pub fn Vector4NodeUniform::new(NodeUniform) -> Uniform
 pub fn Vector4NodeUniform::of(Uniform) -> Self?
+pub impl @core.JsBox for Vector4NodeUniform
+pub impl @core.JsUnbox for Vector4NodeUniform
 pub impl UniformClass for Vector4NodeUniform
 
 pub(all) struct Vector4Uniform {
 }
 pub fn Vector4Uniform::new(String, value? : TslValue) -> Uniform
+pub impl @core.JsBox for Vector4Uniform
+pub impl @core.JsUnbox for Vector4Uniform
 pub impl UniformClass for Vector4Uniform
 
 pub(all) struct VelocityNode {
@@ -9830,6 +10526,8 @@ pub(all) struct VelocityNode {
 pub fn VelocityNode::new() -> Node
 pub fn VelocityNode::of(Node) -> Self?
 pub fn VelocityNode::set_projection_matrix(Node, @math.Matrix4?) -> Unit
+pub impl @core.JsBox for VelocityNode
+pub impl @core.JsUnbox for VelocityNode
 pub impl NodeClass for VelocityNode
 
 pub(all) struct VertexColorNode {
@@ -9838,6 +10536,8 @@ pub(all) struct VertexColorNode {
 }
 pub fn VertexColorNode::new(Int32) -> Node
 pub fn VertexColorNode::of(Node) -> Self?
+pub impl @core.JsBox for VertexColorNode
+pub impl @core.JsUnbox for VertexColorNode
 pub impl AttributeNodeClass for VertexColorNode
 pub impl NodeClass for VertexColorNode
 
@@ -9851,6 +10551,8 @@ pub fn ViewportDepthNode::depth_base() -> String
 pub fn ViewportDepthNode::linear_depth() -> String
 pub fn ViewportDepthNode::new(String, value_node? : Node) -> Node
 pub fn ViewportDepthNode::of(Node) -> Self?
+pub impl @core.JsBox for ViewportDepthNode
+pub impl @core.JsUnbox for ViewportDepthNode
 pub impl NodeClass for ViewportDepthNode
 
 pub(all) struct ViewportDepthTextureNode {
@@ -9858,6 +10560,8 @@ pub(all) struct ViewportDepthTextureNode {
 }
 pub fn ViewportDepthTextureNode::new(uv_node? : Node, uv_node_null? : Bool, level_node? : Node, depth_texture? : @core.Texture) -> Node
 pub fn ViewportDepthTextureNode::of(Node) -> Self?
+pub impl @core.JsBox for ViewportDepthTextureNode
+pub impl @core.JsUnbox for ViewportDepthTextureNode
 pub impl InputNodeClass for ViewportDepthTextureNode
 pub impl NodeClass for ViewportDepthTextureNode
 pub impl TextureNodeClass for ViewportDepthTextureNode
@@ -9868,6 +10572,8 @@ pub(all) struct ViewportSharedTextureNode {
 }
 pub fn ViewportSharedTextureNode::new(uv_node? : Node, uv_node_null? : Bool, level_node? : Node) -> Node
 pub fn ViewportSharedTextureNode::of(Node) -> Self?
+pub impl @core.JsBox for ViewportSharedTextureNode
+pub impl @core.JsUnbox for ViewportSharedTextureNode
 pub impl InputNodeClass for ViewportSharedTextureNode
 pub impl NodeClass for ViewportSharedTextureNode
 pub impl TextureNodeClass for ViewportSharedTextureNode
@@ -9887,6 +10593,8 @@ pub fn ViewportTextureNode::new(uv_node? : Node, uv_node_null? : Bool, level_nod
 pub fn ViewportTextureNode::of(Node) -> Self?
 pub fn ViewportTextureNode::update_before_base(Node, NodeFrame) -> Unit
 pub fn ViewportTextureNode::update_reference_base(Node, NodeUpdateState) -> @core.JsValue
+pub impl @core.JsBox for ViewportTextureNode
+pub impl @core.JsUnbox for ViewportTextureNode
 pub impl InputNodeClass for ViewportTextureNode
 pub impl NodeClass for ViewportTextureNode
 pub impl TextureNodeClass for ViewportTextureNode
@@ -9898,6 +10606,8 @@ pub(all) struct VolumeMaterialProperties {
   scattering_node : () -> Node?
   scattering_emissive_node : () -> Node?
 }
+pub impl @core.JsBox for VolumeMaterialProperties
+pub impl @core.JsUnbox for VolumeMaterialProperties
 
 pub(all) struct VolumeNodeMaterial {
   mut steps : Double
@@ -9906,11 +10616,15 @@ pub(all) struct VolumeNodeMaterial {
 }
 pub fn VolumeNodeMaterial::new() -> @core.Material
 pub fn VolumeNodeMaterial::of(@core.Material) -> Self?
+pub impl @core.JsBox for VolumeNodeMaterial
+pub impl @core.JsUnbox for VolumeNodeMaterial
 pub impl NodeMaterialClass for VolumeNodeMaterial
 
 pub(all) struct VolumetricLightingModel {
 }
 pub fn VolumetricLightingModel::new() -> LightingModel
+pub impl @core.JsBox for VolumetricLightingModel
+pub impl @core.JsUnbox for VolumetricLightingModel
 pub impl LightingModelClass for VolumetricLightingModel
 
 pub(all) struct WorkgroupInfoElementNode {
@@ -9918,6 +10632,8 @@ pub(all) struct WorkgroupInfoElementNode {
 }
 pub fn WorkgroupInfoElementNode::new(Node, Node) -> Node
 pub fn WorkgroupInfoElementNode::of(Node) -> Self?
+pub impl @core.JsBox for WorkgroupInfoElementNode
+pub impl @core.JsUnbox for WorkgroupInfoElementNode
 pub impl NodeClass for WorkgroupInfoElementNode
 
 pub(all) struct WorkgroupInfoNode {
@@ -9931,6 +10647,8 @@ pub fn WorkgroupInfoNode::construct(Node, String, String, Int32) -> Self
 pub fn WorkgroupInfoNode::get_input_type(Self) -> String
 pub fn WorkgroupInfoNode::new(String, String, buffer_count? : Int32) -> Node
 pub fn WorkgroupInfoNode::of(Node) -> Self?
+pub impl @core.JsBox for WorkgroupInfoNode
+pub impl @core.JsUnbox for WorkgroupInfoNode
 pub impl NodeClass for WorkgroupInfoNode
 
 pub(all) struct XRLayer {
@@ -9951,13 +10669,15 @@ pub(all) struct XRLayer {
   mut render_target : @core.RenderTarget
   mut xrlayer : @core.JsValue?
 }
+pub impl @core.JsBox for XRLayer
+pub impl @core.JsUnbox for XRLayer
 
 pub(all) struct XRManager {
   dispatcher : @core.EventDispatcher
   mut enabled : Bool
   mut is_presenting : Bool
   mut camera_auto_update : Bool
-  _renderer : Renderer
+  _renderer : Renderer?
   _camera_l : @core.Object3D
   _camera_r : @core.Object3D
   _cameras : Array[@core.Object3D]
@@ -10027,11 +10747,15 @@ pub fn XRManager::set_session(Self, @core.JsValue?, on_done? : () -> Unit) -> Un
 pub fn XRManager::update_camera(Self, @core.Object3D) -> Unit
 pub fn XRManager::use_multiview(Self) -> Bool
 pub impl @core.EventSource for XRManager
+pub impl @core.JsBox for XRManager
+pub impl @core.JsUnbox for XRManager
 
 pub(all) struct XRRenderTarget {
   mut _placeholder : Unit
 }
 pub fn XRRenderTarget::new(width? : Int32, height? : Int32, format? : Int32, type_? : Int32, color_space? : String, depth_texture? : @core.Texture, depth_buffer? : Bool, stencil_buffer? : Bool, samples? : Int32, resolve_depth_buffer? : Bool, resolve_stencil_buffer? : Bool, store_multisampled_color_buffer? : Bool, store_multisampled_depth_buffer? : Bool, store_multisampled_stencil_buffer? : Bool, depth? : Int32, multiview? : Bool) -> @core.RenderTarget
+pub impl @core.JsBox for XRRenderTarget
+pub impl @core.JsUnbox for XRRenderTarget
 
 pub(all) struct XRRenderTargetExtension {
   props : RenderTargetProps
@@ -10055,7 +10779,7 @@ pub(open) trait AttributeNodeClass {
   fn get_attribute_name(Self, Node, NodeBuilder?) -> String = _
 }
 
-pub(open) trait BackendClass {
+pub(open) trait BackendClass : @core.JsBox {
   fn class_name(Self) -> String
   fn payload(Self) -> @core.JsValue = _
   fn has_flag(Self, String) -> Bool = _
@@ -10128,7 +10852,7 @@ pub(open) trait BackendClass {
   fn get_clear_color(Self, Backend) -> Color4 = _
 }
 
-pub(open) trait BindingClass {
+pub(open) trait BindingClass : @core.JsBox {
   fn class_name(Self) -> String
   fn parent(Self) -> &BindingClass? = _
   fn payload(Self) -> @core.JsValue = _
@@ -10219,7 +10943,7 @@ pub(open) trait LightingClass {
   fn create_node(Self, Lighting, Array[@core.Object3D]) -> Node = _
 }
 
-pub(open) trait LightingModelClass {
+pub(open) trait LightingModelClass : @core.JsBox {
   fn class_name(Self) -> String
   fn payload(Self) -> @core.JsValue = _
   fn parent(Self) -> &LightingModelClass? = _
@@ -10240,7 +10964,7 @@ pub(open) trait LightsNodeClass {
   fn has_lights(Self, Node) -> Bool = _
 }
 
-pub(open) trait NodeBuilderClass {
+pub(open) trait NodeBuilderClass : @core.JsBox {
   fn class_name(Self) -> String
   fn payload(Self) -> @core.JsValue = _
   fn has_flag(Self, String) -> Bool = _
@@ -10311,7 +11035,7 @@ pub(open) trait NodeBuilderClass {
   fn add_node(Self, NodeBuilder, Node) -> Unit = _
 }
 
-pub(open) trait NodeClass {
+pub(open) trait NodeClass : @core.JsBox {
   fn class_name(Self) -> String
   fn type_name(Self) -> String = _
   fn parent(Self) -> &NodeClass? = _
@@ -10356,7 +11080,7 @@ pub(open) trait NodeClass {
   fn set_size(Self, Node, Double, Double) -> Bool = _
 }
 
-pub(open) trait NodeMaterialClass {
+pub(open) trait NodeMaterialClass : @core.JsBox {
   fn class_name(Self) -> String
   fn type_name(Self) -> String = _
   fn parent(Self) -> &NodeMaterialClass? = _
@@ -10413,7 +11137,7 @@ pub(open) trait ReferenceSource {
   fn get_property(Self, String) -> TslValue
 }
 
-pub(open) trait RenderPipelineClass {
+pub(open) trait RenderPipelineClass : @core.JsBox {
   fn payload(Self) -> @core.JsValue = _
   fn has_flag(Self, String) -> Bool = _
   fn _update(Self, RenderPipeline) -> Unit = _
@@ -10458,7 +11182,7 @@ pub(open) trait TimestampQueryPoolClass {
   fn dispose(Self, TimestampQueryPool) -> Unit = _
 }
 
-pub(open) trait UniformClass {
+pub(open) trait UniformClass : @core.JsBox {
   fn class_name(Self) -> String
   fn parent(Self) -> &UniformClass? = _
   fn payload(Self) -> @core.JsValue = _

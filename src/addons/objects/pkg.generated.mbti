@@ -34,6 +34,8 @@ pub let water2_shader : ShaderDefinition
 #external
 pub type GroundedSkybox
 pub fn GroundedSkybox::new(@core.Texture?, Double, Double, resolution? : Int32) -> @core.Object3D
+pub impl @core.JsBox for GroundedSkybox
+pub impl @core.JsUnbox for GroundedSkybox
 
 pub(all) struct Lensflare {
   position_screen : @math.Vector3
@@ -89,6 +91,8 @@ pub(all) struct LensflareElement {
   mut color : @math.Color
 }
 pub fn LensflareElement::new(@core.Texture, size? : Double, distance? : Double, color? : @math.Color) -> Self
+pub impl @core.JsBox for LensflareElement
+pub impl @core.JsUnbox for LensflareElement
 
 pub(all) struct LensflareMesh {
   position_view : @math.Vector3
@@ -210,6 +214,8 @@ pub(all) enum MarchingCubesColor {
   Array(Array[Double])
   Hex(Int32)
 }
+pub impl @core.JsBox for MarchingCubesColor
+pub impl @core.JsUnbox for MarchingCubesColor
 
 pub(all) struct Reflector {
   mut force_update : Bool
@@ -314,6 +320,8 @@ pub(all) struct ShaderDefinition {
   vertex_shader : String
   fragment_shader : String
 }
+pub impl @core.JsBox for ShaderDefinition
+pub impl @core.JsUnbox for ShaderDefinition
 
 pub(all) struct ShadowMesh {
   mut mesh_matrix : @math.Matrix4
@@ -586,6 +594,8 @@ pub(all) struct WaterNode {
 pub fn WaterNode::new(@core.Object3D, normal_map0? : @core.Texture, normal_map1? : @core.Texture, flow_map? : @core.Texture, color? : Int32, flow_direction? : @math.Vector2, flow_speed? : Double, reflectivity? : Double, scale? : Double) -> @nodes.Node
 pub fn WaterNode::of(@nodes.Node) -> Self?
 pub fn WaterNode::update_flow(Self, Double) -> Unit
+pub impl @core.JsBox for WaterNode
+pub impl @core.JsUnbox for WaterNode
 pub impl @nodes.NodeClass for WaterNode
 
 // Type aliases

@@ -89,6 +89,8 @@ pub fn GPU::get_preferred_canvas_format(Self) -> String
 pub fn GPU::request_adapter(Self, (GPUAdapter?) -> Unit, options? : GPURequestAdapterOptions, on_error? : (@core.JsValue) -> Unit) -> Unit
 pub fn GPU::request_adapter_promise(Self, options? : GPURequestAdapterOptions) -> @core.JsValue
 pub fn GPU::wgsl_language_features(Self) -> WGSLLanguageFeatures?
+pub impl @core.JsBox for GPU
+pub impl @core.JsUnbox for GPU
 
 #external
 pub type GPUAdapter
@@ -97,6 +99,8 @@ pub fn GPUAdapter::info(Self) -> GPUAdapterInfo
 pub fn GPUAdapter::limits(Self) -> GPUSupportedLimits
 pub fn GPUAdapter::request_device(Self, (GPUDevice) -> Unit, descriptor? : GPUDeviceDescriptor, on_error? : (@core.JsValue) -> Unit) -> Unit
 pub fn GPUAdapter::request_device_promise(Self, descriptor? : GPUDeviceDescriptor) -> @core.JsValue
+pub impl @core.JsBox for GPUAdapter
+pub impl @core.JsUnbox for GPUAdapter
 
 #external
 pub type GPUAdapterInfo
@@ -104,9 +108,13 @@ pub fn GPUAdapterInfo::architecture(Self) -> String
 pub fn GPUAdapterInfo::description(Self) -> String
 pub fn GPUAdapterInfo::device(Self) -> String
 pub fn GPUAdapterInfo::vendor(Self) -> String
+pub impl @core.JsBox for GPUAdapterInfo
+pub impl @core.JsUnbox for GPUAdapterInfo
 
 #external
 pub type GPUBindGroup
+pub impl @core.JsBox for GPUBindGroup
+pub impl @core.JsUnbox for GPUBindGroup
 
 pub(all) struct GPUBindGroupDescriptor {
   mut label : String?
@@ -118,6 +126,8 @@ pub fn GPUBindGroupDescriptor::default() -> Self
 pub fn GPUBindGroupDescriptor::new(label? : String, layout? : GPUBindGroupLayout, entries~ : Array[GPUBindGroupEntry]) -> Self
 pub fn GPUBindGroupDescriptor::reset(Self) -> Unit
 pub fn GPUBindGroupDescriptor::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUBindGroupDescriptor
+pub impl @core.JsUnbox for GPUBindGroupDescriptor
 
 pub(all) struct GPUBindGroupEntry {
   mut binding : Int32
@@ -125,9 +135,13 @@ pub(all) struct GPUBindGroupEntry {
 }
 pub fn GPUBindGroupEntry::new(binding~ : Int32, resource~ : GPUBindingResource) -> Self
 pub fn GPUBindGroupEntry::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUBindGroupEntry
+pub impl @core.JsUnbox for GPUBindGroupEntry
 
 #external
 pub type GPUBindGroupLayout
+pub impl @core.JsBox for GPUBindGroupLayout
+pub impl @core.JsUnbox for GPUBindGroupLayout
 
 pub(all) struct GPUBindGroupLayoutDescriptor {
   mut entries : Array[GPUBindGroupLayoutEntry]
@@ -135,6 +149,8 @@ pub(all) struct GPUBindGroupLayoutDescriptor {
 }
 pub fn GPUBindGroupLayoutDescriptor::new(entries~ : Array[GPUBindGroupLayoutEntry], label? : String) -> Self
 pub fn GPUBindGroupLayoutDescriptor::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUBindGroupLayoutDescriptor
+pub impl @core.JsUnbox for GPUBindGroupLayoutDescriptor
 
 pub(all) struct GPUBindGroupLayoutEntry {
   mut binding : Int32
@@ -147,6 +163,8 @@ pub(all) struct GPUBindGroupLayoutEntry {
 }
 pub fn GPUBindGroupLayoutEntry::new(binding~ : Int32, visibility~ : Int32, buffer? : GPUBufferBindingLayout, storage_texture? : GPUStorageTextureBindingLayout, texture? : GPUTextureBindingLayout, sampler? : GPUSamplerBindingLayout, external_texture? : GPUExternalTextureBindingLayout) -> Self
 pub fn GPUBindGroupLayoutEntry::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUBindGroupLayoutEntry
+pub impl @core.JsUnbox for GPUBindGroupLayoutEntry
 
 pub(all) enum GPUBindingResource {
   Sampler(GPUSampler)
@@ -165,6 +183,8 @@ pub(all) struct GPUBlendComponent {
 }
 pub fn GPUBlendComponent::new(src_factor? : String, dst_factor? : String, operation? : String) -> Self
 pub fn GPUBlendComponent::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUBlendComponent
+pub impl @core.JsUnbox for GPUBlendComponent
 
 pub(all) struct GPUBlendState {
   mut color : GPUBlendComponent
@@ -172,6 +192,8 @@ pub(all) struct GPUBlendState {
 }
 pub fn GPUBlendState::new(color~ : GPUBlendComponent, alpha~ : GPUBlendComponent) -> Self
 pub fn GPUBlendState::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUBlendState
+pub impl @core.JsUnbox for GPUBlendState
 
 #external
 pub type GPUBuffer
@@ -185,6 +207,8 @@ pub fn GPUBuffer::set_label(Self, String) -> Unit
 pub fn GPUBuffer::size(Self) -> Int32
 pub fn GPUBuffer::unmap(Self) -> Unit
 pub fn GPUBuffer::usage(Self) -> Int32
+pub impl @core.JsBox for GPUBuffer
+pub impl @core.JsUnbox for GPUBuffer
 
 pub(all) struct GPUBufferBinding {
   mut buffer : GPUBuffer
@@ -193,6 +217,8 @@ pub(all) struct GPUBufferBinding {
 }
 pub fn GPUBufferBinding::new(buffer~ : GPUBuffer, offset? : Int32, size? : Int32) -> Self
 pub fn GPUBufferBinding::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUBufferBinding
+pub impl @core.JsUnbox for GPUBufferBinding
 
 pub(all) struct GPUBufferBindingLayout {
   mut type_ : String?
@@ -201,6 +227,8 @@ pub(all) struct GPUBufferBindingLayout {
 }
 pub fn GPUBufferBindingLayout::new(type_? : String, has_dynamic_offset? : Bool, min_binding_size? : Int32) -> Self
 pub fn GPUBufferBindingLayout::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUBufferBindingLayout
+pub impl @core.JsUnbox for GPUBufferBindingLayout
 
 pub(all) struct GPUBufferDescriptor {
   mut label : String?
@@ -213,6 +241,8 @@ pub fn GPUBufferDescriptor::default() -> Self
 pub fn GPUBufferDescriptor::new(label? : String, size~ : Int32, usage~ : Int32, mapped_at_creation? : Bool) -> Self
 pub fn GPUBufferDescriptor::reset(Self) -> Unit
 pub fn GPUBufferDescriptor::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUBufferDescriptor
+pub impl @core.JsUnbox for GPUBufferDescriptor
 
 pub(all) struct GPUCanvasConfiguration {
   mut device : GPUDevice
@@ -225,6 +255,8 @@ pub(all) struct GPUCanvasConfiguration {
 }
 pub fn GPUCanvasConfiguration::new(device~ : GPUDevice, format~ : String, usage? : Int32, alpha_mode? : String, tone_mapping? : GPUCanvasToneMapping, view_formats? : Array[String], color_space? : String) -> Self
 pub fn GPUCanvasConfiguration::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUCanvasConfiguration
+pub impl @core.JsUnbox for GPUCanvasConfiguration
 
 #external
 pub type GPUCanvasContext
@@ -232,12 +264,16 @@ pub fn GPUCanvasContext::canvas(Self) -> @core.JsValue
 pub fn GPUCanvasContext::configure(Self, GPUCanvasConfiguration) -> Unit
 pub fn GPUCanvasContext::get_current_texture(Self) -> GPUTexture
 pub fn GPUCanvasContext::unconfigure(Self) -> Unit
+pub impl @core.JsBox for GPUCanvasContext
+pub impl @core.JsUnbox for GPUCanvasContext
 
 pub(all) struct GPUCanvasToneMapping {
   mut mode : String?
 }
 pub fn GPUCanvasToneMapping::new(mode? : String) -> Self
 pub fn GPUCanvasToneMapping::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUCanvasToneMapping
+pub impl @core.JsUnbox for GPUCanvasToneMapping
 
 pub(all) struct GPUColor {
   mut r : Double
@@ -247,6 +283,8 @@ pub(all) struct GPUColor {
 }
 pub fn GPUColor::new(r~ : Double, g~ : Double, b~ : Double, a~ : Double) -> Self
 pub fn GPUColor::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUColor
+pub impl @core.JsUnbox for GPUColor
 
 pub(all) struct GPUColorTargetState {
   mut format : String
@@ -255,15 +293,21 @@ pub(all) struct GPUColorTargetState {
 }
 pub fn GPUColorTargetState::new(format~ : String, blend? : GPUBlendState, write_mask? : Int32) -> Self
 pub fn GPUColorTargetState::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUColorTargetState
+pub impl @core.JsUnbox for GPUColorTargetState
 
 #external
 pub type GPUCommandBuffer
+pub impl @core.JsBox for GPUCommandBuffer
+pub impl @core.JsUnbox for GPUCommandBuffer
 
 pub(all) struct GPUCommandBufferDescriptor {
   mut label : String?
 }
 pub fn GPUCommandBufferDescriptor::new(label? : String) -> Self
 pub fn GPUCommandBufferDescriptor::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUCommandBufferDescriptor
+pub impl @core.JsUnbox for GPUCommandBufferDescriptor
 
 #external
 pub type GPUCommandEncoder
@@ -276,6 +320,8 @@ pub fn GPUCommandEncoder::copy_texture_to_buffer(Self, GPUTexelCopyTextureInfo, 
 pub fn GPUCommandEncoder::copy_texture_to_texture(Self, GPUTexelCopyTextureInfo, GPUTexelCopyTextureInfo, GPUExtent3D) -> Unit
 pub fn GPUCommandEncoder::finish(Self, descriptor? : GPUCommandBufferDescriptor) -> GPUCommandBuffer
 pub fn GPUCommandEncoder::resolve_query_set(Self, GPUQuerySet, Int32, Int32, GPUBuffer, Int32) -> Unit
+pub impl @core.JsBox for GPUCommandEncoder
+pub impl @core.JsUnbox for GPUCommandEncoder
 
 pub(all) struct GPUCommandEncoderDescriptor {
   mut label : String?
@@ -285,10 +331,14 @@ pub fn GPUCommandEncoderDescriptor::default() -> Self
 pub fn GPUCommandEncoderDescriptor::new(label? : String) -> Self
 pub fn GPUCommandEncoderDescriptor::reset(Self) -> Unit
 pub fn GPUCommandEncoderDescriptor::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUCommandEncoderDescriptor
+pub impl @core.JsUnbox for GPUCommandEncoderDescriptor
 
 #external
 pub type GPUCompilationInfo
 pub fn GPUCompilationInfo::messages(Self) -> Array[GPUCompilationMessage]
+pub impl @core.JsBox for GPUCompilationInfo
+pub impl @core.JsUnbox for GPUCompilationInfo
 
 #external
 pub type GPUCompilationMessage
@@ -298,6 +348,8 @@ pub fn GPUCompilationMessage::line_pos(Self) -> Int32
 pub fn GPUCompilationMessage::message(Self) -> String
 pub fn GPUCompilationMessage::offset(Self) -> Int32
 pub fn GPUCompilationMessage::type_(Self) -> String
+pub impl @core.JsBox for GPUCompilationMessage
+pub impl @core.JsUnbox for GPUCompilationMessage
 
 pub(all) struct GPUComputePassDescriptor {
   mut label : String?
@@ -308,6 +360,8 @@ pub fn GPUComputePassDescriptor::default() -> Self
 pub fn GPUComputePassDescriptor::new(label? : String, timestamp_writes? : GPURenderPassTimestampWrites) -> Self
 pub fn GPUComputePassDescriptor::reset(Self) -> Unit
 pub fn GPUComputePassDescriptor::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUComputePassDescriptor
+pub impl @core.JsUnbox for GPUComputePassDescriptor
 
 #external
 pub type GPUComputePassEncoder
@@ -316,10 +370,14 @@ pub fn GPUComputePassEncoder::dispatch_workgroups_indirect(Self, GPUBuffer, Int3
 pub fn GPUComputePassEncoder::end(Self) -> Unit
 pub fn GPUComputePassEncoder::set_bind_group(Self, Int32, GPUBindGroup) -> Unit
 pub fn GPUComputePassEncoder::set_pipeline(Self, GPUComputePipeline) -> Unit
+pub impl @core.JsBox for GPUComputePassEncoder
+pub impl @core.JsUnbox for GPUComputePassEncoder
 
 #external
 pub type GPUComputePipeline
 pub fn GPUComputePipeline::get_bind_group_layout(Self, Int32) -> GPUBindGroupLayout
+pub impl @core.JsBox for GPUComputePipeline
+pub impl @core.JsUnbox for GPUComputePipeline
 
 pub(all) struct GPUComputePipelineDescriptor {
   mut label : String?
@@ -331,6 +389,8 @@ pub fn GPUComputePipelineDescriptor::default() -> Self
 pub fn GPUComputePipelineDescriptor::new(label? : String, layout? : GPUPipelineLayoutOrAuto, compute? : GPUProgrammableStage) -> Self
 pub fn GPUComputePipelineDescriptor::reset(Self) -> Unit
 pub fn GPUComputePipelineDescriptor::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUComputePipelineDescriptor
+pub impl @core.JsUnbox for GPUComputePipelineDescriptor
 
 pub(all) struct GPUCopyExternalImageDestInfo {
   mut texture : GPUTexture?
@@ -345,6 +405,8 @@ pub fn GPUCopyExternalImageDestInfo::default() -> Self
 pub fn GPUCopyExternalImageDestInfo::new(texture? : GPUTexture, mip_level? : Int32, origin? : GPUOrigin3D, aspect? : String, color_space? : String, premultiplied_alpha? : Bool) -> Self
 pub fn GPUCopyExternalImageDestInfo::reset(Self) -> Unit
 pub fn GPUCopyExternalImageDestInfo::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUCopyExternalImageDestInfo
+pub impl @core.JsUnbox for GPUCopyExternalImageDestInfo
 
 pub(all) struct GPUCopyExternalImageSourceInfo {
   mut source : @core.JsValue?
@@ -356,6 +418,8 @@ pub fn GPUCopyExternalImageSourceInfo::default() -> Self
 pub fn GPUCopyExternalImageSourceInfo::new(source? : @core.JsValue, origin? : GPUOrigin2D, flip_y? : Bool) -> Self
 pub fn GPUCopyExternalImageSourceInfo::reset(Self) -> Unit
 pub fn GPUCopyExternalImageSourceInfo::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUCopyExternalImageSourceInfo
+pub impl @core.JsUnbox for GPUCopyExternalImageSourceInfo
 
 pub(all) struct GPUDepthStencilState {
   mut format : String?
@@ -371,6 +435,8 @@ pub(all) struct GPUDepthStencilState {
 }
 pub fn GPUDepthStencilState::new(format? : String, depth_write_enabled? : Bool, depth_compare? : String, stencil_front? : GPUStencilFaceState, stencil_back? : GPUStencilFaceState, stencil_read_mask? : Int32, stencil_write_mask? : Int32, depth_bias? : Int32, depth_bias_slope_scale? : Double, depth_bias_clamp? : Double) -> Self
 pub fn GPUDepthStencilState::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUDepthStencilState
+pub impl @core.JsUnbox for GPUDepthStencilState
 
 #external
 pub type GPUDevice
@@ -403,6 +469,8 @@ pub fn GPUDevice::push_error_scope(Self, String) -> Unit
 pub fn GPUDevice::queue(Self) -> GPUQueue
 pub fn GPUDevice::set_label(Self, String) -> Unit
 pub fn GPUDevice::set_onuncapturederror(Self, (GPUUncapturedErrorEvent) -> Unit) -> Unit
+pub impl @core.JsBox for GPUDevice
+pub impl @core.JsUnbox for GPUDevice
 
 pub(all) struct GPUDeviceDescriptor {
   mut required_features : Array[String]?
@@ -411,16 +479,22 @@ pub(all) struct GPUDeviceDescriptor {
 }
 pub fn GPUDeviceDescriptor::new(required_features? : Array[String], required_limits? : @core.JsValue, label? : String) -> Self
 pub fn GPUDeviceDescriptor::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUDeviceDescriptor
+pub impl @core.JsUnbox for GPUDeviceDescriptor
 
 #external
 pub type GPUDeviceLostInfo
 pub fn GPUDeviceLostInfo::message(Self) -> String
 pub fn GPUDeviceLostInfo::reason(Self) -> String
+pub impl @core.JsBox for GPUDeviceLostInfo
+pub impl @core.JsUnbox for GPUDeviceLostInfo
 
 #external
 pub type GPUError
 pub fn GPUError::message(Self) -> String
 pub fn GPUError::type_name(Self) -> String
+pub impl @core.JsBox for GPUError
+pub impl @core.JsUnbox for GPUError
 
 pub(all) struct GPUExtent3D {
   mut width : Int32
@@ -432,14 +506,20 @@ pub fn GPUExtent3D::default() -> Self
 pub fn GPUExtent3D::new(width~ : Int32, height? : Int32, depth_or_array_layers? : Int32) -> Self
 pub fn GPUExtent3D::reset(Self) -> Unit
 pub fn GPUExtent3D::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUExtent3D
+pub impl @core.JsUnbox for GPUExtent3D
 
 #external
 pub type GPUExternalTexture
+pub impl @core.JsBox for GPUExternalTexture
+pub impl @core.JsUnbox for GPUExternalTexture
 
 pub(all) struct GPUExternalTextureBindingLayout {
 }
 pub fn GPUExternalTextureBindingLayout::new() -> Self
 pub fn GPUExternalTextureBindingLayout::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUExternalTextureBindingLayout
+pub impl @core.JsUnbox for GPUExternalTextureBindingLayout
 
 pub(all) struct GPUExternalTextureDescriptor {
   mut source : @core.JsValue
@@ -448,6 +528,8 @@ pub(all) struct GPUExternalTextureDescriptor {
 }
 pub fn GPUExternalTextureDescriptor::new(source~ : @core.JsValue, label? : String, color_space? : String) -> Self
 pub fn GPUExternalTextureDescriptor::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUExternalTextureDescriptor
+pub impl @core.JsUnbox for GPUExternalTextureDescriptor
 
 pub(all) struct GPUFragmentState {
   mut module_ : GPUShaderModule
@@ -457,6 +539,8 @@ pub(all) struct GPUFragmentState {
 }
 pub fn GPUFragmentState::new(module_~ : GPUShaderModule, entry_point? : String, constants? : @core.JsValue, targets~ : Array[GPUColorTargetState]) -> Self
 pub fn GPUFragmentState::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUFragmentState
+pub impl @core.JsUnbox for GPUFragmentState
 
 pub(all) struct GPUMultisampleState {
   mut count : Int32?
@@ -468,6 +552,8 @@ pub fn GPUMultisampleState::default() -> Self
 pub fn GPUMultisampleState::new(count? : Int32, mask? : Int32, alpha_to_coverage_enabled? : Bool) -> Self
 pub fn GPUMultisampleState::reset(Self) -> Unit
 pub fn GPUMultisampleState::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUMultisampleState
+pub impl @core.JsUnbox for GPUMultisampleState
 
 pub(all) struct GPUOrigin2D {
   mut x : Int32?
@@ -475,6 +561,8 @@ pub(all) struct GPUOrigin2D {
 }
 pub fn GPUOrigin2D::new(x? : Int32, y? : Int32) -> Self
 pub fn GPUOrigin2D::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUOrigin2D
+pub impl @core.JsUnbox for GPUOrigin2D
 
 pub(all) struct GPUOrigin3D {
   mut x : Int32?
@@ -483,9 +571,13 @@ pub(all) struct GPUOrigin3D {
 }
 pub fn GPUOrigin3D::new(x? : Int32, y? : Int32, z? : Int32) -> Self
 pub fn GPUOrigin3D::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUOrigin3D
+pub impl @core.JsUnbox for GPUOrigin3D
 
 #external
 pub type GPUPipelineLayout
+pub impl @core.JsBox for GPUPipelineLayout
+pub impl @core.JsUnbox for GPUPipelineLayout
 
 pub(all) struct GPUPipelineLayoutDescriptor {
   mut label : String?
@@ -496,6 +588,8 @@ pub fn GPUPipelineLayoutDescriptor::default() -> Self
 pub fn GPUPipelineLayoutDescriptor::new(label? : String, bind_group_layouts? : Array[GPUBindGroupLayout]) -> Self
 pub fn GPUPipelineLayoutDescriptor::reset(Self) -> Unit
 pub fn GPUPipelineLayoutDescriptor::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUPipelineLayoutDescriptor
+pub impl @core.JsUnbox for GPUPipelineLayoutDescriptor
 
 pub(all) enum GPUPipelineLayoutOrAuto {
   Layout(GPUPipelineLayout)
@@ -512,6 +606,8 @@ pub(all) struct GPUPrimitiveState {
 }
 pub fn GPUPrimitiveState::new(topology? : String, strip_index_format? : String, front_face? : String, cull_mode? : String, unclipped_depth? : Bool) -> Self
 pub fn GPUPrimitiveState::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUPrimitiveState
+pub impl @core.JsUnbox for GPUPrimitiveState
 
 pub(all) struct GPUProgrammableStage {
   mut module_ : GPUShaderModule
@@ -520,12 +616,16 @@ pub(all) struct GPUProgrammableStage {
 }
 pub fn GPUProgrammableStage::new(module_~ : GPUShaderModule, entry_point? : String, constants? : @core.JsValue) -> Self
 pub fn GPUProgrammableStage::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUProgrammableStage
+pub impl @core.JsUnbox for GPUProgrammableStage
 
 #external
 pub type GPUQuerySet
 pub fn GPUQuerySet::count(Self) -> Int32
 pub fn GPUQuerySet::destroy(Self) -> Unit
 pub fn GPUQuerySet::type_(Self) -> String
+pub impl @core.JsBox for GPUQuerySet
+pub impl @core.JsUnbox for GPUQuerySet
 
 pub(all) struct GPUQuerySetDescriptor {
   mut label : String?
@@ -537,6 +637,8 @@ pub fn GPUQuerySetDescriptor::default() -> Self
 pub fn GPUQuerySetDescriptor::new(label? : String, type_? : String, count~ : Int32) -> Self
 pub fn GPUQuerySetDescriptor::reset(Self) -> Unit
 pub fn GPUQuerySetDescriptor::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUQuerySetDescriptor
+pub impl @core.JsUnbox for GPUQuerySetDescriptor
 
 #external
 pub type GPUQueue
@@ -550,15 +652,21 @@ pub fn GPUQueue::on_submitted_work_done_promise(Self) -> @core.JsValue
 pub fn GPUQueue::submit(Self, Array[GPUCommandBuffer]) -> Unit
 pub fn[D0 : GPUBufferSource] GPUQueue::write_buffer(Self, GPUBuffer, Int32, D0, data_offset? : Int32, size? : Int32) -> Unit
 pub fn[D0 : GPUBufferSource] GPUQueue::write_texture(Self, GPUTexelCopyTextureInfo, D0, GPUTexelCopyBufferLayout, GPUExtent3D) -> Unit
+pub impl @core.JsBox for GPUQueue
+pub impl @core.JsUnbox for GPUQueue
 
 #external
 pub type GPURenderBundle
+pub impl @core.JsBox for GPURenderBundle
+pub impl @core.JsUnbox for GPURenderBundle
 
 pub(all) struct GPURenderBundleDescriptor {
   mut label : String?
 }
 pub fn GPURenderBundleDescriptor::new(label? : String) -> Self
 pub fn GPURenderBundleDescriptor::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPURenderBundleDescriptor
+pub impl @core.JsUnbox for GPURenderBundleDescriptor
 
 #external
 pub type GPURenderBundleEncoder
@@ -571,6 +679,8 @@ pub fn GPURenderBundleEncoder::set_bind_group(Self, Int32, GPUBindGroup) -> Unit
 pub fn GPURenderBundleEncoder::set_index_buffer(Self, GPUBuffer, String, offset? : Int32, size? : Int32) -> Unit
 pub fn GPURenderBundleEncoder::set_pipeline(Self, GPURenderPipeline) -> Unit
 pub fn GPURenderBundleEncoder::set_vertex_buffer(Self, Int32, GPUBuffer, offset? : Int32, size? : Int32) -> Unit
+pub impl @core.JsBox for GPURenderBundleEncoder
+pub impl @core.JsUnbox for GPURenderBundleEncoder
 
 pub(all) struct GPURenderBundleEncoderDescriptor {
   mut label : String?
@@ -585,6 +695,8 @@ pub fn GPURenderBundleEncoderDescriptor::default() -> Self
 pub fn GPURenderBundleEncoderDescriptor::new(label? : String, color_formats? : Array[String], depth_stencil_format? : String, sample_count? : Int32, depth_read_only? : Bool, stencil_read_only? : Bool) -> Self
 pub fn GPURenderBundleEncoderDescriptor::reset(Self) -> Unit
 pub fn GPURenderBundleEncoderDescriptor::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPURenderBundleEncoderDescriptor
+pub impl @core.JsUnbox for GPURenderBundleEncoderDescriptor
 
 pub(all) struct GPURenderPassColorAttachment {
   mut view : GPUTextureView?
@@ -599,6 +711,8 @@ pub fn GPURenderPassColorAttachment::default() -> Self
 pub fn GPURenderPassColorAttachment::new(view? : GPUTextureView, depth_slice? : Int32, resolve_target? : GPUTextureView, clear_value? : GPUColor, load_op? : String, store_op? : String) -> Self
 pub fn GPURenderPassColorAttachment::reset(Self) -> Unit
 pub fn GPURenderPassColorAttachment::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPURenderPassColorAttachment
+pub impl @core.JsUnbox for GPURenderPassColorAttachment
 
 pub(all) struct GPURenderPassDepthStencilAttachment {
   mut view : GPUTextureView?
@@ -616,6 +730,8 @@ pub fn GPURenderPassDepthStencilAttachment::default() -> Self
 pub fn GPURenderPassDepthStencilAttachment::new(view? : GPUTextureView, depth_load_op? : String, depth_store_op? : String, depth_clear_value? : Double, depth_read_only? : Bool, stencil_load_op? : String, stencil_store_op? : String, stencil_clear_value? : Int32, stencil_read_only? : Bool) -> Self
 pub fn GPURenderPassDepthStencilAttachment::reset(Self) -> Unit
 pub fn GPURenderPassDepthStencilAttachment::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPURenderPassDepthStencilAttachment
+pub impl @core.JsUnbox for GPURenderPassDepthStencilAttachment
 
 pub(all) struct GPURenderPassDescriptor {
   mut label : String?
@@ -630,6 +746,8 @@ pub fn GPURenderPassDescriptor::default() -> Self
 pub fn GPURenderPassDescriptor::new(label? : String, color_attachments~ : Array[GPURenderPassColorAttachment], depth_stencil_attachment? : GPURenderPassDepthStencilAttachment, occlusion_query_set? : GPUQuerySet, timestamp_writes? : GPURenderPassTimestampWrites, max_draw_count? : Int32) -> Self
 pub fn GPURenderPassDescriptor::reset(Self) -> Unit
 pub fn GPURenderPassDescriptor::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPURenderPassDescriptor
+pub impl @core.JsUnbox for GPURenderPassDescriptor
 
 #external
 pub type GPURenderPassEncoder
@@ -649,6 +767,8 @@ pub fn GPURenderPassEncoder::set_scissor_rect(Self, Int32, Int32, Int32, Int32) 
 pub fn GPURenderPassEncoder::set_stencil_reference(Self, Int32) -> Unit
 pub fn GPURenderPassEncoder::set_vertex_buffer(Self, Int32, GPUBuffer, offset? : Int32, size? : Int32) -> Unit
 pub fn GPURenderPassEncoder::set_viewport(Self, Double, Double, Double, Double, Double, Double) -> Unit
+pub impl @core.JsBox for GPURenderPassEncoder
+pub impl @core.JsUnbox for GPURenderPassEncoder
 
 pub(all) struct GPURenderPassTimestampWrites {
   mut query_set : GPUQuerySet?
@@ -660,10 +780,14 @@ pub fn GPURenderPassTimestampWrites::default() -> Self
 pub fn GPURenderPassTimestampWrites::new(query_set? : GPUQuerySet, beginning_of_pass_write_index? : Int32, end_of_pass_write_index? : Int32) -> Self
 pub fn GPURenderPassTimestampWrites::reset(Self) -> Unit
 pub fn GPURenderPassTimestampWrites::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPURenderPassTimestampWrites
+pub impl @core.JsUnbox for GPURenderPassTimestampWrites
 
 #external
 pub type GPURenderPipeline
 pub fn GPURenderPipeline::get_bind_group_layout(Self, Int32) -> GPUBindGroupLayout
+pub impl @core.JsBox for GPURenderPipeline
+pub impl @core.JsUnbox for GPURenderPipeline
 
 pub(all) struct GPURenderPipelineDescriptor {
   mut label : String?
@@ -679,6 +803,8 @@ pub fn GPURenderPipelineDescriptor::default() -> Self
 pub fn GPURenderPipelineDescriptor::new(label? : String, layout? : GPUPipelineLayoutOrAuto, vertex? : GPUVertexState, primitive? : GPUPrimitiveState, depth_stencil? : GPUDepthStencilState, multisample? : GPUMultisampleState, fragment? : GPUFragmentState) -> Self
 pub fn GPURenderPipelineDescriptor::reset(Self) -> Unit
 pub fn GPURenderPipelineDescriptor::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPURenderPipelineDescriptor
+pub impl @core.JsUnbox for GPURenderPipelineDescriptor
 
 pub(all) struct GPURequestAdapterOptions {
   mut power_preference : String?
@@ -688,15 +814,21 @@ pub(all) struct GPURequestAdapterOptions {
 }
 pub fn GPURequestAdapterOptions::new(power_preference? : String, feature_level? : String, xr_compatible? : Bool, force_fallback_adapter? : Bool) -> Self
 pub fn GPURequestAdapterOptions::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPURequestAdapterOptions
+pub impl @core.JsUnbox for GPURequestAdapterOptions
 
 #external
 pub type GPUSampler
+pub impl @core.JsBox for GPUSampler
+pub impl @core.JsUnbox for GPUSampler
 
 pub(all) struct GPUSamplerBindingLayout {
   mut type_ : String?
 }
 pub fn GPUSamplerBindingLayout::new(type_? : String) -> Self
 pub fn GPUSamplerBindingLayout::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUSamplerBindingLayout
+pub impl @core.JsUnbox for GPUSamplerBindingLayout
 
 pub(all) struct GPUSamplerDescriptor {
   mut label : String?
@@ -716,11 +848,15 @@ pub fn GPUSamplerDescriptor::default() -> Self
 pub fn GPUSamplerDescriptor::new(label? : String, address_mode_u? : String, address_mode_v? : String, address_mode_w? : String, mag_filter? : String, min_filter? : String, mipmap_filter? : String, lod_min_clamp? : Double, lod_max_clamp? : Double, compare? : String, max_anisotropy? : Int32) -> Self
 pub fn GPUSamplerDescriptor::reset(Self) -> Unit
 pub fn GPUSamplerDescriptor::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUSamplerDescriptor
+pub impl @core.JsUnbox for GPUSamplerDescriptor
 
 #external
 pub type GPUShaderModule
 pub fn GPUShaderModule::get_compilation_info(Self, (GPUCompilationInfo) -> Unit, on_error? : (@core.JsValue) -> Unit) -> Unit
 pub fn GPUShaderModule::get_compilation_info_promise(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUShaderModule
+pub impl @core.JsUnbox for GPUShaderModule
 
 pub(all) struct GPUShaderModuleDescriptor {
   mut label : String?
@@ -732,6 +868,8 @@ pub fn GPUShaderModuleDescriptor::default() -> Self
 pub fn GPUShaderModuleDescriptor::new(label? : String, code~ : String, compilation_hints? : Array[@core.JsValue]) -> Self
 pub fn GPUShaderModuleDescriptor::reset(Self) -> Unit
 pub fn GPUShaderModuleDescriptor::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUShaderModuleDescriptor
+pub impl @core.JsUnbox for GPUShaderModuleDescriptor
 
 pub(all) struct GPUStencilFaceState {
   mut compare : String?
@@ -741,6 +879,8 @@ pub(all) struct GPUStencilFaceState {
 }
 pub fn GPUStencilFaceState::new(compare? : String, fail_op? : String, depth_fail_op? : String, pass_op? : String) -> Self
 pub fn GPUStencilFaceState::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUStencilFaceState
+pub impl @core.JsUnbox for GPUStencilFaceState
 
 pub(all) struct GPUStorageTextureBindingLayout {
   mut format : String?
@@ -749,10 +889,14 @@ pub(all) struct GPUStorageTextureBindingLayout {
 }
 pub fn GPUStorageTextureBindingLayout::new(format? : String, access? : String, view_dimension? : String) -> Self
 pub fn GPUStorageTextureBindingLayout::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUStorageTextureBindingLayout
+pub impl @core.JsUnbox for GPUStorageTextureBindingLayout
 
 #external
 pub type GPUSupportedFeatures
 pub fn GPUSupportedFeatures::has(Self, String) -> Bool
+pub impl @core.JsBox for GPUSupportedFeatures
+pub impl @core.JsUnbox for GPUSupportedFeatures
 
 #external
 pub type GPUSupportedLimits
@@ -787,6 +931,8 @@ pub fn GPUSupportedLimits::max_vertex_buffer_array_stride(Self) -> Double
 pub fn GPUSupportedLimits::max_vertex_buffers(Self) -> Double
 pub fn GPUSupportedLimits::min_storage_buffer_offset_alignment(Self) -> Double
 pub fn GPUSupportedLimits::min_uniform_buffer_offset_alignment(Self) -> Double
+pub impl @core.JsBox for GPUSupportedLimits
+pub impl @core.JsUnbox for GPUSupportedLimits
 
 pub(all) struct GPUTexelCopyBufferInfo {
   mut buffer : GPUBuffer?
@@ -799,6 +945,8 @@ pub fn GPUTexelCopyBufferInfo::default() -> Self
 pub fn GPUTexelCopyBufferInfo::new(buffer? : GPUBuffer, offset? : Int32, bytes_per_row? : Int32, rows_per_image? : Int32) -> Self
 pub fn GPUTexelCopyBufferInfo::reset(Self) -> Unit
 pub fn GPUTexelCopyBufferInfo::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUTexelCopyBufferInfo
+pub impl @core.JsUnbox for GPUTexelCopyBufferInfo
 
 pub(all) struct GPUTexelCopyBufferLayout {
   mut offset : Int32?
@@ -810,6 +958,8 @@ pub fn GPUTexelCopyBufferLayout::default() -> Self
 pub fn GPUTexelCopyBufferLayout::new(offset? : Int32, bytes_per_row? : Int32, rows_per_image? : Int32) -> Self
 pub fn GPUTexelCopyBufferLayout::reset(Self) -> Unit
 pub fn GPUTexelCopyBufferLayout::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUTexelCopyBufferLayout
+pub impl @core.JsUnbox for GPUTexelCopyBufferLayout
 
 pub(all) struct GPUTexelCopyTextureInfo {
   mut texture : GPUTexture?
@@ -822,6 +972,8 @@ pub fn GPUTexelCopyTextureInfo::default() -> Self
 pub fn GPUTexelCopyTextureInfo::new(texture? : GPUTexture, mip_level? : Int32, origin? : GPUOrigin3D, aspect? : String) -> Self
 pub fn GPUTexelCopyTextureInfo::reset(Self) -> Unit
 pub fn GPUTexelCopyTextureInfo::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUTexelCopyTextureInfo
+pub impl @core.JsUnbox for GPUTexelCopyTextureInfo
 
 #external
 pub type GPUTexture
@@ -839,6 +991,8 @@ pub fn GPUTexture::set_label(Self, String) -> Unit
 pub fn GPUTexture::texture_binding_view_dimension(Self) -> String?
 pub fn GPUTexture::usage(Self) -> Int32
 pub fn GPUTexture::width(Self) -> Int32
+pub impl @core.JsBox for GPUTexture
+pub impl @core.JsUnbox for GPUTexture
 
 pub(all) struct GPUTextureBindingLayout {
   mut multisampled : Bool?
@@ -847,6 +1001,8 @@ pub(all) struct GPUTextureBindingLayout {
 }
 pub fn GPUTextureBindingLayout::new(multisampled? : Bool, sample_type? : String, view_dimension? : String) -> Self
 pub fn GPUTextureBindingLayout::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUTextureBindingLayout
+pub impl @core.JsUnbox for GPUTextureBindingLayout
 
 pub(all) struct GPUTextureDescriptor {
   mut label : String?
@@ -864,9 +1020,13 @@ pub fn GPUTextureDescriptor::default() -> Self
 pub fn GPUTextureDescriptor::new(label? : String, size~ : GPUExtent3D, mip_level_count? : Int32, sample_count? : Int32, dimension? : String, format? : String, usage? : Int32, view_formats? : Array[String], texture_binding_view_dimension? : String) -> Self
 pub fn GPUTextureDescriptor::reset(Self) -> Unit
 pub fn GPUTextureDescriptor::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUTextureDescriptor
+pub impl @core.JsUnbox for GPUTextureDescriptor
 
 #external
 pub type GPUTextureView
+pub impl @core.JsBox for GPUTextureView
+pub impl @core.JsUnbox for GPUTextureView
 
 pub(all) struct GPUTextureViewDescriptor {
   mut label : String?
@@ -885,10 +1045,14 @@ pub fn GPUTextureViewDescriptor::default() -> Self
 pub fn GPUTextureViewDescriptor::new(label? : String, format? : String, dimension? : String, usage? : Int32, aspect? : String, base_mip_level? : Int32, mip_level_count? : Int32, base_array_layer? : Int32, array_layer_count? : Int32, swizzle? : String) -> Self
 pub fn GPUTextureViewDescriptor::reset(Self) -> Unit
 pub fn GPUTextureViewDescriptor::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUTextureViewDescriptor
+pub impl @core.JsUnbox for GPUTextureViewDescriptor
 
 #external
 pub type GPUUncapturedErrorEvent
 pub fn GPUUncapturedErrorEvent::error(Self) -> GPUError
+pub impl @core.JsBox for GPUUncapturedErrorEvent
+pub impl @core.JsUnbox for GPUUncapturedErrorEvent
 
 pub(all) struct GPUVertexAttribute {
   mut shader_location : Int32
@@ -897,6 +1061,8 @@ pub(all) struct GPUVertexAttribute {
 }
 pub fn GPUVertexAttribute::new(shader_location~ : Int32, offset~ : Int32, format~ : String) -> Self
 pub fn GPUVertexAttribute::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUVertexAttribute
+pub impl @core.JsUnbox for GPUVertexAttribute
 
 pub(all) struct GPUVertexBufferLayout {
   mut array_stride : Int32
@@ -905,6 +1071,8 @@ pub(all) struct GPUVertexBufferLayout {
 }
 pub fn GPUVertexBufferLayout::new(array_stride~ : Int32, attributes~ : Array[GPUVertexAttribute], step_mode? : String) -> Self
 pub fn GPUVertexBufferLayout::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUVertexBufferLayout
+pub impl @core.JsUnbox for GPUVertexBufferLayout
 
 pub(all) struct GPUVertexState {
   mut module_ : GPUShaderModule
@@ -914,10 +1082,14 @@ pub(all) struct GPUVertexState {
 }
 pub fn GPUVertexState::new(module_~ : GPUShaderModule, entry_point? : String, constants? : @core.JsValue, buffers? : Array[GPUVertexBufferLayout]) -> Self
 pub fn GPUVertexState::to_js(Self) -> @core.JsValue
+pub impl @core.JsBox for GPUVertexState
+pub impl @core.JsUnbox for GPUVertexState
 
 #external
 pub type WGSLLanguageFeatures
 pub fn WGSLLanguageFeatures::has(Self, String) -> Bool
+pub impl @core.JsBox for WGSLLanguageFeatures
+pub impl @core.JsUnbox for WGSLLanguageFeatures
 
 // Type aliases
 

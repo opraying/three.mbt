@@ -506,6 +506,8 @@ pub let object3d_default_matrix_world_auto_update : @ref.Ref[Bool]
 
 pub let object3d_default_up : @math.Vector3
 
+pub fn performance_now() -> Double
+
 pub let texture_default_anisotropy : @ref.Ref[Int32]
 
 pub let texture_default_image : @ref.Ref[TextureImage]
@@ -2453,6 +2455,14 @@ pub(open) trait InterpolatedAttributeTarget {
 pub impl InterpolatedAttributeTarget for @math.Vector2
 pub impl InterpolatedAttributeTarget for @math.Vector3
 pub impl InterpolatedAttributeTarget for @math.Vector4
+
+pub(open) trait JsBox {
+  fn js_box(Self) -> JsValue
+}
+
+pub(open) trait JsUnbox {
+  fn js_unbox(JsValue) -> Self
+}
 
 pub(open) trait MaterialExtension {
   fn type_name(Self) -> String

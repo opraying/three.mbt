@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "moonbit-community/three/addons/math"
 
+import {
+  "moonbit-community/three/core",
+}
+
 // Values
 pub const DisplayP3ColorSpace : String = "display-p3"
 
@@ -32,6 +36,8 @@ pub fn SimplexNoise::new(random? : () -> Double) -> Self
 pub fn SimplexNoise::noise(Self, Double, Double) -> Double
 pub fn SimplexNoise::noise3d(Self, Double, Double, Double) -> Double
 pub fn SimplexNoise::noise4d(Self, Double, Double, Double, Double) -> Double
+pub impl @core.JsBox for SimplexNoise
+pub impl @core.JsUnbox for SimplexNoise
 
 // Type aliases
 
