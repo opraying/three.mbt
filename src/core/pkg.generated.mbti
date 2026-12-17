@@ -496,6 +496,8 @@ pub fn frustum_intersects_sprite(@math.Frustum, Object3D) -> Bool
 
 pub fn get_unlit_uniform_color_space(RenderTarget?, String) -> String
 
+pub fn has_host_video_provider() -> Bool
+
 pub fn log(String) -> Unit
 
 pub fn merge_uniforms(Array[Map[String, Uniform]]) -> Map[String, Uniform]
@@ -507,6 +509,8 @@ pub let object3d_default_matrix_world_auto_update : @ref.Ref[Bool]
 pub let object3d_default_up : @math.Vector3
 
 pub fn performance_now() -> Double
+
+pub fn register_host_video_provider((JsValue) -> (Int32, Int32, Array[Double])?) -> Unit
 
 pub let texture_default_anisotropy : @ref.Ref[Int32]
 
