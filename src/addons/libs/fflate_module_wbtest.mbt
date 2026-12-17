@@ -1,4 +1,7 @@
-// Tests of `unzlib_sync` against fflate's results.
+// Tests of `unzlib_sync` against fflate's results. These exercise the
+// JS `TextDecoder`/error helpers, so they are JS-only (their native
+// stubs abort); the native suite in this package is
+// `zstd_native_wbtest.mbt`.
 
 ///|
 #cfg(target = "js")
@@ -15,6 +18,7 @@ let fflate_test_hello : Array[Int32] = [
 ]
 
 ///|
+#cfg(target = "js")
 test "unzlib_sync inflates a zlib stream" {
   let out = unzlib_sync(@core.TypedArray::uint8(fflate_test_hello))
   assert_eq(fflate_test_text(out), "hello hello hello hello zlib")
@@ -22,6 +26,7 @@ test "unzlib_sync inflates a zlib stream" {
 }
 
 ///|
+#cfg(target = "js")
 test "unzlib_sync throws fflate's errors" {
   assert_eq(
     fflate_test_try(() => ignore(unzlib_sync(@core.TypedArray::uint8(0)))),

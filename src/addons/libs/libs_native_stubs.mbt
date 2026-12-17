@@ -90,26 +90,6 @@ fn ktx_parse_throw_error(message : String) -> Unit {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
-///|
-#cfg(target = "native")
-fn zstd_evaluate_module() -> @core.JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn zstd_new(cls : @core.JsValue) -> ZSTDDecoder {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn zstd_init(decoder : ZSTDDecoder) -> @core.JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn zstd_decode( decoder : ZSTDDecoder, array : @core.TypedArray, uncompressed_size : Double, ) -> @core.TypedArray {
-  abort("three: this JS-interop helper has no native twin yet")
-}
+// The ZSTDDecoder twins (`zstd_evaluate_module` / `zstd_new` /
+// `zstd_init` / `zstd_decode`) live in `zstd_native_decode.mbt`,
+// backed by the vendored `zstddeclib.c`.
