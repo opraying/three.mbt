@@ -1,11 +1,11 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonbit-community/three/renderers/webgpu"
+package "opraying/three/renderers/webgpu"
 
 import {
-  "moonbit-community/three/core",
-  "moonbit-community/three/math",
-  "moonbit-community/three/nodes",
-  "moonbit-community/three/renderers/gpu",
+  "opraying/three/core",
+  "opraying/three/math",
+  "opraying/three/nodes",
+  "opraying/three/renderers/gpu",
 }
 
 // Values

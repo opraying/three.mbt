@@ -1,8 +1,8 @@
 import {
-  "moonbit-community/three/webgpu" @three,
-  "moonbit-community/three/addons/tsl",
-  "moonbit-community/three/nodes",
-  "moonbit-community/three/addons/objects",
+  "opraying/three/webgpu" @three,
+  "opraying/three/addons/tsl",
+  "opraying/three/nodes",
+  "opraying/three/addons/objects",
 }
 
 options(

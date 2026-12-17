@@ -1,12 +1,12 @@
 import {
-  "moonbit-community/three/core",
-  "moonbit-community/three/math",
-  "moonbit-community/three/geometries",
-  "moonbit-community/three/nodes",
-  "moonbit-community/three/renderers/webgpu",
-  "moonbit-community/three/addons/controls",
-  "moonbit-community/three/addons/loaders" @addon_loaders,
-  "moonbit-community/three/addons/utils",
+  "opraying/three/core",
+  "opraying/three/math",
+  "opraying/three/geometries",
+  "opraying/three/nodes",
+  "opraying/three/renderers/webgpu",
+  "opraying/three/addons/controls",
+  "opraying/three/addons/loaders" @addon_loaders,
+  "opraying/three/addons/utils",
   "moonbitlang/core/math" @cmath,
 }
 

@@ -1,6 +1,6 @@
 import {
-  "moonbit-community/three/webgpu" @three,
-  "moonbit-community/three/addons/loaders" @gltf,
+  "opraying/three/webgpu" @three,
+  "opraying/three/addons/loaders" @gltf,
 }
 
 options(

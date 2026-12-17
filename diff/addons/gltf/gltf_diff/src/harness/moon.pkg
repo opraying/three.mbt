@@ -1,10 +1,10 @@
 import {
-  "moonbit-community/three/addons/loaders" @gltf,
-  "moonbit-community/three/addons/utils",
-  "moonbit-community/three/core",
-  "moonbit-community/three/math",
-  "moonbit-community/three/animation",
-  "moonbit-community/three/loaders",
+  "opraying/three/addons/loaders" @gltf,
+  "opraying/three/addons/utils",
+  "opraying/three/core",
+  "opraying/three/math",
+  "opraying/three/animation",
+  "opraying/three/loaders",
 }
 
 warnings = "-1-2-3"

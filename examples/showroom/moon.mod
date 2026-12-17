@@ -1,9 +1,9 @@
-name = "moonbit-community/three-showroom"
+name = "opraying/three-showroom"
 
 version = "0.1.0"
 
 import {
-  "moonbit-community/three@0.1.0",
+  "opraying/three@0.1.0",
 }
 
 preferred_target = "js"

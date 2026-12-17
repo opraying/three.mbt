@@ -1,14 +1,14 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonbit-community/three/nodes"
+package "opraying/three/nodes"
 
 import {
-  "moonbit-community/three/core",
-  "moonbit-community/three/math",
-  "moonbit-community/three/renderers/webgl",
   "moonbitlang/core/debug",
   "moonbitlang/core/json",
   "moonbitlang/core/ref",
   "moonbitlang/core/set",
+  "opraying/three/core",
+  "opraying/three/math",
+  "opraying/three/renderers/webgl",
 }
 
 // Values
@@ -7337,11 +7337,11 @@ pub fn Node::zzzw(Self) -> Self
 pub fn Node::zzzx(Self) -> Self
 pub fn Node::zzzy(Self) -> Self
 pub fn Node::zzzz(Self) -> Self
+pub impl Eq for Node
+pub impl Hash for Node
 pub impl @core.JsBox for Node
 pub impl @core.JsUnbox for Node
 pub impl IntoTsl for Node
-pub impl Eq for Node
-pub impl Hash for Node
 
 pub(all) struct NodeAttribute {
   mut name : String
@@ -10926,6 +10926,7 @@ pub impl IntoTsl for Int32
 pub impl IntoTsl for Double
 pub impl IntoTsl for String
 pub impl[T : IntoTsl] IntoTsl for T?
+pub impl[T : IntoTsl] IntoTsl for Array[T]
 pub impl IntoTsl for @core.BufferAttribute
 pub impl IntoTsl for @core.Object3D
 pub impl IntoTsl for @core.Texture
@@ -10937,7 +10938,6 @@ pub impl IntoTsl for @math.Matrix4
 pub impl IntoTsl for @math.Vector2
 pub impl IntoTsl for @math.Vector3
 pub impl IntoTsl for @math.Vector4
-pub impl[T : IntoTsl] IntoTsl for Array[T]
 
 pub(open) trait LightingClass {
   fn create_node(Self, Lighting, Array[@core.Object3D]) -> Node = _

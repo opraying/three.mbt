@@ -1,9 +1,9 @@
-name = "moonbit-community/three-diff-geometry-gaps"
+name = "opraying/three-diff-geometry-gaps"
 
 version = "0.1.0"
 
 import {
-  "moonbit-community/three@0.1.0",
+  "opraying/three@0.1.0",
 }
 
 source = "src"

@@ -1,15 +1,15 @@
 import {
   "moonbitlang/core/json",
   "moonbitlang/core/math" @cmath,
-  "moonbit-community/three/core",
-  "moonbit-community/three/math",
-  "moonbit-community/three/renderers/webgl",
-  "moonbit-community/three/loaders" @base_loaders,
-  "moonbit-community/three/nodes",
-  "moonbit-community/three/animation",
-  "moonbit-community/three/addons/utils",
-  "moonbit-community/three/addons/libs",
-  "moonbit-community/three/addons/math" @addon_math,
+  "opraying/three/core",
+  "opraying/three/math",
+  "opraying/three/renderers/webgl",
+  "opraying/three/loaders" @base_loaders,
+  "opraying/three/nodes",
+  "opraying/three/animation",
+  "opraying/three/addons/utils",
+  "opraying/three/addons/libs",
+  "opraying/three/addons/math" @addon_math,
 }
 
 import {

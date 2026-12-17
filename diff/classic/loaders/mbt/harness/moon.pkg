@@ -1,7 +1,7 @@
 import {
-  "moonbit-community/three/loaders" @loaders,
-  "moonbit-community/three/core",
-  "moonbit-community/three/math",
+  "opraying/three/loaders" @loaders,
+  "opraying/three/core",
+  "opraying/three/math",
   "moonbitlang/core/json",
   "moonbitlang/core/async/js_async",
 }

@@ -31,7 +31,7 @@ for demo in "${demos[@]}"; do
   (cd "$root/examples/$demo" && moon build --target js >/dev/null)
   mkdir -p "$out/$demo"
   cp "$root/examples/$demo/index.html" "$out/$demo/"
-  cp "$root/examples/$demo/_build/js/debug/build/moonbit-community/three-$demo/main/main.js" "$out/$demo/main.js"
+  cp "$root/examples/$demo/_build/js/debug/build/opraying/three-$demo/main/main.js" "$out/$demo/main.js"
 done
 
 # The upstream assets the demos reference, at the same paths below assets/.

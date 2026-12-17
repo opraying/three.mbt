@@ -38,7 +38,7 @@ export async function boot( name ) {
 
 	const candidates = [
 		'./main.js',
-		...[ 'debug', 'release' ].map( ( mode ) => `./_build/js/${ mode }/build/moonbit-community/three-${ name }/main/main.js` )
+		...[ 'debug', 'release' ].map( ( mode ) => `./_build/js/${ mode }/build/opraying/three-${ name }/main/main.js` )
 	];
 	for ( const path of candidates ) {
 

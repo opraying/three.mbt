@@ -1,7 +1,7 @@
 import {
-  "moonbit-community/three/core",
-  "moonbit-community/three/geometries",
-  "moonbit-community/three/math",
-  "moonbit-community/three/renderers/shaders",
+  "opraying/three/core",
+  "opraying/three/geometries",
+  "opraying/three/math",
+  "opraying/three/renderers/shaders",
   "moonbitlang/core/math" @cmath,
 }

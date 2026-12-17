@@ -1,11 +1,11 @@
 import {
-  "moonbit-community/three/core",
-  "moonbit-community/three/loaders" @loaders,
-  "moonbit-community/three/math",
-  "moonbit-community/three/nodes",
-  "moonbit-community/three/renderers/gpu",
-  "moonbit-community/three/renderers/webgl",
-  "moonbit-community/three/renderers/webgl_fallback",
+  "opraying/three/core",
+  "opraying/three/loaders" @loaders,
+  "opraying/three/math",
+  "opraying/three/nodes",
+  "opraying/three/renderers/gpu",
+  "opraying/three/renderers/webgl",
+  "opraying/three/renderers/webgl_fallback",
 }
 
 warnings = "-79"

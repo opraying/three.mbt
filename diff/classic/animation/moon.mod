@@ -1,9 +1,9 @@
-name = "moonbit-community/three-diff-animation"
+name = "opraying/three-diff-animation"
 
 version = "0.1.0"
 
 import {
-  "moonbit-community/three@0.1.0",
+  "opraying/three@0.1.0",
 }
 
 source = "src"

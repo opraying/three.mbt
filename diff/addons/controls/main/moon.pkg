@@ -1,9 +1,9 @@
 import {
-  "moonbit-community/three/core",
-  "moonbit-community/three/math",
-  "moonbit-community/three/extras",
-  "moonbit-community/three/geometries",
-  "moonbit-community/three/addons/controls",
+  "opraying/three/core",
+  "opraying/three/math",
+  "opraying/three/extras",
+  "opraying/three/geometries",
+  "opraying/three/addons/controls",
 }
 
 options(

@@ -1,8 +1,8 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonbit-community/three-showroom/main"
+package "opraying/three-showroom/main"
 
 import {
-  "moonbit-community/three/core",
+  "opraying/three/core",
 }
 
 // Values

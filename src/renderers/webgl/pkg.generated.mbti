@@ -1,10 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonbit-community/three/renderers/webgl"
+package "opraying/three/renderers/webgl"
 
 import {
-  "moonbit-community/three/core",
-  "moonbit-community/three/math",
   "moonbitlang/core/json",
+  "opraying/three/core",
+  "opraying/three/math",
 }
 
 // Values
@@ -2408,9 +2408,9 @@ pub(open) trait GLData {
 }
 pub impl[T : GLData] GLData for T?
 pub impl[T] GLData for FixedArray[T]
+pub impl[T] GLData for Array[T]
 pub impl GLData for @core.JsValue
 pub impl GLData for @core.TypedArray
-pub impl[T] GLData for Array[T]
 
 pub(open) trait LightProbeGridSource {
   fn texture(Self) -> @core.Texture?

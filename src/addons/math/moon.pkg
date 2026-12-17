@@ -1,11 +1,11 @@
 import {
-  "moonbit-community/three/core",
-  "moonbit-community/three/math",
+  "opraying/three/core",
+  "opraying/three/math",
 }
 
 import {
-  "moonbit-community/three/addons/math" @addon_math,
-  "moonbit-community/three/math" @three_math,
+  "opraying/three/addons/math" @addon_math,
+  "opraying/three/math" @three_math,
 } for "test"
 
 warnings = "-79"

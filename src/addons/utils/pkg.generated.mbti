@@ -1,11 +1,11 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonbit-community/three/addons/utils"
+package "opraying/three/addons/utils"
 
 import {
-  "moonbit-community/three/animation",
-  "moonbit-community/three/core",
-  "moonbit-community/three/math",
-  "moonbit-community/three/nodes",
+  "opraying/three/animation",
+  "opraying/three/core",
+  "opraying/three/math",
+  "opraying/three/nodes",
 }
 
 // Values

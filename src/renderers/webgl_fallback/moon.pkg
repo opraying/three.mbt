@@ -1,12 +1,12 @@
 import {
-  "moonbit-community/three/core",
-  "moonbit-community/three/math",
-  "moonbit-community/three/nodes",
-  "moonbit-community/three/renderers/webgl",
+  "opraying/three/core",
+  "opraying/three/math",
+  "opraying/three/nodes",
+  "opraying/three/renderers/webgl",
 }
 
 import {
-  "moonbit-community/three/geometries",
+  "opraying/three/geometries",
   "moonbitlang/core/math" @cmath,
 } for "test"
 

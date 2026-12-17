@@ -1,12 +1,12 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonbit-community/three/addons/tsl"
+package "opraying/three/addons/tsl"
 
 import {
-  "moonbit-community/three/core",
-  "moonbit-community/three/math",
-  "moonbit-community/three/nodes",
-  "moonbit-community/three/renderers/webgl",
   "moonbitlang/core/ref",
+  "opraying/three/core",
+  "opraying/three/math",
+  "opraying/three/nodes",
+  "opraying/three/renderers/webgl",
 }
 
 // Values

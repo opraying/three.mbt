@@ -1,5 +1,5 @@
 import {
-  "moonbit-community/three/webgpu" @three,
+  "opraying/three/webgpu" @three,
   "moonbitlang/core/math",
 }
 

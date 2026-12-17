@@ -1,8 +1,8 @@
 import {
-  "moonbit-community/three/core",
-  "moonbit-community/three/addons/libs" @libs,
-  "moonbit-community/three/addons/loaders" @aloaders,
-  "moonbit-community/three/loaders" @loaders,
+  "opraying/three/core",
+  "opraying/three/addons/libs" @libs,
+  "opraying/three/addons/loaders" @aloaders,
+  "opraying/three/loaders" @loaders,
 }
 
 warnings = "-1-2-3"

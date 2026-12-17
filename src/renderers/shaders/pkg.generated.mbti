@@ -1,9 +1,9 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonbit-community/three/renderers/shaders"
+package "opraying/three/renderers/shaders"
 
 import {
-  "moonbit-community/three/core",
   "moonbitlang/core/json",
+  "opraying/three/core",
 }
 
 // Values

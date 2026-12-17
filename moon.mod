@@ -1,10 +1,10 @@
-name = "moonbit-community/three"
+name = "opraying/three"
 
 version = "0.2.0"
 
 readme = "README.md"
 
-repository = "https://github.com/moonbit-community/three.mbt"
+repository = "https://github.com/opraying/three.mbt"
 
 license = "MIT"
 

@@ -1,5 +1,5 @@
 import {
-  "moonbit-community/three/math" @math,
+  "opraying/three/math" @math,
   "moonbitlang/core/json",
   "moonbitlang/core/math" @libm,
 }

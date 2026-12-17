@@ -1,18 +1,18 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonbit-community/three/webgpu"
+package "opraying/three/webgpu"
 
 import {
-  "moonbit-community/three/animation",
-  "moonbit-community/three/audio",
-  "moonbit-community/three/core",
-  "moonbit-community/three/extras",
-  "moonbit-community/three/geometries",
-  "moonbit-community/three/helpers",
-  "moonbit-community/three/loaders",
-  "moonbit-community/three/math",
-  "moonbit-community/three/renderers/webgl",
-  "moonbit-community/three/renderers/webgl_fallback",
   "moonbitlang/core/json",
+  "opraying/three/animation",
+  "opraying/three/audio",
+  "opraying/three/core",
+  "opraying/three/extras",
+  "opraying/three/geometries",
+  "opraying/three/helpers",
+  "opraying/three/loaders",
+  "opraying/three/math",
+  "opraying/three/renderers/webgl",
+  "opraying/three/renderers/webgl_fallback",
 }
 
 // Values
@@ -472,283 +472,283 @@ pub const ZeroSlopeEnding : Int32 = 2401
 
 pub const ZeroStencilOp : Int32 = 0
 
-pub fn abs(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn abs(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let aces_filmic_tone_mapping : @moonbit-community/three/nodes.Node
+pub let aces_filmic_tone_mapping : @opraying/three/nodes.Node
 
-pub fn acos(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn acos(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn acosh(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn acosh(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn add(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn add(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
 pub fn add_node_element(String) -> Unit
 
-pub fn add_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn add_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub let agx_tone_mapping : @moonbit-community/three/nodes.Node
+pub let agx_tone_mapping : @opraying/three/nodes.Node
 
-pub fn all(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn all(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let alpha_t : @moonbit-community/three/nodes.Node
+pub let alpha_t : @opraying/three/nodes.Node
 
-pub let ambient_occlusion : @moonbit-community/three/nodes.Node
+pub let ambient_occlusion : @opraying/three/nodes.Node
 
-pub fn and_(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn and_(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let anisotropy : @moonbit-community/three/nodes.Node
+pub let anisotropy : @opraying/three/nodes.Node
 
-pub let anisotropy_b : @moonbit-community/three/nodes.Node
+pub let anisotropy_b : @opraying/three/nodes.Node
 
-pub let anisotropy_t : @moonbit-community/three/nodes.Node
+pub let anisotropy_t : @opraying/three/nodes.Node
 
-pub fn any(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn any(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn array(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn array(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub fn array_of_type(String, Int32) -> @moonbit-community/three/nodes.Node
+pub fn array_of_type(String, Int32) -> @opraying/three/nodes.Node
 
-pub fn asin(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn asin(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn asinh(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn asinh(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn assign(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn assign(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn atan(&@moonbit-community/three/nodes.IntoTsl, x? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn atan(&@opraying/three/nodes.IntoTsl, x? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn atanh(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn atanh(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn atomic_add(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn atomic_add(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn atomic_and(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn atomic_and(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn atomic_func(String, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl?) -> @moonbit-community/three/nodes.Node
+pub fn atomic_func(String, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl?) -> @opraying/three/nodes.Node
 
-pub fn atomic_load(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn atomic_load(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn atomic_max(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn atomic_max(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn atomic_min(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn atomic_min(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn atomic_or(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn atomic_or(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn atomic_store(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn atomic_store(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn atomic_sub(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn atomic_sub(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn atomic_xor(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn atomic_xor(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let attenuation_color : @moonbit-community/three/nodes.Node
+pub let attenuation_color : @opraying/three/nodes.Node
 
-pub let attenuation_distance : @moonbit-community/three/nodes.Node
+pub let attenuation_distance : @opraying/three/nodes.Node
 
-pub fn attribute(String, node_type? : String) -> @moonbit-community/three/nodes.Node
+pub fn attribute(String, node_type? : String) -> @opraying/three/nodes.Node
 
-pub fn attribute_array(Int32, type_? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn attribute_array(Int32, type_? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let background_blurriness : @moonbit-community/three/nodes.Node
+pub let background_blurriness : @opraying/three/nodes.Node
 
-pub let background_intensity : @moonbit-community/three/nodes.Node
+pub let background_intensity : @opraying/three/nodes.Node
 
-pub let background_rotation : @moonbit-community/three/nodes.Node
+pub let background_rotation : @opraying/three/nodes.Node
 
-pub let basic_point_shadow_filter : @moonbit-community/three/nodes.Node
+pub let basic_point_shadow_filter : @opraying/three/nodes.Node
 
-pub let basic_shadow_filter : @moonbit-community/three/nodes.Node
+pub let basic_shadow_filter : @opraying/three/nodes.Node
 
-pub let batch : @moonbit-community/three/nodes.Node
+pub let batch : @opraying/three/nodes.Node
 
-pub let batch_color : @moonbit-community/three/nodes.Node
+pub let batch_color : @opraying/three/nodes.Node
 
-pub let batch_indirect_index : @moonbit-community/three/nodes.Node
+pub let batch_indirect_index : @opraying/three/nodes.Node
 
-pub let bent_normal_view : @moonbit-community/three/nodes.Node
+pub let bent_normal_view : @opraying/three/nodes.Node
 
-pub let billboarding : @moonbit-community/three/nodes.Node
+pub let billboarding : @opraying/three/nodes.Node
 
-pub fn bit_and(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn bit_and(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn bit_not(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn bit_not(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn bit_or(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn bit_or(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn bit_xor(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn bit_xor(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let bitangent_geometry : @moonbit-community/three/nodes.Node
+pub let bitangent_geometry : @opraying/three/nodes.Node
 
-pub let bitangent_local : @moonbit-community/three/nodes.Node
+pub let bitangent_local : @opraying/three/nodes.Node
 
-pub let bitangent_view : @moonbit-community/three/nodes.Node
+pub let bitangent_view : @opraying/three/nodes.Node
 
-pub let bitangent_view_frame : @moonbit-community/three/nodes.Node
+pub let bitangent_view_frame : @opraying/three/nodes.Node
 
-pub let bitangent_world : @moonbit-community/three/nodes.Node
+pub let bitangent_world : @opraying/three/nodes.Node
 
-pub fn bitcast(&@moonbit-community/three/nodes.IntoTsl, String) -> @moonbit-community/three/nodes.Node
+pub fn bitcast(&@opraying/three/nodes.IntoTsl, String) -> @opraying/three/nodes.Node
 
-pub let blend_burn : @moonbit-community/three/nodes.Node
+pub let blend_burn : @opraying/three/nodes.Node
 
-pub let blend_color : @moonbit-community/three/nodes.Node
+pub let blend_color : @opraying/three/nodes.Node
 
-pub let blend_dodge : @moonbit-community/three/nodes.Node
+pub let blend_dodge : @opraying/three/nodes.Node
 
-pub let blend_overlay : @moonbit-community/three/nodes.Node
+pub let blend_overlay : @opraying/three/nodes.Node
 
-pub let blend_screen : @moonbit-community/three/nodes.Node
+pub let blend_screen : @opraying/three/nodes.Node
 
-pub fn bool(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn bool(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn bool_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn bool_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub let brdf_eon : @moonbit-community/three/nodes.Node
+pub let brdf_eon : @opraying/three/nodes.Node
 
-pub let brdf_ggx : @moonbit-community/three/nodes.Node
+pub let brdf_ggx : @opraying/three/nodes.Node
 
-pub let brdf_lambert : @moonbit-community/three/nodes.Node
+pub let brdf_lambert : @opraying/three/nodes.Node
 
-pub let brdf_sheen : @moonbit-community/three/nodes.Node
+pub let brdf_sheen : @opraying/three/nodes.Node
 
 pub fn break_() -> Unit
 
-pub fn buffer(&@moonbit-community/three/nodes.IntoTsl, String, Int32) -> @moonbit-community/three/nodes.Node
+pub fn buffer(&@opraying/three/nodes.IntoTsl, String, Int32) -> @opraying/three/nodes.Node
 
-pub fn buffer_attribute(&@moonbit-community/three/nodes.IntoBufferAttributeValue, type_? : String, stride? : Int32, offset? : Int32) -> @moonbit-community/three/nodes.Node
+pub fn buffer_attribute(&@opraying/three/nodes.IntoBufferAttributeValue, type_? : String, stride? : Int32, offset? : Int32) -> @opraying/three/nodes.Node
 
-pub fn builtin(String) -> @moonbit-community/three/nodes.Node
+pub fn builtin(String) -> @opraying/three/nodes.Node
 
-pub fn builtin_ao_context(@moonbit-community/three/nodes.Node, node? : @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn builtin_ao_context(@opraying/three/nodes.Node, node? : @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn builtin_gi_context(@moonbit-community/three/nodes.Node, @moonbit-community/three/nodes.Node, node? : @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn builtin_gi_context(@opraying/three/nodes.Node, @opraying/three/nodes.Node, node? : @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn builtin_shadow_context(@moonbit-community/three/nodes.Node, @core.Object3D, node? : @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn builtin_shadow_context(@opraying/three/nodes.Node, @core.Object3D, node? : @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn bump_map(&@moonbit-community/three/nodes.IntoTsl, scale_node? : &@moonbit-community/three/nodes.IntoTsl, normal_node? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn bump_map(&@opraying/three/nodes.IntoTsl, scale_node? : &@opraying/three/nodes.IntoTsl, normal_node? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn bvec2(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn bvec2(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn bvec2_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn bvec2_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub fn bvec3(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn bvec3(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn bvec3_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn bvec3_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub fn bvec4(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn bvec4(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn bvec4_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn bvec4_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub fn bypass(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn bypass(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn cache(&@moonbit-community/three/nodes.IntoTsl, parent? : Bool) -> @moonbit-community/three/nodes.Node
+pub fn cache(&@opraying/three/nodes.IntoTsl, parent? : Bool) -> @opraying/three/nodes.Node
 
-pub let camera_far : @moonbit-community/three/nodes.Node
+pub let camera_far : @opraying/three/nodes.Node
 
 pub fn camera_far_of(@core.Object3D) -> Double
 
-pub let camera_index : @moonbit-community/three/nodes.Node
+pub let camera_index : @opraying/three/nodes.Node
 
-pub let camera_near : @moonbit-community/three/nodes.Node
+pub let camera_near : @opraying/three/nodes.Node
 
 pub fn camera_near_of(@core.Object3D) -> Double
 
-pub let camera_normal_matrix : @moonbit-community/three/nodes.Node
+pub let camera_normal_matrix : @opraying/three/nodes.Node
 
-pub let camera_position : @moonbit-community/three/nodes.Node
+pub let camera_position : @opraying/three/nodes.Node
 
-pub let camera_projection_matrix : @moonbit-community/three/nodes.Node
+pub let camera_projection_matrix : @opraying/three/nodes.Node
 
-pub let camera_projection_matrix_inverse : @moonbit-community/three/nodes.Node
+pub let camera_projection_matrix_inverse : @opraying/three/nodes.Node
 
-pub let camera_view_matrix : @moonbit-community/three/nodes.Node
+pub let camera_view_matrix : @opraying/three/nodes.Node
 
-pub let camera_viewport : @moonbit-community/three/nodes.Node
+pub let camera_viewport : @opraying/three/nodes.Node
 
-pub let camera_world_matrix : @moonbit-community/three/nodes.Node
+pub let camera_world_matrix : @opraying/three/nodes.Node
 
-pub fn cbrt(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn cbrt(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let cdl : @moonbit-community/three/nodes.Node
+pub let cdl : @opraying/three/nodes.Node
 
-pub fn ceil(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn ceil(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let checker : @moonbit-community/three/nodes.Node
+pub let checker : @opraying/three/nodes.Node
 
-pub let cineon_tone_mapping : @moonbit-community/three/nodes.Node
+pub let cineon_tone_mapping : @opraying/three/nodes.Node
 
-pub fn clamp(&@moonbit-community/three/nodes.IntoTsl, low? : &@moonbit-community/three/nodes.IntoTsl, high? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn clamp(&@opraying/three/nodes.IntoTsl, low? : &@opraying/three/nodes.IntoTsl, high? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let clearcoat : @moonbit-community/three/nodes.Node
+pub let clearcoat : @opraying/three/nodes.Node
 
-pub let clearcoat_normal_view : @moonbit-community/three/nodes.Node
+pub let clearcoat_normal_view : @opraying/three/nodes.Node
 
-pub let clearcoat_roughness : @moonbit-community/three/nodes.Node
+pub let clearcoat_roughness : @opraying/three/nodes.Node
 
-pub let clip_space : @moonbit-community/three/nodes.Node
+pub let clip_space : @opraying/three/nodes.Node
 
-pub fn clipping() -> @moonbit-community/three/nodes.Node
+pub fn clipping() -> @opraying/three/nodes.Node
 
-pub fn clipping_alpha() -> @moonbit-community/three/nodes.Node
+pub fn clipping_alpha() -> @opraying/three/nodes.Node
 
-pub fn code(String, includes? : Array[@moonbit-community/three/nodes.Node], language? : String) -> @moonbit-community/three/nodes.Node
+pub fn code(String, includes? : Array[@opraying/three/nodes.Node], language? : String) -> @opraying/three/nodes.Node
 
-pub fn color(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn color(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
 pub let color_management : @math.ColorManagement
 
-pub fn color_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn color_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub fn color_space_to_working(&@moonbit-community/three/nodes.IntoTsl, String) -> @moonbit-community/three/nodes.Node
+pub fn color_space_to_working(&@opraying/three/nodes.IntoTsl, String) -> @opraying/three/nodes.Node
 
-pub fn compute(&@moonbit-community/three/nodes.IntoTsl, Int32, workgroup_size? : Array[Int32]) -> @moonbit-community/three/nodes.Node
+pub fn compute(&@opraying/three/nodes.IntoTsl, Int32, workgroup_size? : Array[Int32]) -> @opraying/three/nodes.Node
 
-pub fn compute_kernel(&@moonbit-community/three/nodes.IntoTsl, workgroup_size? : Array[Int32]) -> @moonbit-community/three/nodes.Node
+pub fn compute_kernel(&@opraying/three/nodes.IntoTsl, workgroup_size? : Array[Int32]) -> @opraying/three/nodes.Node
 
-pub let compute_skinning : @moonbit-community/three/nodes.Node
+pub let compute_skinning : @opraying/three/nodes.Node
 
-pub fn const_(&@moonbit-community/three/nodes.IntoTsl, name? : String) -> @moonbit-community/three/nodes.Node
+pub fn const_(&@opraying/three/nodes.IntoTsl, name? : String) -> @opraying/three/nodes.Node
 
-pub fn context(node? : @moonbit-community/three/nodes.Node, value? : @moonbit-community/three/nodes.NodeContext) -> @moonbit-community/three/nodes.Node
+pub fn context(node? : @opraying/three/nodes.Node, value? : @opraying/three/nodes.NodeContext) -> @opraying/three/nodes.Node
 
 pub fn continue_() -> Unit
 
-pub fn convert(&@moonbit-community/three/nodes.IntoTsl, String) -> @moonbit-community/three/nodes.Node
+pub fn convert(&@opraying/three/nodes.IntoTsl, String) -> @opraying/three/nodes.Node
 
-pub fn convert_color_space(&@moonbit-community/three/nodes.IntoTsl, String, String) -> @moonbit-community/three/nodes.Node
+pub fn convert_color_space(&@opraying/three/nodes.IntoTsl, String, String) -> @opraying/three/nodes.Node
 
-pub fn convert_to_texture(@moonbit-community/three/nodes.Node, width? : Double, height? : Double, auto_update? : Bool, resolution_scale? : Double, type_? : Int32) -> @moonbit-community/three/nodes.Node
+pub fn convert_to_texture(@opraying/three/nodes.Node, width? : Double, height? : Double, auto_update? : Bool, resolution_scale? : Double, type_? : Int32) -> @opraying/three/nodes.Node
 
-pub fn cos(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn cos(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn cosh(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn cosh(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn count_leading_zeros(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn count_leading_zeros(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn count_one_bits(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn count_one_bits(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn count_trailing_zeros(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn count_trailing_zeros(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
 pub fn create_canvas_element() -> @webgl.HTMLCanvasElement
 
-pub fn cross(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn cross(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn cube_texture(&@moonbit-community/three/nodes.IntoTsl, uv_node? : &@moonbit-community/three/nodes.IntoTsl, level_node? : &@moonbit-community/three/nodes.IntoTsl, bias_node? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn cube_texture(&@opraying/three/nodes.IntoTsl, uv_node? : &@opraying/three/nodes.IntoTsl, level_node? : &@opraying/three/nodes.IntoTsl, bias_node? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn cube_texture_base(&@moonbit-community/three/nodes.IntoTsl, uv_node? : &@moonbit-community/three/nodes.IntoTsl, level_node? : &@moonbit-community/three/nodes.IntoTsl, bias_node? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn cube_texture_base(&@opraying/three/nodes.IntoTsl, uv_node? : &@opraying/three/nodes.IntoTsl, level_node? : &@opraying/three/nodes.IntoTsl, bias_node? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn d_fdx(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn d_fdx(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn d_fdy(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn d_fdy(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let d_ggx : @moonbit-community/three/nodes.Node
+pub let d_ggx : @opraying/three/nodes.Node
 
-pub let d_ggx_anisotropic : @moonbit-community/three/nodes.Node
+pub let d_ggx_anisotropic : @opraying/three/nodes.Node
 
-pub let dash_size : @moonbit-community/three/nodes.Node
+pub let dash_size : @opraying/three/nodes.Node
 
-pub fn debug_(&@moonbit-community/three/nodes.IntoTsl, callback? : (@moonbit-community/three/nodes.NodeBuilder, String) -> Unit) -> @moonbit-community/three/nodes.Node
+pub fn debug_(&@opraying/three/nodes.IntoTsl, callback? : (@opraying/three/nodes.NodeBuilder, String) -> Unit) -> @opraying/three/nodes.Node
 
-pub let decrement : @moonbit-community/three/nodes.Node
+pub let decrement : @opraying/three/nodes.Node
 
-pub let decrement_before : @moonbit-community/three/nodes.Node
+pub let decrement_before : @opraying/three/nodes.Node
 
 pub let default_build_stages : Array[String]
 
@@ -756,539 +756,539 @@ pub let default_loading_manager : @loaders.LoadingManager
 
 pub let default_shader_stages : Array[String]
 
-pub fn defined(@moonbit-community/three/nodes.TslValue) -> Bool
+pub fn defined(@opraying/three/nodes.TslValue) -> Bool
 
-pub fn degrees(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn degrees(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let delta_time : @moonbit-community/three/nodes.Node
+pub let delta_time : @opraying/three/nodes.Node
 
-pub let density_fog_factor : @moonbit-community/three/nodes.Node
+pub let density_fog_factor : @opraying/three/nodes.Node
 
-pub let depth : @moonbit-community/three/nodes.Node
+pub let depth : @opraying/three/nodes.Node
 
-pub fn depth_pass(@core.Object3D, @core.Object3D, options? : @moonbit-community/three/nodes.PassNodeOptions) -> @moonbit-community/three/nodes.Node
+pub fn depth_pass(@core.Object3D, @core.Object3D, options? : @opraying/three/nodes.PassNodeOptions) -> @opraying/three/nodes.Node
 
-pub fn determinant(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn determinant(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let dfglut : @moonbit-community/three/nodes.Node
+pub let dfglut : @opraying/three/nodes.Node
 
-pub fn difference(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn difference(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let diffuse_color : @moonbit-community/three/nodes.Node
+pub let diffuse_color : @opraying/three/nodes.Node
 
-pub let diffuse_contribution : @moonbit-community/three/nodes.Node
+pub let diffuse_contribution : @opraying/three/nodes.Node
 
-pub let diffuse_roughness : @moonbit-community/three/nodes.Node
+pub let diffuse_roughness : @opraying/three/nodes.Node
 
-pub fn direct_point_light(color~ : @moonbit-community/three/nodes.Node, light_vector~ : @moonbit-community/three/nodes.Node, cutoff_distance~ : @moonbit-community/three/nodes.Node, decay_exponent~ : @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.LightData
+pub fn direct_point_light(color~ : @opraying/three/nodes.Node, light_vector~ : @opraying/three/nodes.Node, cutoff_distance~ : @opraying/three/nodes.Node, decay_exponent~ : @opraying/three/nodes.Node) -> @opraying/three/nodes.LightData
 
-pub fn discard(conditional? : &@moonbit-community/three/nodes.IntoTsl) -> Unit
+pub fn discard(conditional? : &@opraying/three/nodes.IntoTsl) -> Unit
 
-pub let dispersion : @moonbit-community/three/nodes.Node
+pub let dispersion : @opraying/three/nodes.Node
 
-pub fn distance(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn distance(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn div(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn div(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn div_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn div_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub fn dot(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn dot(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn dot4_i8_packed(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn dot4_i8_packed(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn dot4_u8_packed(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn dot4_u8_packed(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let draw_index : @moonbit-community/three/nodes.Node
+pub let draw_index : @opraying/three/nodes.Node
 
-pub fn dynamic_buffer_attribute(&@moonbit-community/three/nodes.IntoBufferAttributeValue, type_? : String, stride? : Int32, offset? : Int32) -> @moonbit-community/three/nodes.Node
+pub fn dynamic_buffer_attribute(&@opraying/three/nodes.IntoBufferAttributeValue, type_? : String, stride? : Int32, offset? : Int32) -> @opraying/three/nodes.Node
 
-pub fn element(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn element(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let emissive : @moonbit-community/three/nodes.Node
+pub let emissive : @opraying/three/nodes.Node
 
-pub let environment_brdf : @moonbit-community/three/nodes.Node
+pub let environment_brdf : @opraying/three/nodes.Node
 
-pub let eon_directional_albedo : @moonbit-community/three/nodes.Node
+pub let eon_directional_albedo : @opraying/three/nodes.Node
 
-pub let epsilon : @moonbit-community/three/nodes.Node
+pub let epsilon : @opraying/three/nodes.Node
 
-pub fn equal(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn equal(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let equirect_direction : @moonbit-community/three/nodes.Node
+pub let equirect_direction : @opraying/three/nodes.Node
 
-pub let equirect_uv : @moonbit-community/three/nodes.Node
+pub let equirect_uv : @opraying/three/nodes.Node
 
 pub fn error(String) -> Unit
 
-pub fn exp(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn exp(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn exp2(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn exp2(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let exponential_height_fog_factor : @moonbit-community/three/nodes.Node
+pub let exponential_height_fog_factor : @opraying/three/nodes.Node
 
-pub fn expression(String, node_type? : String) -> @moonbit-community/three/nodes.Node
+pub fn expression(String, node_type? : String) -> @opraying/three/nodes.Node
 
-pub let f_schlick : @moonbit-community/three/nodes.Node
+pub let f_schlick : @opraying/three/nodes.Node
 
-pub let face_direction : @moonbit-community/three/nodes.Node
+pub let face_direction : @opraying/three/nodes.Node
 
-pub fn face_forward(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn face_forward(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn faceforward(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn faceforward(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn float(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn float(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn float_bits_to_int(@moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn float_bits_to_int(@opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn float_bits_to_uint(@moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn float_bits_to_uint(@opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn float_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn float_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub fn floor(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn floor(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn fn_((@moonbit-community/three/nodes.FnInputs, @moonbit-community/three/nodes.NodeBuilder) -> @moonbit-community/three/nodes.Node?, layout? : @moonbit-community/three/nodes.FnLayoutArg) -> @moonbit-community/three/nodes.Node
+pub fn fn_((@opraying/three/nodes.FnInputs, @opraying/three/nodes.NodeBuilder) -> @opraying/three/nodes.Node?, layout? : @opraying/three/nodes.FnLayoutArg) -> @opraying/three/nodes.Node
 
-pub let fog : @moonbit-community/three/nodes.Node
+pub let fog : @opraying/three/nodes.Node
 
-pub fn fract(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn fract(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let frame_group : @moonbit-community/three/nodes.Node
+pub let frame_group : @opraying/three/nodes.Node
 
-pub let frame_id : @moonbit-community/three/nodes.Node
+pub let frame_id : @opraying/three/nodes.Node
 
-pub let front_facing : @moonbit-community/three/nodes.Node
+pub let front_facing : @opraying/three/nodes.Node
 
-pub fn function_call(&@moonbit-community/three/nodes.IntoTsl, Array[@moonbit-community/three/nodes.TslValue]) -> @moonbit-community/three/nodes.Node
+pub fn function_call(&@opraying/three/nodes.IntoTsl, Array[@opraying/three/nodes.TslValue]) -> @opraying/three/nodes.Node
 
-pub fn fwidth(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn fwidth(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn gain(@moonbit-community/three/nodes.Node, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn gain(@opraying/three/nodes.Node, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let gap_size : @moonbit-community/three/nodes.Node
+pub let gap_size : @opraying/three/nodes.Node
 
-pub fn get_const_node_type(@moonbit-community/three/nodes.TslValue) -> String?
+pub fn get_const_node_type(@opraying/three/nodes.TslValue) -> String?
 
-pub fn get_current_stack() -> @moonbit-community/three/nodes.StackNode?
+pub fn get_current_stack() -> @opraying/three/nodes.StackNode?
 
-pub let get_distance_attenuation : @moonbit-community/three/nodes.Node
+pub let get_distance_attenuation : @opraying/three/nodes.Node
 
-pub let get_geometry_roughness : @moonbit-community/three/nodes.Node
+pub let get_geometry_roughness : @opraying/three/nodes.Node
 
-pub let get_normal_from_depth : @moonbit-community/three/nodes.Node
+pub let get_normal_from_depth : @opraying/three/nodes.Node
 
-pub let get_parallax_correct_normal : @moonbit-community/three/nodes.Node
+pub let get_parallax_correct_normal : @opraying/three/nodes.Node
 
-pub let get_roughness : @moonbit-community/three/nodes.Node
+pub let get_roughness : @opraying/three/nodes.Node
 
-pub let get_screen_position : @moonbit-community/three/nodes.Node
+pub let get_screen_position : @opraying/three/nodes.Node
 
-pub let get_screen_position_from_clip : @moonbit-community/three/nodes.Node
+pub let get_screen_position_from_clip : @opraying/three/nodes.Node
 
-pub let get_sh_irradiance_at : @moonbit-community/three/nodes.Node
+pub let get_sh_irradiance_at : @opraying/three/nodes.Node
 
 pub fn get_texture_index(Array[@core.Texture], String) -> Int32
 
-pub let get_view_position : @moonbit-community/three/nodes.Node
+pub let get_view_position : @opraying/three/nodes.Node
 
-pub let global_id : @moonbit-community/three/nodes.Node
+pub let global_id : @opraying/three/nodes.Node
 
-pub fn glsl(String, includes? : Array[@moonbit-community/three/nodes.Node]) -> @moonbit-community/three/nodes.Node
+pub fn glsl(String, includes? : Array[@opraying/three/nodes.Node]) -> @opraying/three/nodes.Node
 
-pub fn glsl_fn(String, includes? : Array[@moonbit-community/three/nodes.Node]) -> @moonbit-community/three/nodes.Node
+pub fn glsl_fn(String, includes? : Array[@opraying/three/nodes.Node]) -> @opraying/three/nodes.Node
 
-pub let grayscale : @moonbit-community/three/nodes.Node
+pub let grayscale : @opraying/three/nodes.Node
 
-pub fn greater_than(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn greater_than(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn greater_than_equal(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn greater_than_equal(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let half_pi : @moonbit-community/three/nodes.Node
+pub let half_pi : @opraying/three/nodes.Node
 
-pub fn hardware_clipping() -> @moonbit-community/three/nodes.Node
+pub fn hardware_clipping() -> @opraying/three/nodes.Node
 
-pub let hash_tsl : @moonbit-community/three/nodes.Node
+pub let hash_tsl : @opraying/three/nodes.Node
 
-pub let highp_model_normal_view_matrix : @moonbit-community/three/nodes.Node
+pub let highp_model_normal_view_matrix : @opraying/three/nodes.Node
 
-pub let highp_model_view_matrix : @moonbit-community/three/nodes.Node
+pub let highp_model_view_matrix : @opraying/three/nodes.Node
 
-pub let hue : @moonbit-community/three/nodes.Node
+pub let hue : @opraying/three/nodes.Node
 
-pub fn if_(&@moonbit-community/three/nodes.IntoTsl, () -> Unit) -> @moonbit-community/three/nodes.StackNode
+pub fn if_(&@opraying/three/nodes.IntoTsl, () -> Unit) -> @opraying/three/nodes.StackNode
 
-pub fn if_value(&@moonbit-community/three/nodes.IntoTsl, () -> @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.StackNode
+pub fn if_value(&@opraying/three/nodes.IntoTsl, () -> @opraying/three/nodes.Node) -> @opraying/three/nodes.StackNode
 
-pub let increment : @moonbit-community/three/nodes.Node
+pub let increment : @opraying/three/nodes.Node
 
-pub let increment_before : @moonbit-community/three/nodes.Node
+pub let increment_before : @opraying/three/nodes.Node
 
-pub let infinity : @moonbit-community/three/nodes.Node
+pub let infinity : @opraying/three/nodes.Node
 
-pub fn inspect_(&@moonbit-community/three/nodes.IntoTsl, name? : String, callback? : (@moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn inspect_(&@opraying/three/nodes.IntoTsl, name? : String, callback? : (@opraying/three/nodes.Node) -> @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub let instance : @moonbit-community/three/nodes.Node
+pub let instance : @opraying/three/nodes.Node
 
-pub let instance_color : @moonbit-community/three/nodes.Node
+pub let instance_color : @opraying/three/nodes.Node
 
-pub let instance_index : @moonbit-community/three/nodes.Node
+pub let instance_index : @opraying/three/nodes.Node
 
-pub fn instanced_array(Int32, type_? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn instanced_array(Int32, type_? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn instanced_buffer_attribute(&@moonbit-community/three/nodes.IntoBufferAttributeValue, type_? : String, stride? : Int32, offset? : Int32) -> @moonbit-community/three/nodes.Node
+pub fn instanced_buffer_attribute(&@opraying/three/nodes.IntoBufferAttributeValue, type_? : String, stride? : Int32, offset? : Int32) -> @opraying/three/nodes.Node
 
-pub fn instanced_dynamic_buffer_attribute(&@moonbit-community/three/nodes.IntoBufferAttributeValue, type_? : String, stride? : Int32, offset? : Int32) -> @moonbit-community/three/nodes.Node
+pub fn instanced_dynamic_buffer_attribute(&@opraying/three/nodes.IntoBufferAttributeValue, type_? : String, stride? : Int32, offset? : Int32) -> @opraying/three/nodes.Node
 
-pub let instanced_mesh : @moonbit-community/three/nodes.Node
+pub let instanced_mesh : @opraying/three/nodes.Node
 
-pub fn int(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn int(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn int_bits_to_float(@moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn int_bits_to_float(@opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn int_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn int_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub let interleaved_gradient_noise : @moonbit-community/three/nodes.Node
+pub let interleaved_gradient_noise : @opraying/three/nodes.Node
 
-pub fn inverse(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn inverse(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn inverse_sqrt(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn inverse_sqrt(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn inversesqrt(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn inversesqrt(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let invocation_local_index : @moonbit-community/three/nodes.Node
+pub let invocation_local_index : @opraying/three/nodes.Node
 
-pub let invocation_subgroup_index : @moonbit-community/three/nodes.Node
+pub let invocation_subgroup_index : @opraying/three/nodes.Node
 
-pub let ior : @moonbit-community/three/nodes.Node
+pub let ior : @opraying/three/nodes.Node
 
-pub let iridescence : @moonbit-community/three/nodes.Node
+pub let iridescence : @opraying/three/nodes.Node
 
-pub let iridescence_ior : @moonbit-community/three/nodes.Node
+pub let iridescence_ior : @opraying/three/nodes.Node
 
-pub let iridescence_thickness : @moonbit-community/three/nodes.Node
+pub let iridescence_thickness : @opraying/three/nodes.Node
 
-pub let is_background_depth : @moonbit-community/three/nodes.Node
+pub let is_background_depth : @opraying/three/nodes.Node
 
-pub fn isolate(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn isolate(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn ivec2(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn ivec2(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn ivec2_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn ivec2_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub fn ivec3(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn ivec3(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn ivec3_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn ivec3_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub fn ivec4(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn ivec4(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn ivec4_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn ivec4_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub fn js(String, includes? : Array[@moonbit-community/three/nodes.Node]) -> @moonbit-community/three/nodes.Node
+pub fn js(String, includes? : Array[@opraying/three/nodes.Node]) -> @opraying/three/nodes.Node
 
-pub fn label(@moonbit-community/three/nodes.Node, String) -> @moonbit-community/three/nodes.Node
+pub fn label(@opraying/three/nodes.Node, String) -> @opraying/three/nodes.Node
 
-pub fn length(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn length(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn length_sq(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn length_sq(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn less_than(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn less_than(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn less_than_equal(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn less_than_equal(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn light_position(@core.Object3D) -> @moonbit-community/three/nodes.Node
+pub fn light_position(@core.Object3D) -> @opraying/three/nodes.Node
 
-pub fn light_projection_uv(@core.Object3D, position? : @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn light_projection_uv(@core.Object3D, position? : @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn light_shadow_matrix(@core.Object3D) -> @moonbit-community/three/nodes.Node
+pub fn light_shadow_matrix(@core.Object3D) -> @opraying/three/nodes.Node
 
-pub fn light_target_direction(@core.Object3D) -> @moonbit-community/three/nodes.Node
+pub fn light_target_direction(@core.Object3D) -> @opraying/three/nodes.Node
 
-pub fn light_target_position(@core.Object3D) -> @moonbit-community/three/nodes.Node
+pub fn light_target_position(@core.Object3D) -> @opraying/three/nodes.Node
 
-pub fn light_view_position(@core.Object3D) -> @moonbit-community/three/nodes.Node
+pub fn light_view_position(@core.Object3D) -> @opraying/three/nodes.Node
 
-pub fn lighting_context(@moonbit-community/three/nodes.Node, lighting_model? : @moonbit-community/three/nodes.LightingModel, material_lightings? : Array[@moonbit-community/three/nodes.Node], backdrop_node? : @moonbit-community/three/nodes.Node, backdrop_alpha_node? : @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn lighting_context(@opraying/three/nodes.Node, lighting_model? : @opraying/three/nodes.LightingModel, material_lightings? : Array[@opraying/three/nodes.Node], backdrop_node? : @opraying/three/nodes.Node, backdrop_alpha_node? : @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn lights(lights? : Array[@core.Object3D]) -> @moonbit-community/three/nodes.Node
+pub fn lights(lights? : Array[@core.Object3D]) -> @opraying/three/nodes.Node
 
-pub fn linear_depth(value_node? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn linear_depth(value_node? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let linear_tone_mapping : @moonbit-community/three/nodes.Node
+pub let linear_tone_mapping : @opraying/three/nodes.Node
 
-pub let local_id : @moonbit-community/three/nodes.Node
+pub let local_id : @opraying/three/nodes.Node
 
-pub fn log(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn log(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn log2(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn log2(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn logarithmic_depth_to_view_z(@moonbit-community/three/nodes.Node, @moonbit-community/three/nodes.Node, @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn logarithmic_depth_to_view_z(@opraying/three/nodes.Node, @opraying/three/nodes.Node, @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn loop_(Array[&@moonbit-community/three/nodes.IntoTsl], (@moonbit-community/three/nodes.FnInputs) -> Unit) -> Unit
+pub fn loop_(Array[&@opraying/three/nodes.IntoTsl], (@opraying/three/nodes.FnInputs) -> Unit) -> Unit
 
-pub fn loop_range(start? : &@moonbit-community/three/nodes.IntoTsl, end? : &@moonbit-community/three/nodes.IntoTsl, type_? : String, condition? : String, name? : String, update? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.TslValue
+pub fn loop_range(start? : &@opraying/three/nodes.IntoTsl, end? : &@opraying/three/nodes.IntoTsl, type_? : String, condition? : String, name? : String, update? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.TslValue
 
-pub let ltc_evaluate : @moonbit-community/three/nodes.Node
+pub let ltc_evaluate : @opraying/three/nodes.Node
 
-pub let ltc_evaluate_volume : @moonbit-community/three/nodes.Node
+pub let ltc_evaluate_volume : @opraying/three/nodes.Node
 
-pub let ltc_uv : @moonbit-community/three/nodes.Node
+pub let ltc_uv : @opraying/three/nodes.Node
 
-pub fn luminance(&@moonbit-community/three/nodes.IntoTsl, luminance_coefficients? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn luminance(&@opraying/three/nodes.IntoTsl, luminance_coefficients? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mat2(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mat2(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mat2_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn mat2_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub fn mat3(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mat3(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mat3_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn mat3_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub fn mat4(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mat4(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mat4_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn mat4_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub let matcap_uv : @moonbit-community/three/nodes.Node
+pub let matcap_uv : @opraying/three/nodes.Node
 
-pub let material_alpha_test : @moonbit-community/three/nodes.Node
+pub let material_alpha_test : @opraying/three/nodes.Node
 
-pub let material_anisotropy : @moonbit-community/three/nodes.Node
+pub let material_anisotropy : @opraying/three/nodes.Node
 
-pub let material_anisotropy_vector : @moonbit-community/three/nodes.Node
+pub let material_anisotropy_vector : @opraying/three/nodes.Node
 
-pub let material_ao : @moonbit-community/three/nodes.Node
+pub let material_ao : @opraying/three/nodes.Node
 
-pub let material_attenuation_color : @moonbit-community/three/nodes.Node
+pub let material_attenuation_color : @opraying/three/nodes.Node
 
-pub let material_attenuation_distance : @moonbit-community/three/nodes.Node
+pub let material_attenuation_distance : @opraying/three/nodes.Node
 
-pub let material_clearcoat : @moonbit-community/three/nodes.Node
+pub let material_clearcoat : @opraying/three/nodes.Node
 
-pub let material_clearcoat_normal : @moonbit-community/three/nodes.Node
+pub let material_clearcoat_normal : @opraying/three/nodes.Node
 
-pub let material_clearcoat_roughness : @moonbit-community/three/nodes.Node
+pub let material_clearcoat_roughness : @opraying/three/nodes.Node
 
-pub let material_color : @moonbit-community/three/nodes.Node
+pub let material_color : @opraying/three/nodes.Node
 
-pub let material_diffuse_roughness : @moonbit-community/three/nodes.Node
+pub let material_diffuse_roughness : @opraying/three/nodes.Node
 
-pub let material_dispersion : @moonbit-community/three/nodes.Node
+pub let material_dispersion : @opraying/three/nodes.Node
 
-pub let material_emissive : @moonbit-community/three/nodes.Node
+pub let material_emissive : @opraying/three/nodes.Node
 
-pub let material_env_intensity : @moonbit-community/three/nodes.Node
+pub let material_env_intensity : @opraying/three/nodes.Node
 
-pub let material_env_rotation : @moonbit-community/three/nodes.Node
+pub let material_env_rotation : @opraying/three/nodes.Node
 
-pub let material_ior : @moonbit-community/three/nodes.Node
+pub let material_ior : @opraying/three/nodes.Node
 
-pub let material_iridescence : @moonbit-community/three/nodes.Node
+pub let material_iridescence : @opraying/three/nodes.Node
 
-pub let material_iridescence_ior : @moonbit-community/three/nodes.Node
+pub let material_iridescence_ior : @opraying/three/nodes.Node
 
-pub let material_iridescence_thickness : @moonbit-community/three/nodes.Node
+pub let material_iridescence_thickness : @opraying/three/nodes.Node
 
-pub let material_light_map : @moonbit-community/three/nodes.Node
+pub let material_light_map : @opraying/three/nodes.Node
 
-pub let material_line_dash_offset : @moonbit-community/three/nodes.Node
+pub let material_line_dash_offset : @opraying/three/nodes.Node
 
-pub let material_line_dash_size : @moonbit-community/three/nodes.Node
+pub let material_line_dash_size : @opraying/three/nodes.Node
 
-pub let material_line_gap_size : @moonbit-community/three/nodes.Node
+pub let material_line_gap_size : @opraying/three/nodes.Node
 
-pub let material_line_scale : @moonbit-community/three/nodes.Node
+pub let material_line_scale : @opraying/three/nodes.Node
 
-pub let material_line_width : @moonbit-community/three/nodes.Node
+pub let material_line_width : @opraying/three/nodes.Node
 
-pub let material_metalness : @moonbit-community/three/nodes.Node
+pub let material_metalness : @opraying/three/nodes.Node
 
-pub let material_normal : @moonbit-community/three/nodes.Node
+pub let material_normal : @opraying/three/nodes.Node
 
-pub let material_opacity : @moonbit-community/three/nodes.Node
+pub let material_opacity : @opraying/three/nodes.Node
 
-pub let material_point_size : @moonbit-community/three/nodes.Node
+pub let material_point_size : @opraying/three/nodes.Node
 
-pub fn material_reference(String, String, material? : @core.Material) -> @moonbit-community/three/nodes.Node
+pub fn material_reference(String, String, material? : @core.Material) -> @opraying/three/nodes.Node
 
-pub let material_reflectivity : @moonbit-community/three/nodes.Node
+pub let material_reflectivity : @opraying/three/nodes.Node
 
-pub let material_refraction_ratio : @moonbit-community/three/nodes.Node
+pub let material_refraction_ratio : @opraying/three/nodes.Node
 
-pub let material_retroreflectivity : @moonbit-community/three/nodes.Node
+pub let material_retroreflectivity : @opraying/three/nodes.Node
 
-pub let material_rotation : @moonbit-community/three/nodes.Node
+pub let material_rotation : @opraying/three/nodes.Node
 
-pub let material_roughness : @moonbit-community/three/nodes.Node
+pub let material_roughness : @opraying/three/nodes.Node
 
-pub let material_sheen : @moonbit-community/three/nodes.Node
+pub let material_sheen : @opraying/three/nodes.Node
 
-pub let material_sheen_roughness : @moonbit-community/three/nodes.Node
+pub let material_sheen_roughness : @opraying/three/nodes.Node
 
-pub let material_shininess : @moonbit-community/three/nodes.Node
+pub let material_shininess : @opraying/three/nodes.Node
 
-pub let material_specular : @moonbit-community/three/nodes.Node
+pub let material_specular : @opraying/three/nodes.Node
 
-pub let material_specular_color : @moonbit-community/three/nodes.Node
+pub let material_specular_color : @opraying/three/nodes.Node
 
-pub let material_specular_intensity : @moonbit-community/three/nodes.Node
+pub let material_specular_intensity : @opraying/three/nodes.Node
 
-pub let material_specular_strength : @moonbit-community/three/nodes.Node
+pub let material_specular_strength : @opraying/three/nodes.Node
 
-pub let material_thickness : @moonbit-community/three/nodes.Node
+pub let material_thickness : @opraying/three/nodes.Node
 
-pub let material_transmission : @moonbit-community/three/nodes.Node
+pub let material_transmission : @opraying/three/nodes.Node
 
-pub fn max(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn max(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn max_mip_level(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn max_mip_level(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn max_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn max_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub let mediump_model_view_matrix : @moonbit-community/three/nodes.Node
+pub let mediump_model_view_matrix : @opraying/three/nodes.Node
 
-pub let metalness : @moonbit-community/three/nodes.Node
+pub let metalness : @opraying/three/nodes.Node
 
-pub fn min(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn min(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn min_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn min_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub fn mix(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mix(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mix_element(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mix_element(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mod(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mod(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let model_direction : @moonbit-community/three/nodes.Node
+pub let model_direction : @opraying/three/nodes.Node
 
-pub let model_normal_matrix : @moonbit-community/three/nodes.Node
+pub let model_normal_matrix : @opraying/three/nodes.Node
 
-pub let model_position : @moonbit-community/three/nodes.Node
+pub let model_position : @opraying/three/nodes.Node
 
-pub let model_radius : @moonbit-community/three/nodes.Node
+pub let model_radius : @opraying/three/nodes.Node
 
-pub let model_scale : @moonbit-community/three/nodes.Node
+pub let model_scale : @opraying/three/nodes.Node
 
-pub let model_view_matrix : @moonbit-community/three/nodes.Node
+pub let model_view_matrix : @opraying/three/nodes.Node
 
-pub let model_view_position : @moonbit-community/three/nodes.Node
+pub let model_view_position : @opraying/three/nodes.Node
 
-pub let model_view_projection : @moonbit-community/three/nodes.Node
+pub let model_view_projection : @opraying/three/nodes.Node
 
-pub let model_world_matrix : @moonbit-community/three/nodes.Node
+pub let model_world_matrix : @opraying/three/nodes.Node
 
-pub let model_world_matrix_inverse : @moonbit-community/three/nodes.Node
+pub let model_world_matrix_inverse : @opraying/three/nodes.Node
 
-pub let morph_color : @moonbit-community/three/nodes.Node
+pub let morph_color : @opraying/three/nodes.Node
 
-pub let morph_reference : @moonbit-community/three/nodes.Node
+pub let morph_reference : @opraying/three/nodes.Node
 
-pub fn mrt(Map[String, @moonbit-community/three/nodes.Node]) -> @moonbit-community/three/nodes.Node
+pub fn mrt(Map[String, @opraying/three/nodes.Node]) -> @opraying/three/nodes.Node
 
-pub fn mul(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mul(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mul_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn mul_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub fn mx_aastep(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_aastep(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_add(&@moonbit-community/three/nodes.IntoTsl, in2? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_add(&@opraying/three/nodes.IntoTsl, in2? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_atan2(in1? : &@moonbit-community/three/nodes.IntoTsl, in2? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_atan2(in1? : &@opraying/three/nodes.IntoTsl, in2? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_cell_noise_float(texcoord? : @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn mx_cell_noise_float(texcoord? : @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn mx_cell_noise_vec3(texcoord? : @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn mx_cell_noise_vec3(texcoord? : @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn mx_contrast(&@moonbit-community/three/nodes.IntoTsl, amount? : &@moonbit-community/three/nodes.IntoTsl, pivot? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_contrast(&@opraying/three/nodes.IntoTsl, amount? : &@opraying/three/nodes.IntoTsl, pivot? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_divide(&@moonbit-community/three/nodes.IntoTsl, in2? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_divide(&@opraying/three/nodes.IntoTsl, in2? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_fractal_noise_float(position? : &@moonbit-community/three/nodes.IntoTsl, octaves? : &@moonbit-community/three/nodes.IntoTsl, lacunarity? : &@moonbit-community/three/nodes.IntoTsl, diminish? : &@moonbit-community/three/nodes.IntoTsl, amplitude? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_fractal_noise_float(position? : &@opraying/three/nodes.IntoTsl, octaves? : &@opraying/three/nodes.IntoTsl, lacunarity? : &@opraying/three/nodes.IntoTsl, diminish? : &@opraying/three/nodes.IntoTsl, amplitude? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_fractal_noise_float_2d(texcoord? : &@moonbit-community/three/nodes.IntoTsl, octaves? : &@moonbit-community/three/nodes.IntoTsl, lacunarity? : &@moonbit-community/three/nodes.IntoTsl, diminish? : &@moonbit-community/three/nodes.IntoTsl, amplitude? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_fractal_noise_float_2d(texcoord? : &@opraying/three/nodes.IntoTsl, octaves? : &@opraying/three/nodes.IntoTsl, lacunarity? : &@opraying/three/nodes.IntoTsl, diminish? : &@opraying/three/nodes.IntoTsl, amplitude? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_fractal_noise_vec2(position? : &@moonbit-community/three/nodes.IntoTsl, octaves? : &@moonbit-community/three/nodes.IntoTsl, lacunarity? : &@moonbit-community/three/nodes.IntoTsl, diminish? : &@moonbit-community/three/nodes.IntoTsl, amplitude? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_fractal_noise_vec2(position? : &@opraying/three/nodes.IntoTsl, octaves? : &@opraying/three/nodes.IntoTsl, lacunarity? : &@opraying/three/nodes.IntoTsl, diminish? : &@opraying/three/nodes.IntoTsl, amplitude? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_fractal_noise_vec3(position? : &@moonbit-community/three/nodes.IntoTsl, octaves? : &@moonbit-community/three/nodes.IntoTsl, lacunarity? : &@moonbit-community/three/nodes.IntoTsl, diminish? : &@moonbit-community/three/nodes.IntoTsl, amplitude? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_fractal_noise_vec3(position? : &@opraying/three/nodes.IntoTsl, octaves? : &@opraying/three/nodes.IntoTsl, lacunarity? : &@opraying/three/nodes.IntoTsl, diminish? : &@opraying/three/nodes.IntoTsl, amplitude? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_fractal_noise_vec4(position? : &@moonbit-community/three/nodes.IntoTsl, octaves? : &@moonbit-community/three/nodes.IntoTsl, lacunarity? : &@moonbit-community/three/nodes.IntoTsl, diminish? : &@moonbit-community/three/nodes.IntoTsl, amplitude? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_fractal_noise_vec4(position? : &@opraying/three/nodes.IntoTsl, octaves? : &@opraying/three/nodes.IntoTsl, lacunarity? : &@opraying/three/nodes.IntoTsl, diminish? : &@opraying/three/nodes.IntoTsl, amplitude? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_frame() -> @moonbit-community/three/nodes.Node
+pub fn mx_frame() -> @opraying/three/nodes.Node
 
-pub fn mx_heighttonormal(&@moonbit-community/three/nodes.IntoTsl, scale? : &@moonbit-community/three/nodes.IntoTsl, texcoord? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_heighttonormal(&@opraying/three/nodes.IntoTsl, scale? : &@opraying/three/nodes.IntoTsl, texcoord? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let mx_hsvtorgb : @moonbit-community/three/nodes.Node
+pub let mx_hsvtorgb : @opraying/three/nodes.Node
 
-pub fn mx_ifequal(@moonbit-community/three/nodes.Node, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_ifequal(@opraying/three/nodes.Node, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_ifgreater(@moonbit-community/three/nodes.Node, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_ifgreater(@opraying/three/nodes.Node, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_ifgreatereq(@moonbit-community/three/nodes.Node, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_ifgreatereq(@opraying/three/nodes.Node, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_invert(&@moonbit-community/three/nodes.IntoTsl, amount? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_invert(&@opraying/three/nodes.IntoTsl, amount? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_modulo(&@moonbit-community/three/nodes.IntoTsl, in2? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_modulo(&@opraying/three/nodes.IntoTsl, in2? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_multiply(&@moonbit-community/three/nodes.IntoTsl, in2? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_multiply(&@opraying/three/nodes.IntoTsl, in2? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_noise_float(texcoord? : @moonbit-community/three/nodes.Node, amplitude? : &@moonbit-community/three/nodes.IntoTsl, pivot? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_noise_float(texcoord? : @opraying/three/nodes.Node, amplitude? : &@opraying/three/nodes.IntoTsl, pivot? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_noise_vec3(texcoord? : @moonbit-community/three/nodes.Node, amplitude? : &@moonbit-community/three/nodes.IntoTsl, pivot? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_noise_vec3(texcoord? : @opraying/three/nodes.Node, amplitude? : &@opraying/three/nodes.IntoTsl, pivot? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_noise_vec4(texcoord? : @moonbit-community/three/nodes.Node, amplitude? : &@moonbit-community/three/nodes.IntoTsl, pivot? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_noise_vec4(texcoord? : @opraying/three/nodes.Node, amplitude? : &@opraying/three/nodes.IntoTsl, pivot? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_place2d(&@moonbit-community/three/nodes.IntoTsl, pivot? : &@moonbit-community/three/nodes.IntoTsl, scale? : &@moonbit-community/three/nodes.IntoTsl, rotate? : &@moonbit-community/three/nodes.IntoTsl, offset? : &@moonbit-community/three/nodes.IntoTsl, operationorder? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_place2d(&@opraying/three/nodes.IntoTsl, pivot? : &@opraying/three/nodes.IntoTsl, scale? : &@opraying/three/nodes.IntoTsl, rotate? : &@opraying/three/nodes.IntoTsl, offset? : &@opraying/three/nodes.IntoTsl, operationorder? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_power(&@moonbit-community/three/nodes.IntoTsl, in2? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_power(&@opraying/three/nodes.IntoTsl, in2? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_ramp4(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, texcoord? : @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn mx_ramp4(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, texcoord? : @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn mx_ramplr(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, texcoord? : @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn mx_ramplr(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, texcoord? : @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn mx_ramptb(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, texcoord? : @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn mx_ramptb(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, texcoord? : @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub let mx_rgbtohsv : @moonbit-community/three/nodes.Node
+pub let mx_rgbtohsv : @opraying/three/nodes.Node
 
-pub fn mx_rotate2d(&@moonbit-community/three/nodes.IntoTsl, amount? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_rotate2d(&@opraying/three/nodes.IntoTsl, amount? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_rotate3d(&@moonbit-community/three/nodes.IntoTsl, amount? : &@moonbit-community/three/nodes.IntoTsl, axis? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_rotate3d(&@opraying/three/nodes.IntoTsl, amount? : &@opraying/three/nodes.IntoTsl, axis? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_safepower(&@moonbit-community/three/nodes.IntoTsl, in2? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_safepower(&@opraying/three/nodes.IntoTsl, in2? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_separate(@moonbit-community/three/nodes.Node, channel_or_out? : @moonbit-community/three/nodes.TslValue) -> @moonbit-community/three/nodes.Node
+pub fn mx_separate(@opraying/three/nodes.Node, channel_or_out? : @opraying/three/nodes.TslValue) -> @opraying/three/nodes.Node
 
-pub fn mx_smoothstep(&@moonbit-community/three/nodes.IntoTsl, low? : &@moonbit-community/three/nodes.IntoTsl, high? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_smoothstep(&@opraying/three/nodes.IntoTsl, low? : &@opraying/three/nodes.IntoTsl, high? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_splitlr(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, texcoord? : @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn mx_splitlr(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, texcoord? : @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn mx_splittb(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, texcoord? : @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn mx_splittb(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, texcoord? : @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub let mx_srgb_texture_to_lin_rec709 : @moonbit-community/three/nodes.Node
+pub let mx_srgb_texture_to_lin_rec709 : @opraying/three/nodes.Node
 
-pub fn mx_subtract(&@moonbit-community/three/nodes.IntoTsl, in2? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_subtract(&@opraying/three/nodes.IntoTsl, in2? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_timer() -> @moonbit-community/three/nodes.Node
+pub fn mx_timer() -> @opraying/three/nodes.Node
 
-pub fn mx_transform_uv(uv_scale? : &@moonbit-community/three/nodes.IntoTsl, uv_offset? : &@moonbit-community/three/nodes.IntoTsl, uv_geo? : @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn mx_transform_uv(uv_scale? : &@opraying/three/nodes.IntoTsl, uv_offset? : &@opraying/three/nodes.IntoTsl, uv_geo? : @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn mx_unifiednoise2d(&@moonbit-community/three/nodes.IntoTsl, texcoord? : &@moonbit-community/three/nodes.IntoTsl, freq? : &@moonbit-community/three/nodes.IntoTsl, offset? : &@moonbit-community/three/nodes.IntoTsl, jitter? : &@moonbit-community/three/nodes.IntoTsl, outmin? : &@moonbit-community/three/nodes.IntoTsl, outmax? : &@moonbit-community/three/nodes.IntoTsl, clampoutput? : &@moonbit-community/three/nodes.IntoTsl, octaves? : &@moonbit-community/three/nodes.IntoTsl, lacunarity? : &@moonbit-community/three/nodes.IntoTsl, diminish? : &@moonbit-community/three/nodes.IntoTsl, style? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_unifiednoise2d(&@opraying/three/nodes.IntoTsl, texcoord? : &@opraying/three/nodes.IntoTsl, freq? : &@opraying/three/nodes.IntoTsl, offset? : &@opraying/three/nodes.IntoTsl, jitter? : &@opraying/three/nodes.IntoTsl, outmin? : &@opraying/three/nodes.IntoTsl, outmax? : &@opraying/three/nodes.IntoTsl, clampoutput? : &@opraying/three/nodes.IntoTsl, octaves? : &@opraying/three/nodes.IntoTsl, lacunarity? : &@opraying/three/nodes.IntoTsl, diminish? : &@opraying/three/nodes.IntoTsl, style? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_unifiednoise3d(&@moonbit-community/three/nodes.IntoTsl, texcoord? : &@moonbit-community/three/nodes.IntoTsl, freq? : &@moonbit-community/three/nodes.IntoTsl, offset? : &@moonbit-community/three/nodes.IntoTsl, jitter? : &@moonbit-community/three/nodes.IntoTsl, outmin? : &@moonbit-community/three/nodes.IntoTsl, outmax? : &@moonbit-community/three/nodes.IntoTsl, clampoutput? : &@moonbit-community/three/nodes.IntoTsl, octaves? : &@moonbit-community/three/nodes.IntoTsl, lacunarity? : &@moonbit-community/three/nodes.IntoTsl, diminish? : &@moonbit-community/three/nodes.IntoTsl, style? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_unifiednoise3d(&@opraying/three/nodes.IntoTsl, texcoord? : &@opraying/three/nodes.IntoTsl, freq? : &@opraying/three/nodes.IntoTsl, offset? : &@opraying/three/nodes.IntoTsl, jitter? : &@opraying/three/nodes.IntoTsl, outmin? : &@opraying/three/nodes.IntoTsl, outmax? : &@opraying/three/nodes.IntoTsl, clampoutput? : &@opraying/three/nodes.IntoTsl, octaves? : &@opraying/three/nodes.IntoTsl, lacunarity? : &@opraying/three/nodes.IntoTsl, diminish? : &@opraying/three/nodes.IntoTsl, style? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_worley_noise_float(texcoord? : @moonbit-community/three/nodes.Node, jitter? : &@moonbit-community/three/nodes.IntoTsl, style? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_worley_noise_float(texcoord? : @opraying/three/nodes.Node, jitter? : &@opraying/three/nodes.IntoTsl, style? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_worley_noise_float_2d(texcoord? : &@moonbit-community/three/nodes.IntoTsl, jitter? : &@moonbit-community/three/nodes.IntoTsl, style? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_worley_noise_float_2d(texcoord? : &@opraying/three/nodes.IntoTsl, jitter? : &@opraying/three/nodes.IntoTsl, style? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_worley_noise_float_3d(texcoord? : &@moonbit-community/three/nodes.IntoTsl, jitter? : &@moonbit-community/three/nodes.IntoTsl, style? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_worley_noise_float_3d(texcoord? : &@opraying/three/nodes.IntoTsl, jitter? : &@opraying/three/nodes.IntoTsl, style? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_worley_noise_vec2(texcoord? : @moonbit-community/three/nodes.Node, jitter? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_worley_noise_vec2(texcoord? : @opraying/three/nodes.Node, jitter? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_worley_noise_vec3(texcoord? : @moonbit-community/three/nodes.Node, jitter? : &@moonbit-community/three/nodes.IntoTsl, metric? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_worley_noise_vec3(texcoord? : @opraying/three/nodes.Node, jitter? : &@opraying/three/nodes.IntoTsl, metric? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn mx_worley_noise_vec3_style(texcoord? : @moonbit-community/three/nodes.Node, jitter? : &@moonbit-community/three/nodes.IntoTsl, style? : &@moonbit-community/three/nodes.IntoTsl, metric? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn mx_worley_noise_vec3_style(texcoord? : @opraying/three/nodes.Node, jitter? : &@opraying/three/nodes.IntoTsl, style? : &@opraying/three/nodes.IntoTsl, metric? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn negate(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn negate(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let negate_on_back_side : @moonbit-community/three/nodes.Node
+pub let negate_on_back_side : @opraying/three/nodes.Node
 
-pub let neutral_tone_mapping : @moonbit-community/three/nodes.Node
+pub let neutral_tone_mapping : @opraying/three/nodes.Node
 
 pub let node_access_read_only : String
 
@@ -1296,15 +1296,15 @@ pub let node_access_read_write : String
 
 pub let node_access_write_only : String
 
-pub fn node_array(Array[@moonbit-community/three/nodes.TslValue], alt_type? : String) -> Array[@moonbit-community/three/nodes.TslValue]
+pub fn node_array(Array[@opraying/three/nodes.TslValue], alt_type? : String) -> Array[@opraying/three/nodes.TslValue]
 
-pub fn node_context(Array[(String, @moonbit-community/three/nodes.ContextValue)]) -> @moonbit-community/three/nodes.NodeContext
+pub fn node_context(Array[(String, @opraying/three/nodes.ContextValue)]) -> @opraying/three/nodes.NodeContext
 
-pub fn node_object(@moonbit-community/three/nodes.TslValue, alt_type? : String) -> @moonbit-community/three/nodes.Node
+pub fn node_object(@opraying/three/nodes.TslValue, alt_type? : String) -> @opraying/three/nodes.Node
 
-pub fn node_object_assignable(&@moonbit-community/three/nodes.IntoTsl, alt_type? : String) -> @moonbit-community/three/nodes.Node
+pub fn node_object_assignable(&@opraying/three/nodes.IntoTsl, alt_type? : String) -> @opraying/three/nodes.Node
 
-pub fn node_objects(Map[String, @moonbit-community/three/nodes.TslValue], alt_type? : String) -> Map[String, @moonbit-community/three/nodes.TslValue]
+pub fn node_objects(Map[String, @opraying/three/nodes.TslValue], alt_type? : String) -> Map[String, @opraying/three/nodes.TslValue]
 
 pub let node_shader_stage_fragment : String
 
@@ -1328,603 +1328,603 @@ pub let node_type_vector3 : String
 
 pub let node_type_vector4 : String
 
-pub let normal_flat : @moonbit-community/three/nodes.Node
+pub let normal_flat : @opraying/three/nodes.Node
 
-pub let normal_geometry : @moonbit-community/three/nodes.Node
+pub let normal_geometry : @opraying/three/nodes.Node
 
-pub let normal_local : @moonbit-community/three/nodes.Node
+pub let normal_local : @opraying/three/nodes.Node
 
-pub fn normal_map(&@moonbit-community/three/nodes.IntoTsl, scale_node? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn normal_map(&@opraying/three/nodes.IntoTsl, scale_node? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let normal_view : @moonbit-community/three/nodes.Node
+pub let normal_view : @opraying/three/nodes.Node
 
-pub let normal_view_geometry : @moonbit-community/three/nodes.Node
+pub let normal_view_geometry : @opraying/three/nodes.Node
 
-pub let normal_world : @moonbit-community/three/nodes.Node
+pub let normal_world : @opraying/three/nodes.Node
 
-pub let normal_world_geometry : @moonbit-community/three/nodes.Node
+pub let normal_world_geometry : @opraying/three/nodes.Node
 
-pub fn normalize(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn normalize(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn not_(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn not_(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn not_equal(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn not_equal(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let num_workgroups : @moonbit-community/three/nodes.Node
+pub let num_workgroups : @opraying/three/nodes.Node
 
-pub fn object_direction(@core.Object3D) -> @moonbit-community/three/nodes.Node
+pub fn object_direction(@core.Object3D) -> @opraying/three/nodes.Node
 
-pub let object_group : @moonbit-community/three/nodes.Node
+pub let object_group : @opraying/three/nodes.Node
 
-pub fn object_position(@core.Object3D) -> @moonbit-community/three/nodes.Node
+pub fn object_position(@core.Object3D) -> @opraying/three/nodes.Node
 
-pub fn object_radius(@core.Object3D) -> @moonbit-community/three/nodes.Node
+pub fn object_radius(@core.Object3D) -> @opraying/three/nodes.Node
 
-pub fn object_scale(@core.Object3D) -> @moonbit-community/three/nodes.Node
+pub fn object_scale(@core.Object3D) -> @opraying/three/nodes.Node
 
-pub fn object_view_position(@core.Object3D) -> @moonbit-community/three/nodes.Node
+pub fn object_view_position(@core.Object3D) -> @opraying/three/nodes.Node
 
-pub fn object_world_matrix(@core.Object3D) -> @moonbit-community/three/nodes.Node
+pub fn object_world_matrix(@core.Object3D) -> @opraying/three/nodes.Node
 
-pub fn on_after_object_update((@moonbit-community/three/nodes.NodeFrame) -> Unit) -> @moonbit-community/three/nodes.Node
+pub fn on_after_object_update((@opraying/three/nodes.NodeFrame) -> Unit) -> @opraying/three/nodes.Node
 
-pub fn on_after_render_pipeline(() -> Unit) -> @moonbit-community/three/nodes.Node
+pub fn on_after_render_pipeline(() -> Unit) -> @opraying/three/nodes.Node
 
-pub fn on_before_frame_update((@moonbit-community/three/nodes.NodeFrame) -> Unit) -> @moonbit-community/three/nodes.Node
+pub fn on_before_frame_update((@opraying/three/nodes.NodeFrame) -> Unit) -> @opraying/three/nodes.Node
 
-pub fn on_before_material_update((@moonbit-community/three/nodes.NodeFrame) -> Unit) -> @moonbit-community/three/nodes.Node
+pub fn on_before_material_update((@opraying/three/nodes.NodeFrame) -> Unit) -> @opraying/three/nodes.Node
 
-pub fn on_before_object_update((@moonbit-community/three/nodes.NodeFrame) -> Unit) -> @moonbit-community/three/nodes.Node
+pub fn on_before_object_update((@opraying/three/nodes.NodeFrame) -> Unit) -> @opraying/three/nodes.Node
 
-pub fn on_before_render_pipeline(() -> Unit) -> @moonbit-community/three/nodes.Node
+pub fn on_before_render_pipeline(() -> Unit) -> @opraying/three/nodes.Node
 
-pub fn on_frame_update((@moonbit-community/three/nodes.NodeFrame) -> Unit) -> @moonbit-community/three/nodes.Node
+pub fn on_frame_update((@opraying/three/nodes.NodeFrame) -> Unit) -> @opraying/three/nodes.Node
 
-pub fn on_material_update((@moonbit-community/three/nodes.NodeFrame) -> Unit) -> @moonbit-community/three/nodes.Node
+pub fn on_material_update((@opraying/three/nodes.NodeFrame) -> Unit) -> @opraying/three/nodes.Node
 
-pub fn on_object_update((@moonbit-community/three/nodes.NodeFrame) -> Unit) -> @moonbit-community/three/nodes.Node
+pub fn on_object_update((@opraying/three/nodes.NodeFrame) -> Unit) -> @opraying/three/nodes.Node
 
-pub fn one_minus(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn one_minus(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn or(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn or(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn or_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn or_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub let orthographic_depth_to_view_z : @moonbit-community/three/nodes.Node
+pub let orthographic_depth_to_view_z : @opraying/three/nodes.Node
 
-pub fn osc_sawtooth(t? : @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn osc_sawtooth(t? : @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn osc_sine(t? : @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn osc_sine(t? : @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn osc_square(t? : @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn osc_square(t? : @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn osc_triangle(t? : @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn osc_triangle(t? : @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub let output : @moonbit-community/three/nodes.Node
+pub let output : @opraying/three/nodes.Node
 
-pub fn output_struct(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn output_struct(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub fn overloading_fn(Array[@moonbit-community/three/nodes.Node]) -> (Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn overloading_fn(Array[@opraying/three/nodes.Node]) -> (Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub fn override_node(@moonbit-community/three/nodes.Node, @moonbit-community/three/nodes.OverrideCallback?, flow_node? : @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn override_node(@opraying/three/nodes.Node, @opraying/three/nodes.OverrideCallback?, flow_node? : @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn override_nodes(Array[(@moonbit-community/three/nodes.Node, @moonbit-community/three/nodes.OverrideCallback?)], flow_node? : @moonbit-community/three/nodes.Node, shader_stage? : String) -> @moonbit-community/three/nodes.Node
+pub fn override_nodes(Array[(@opraying/three/nodes.Node, @opraying/three/nodes.OverrideCallback?)], flow_node? : @opraying/three/nodes.Node, shader_stage? : String) -> @opraying/three/nodes.Node
 
-pub fn pack4x_i8(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn pack4x_i8(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn pack4x_i8_clamp(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn pack4x_i8_clamp(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn pack4x_u8(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn pack4x_u8(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn pack4x_u8_clamp(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn pack4x_u8_clamp(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn pack_half2x16(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn pack_half2x16(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn pack_normal_to_rgb(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn pack_normal_to_rgb(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn pack_snorm2x16(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn pack_snorm2x16(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn pack_snorm4x8(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn pack_snorm4x8(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn pack_unorm2x16(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn pack_unorm2x16(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn pack_unorm4x8(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn pack_unorm4x8(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn parabola(@moonbit-community/three/nodes.Node, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn parabola(@opraying/three/nodes.Node, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let parallax_direction : @moonbit-community/three/nodes.Node
+pub let parallax_direction : @opraying/three/nodes.Node
 
-pub fn parallax_uv(@moonbit-community/three/nodes.Node, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn parallax_uv(@opraying/three/nodes.Node, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn parameter(String, name? : String) -> @moonbit-community/three/nodes.Node
+pub fn parameter(String, name? : String) -> @opraying/three/nodes.Node
 
-pub fn pass(@core.Object3D, @core.Object3D, options? : @moonbit-community/three/nodes.PassNodeOptions) -> @moonbit-community/three/nodes.Node
+pub fn pass(@core.Object3D, @core.Object3D, options? : @opraying/three/nodes.PassNodeOptions) -> @opraying/three/nodes.Node
 
-pub fn pass_texture(@moonbit-community/three/nodes.Node, @core.Texture) -> @moonbit-community/three/nodes.Node
+pub fn pass_texture(@opraying/three/nodes.Node, @core.Texture) -> @opraying/three/nodes.Node
 
-pub let pcf_shadow_filter : @moonbit-community/three/nodes.Node
+pub let pcf_shadow_filter : @opraying/three/nodes.Node
 
-pub fn pcurve(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn pcurve(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let perspective_depth_to_view_z : @moonbit-community/three/nodes.Node
+pub let perspective_depth_to_view_z : @opraying/three/nodes.Node
 
-pub let pi : @moonbit-community/three/nodes.Node
+pub let pi : @opraying/three/nodes.Node
 
-pub fn pmrem_texture(@core.Texture, uv_node? : &@moonbit-community/three/nodes.IntoTsl, level_node? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn pmrem_texture(@core.Texture, uv_node? : &@opraying/three/nodes.IntoTsl, level_node? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn point_shadow(@core.Object3D, shadow? : @core.LightShadow) -> @moonbit-community/three/nodes.Node
+pub fn point_shadow(@core.Object3D, shadow? : @core.LightShadow) -> @opraying/three/nodes.Node
 
-pub let point_shadow_filter : @moonbit-community/three/nodes.Node
+pub let point_shadow_filter : @opraying/three/nodes.Node
 
-pub let point_uv : @moonbit-community/three/nodes.Node
+pub let point_uv : @opraying/three/nodes.Node
 
-pub let point_width : @moonbit-community/three/nodes.Node
+pub let point_width : @opraying/three/nodes.Node
 
-pub let position_geometry : @moonbit-community/three/nodes.Node
+pub let position_geometry : @opraying/three/nodes.Node
 
-pub let position_local : @moonbit-community/three/nodes.Node
+pub let position_local : @opraying/three/nodes.Node
 
-pub let position_previous : @moonbit-community/three/nodes.Node
+pub let position_previous : @opraying/three/nodes.Node
 
-pub let position_view : @moonbit-community/three/nodes.Node
+pub let position_view : @opraying/three/nodes.Node
 
-pub let position_view_direction : @moonbit-community/three/nodes.Node
+pub let position_view_direction : @opraying/three/nodes.Node
 
-pub let position_world : @moonbit-community/three/nodes.Node
+pub let position_world : @opraying/three/nodes.Node
 
-pub let position_world_direction : @moonbit-community/three/nodes.Node
+pub let position_world_direction : @opraying/three/nodes.Node
 
-pub let posterize : @moonbit-community/three/nodes.Node
+pub let posterize : @opraying/three/nodes.Node
 
-pub fn pow(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn pow(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn pow2(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn pow2(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn pow3(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn pow3(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn pow4(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn pow4(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let premultiply_alpha : @moonbit-community/three/nodes.Node
+pub let premultiply_alpha : @opraying/three/nodes.Node
 
-pub let projection_depth : @moonbit-community/three/nodes.Node
+pub let projection_depth : @opraying/three/nodes.Node
 
-pub fn property(String, name? : String, placeholder_node? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn property(String, name? : String, placeholder_node? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn quad_broadcast(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn quad_broadcast(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn quad_swap_diagonal(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn quad_swap_diagonal(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn quad_swap_x(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn quad_swap_x(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn quad_swap_y(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn quad_swap_y(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn radians(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn radians(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let rand : @moonbit-community/three/nodes.Node
+pub let rand : @opraying/three/nodes.Node
 
-pub fn range(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn range(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let range_fog_factor : @moonbit-community/three/nodes.Node
+pub let range_fog_factor : @opraying/three/nodes.Node
 
-pub fn reciprocal(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn reciprocal(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn reference(String, String, object? : @moonbit-community/three/nodes.ReferenceObject) -> @moonbit-community/three/nodes.Node
+pub fn reference(String, String, object? : @opraying/three/nodes.ReferenceObject) -> @opraying/three/nodes.Node
 
-pub fn reference_attribute(String, type_? : String, object? : @core.Object3D) -> @moonbit-community/three/nodes.Node
+pub fn reference_attribute(String, type_? : String, object? : @core.Object3D) -> @opraying/three/nodes.Node
 
-pub fn reference_buffer(String, String, Int32, object? : @moonbit-community/three/nodes.ReferenceObject) -> @moonbit-community/three/nodes.Node
+pub fn reference_buffer(String, String, Int32, object? : @opraying/three/nodes.ReferenceObject) -> @opraying/three/nodes.Node
 
-pub fn reflect(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn reflect(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let reflect_vector : @moonbit-community/three/nodes.Node
+pub let reflect_vector : @opraying/three/nodes.Node
 
-pub let reflect_view : @moonbit-community/three/nodes.Node
+pub let reflect_view : @opraying/three/nodes.Node
 
-pub fn reflector(target? : @core.Object3D, resolution_scale? : Double, generate_mipmaps? : Bool, bounces? : Bool, depth? : Bool, samples? : Int32) -> @moonbit-community/three/nodes.Node
+pub fn reflector(target? : @core.Object3D, resolution_scale? : Double, generate_mipmaps? : Bool, bounces? : Bool, depth? : Bool, samples? : Int32) -> @opraying/three/nodes.Node
 
-pub fn refract(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn refract(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let refract_vector : @moonbit-community/three/nodes.Node
+pub let refract_vector : @opraying/three/nodes.Node
 
-pub let refract_view : @moonbit-community/three/nodes.Node
+pub let refract_view : @opraying/three/nodes.Node
 
-pub let reinhard_tone_mapping : @moonbit-community/three/nodes.Node
+pub let reinhard_tone_mapping : @opraying/three/nodes.Node
 
-pub let remap : @moonbit-community/three/nodes.Node
+pub let remap : @opraying/three/nodes.Node
 
-pub fn remap_clamp(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, out_low_node? : &@moonbit-community/three/nodes.IntoTsl, out_high_node? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn remap_clamp(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, out_low_node? : &@opraying/three/nodes.IntoTsl, out_high_node? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let render_group : @moonbit-community/three/nodes.Node
+pub let render_group : @opraying/three/nodes.Node
 
-pub fn render_output(&@moonbit-community/three/nodes.IntoTsl, tone_mapping? : Int32, output_color_space? : String) -> @moonbit-community/three/nodes.Node
+pub fn render_output(&@opraying/three/nodes.IntoTsl, tone_mapping? : Int32, output_color_space? : String) -> @opraying/three/nodes.Node
 
-pub fn renderer_reference(String, String, renderer? : @moonbit-community/three/nodes.Renderer) -> @moonbit-community/three/nodes.Node
+pub fn renderer_reference(String, String, renderer? : @opraying/three/nodes.Renderer) -> @opraying/three/nodes.Node
 
-pub fn replace_default_uv((@moonbit-community/three/nodes.Node, @moonbit-community/three/nodes.NodeBuilder) -> @moonbit-community/three/nodes.Node, node? : @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn replace_default_uv((@opraying/three/nodes.Node, @opraying/three/nodes.NodeBuilder) -> @opraying/three/nodes.Node, node? : @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub let retroreflectivity : @moonbit-community/three/nodes.Node
+pub let retroreflectivity : @opraying/three/nodes.Node
 
 pub fn return_() -> Unit
 
-pub fn rotate(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, order? : String) -> @moonbit-community/three/nodes.Node
+pub fn rotate(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, order? : String) -> @opraying/three/nodes.Node
 
-pub let rotate_uv : @moonbit-community/three/nodes.Node
+pub let rotate_uv : @opraying/three/nodes.Node
 
-pub let roughness : @moonbit-community/three/nodes.Node
+pub let roughness : @opraying/three/nodes.Node
 
-pub fn round(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn round(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn rtt(&@moonbit-community/three/nodes.IntoTsl, width? : Double, height? : Double, auto_update? : Bool, resolution_scale? : Double, type_? : Int32) -> @moonbit-community/three/nodes.Node
+pub fn rtt(&@opraying/three/nodes.IntoTsl, width? : Double, height? : Double, auto_update? : Bool, resolution_scale? : Double, type_? : Int32) -> @opraying/three/nodes.Node
 
-pub let s_rgb_transfer_eotf : @moonbit-community/three/nodes.Node
+pub let s_rgb_transfer_eotf : @opraying/three/nodes.Node
 
-pub let s_rgb_transfer_oetf : @moonbit-community/three/nodes.Node
+pub let s_rgb_transfer_oetf : @opraying/three/nodes.Node
 
-pub fn sample((@moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node, uv_node? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn sample((@opraying/three/nodes.Node) -> @opraying/three/nodes.Node, uv_node? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn sampler(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn sampler(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn sampler_comparison(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn sampler_comparison(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn saturate(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn saturate(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let saturation : @moonbit-community/three/nodes.Node
+pub let saturation : @opraying/three/nodes.Node
 
-pub let schlick_to_f0 : @moonbit-community/three/nodes.Node
+pub let schlick_to_f0 : @opraying/three/nodes.Node
 
-pub let screen_coordinate : @moonbit-community/three/nodes.Node
+pub let screen_coordinate : @opraying/three/nodes.Node
 
-pub let screen_dpr : @moonbit-community/three/nodes.Node
+pub let screen_dpr : @opraying/three/nodes.Node
 
-pub let screen_size : @moonbit-community/three/nodes.Node
+pub let screen_size : @opraying/three/nodes.Node
 
-pub let screen_uv : @moonbit-community/three/nodes.Node
+pub let screen_uv : @opraying/three/nodes.Node
 
-pub fn select(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, else_node? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn select(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, else_node? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn set_current_stack(@moonbit-community/three/nodes.StackNode?) -> Unit
+pub fn set_current_stack(@opraying/three/nodes.StackNode?) -> Unit
 
-pub fn set_name(@moonbit-community/three/nodes.Node, String) -> @moonbit-community/three/nodes.Node
+pub fn set_name(@opraying/three/nodes.Node, String) -> @opraying/three/nodes.Node
 
-pub fn shader_node(@moonbit-community/three/nodes.ShaderFn, node_type? : String) -> @moonbit-community/three/nodes.Node
+pub fn shader_node(@opraying/three/nodes.ShaderFn, node_type? : String) -> @opraying/three/nodes.Node
 
 pub let shader_stages : Array[String]
 
-pub fn shadow(@core.Object3D, shadow? : @core.LightShadow) -> @moonbit-community/three/nodes.Node
+pub fn shadow(@core.Object3D, shadow? : @core.LightShadow) -> @opraying/three/nodes.Node
 
-pub let shadow_position_world : @moonbit-community/three/nodes.Node
+pub let shadow_position_world : @opraying/three/nodes.Node
 
-pub let shape_circle : @moonbit-community/three/nodes.Node
+pub let shape_circle : @opraying/three/nodes.Node
 
-pub fn shared_uniform_group(String, order? : Int32, update_type? : String) -> @moonbit-community/three/nodes.Node
+pub fn shared_uniform_group(String, order? : Int32, update_type? : String) -> @opraying/three/nodes.Node
 
-pub let sheen : @moonbit-community/three/nodes.Node
+pub let sheen : @opraying/three/nodes.Node
 
-pub let sheen_roughness : @moonbit-community/three/nodes.Node
+pub let sheen_roughness : @opraying/three/nodes.Node
 
-pub fn shift_left(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn shift_left(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn shift_right(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn shift_right(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let shininess : @moonbit-community/three/nodes.Node
+pub let shininess : @opraying/three/nodes.Node
 
-pub fn sign(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn sign(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn sin(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn sin(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn sinc(&@moonbit-community/three/nodes.IntoTsl, @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn sinc(&@opraying/three/nodes.IntoTsl, @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn sinh(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn sinh(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let skinning : @moonbit-community/three/nodes.Node
+pub let skinning : @opraying/three/nodes.Node
 
-pub fn smoothstep(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn smoothstep(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn smoothstep_element(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn smoothstep_element(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let specular_color : @moonbit-community/three/nodes.Node
+pub let specular_color : @opraying/three/nodes.Node
 
-pub let specular_color_blended : @moonbit-community/three/nodes.Node
+pub let specular_color_blended : @opraying/three/nodes.Node
 
-pub let specular_f90 : @moonbit-community/three/nodes.Node
+pub let specular_f90 : @opraying/three/nodes.Node
 
-pub let spherize_uv : @moonbit-community/three/nodes.Node
+pub let spherize_uv : @opraying/three/nodes.Node
 
-pub fn split(&@moonbit-community/three/nodes.IntoTsl, channels? : String) -> @moonbit-community/three/nodes.Node
+pub fn split(&@opraying/three/nodes.IntoTsl, channels? : String) -> @opraying/three/nodes.Node
 
-pub let spritesheet_uv : @moonbit-community/three/nodes.Node
+pub let spritesheet_uv : @opraying/three/nodes.Node
 
-pub fn sqrt(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn sqrt(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn stack(parent? : @moonbit-community/three/nodes.StackNode) -> @moonbit-community/three/nodes.Node
+pub fn stack(parent? : @opraying/three/nodes.StackNode) -> @opraying/three/nodes.Node
 
-pub fn stack_(@moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn stack_(@opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn step(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn step(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn step_element(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn step_element(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn storage(@core.BufferAttribute, type_? : &@moonbit-community/three/nodes.IntoTsl, count? : Int32) -> @moonbit-community/three/nodes.Node
+pub fn storage(@core.BufferAttribute, type_? : &@opraying/three/nodes.IntoTsl, count? : Int32) -> @opraying/three/nodes.Node
 
 pub fn storage_barrier() -> Unit
 
-pub fn storage_element(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn storage_element(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn storage_texture(&@moonbit-community/three/nodes.IntoTsl, uv_node? : &@moonbit-community/three/nodes.IntoTsl, store_node? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn storage_texture(&@opraying/three/nodes.IntoTsl, uv_node? : &@opraying/three/nodes.IntoTsl, store_node? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn storage_texture3d(&@moonbit-community/three/nodes.IntoTsl, uv_node? : &@moonbit-community/three/nodes.IntoTsl, store_node? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn storage_texture3d(&@opraying/three/nodes.IntoTsl, uv_node? : &@opraying/three/nodes.IntoTsl, store_node? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn struct_(Array[@moonbit-community/three/nodes.StructMember], name? : String) -> @moonbit-community/three/nodes.StructFn
+pub fn struct_(Array[@opraying/three/nodes.StructMember], name? : String) -> @opraying/three/nodes.StructFn
 
-pub fn sub(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn sub(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn sub_build(&@moonbit-community/three/nodes.IntoTsl, String, type_? : String) -> @moonbit-community/three/nodes.Node
+pub fn sub_build(&@opraying/three/nodes.IntoTsl, String, type_? : String) -> @opraying/three/nodes.Node
 
-pub fn sub_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn sub_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub fn subgroup_add(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn subgroup_add(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn subgroup_all(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn subgroup_all(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn subgroup_and(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn subgroup_and(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn subgroup_any(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn subgroup_any(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn subgroup_ballot(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn subgroup_ballot(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn subgroup_broadcast(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn subgroup_broadcast(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn subgroup_broadcast_first(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn subgroup_broadcast_first(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn subgroup_elect() -> @moonbit-community/three/nodes.Node
+pub fn subgroup_elect() -> @opraying/three/nodes.Node
 
-pub fn subgroup_exclusive_add(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn subgroup_exclusive_add(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn subgroup_exclusive_mul(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn subgroup_exclusive_mul(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn subgroup_inclusive_add(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn subgroup_inclusive_add(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn subgroup_inclusive_mul(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn subgroup_inclusive_mul(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let subgroup_index : @moonbit-community/three/nodes.Node
+pub let subgroup_index : @opraying/three/nodes.Node
 
-pub fn subgroup_max(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn subgroup_max(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn subgroup_min(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn subgroup_min(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn subgroup_mul(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn subgroup_mul(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn subgroup_or(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn subgroup_or(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn subgroup_shuffle(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn subgroup_shuffle(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn subgroup_shuffle_down(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn subgroup_shuffle_down(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn subgroup_shuffle_up(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn subgroup_shuffle_up(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn subgroup_shuffle_xor(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn subgroup_shuffle_xor(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let subgroup_size : @moonbit-community/three/nodes.Node
+pub let subgroup_size : @opraying/three/nodes.Node
 
-pub fn subgroup_xor(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn subgroup_xor(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn switch_(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.StackNode
+pub fn switch_(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.StackNode
 
-pub fn tan(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn tan(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let tangent_geometry : @moonbit-community/three/nodes.Node
+pub let tangent_geometry : @opraying/three/nodes.Node
 
-pub let tangent_local : @moonbit-community/three/nodes.Node
+pub let tangent_local : @opraying/three/nodes.Node
 
-pub let tangent_view : @moonbit-community/three/nodes.Node
+pub let tangent_view : @opraying/three/nodes.Node
 
-pub let tangent_view_frame : @moonbit-community/three/nodes.Node
+pub let tangent_view_frame : @opraying/three/nodes.Node
 
-pub let tangent_world : @moonbit-community/three/nodes.Node
+pub let tangent_world : @opraying/three/nodes.Node
 
-pub fn tanh(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn tanh(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let tbn_view_matrix : @moonbit-community/three/nodes.Node
+pub let tbn_view_matrix : @opraying/three/nodes.Node
 
-pub fn texture(&@moonbit-community/three/nodes.IntoTsl, uv_node? : &@moonbit-community/three/nodes.IntoTsl, level_node? : &@moonbit-community/three/nodes.IntoTsl, bias_node? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn texture(&@opraying/three/nodes.IntoTsl, uv_node? : &@opraying/three/nodes.IntoTsl, level_node? : &@opraying/three/nodes.IntoTsl, bias_node? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn texture3d(&@moonbit-community/three/nodes.IntoTsl, uv_node? : &@moonbit-community/three/nodes.IntoTsl, level_node? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn texture3d(&@opraying/three/nodes.IntoTsl, uv_node? : &@opraying/three/nodes.IntoTsl, level_node? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn texture3d_level(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn texture3d_level(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn texture3d_load(&@moonbit-community/three/nodes.IntoTsl, uv_node? : &@moonbit-community/three/nodes.IntoTsl, level_node? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn texture3d_load(&@opraying/three/nodes.IntoTsl, uv_node? : &@opraying/three/nodes.IntoTsl, level_node? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
 pub fn texture_barrier() -> Unit
 
-pub let texture_bicubic : @moonbit-community/three/nodes.Node
+pub let texture_bicubic : @opraying/three/nodes.Node
 
-pub let texture_bicubic_level : @moonbit-community/three/nodes.Node
+pub let texture_bicubic_level : @opraying/three/nodes.Node
 
-pub fn texture_level(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn texture_level(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn texture_load(&@moonbit-community/three/nodes.IntoTsl, uv_node? : &@moonbit-community/three/nodes.IntoTsl, level_node? : &@moonbit-community/three/nodes.IntoTsl, bias_node? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn texture_load(&@opraying/three/nodes.IntoTsl, uv_node? : &@opraying/three/nodes.IntoTsl, level_node? : &@opraying/three/nodes.IntoTsl, bias_node? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn texture_size(&@moonbit-community/three/nodes.IntoTsl, level_node? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn texture_size(&@opraying/three/nodes.IntoTsl, level_node? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn texture_store(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn texture_store(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let thickness : @moonbit-community/three/nodes.Node
+pub let thickness : @opraying/three/nodes.Node
 
-pub let time : @moonbit-community/three/nodes.Node
+pub let time : @opraying/three/nodes.Node
 
-pub fn tone_mapping(Int32, exposure? : &@moonbit-community/three/nodes.IntoTsl, color? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn tone_mapping(Int32, exposure? : &@opraying/three/nodes.IntoTsl, color? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let tone_mapping_exposure : @moonbit-community/three/nodes.Node
+pub let tone_mapping_exposure : @opraying/three/nodes.Node
 
-pub fn toon_outline_pass(@core.Object3D, @core.Object3D, color? : &@moonbit-community/three/nodes.IntoTsl, thickness? : &@moonbit-community/three/nodes.IntoTsl, alpha? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn toon_outline_pass(@core.Object3D, @core.Object3D, color? : &@opraying/three/nodes.IntoTsl, thickness? : &@opraying/three/nodes.IntoTsl, alpha? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn transform_direction(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn transform_direction(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let transform_normal : @moonbit-community/three/nodes.Node
+pub let transform_normal : @opraying/three/nodes.Node
 
-pub fn transform_normal_by_inverse_view_matrix(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn transform_normal_by_inverse_view_matrix(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn transform_normal_by_view_matrix(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn transform_normal_by_view_matrix(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let transform_normal_to_view : @moonbit-community/three/nodes.Node
+pub let transform_normal_to_view : @opraying/three/nodes.Node
 
-pub let transmission : @moonbit-community/three/nodes.Node
+pub let transmission : @opraying/three/nodes.Node
 
-pub fn transpose(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn transpose(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let tri_noise3d : @moonbit-community/three/nodes.Node
+pub let tri_noise3d : @opraying/three/nodes.Node
 
-pub fn triplanar_texture(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn triplanar_texture(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub let triplanar_textures : @moonbit-community/three/nodes.Node
+pub let triplanar_textures : @opraying/three/nodes.Node
 
-pub fn trunc(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn trunc(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let two_pi : @moonbit-community/three/nodes.Node
+pub let two_pi : @opraying/three/nodes.Node
 
-pub fn uint(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn uint(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn uint_bits_to_float(@moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn uint_bits_to_float(@opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn uint_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn uint_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub fn uniform(&@moonbit-community/three/nodes.IntoTsl, type_? : String) -> @moonbit-community/three/nodes.Node
+pub fn uniform(&@opraying/three/nodes.IntoTsl, type_? : String) -> @opraying/three/nodes.Node
 
-pub fn uniform_array(&@moonbit-community/three/nodes.IntoTsl, element_type? : String) -> @moonbit-community/three/nodes.Node
+pub fn uniform_array(&@opraying/three/nodes.IntoTsl, element_type? : String) -> @opraying/three/nodes.Node
 
-pub fn uniform_cube_texture(value? : @core.Texture) -> @moonbit-community/three/nodes.Node
+pub fn uniform_cube_texture(value? : @core.Texture) -> @opraying/three/nodes.Node
 
-pub fn uniform_flow(@moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn uniform_flow(@opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn uniform_group(String, order? : Int32, update_type? : String) -> @moonbit-community/three/nodes.Node
+pub fn uniform_group(String, order? : Int32, update_type? : String) -> @opraying/three/nodes.Node
 
-pub fn uniform_texture(value? : @core.Texture) -> @moonbit-community/three/nodes.Node
+pub fn uniform_texture(value? : @core.Texture) -> @opraying/three/nodes.Node
 
-pub fn unpack4x_i8(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn unpack4x_i8(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn unpack4x_u8(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn unpack4x_u8(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn unpack_half2x16(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn unpack_half2x16(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn unpack_normal(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn unpack_normal(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn unpack_rgb_to_normal(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn unpack_rgb_to_normal(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn unpack_snorm2x16(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn unpack_snorm2x16(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn unpack_snorm4x8(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn unpack_snorm4x8(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn unpack_unorm2x16(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn unpack_unorm2x16(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn unpack_unorm4x8(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn unpack_unorm4x8(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let unpremultiply_alpha : @moonbit-community/three/nodes.Node
+pub let unpremultiply_alpha : @opraying/three/nodes.Node
 
-pub fn user_data(String, String, user_data? : @core.JsValue) -> @moonbit-community/three/nodes.Node
+pub fn user_data(String, String, user_data? : @core.JsValue) -> @opraying/three/nodes.Node
 
-pub fn uv(index? : Int32) -> @moonbit-community/three/nodes.Node
+pub fn uv(index? : Int32) -> @opraying/three/nodes.Node
 
-pub fn uvec2(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn uvec2(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn uvec2_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn uvec2_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub fn uvec3(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn uvec3(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn uvec3_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn uvec3_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub fn uvec4(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn uvec4(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn uvec4_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn uvec4_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub let v_ggx_smith_correlated : @moonbit-community/three/nodes.Node
+pub let v_ggx_smith_correlated : @opraying/three/nodes.Node
 
-pub let v_ggx_smith_correlated_anisotropic : @moonbit-community/three/nodes.Node
+pub let v_ggx_smith_correlated_anisotropic : @opraying/three/nodes.Node
 
-pub fn var_(&@moonbit-community/three/nodes.IntoTsl, name? : String) -> @moonbit-community/three/nodes.Node
+pub fn var_(&@opraying/three/nodes.IntoTsl, name? : String) -> @opraying/three/nodes.Node
 
-pub fn varying(&@moonbit-community/three/nodes.IntoTsl, name? : String) -> @moonbit-community/three/nodes.Node
+pub fn varying(&@opraying/three/nodes.IntoTsl, name? : String) -> @opraying/three/nodes.Node
 
-pub fn varying_property(String, name? : String, placeholder_node? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn varying_property(String, name? : String, placeholder_node? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn vec2(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn vec2(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn vec2_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn vec2_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub fn vec3(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn vec3(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn vec3_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn vec3_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
-pub fn vec4(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn vec4(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub fn vec4_of(Array[&@moonbit-community/three/nodes.IntoTsl]) -> @moonbit-community/three/nodes.Node
+pub fn vec4_of(Array[&@opraying/three/nodes.IntoTsl]) -> @opraying/three/nodes.Node
 
 pub let vector_components : Array[String]
 
-pub let velocity : @moonbit-community/three/nodes.Node
+pub let velocity : @opraying/three/nodes.Node
 
-pub fn vertex_color(index? : Int32) -> @moonbit-community/three/nodes.Node
+pub fn vertex_color(index? : Int32) -> @opraying/three/nodes.Node
 
-pub let vertex_index : @moonbit-community/three/nodes.Node
+pub let vertex_index : @opraying/three/nodes.Node
 
-pub fn vertex_stage(&@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn vertex_stage(&@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let vibrance : @moonbit-community/three/nodes.Node
+pub let vibrance : @opraying/three/nodes.Node
 
-pub fn view_z_to_logarithmic_depth(@moonbit-community/three/nodes.Node, @moonbit-community/three/nodes.Node, @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn view_z_to_logarithmic_depth(@opraying/three/nodes.Node, @opraying/three/nodes.Node, @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn view_z_to_orthographic_depth(@moonbit-community/three/nodes.Node, @moonbit-community/three/nodes.Node, @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn view_z_to_orthographic_depth(@opraying/three/nodes.Node, @opraying/three/nodes.Node, @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn view_z_to_perspective_depth(@moonbit-community/three/nodes.Node, @moonbit-community/three/nodes.Node, @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn view_z_to_perspective_depth(@opraying/three/nodes.Node, @opraying/three/nodes.Node, @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn view_z_to_reversed_orthographic_depth(@moonbit-community/three/nodes.Node, @moonbit-community/three/nodes.Node, @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn view_z_to_reversed_orthographic_depth(@opraying/three/nodes.Node, @opraying/three/nodes.Node, @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub fn view_z_to_reversed_perspective_depth(@moonbit-community/three/nodes.Node, @moonbit-community/three/nodes.Node, @moonbit-community/three/nodes.Node) -> @moonbit-community/three/nodes.Node
+pub fn view_z_to_reversed_perspective_depth(@opraying/three/nodes.Node, @opraying/three/nodes.Node, @opraying/three/nodes.Node) -> @opraying/three/nodes.Node
 
-pub let viewport : @moonbit-community/three/nodes.Node
+pub let viewport : @opraying/three/nodes.Node
 
-pub let viewport_coordinate : @moonbit-community/three/nodes.Node
+pub let viewport_coordinate : @opraying/three/nodes.Node
 
-pub fn viewport_depth_texture(uv_node? : &@moonbit-community/three/nodes.IntoTsl, level_node? : &@moonbit-community/three/nodes.IntoTsl, depth_texture? : @core.Texture) -> @moonbit-community/three/nodes.Node
+pub fn viewport_depth_texture(uv_node? : &@opraying/three/nodes.IntoTsl, level_node? : &@opraying/three/nodes.IntoTsl, depth_texture? : @core.Texture) -> @opraying/three/nodes.Node
 
-pub let viewport_linear_depth : @moonbit-community/three/nodes.Node
+pub let viewport_linear_depth : @opraying/three/nodes.Node
 
-pub fn viewport_mip_texture(uv_node? : &@moonbit-community/three/nodes.IntoTsl, level_node? : &@moonbit-community/three/nodes.IntoTsl, framebuffer_texture? : @core.Texture) -> @moonbit-community/three/nodes.Node
+pub fn viewport_mip_texture(uv_node? : &@opraying/three/nodes.IntoTsl, level_node? : &@opraying/three/nodes.IntoTsl, framebuffer_texture? : @core.Texture) -> @opraying/three/nodes.Node
 
-pub fn viewport_opaque_mip_texture(uv? : &@moonbit-community/three/nodes.IntoTsl, level? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn viewport_opaque_mip_texture(uv? : &@opraying/three/nodes.IntoTsl, level? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let viewport_safe_uv : @moonbit-community/three/nodes.Node
+pub let viewport_safe_uv : @opraying/three/nodes.Node
 
-pub fn viewport_shared_texture(uv_node? : &@moonbit-community/three/nodes.IntoTsl, level_node? : &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn viewport_shared_texture(uv_node? : &@opraying/three/nodes.IntoTsl, level_node? : &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
-pub let viewport_size : @moonbit-community/three/nodes.Node
+pub let viewport_size : @opraying/three/nodes.Node
 
-pub fn viewport_texture(uv_node? : &@moonbit-community/three/nodes.IntoTsl, level_node? : &@moonbit-community/three/nodes.IntoTsl, framebuffer_texture? : @core.Texture) -> @moonbit-community/three/nodes.Node
+pub fn viewport_texture(uv_node? : &@opraying/three/nodes.IntoTsl, level_node? : &@opraying/three/nodes.IntoTsl, framebuffer_texture? : @core.Texture) -> @opraying/three/nodes.Node
 
-pub let viewport_uv : @moonbit-community/three/nodes.Node
+pub let viewport_uv : @opraying/three/nodes.Node
 
-pub let vogel_disk_sample : @moonbit-community/three/nodes.Node
+pub let vogel_disk_sample : @opraying/three/nodes.Node
 
-pub let vsm_shadow_filter : @moonbit-community/three/nodes.Node
+pub let vsm_shadow_filter : @opraying/three/nodes.Node
 
 pub fn warn(String) -> Unit
 
 pub fn warn_once(String) -> Unit
 
-pub fn wgsl(String, includes? : Array[@moonbit-community/three/nodes.Node]) -> @moonbit-community/three/nodes.Node
+pub fn wgsl(String, includes? : Array[@opraying/three/nodes.Node]) -> @opraying/three/nodes.Node
 
-pub fn wgsl_fn(String, includes? : Array[@moonbit-community/three/nodes.Node]) -> @moonbit-community/three/nodes.Node
+pub fn wgsl_fn(String, includes? : Array[@opraying/three/nodes.Node]) -> @opraying/three/nodes.Node
 
-pub fn workgroup_array(String, count? : Int32) -> @moonbit-community/three/nodes.Node
+pub fn workgroup_array(String, count? : Int32) -> @opraying/three/nodes.Node
 
 pub fn workgroup_barrier() -> Unit
 
-pub let workgroup_id : @moonbit-community/three/nodes.Node
+pub let workgroup_id : @opraying/three/nodes.Node
 
-pub let working_luminance_coefficients : @moonbit-community/three/nodes.Node
+pub let working_luminance_coefficients : @opraying/three/nodes.Node
 
-pub fn working_to_color_space(&@moonbit-community/three/nodes.IntoTsl, String) -> @moonbit-community/three/nodes.Node
+pub fn working_to_color_space(&@opraying/three/nodes.IntoTsl, String) -> @opraying/three/nodes.Node
 
-pub fn xor(&@moonbit-community/three/nodes.IntoTsl, &@moonbit-community/three/nodes.IntoTsl) -> @moonbit-community/three/nodes.Node
+pub fn xor(&@opraying/three/nodes.IntoTsl, &@opraying/three/nodes.IntoTsl) -> @opraying/three/nodes.Node
 
 // Errors
 
@@ -1976,34 +1976,34 @@ pub fn NodeUtils::get_memory_length_from_type(String) -> Int32
 pub fn NodeUtils::get_texture_type(@core.Texture) -> String
 pub fn NodeUtils::get_type_from_length(Int32) -> String?
 pub fn NodeUtils::get_typed_array_from_type(String) -> @math.TypedArrayKind
-pub fn NodeUtils::get_value_from_type(String?, Array[@moonbit-community/three/nodes.TslValue]) -> @moonbit-community/three/nodes.TslValue
-pub fn NodeUtils::get_value_type(@moonbit-community/three/nodes.TslValue) -> String?
+pub fn NodeUtils::get_value_from_type(String?, Array[@opraying/three/nodes.TslValue]) -> @opraying/three/nodes.TslValue
+pub fn NodeUtils::get_value_type(@opraying/three/nodes.TslValue) -> String?
 pub fn NodeUtils::hash(Array[Double]) -> Double
 pub fn NodeUtils::hash_array(Array[Double]) -> Double
 pub fn NodeUtils::hash_string(String) -> Double
-pub fn NodeUtils::is_array_as_parameter(Array[@moonbit-community/three/nodes.TslValue]) -> Bool
-pub fn NodeUtils::merge_context(@moonbit-community/three/nodes.NodeContext, @moonbit-community/three/nodes.NodeContext) -> @moonbit-community/three/nodes.NodeContext
+pub fn NodeUtils::is_array_as_parameter(Array[@opraying/three/nodes.TslValue]) -> Bool
+pub fn NodeUtils::merge_context(@opraying/three/nodes.NodeContext, @opraying/three/nodes.NodeContext) -> @opraying/three/nodes.NodeContext
 
 #external
 pub type RendererUtils
-pub fn RendererUtils::reset_renderer_and_scene_state(@moonbit-community/three/nodes.Renderer, @core.Object3D, state? : @moonbit-community/three/nodes.RendererState) -> @moonbit-community/three/nodes.RendererState
-pub fn RendererUtils::reset_renderer_state(@moonbit-community/three/nodes.Renderer, state? : @moonbit-community/three/nodes.RendererState) -> @moonbit-community/three/nodes.RendererState
-pub fn RendererUtils::reset_scene_state(@core.Object3D, state? : @moonbit-community/three/nodes.RendererState) -> @moonbit-community/three/nodes.RendererState
-pub fn RendererUtils::restore_renderer_and_scene_state(@moonbit-community/three/nodes.Renderer, @core.Object3D, @moonbit-community/three/nodes.RendererState) -> Unit
-pub fn RendererUtils::restore_renderer_state(@moonbit-community/three/nodes.Renderer, @moonbit-community/three/nodes.RendererState) -> Unit
-pub fn RendererUtils::restore_scene_state(@core.Object3D, @moonbit-community/three/nodes.RendererState) -> Unit
-pub fn RendererUtils::save_renderer_and_scene_state(@moonbit-community/three/nodes.Renderer, @core.Object3D, state? : @moonbit-community/three/nodes.RendererState) -> @moonbit-community/three/nodes.RendererState
-pub fn RendererUtils::save_renderer_state(@moonbit-community/three/nodes.Renderer, state? : @moonbit-community/three/nodes.RendererState) -> @moonbit-community/three/nodes.RendererState
-pub fn RendererUtils::save_scene_state(@core.Object3D, state? : @moonbit-community/three/nodes.RendererState) -> @moonbit-community/three/nodes.RendererState
+pub fn RendererUtils::reset_renderer_and_scene_state(@opraying/three/nodes.Renderer, @core.Object3D, state? : @opraying/three/nodes.RendererState) -> @opraying/three/nodes.RendererState
+pub fn RendererUtils::reset_renderer_state(@opraying/three/nodes.Renderer, state? : @opraying/three/nodes.RendererState) -> @opraying/three/nodes.RendererState
+pub fn RendererUtils::reset_scene_state(@core.Object3D, state? : @opraying/three/nodes.RendererState) -> @opraying/three/nodes.RendererState
+pub fn RendererUtils::restore_renderer_and_scene_state(@opraying/three/nodes.Renderer, @core.Object3D, @opraying/three/nodes.RendererState) -> Unit
+pub fn RendererUtils::restore_renderer_state(@opraying/three/nodes.Renderer, @opraying/three/nodes.RendererState) -> Unit
+pub fn RendererUtils::restore_scene_state(@core.Object3D, @opraying/three/nodes.RendererState) -> Unit
+pub fn RendererUtils::save_renderer_and_scene_state(@opraying/three/nodes.Renderer, @core.Object3D, state? : @opraying/three/nodes.RendererState) -> @opraying/three/nodes.RendererState
+pub fn RendererUtils::save_renderer_state(@opraying/three/nodes.Renderer, state? : @opraying/three/nodes.RendererState) -> @opraying/three/nodes.RendererState
+pub fn RendererUtils::save_scene_state(@core.Object3D, state? : @opraying/three/nodes.RendererState) -> @opraying/three/nodes.RendererState
 
 // Type aliases
-pub using @moonbit-community/three/nodes {type AONode}
+pub using @opraying/three/nodes {type AONode}
 
 pub using @core {type AmbientLight}
 
-pub using @moonbit-community/three/nodes {type AmbientLightNode}
+pub using @opraying/three/nodes {type AmbientLightNode}
 
-pub using @moonbit-community/three/nodes {type AnalyticLightNode}
+pub using @opraying/three/nodes {type AnalyticLightNode}
 
 pub using @animation {type AnimationAction}
 
@@ -2021,17 +2021,17 @@ pub using @core {type ArrayBuffer}
 
 pub using @core {type ArrayCamera}
 
-pub using @moonbit-community/three/nodes {type ArrayElementNode}
+pub using @opraying/three/nodes {type ArrayElementNode}
 
-pub using @moonbit-community/three/nodes {type ArrayNode}
+pub using @opraying/three/nodes {type ArrayNode}
 
 pub using @helpers {type ArrowHelper}
 
-pub using @moonbit-community/three/nodes {type AssignNode}
+pub using @opraying/three/nodes {type AssignNode}
 
-pub using @moonbit-community/three/nodes {type AtomicFunctionNode}
+pub using @opraying/three/nodes {type AtomicFunctionNode}
 
-pub using @moonbit-community/three/nodes {type AttributeNode}
+pub using @opraying/three/nodes {type AttributeNode}
 
 pub using @audio {type Audio}
 
@@ -2045,25 +2045,25 @@ pub using @loaders {type AudioLoader}
 
 pub using @helpers {type AxesHelper}
 
-pub using @moonbit-community/three/nodes {type Backend}
+pub using @opraying/three/nodes {type Backend}
 
-pub using @moonbit-community/three/nodes {type BarrierNode}
+pub using @opraying/three/nodes {type BarrierNode}
 
-pub using @moonbit-community/three/nodes {type BasicEnvironmentNode}
+pub using @opraying/three/nodes {type BasicEnvironmentNode}
 
-pub using @moonbit-community/three/nodes {type BasicLightMapNode}
+pub using @opraying/three/nodes {type BasicLightMapNode}
 
-pub using @moonbit-community/three/renderers/webgpu {type BasicNodeLibrary}
+pub using @opraying/three/renderers/webgpu {type BasicNodeLibrary}
 
 pub using @core {type BatchedMesh}
 
 pub using @math {type BezierInterpolant}
 
-pub using @moonbit-community/three/nodes {type BitcastNode}
+pub using @opraying/three/nodes {type BitcastNode}
 
-pub using @moonbit-community/three/nodes {type BitcountNode}
+pub using @opraying/three/nodes {type BitcountNode}
 
-pub using @moonbit-community/three/nodes {type BlendMode}
+pub using @opraying/three/nodes {type BlendMode}
 
 pub using @core {type Bone}
 
@@ -2081,21 +2081,21 @@ pub using @helpers {type BoxHelper}
 
 pub using @core {type BufferAttribute}
 
-pub using @moonbit-community/three/nodes {type BufferAttributeNode}
+pub using @opraying/three/nodes {type BufferAttributeNode}
 
 pub using @core {type BufferGeometry}
 
 pub using @loaders {type BufferGeometryLoader}
 
-pub using @moonbit-community/three/nodes {type BufferNode}
+pub using @opraying/three/nodes {type BufferNode}
 
-pub using @moonbit-community/three/nodes {type BuiltinNode}
+pub using @opraying/three/nodes {type BuiltinNode}
 
-pub using @moonbit-community/three/nodes {type BumpMapNode}
+pub using @opraying/three/nodes {type BumpMapNode}
 
-pub using @moonbit-community/three/nodes {type BundleGroup}
+pub using @opraying/three/nodes {type BundleGroup}
 
-pub using @moonbit-community/three/nodes {type BypassNode}
+pub using @opraying/three/nodes {type BypassNode}
 
 pub using @loaders {type Cache}
 
@@ -2103,7 +2103,7 @@ pub using @core {type Camera}
 
 pub using @helpers {type CameraHelper}
 
-pub using @moonbit-community/three/nodes {type CanvasTarget}
+pub using @opraying/three/nodes {type CanvasTarget}
 
 pub using @core {type CanvasTexture}
 
@@ -2115,11 +2115,11 @@ pub using @geometries {type CircleGeometry}
 
 pub using @core {type ClippingGroup}
 
-pub using @moonbit-community/three/nodes {type ClippingNode}
+pub using @opraying/three/nodes {type ClippingNode}
 
 pub using @core {type Clock}
 
-pub using @moonbit-community/three/nodes {type CodeNode}
+pub using @opraying/three/nodes {type CodeNode}
 
 pub using @math {type Color}
 
@@ -2127,7 +2127,7 @@ pub using @animation {type ColorKeyframeTrack}
 
 pub using @math {type ColorManagement}
 
-pub using @moonbit-community/three/nodes {type ColorSpaceNode}
+pub using @opraying/three/nodes {type ColorSpaceNode}
 
 pub using @core {type CompressedArrayTexture}
 
@@ -2137,37 +2137,37 @@ pub using @core {type CompressedTexture}
 
 pub using @loaders {type CompressedTextureLoader}
 
-pub using @moonbit-community/three/nodes {type ComputeBuiltinNode}
+pub using @opraying/three/nodes {type ComputeBuiltinNode}
 
-pub using @moonbit-community/three/nodes {type ComputeDispatchSize}
+pub using @opraying/three/nodes {type ComputeDispatchSize}
 
-pub using @moonbit-community/three/nodes {type ComputeNode}
+pub using @opraying/three/nodes {type ComputeNode}
 
-pub using @moonbit-community/three/nodes {type ConditionalNode}
+pub using @opraying/three/nodes {type ConditionalNode}
 
 pub using @geometries {type ConeGeometry}
 
-pub using @moonbit-community/three/nodes {type ConstNode}
+pub using @opraying/three/nodes {type ConstNode}
 
-pub using @moonbit-community/three/nodes {type ContextNode}
+pub using @opraying/three/nodes {type ContextNode}
 
 pub using @extras {type Controls}
 
-pub using @moonbit-community/three/nodes {type ConvertNode}
+pub using @opraying/three/nodes {type ConvertNode}
 
 pub using @core {type CubeCamera}
 
 pub using @core {type CubeDepthTexture}
 
-pub using @moonbit-community/three/nodes {type CubeMapNode}
+pub using @opraying/three/nodes {type CubeMapNode}
 
-pub using @moonbit-community/three/nodes {type CubeRenderTarget}
+pub using @opraying/three/nodes {type CubeRenderTarget}
 
 pub using @core {type CubeTexture}
 
 pub using @loaders {type CubeTextureLoader}
 
-pub using @moonbit-community/three/nodes {type CubeTextureNode}
+pub using @opraying/three/nodes {type CubeTextureNode}
 
 pub using @extras {type CubicBezierCurve}
 
@@ -2193,17 +2193,17 @@ pub using @loaders {type DataTextureLoader}
 
 pub using @extras {type DataUtils}
 
-pub using @moonbit-community/three/nodes {type DebugNode}
+pub using @opraying/three/nodes {type DebugNode}
 
 pub using @core {type DepthTexture}
 
-pub using @moonbit-community/three/nodes {type DirectRenderPipeline}
+pub using @opraying/three/nodes {type DirectRenderPipeline}
 
 pub using @core {type DirectionalLight}
 
 pub using @helpers {type DirectionalLightHelper}
 
-pub using @moonbit-community/three/nodes {type DirectionalLightNode}
+pub using @opraying/three/nodes {type DirectionalLightNode}
 
 pub using @math {type DiscreteInterpolant}
 
@@ -2213,15 +2213,15 @@ pub using @geometries {type EdgesGeometry}
 
 pub using @extras {type EllipseCurve}
 
-pub using @moonbit-community/three/nodes {type EnvironmentNode}
+pub using @opraying/three/nodes {type EnvironmentNode}
 
 pub using @math {type Euler}
 
 pub using @core {type EventDispatcher}
 
-pub using @moonbit-community/three/nodes {type EventNode}
+pub using @opraying/three/nodes {type EventNode}
 
-pub using @moonbit-community/three/nodes {type ExpressionNode}
+pub using @opraying/three/nodes {type ExpressionNode}
 
 pub using @core {type ExternalTexture}
 
@@ -2229,17 +2229,17 @@ pub using @geometries {type ExtrudeGeometry}
 
 pub using @loaders {type FileLoader}
 
-pub using @moonbit-community/three/nodes {type FlipNode}
+pub using @opraying/three/nodes {type FlipNode}
 
 pub using @core {type Float16BufferAttribute}
 
 pub using @core {type Float32BufferAttribute}
 
-pub using @moonbit-community/three/nodes {type FnInputs}
+pub using @opraying/three/nodes {type FnInputs}
 
-pub using @moonbit-community/three/nodes {type FnLayout}
+pub using @opraying/three/nodes {type FnLayout}
 
-pub using @moonbit-community/three/nodes {type FnLayoutArg}
+pub using @opraying/three/nodes {type FnLayoutArg}
 
 pub using @core {type Fog}
 
@@ -2247,23 +2247,23 @@ pub using @core {type FogExp2}
 
 pub using @core {type FramebufferTexture}
 
-pub using @moonbit-community/three/nodes {type FrontFacingNode}
+pub using @opraying/three/nodes {type FrontFacingNode}
 
 pub using @math {type Frustum}
 
 pub using @math {type FrustumArray}
 
-pub using @moonbit-community/three/nodes {type FunctionCallNode}
+pub using @opraying/three/nodes {type FunctionCallNode}
 
-pub using @moonbit-community/three/nodes {type FunctionNode}
+pub using @opraying/three/nodes {type FunctionNode}
 
-pub using @moonbit-community/three/nodes {type FunctionOverloadingNode}
+pub using @opraying/three/nodes {type FunctionOverloadingNode}
 
 pub using @core {type GLBufferAttribute}
 
 pub using @webgl_fallback {type GLSLNodeBuilder}
 
-pub using @moonbit-community/three/nodes {type GLSLNodeParser}
+pub using @opraying/three/nodes {type GLSLNodeParser}
 
 pub using @helpers {type GridHelper}
 
@@ -2275,11 +2275,11 @@ pub using @core {type HemisphereLight}
 
 pub using @helpers {type HemisphereLightHelper}
 
-pub using @moonbit-community/three/nodes {type HemisphereLightNode}
+pub using @opraying/three/nodes {type HemisphereLightNode}
 
 pub using @core {type IESSpotLight}
 
-pub using @moonbit-community/three/nodes {type IESSpotLightNode}
+pub using @opraying/three/nodes {type IESSpotLightNode}
 
 pub using @geometries {type IcosahedronGeometry}
 
@@ -2289,15 +2289,15 @@ pub using @loaders {type ImageLoader}
 
 pub using @extras {type ImageUtils}
 
-pub using @moonbit-community/three/nodes {type IndexNode}
+pub using @opraying/three/nodes {type IndexNode}
 
-pub using @moonbit-community/three/nodes {type IndirectStorageBufferAttribute}
+pub using @opraying/three/nodes {type IndirectStorageBufferAttribute}
 
-pub using @moonbit-community/three/nodes {type InputNode}
+pub using @opraying/three/nodes {type InputNode}
 
-pub using @moonbit-community/three/nodes {type InspectorBase}
+pub using @opraying/three/nodes {type InspectorBase}
 
-pub using @moonbit-community/three/nodes {type InspectorNode}
+pub using @opraying/three/nodes {type InspectorNode}
 
 pub using @core {type InstancedBufferAttribute}
 
@@ -2319,11 +2319,11 @@ pub using @core {type InterleavedBufferAttribute}
 
 pub using @math {type Interpolant}
 
-pub using @moonbit-community/three/nodes {type IrradianceNode}
+pub using @opraying/three/nodes {type IrradianceNode}
 
-pub using @moonbit-community/three/nodes {type IsolateNode}
+pub using @opraying/three/nodes {type IsolateNode}
 
-pub using @moonbit-community/three/nodes {type JoinNode}
+pub using @opraying/three/nodes {type JoinNode}
 
 pub using @core {type JsValue}
 
@@ -2339,29 +2339,29 @@ pub using @core {type Light}
 
 pub using @core {type LightProbe}
 
-pub using @moonbit-community/three/nodes {type LightProbeNode}
+pub using @opraying/three/nodes {type LightProbeNode}
 
 pub using @core {type LightShadow}
 
-pub using @moonbit-community/three/nodes {type Lighting}
+pub using @opraying/three/nodes {type Lighting}
 
-pub using @moonbit-community/three/nodes {type LightingContextNode}
+pub using @opraying/three/nodes {type LightingContextNode}
 
-pub using @moonbit-community/three/nodes {type LightingModel}
+pub using @opraying/three/nodes {type LightingModel}
 
-pub using @moonbit-community/three/nodes {type LightingNode}
+pub using @opraying/three/nodes {type LightingNode}
 
-pub using @moonbit-community/three/nodes {type LightsNode}
+pub using @opraying/three/nodes {type LightsNode}
 
 pub using @core {type Line}
 
-pub using @moonbit-community/three/nodes {type Line2NodeMaterial}
+pub using @opraying/three/nodes {type Line2NodeMaterial}
 
 pub using @math {type Line3}
 
 pub using @core {type LineBasicMaterial}
 
-pub using @moonbit-community/three/nodes {type LineBasicNodeMaterial}
+pub using @opraying/three/nodes {type LineBasicNodeMaterial}
 
 pub using @extras {type LineCurve}
 
@@ -2369,7 +2369,7 @@ pub using @extras {type LineCurve3}
 
 pub using @core {type LineDashedMaterial}
 
-pub using @moonbit-community/three/nodes {type LineDashedNodeMaterial}
+pub using @opraying/three/nodes {type LineDashedNodeMaterial}
 
 pub using @core {type LineLoop}
 
@@ -2383,21 +2383,21 @@ pub using @loaders {type LoaderUtils}
 
 pub using @loaders {type LoadingManager}
 
-pub using @moonbit-community/three/nodes {type LoopNode}
+pub using @opraying/three/nodes {type LoopNode}
 
-pub using @moonbit-community/three/nodes {type MRTNode}
+pub using @opraying/three/nodes {type MRTNode}
 
 pub using @core {type Material}
 
 pub using @loaders {type MaterialLoader}
 
-pub using @moonbit-community/three/nodes {type MaterialNode}
+pub using @opraying/three/nodes {type MaterialNode}
 
-pub using @moonbit-community/three/nodes {type MaterialReferenceNode}
+pub using @opraying/three/nodes {type MaterialReferenceNode}
 
 pub using @core {type MaterialSlot}
 
-pub using @moonbit-community/three/nodes {type MathNode}
+pub using @opraying/three/nodes {type MathNode}
 
 pub using @math {type Matrix2}
 
@@ -2405,15 +2405,15 @@ pub using @math {type Matrix3}
 
 pub using @math {type Matrix4}
 
-pub using @moonbit-community/three/nodes {type MaxMipLevelNode}
+pub using @opraying/three/nodes {type MaxMipLevelNode}
 
-pub using @moonbit-community/three/nodes {type MemberNode}
+pub using @opraying/three/nodes {type MemberNode}
 
 pub using @core {type Mesh}
 
 pub using @core {type MeshBasicMaterial}
 
-pub using @moonbit-community/three/nodes {type MeshBasicNodeMaterial}
+pub using @opraying/three/nodes {type MeshBasicNodeMaterial}
 
 pub using @core {type MeshDepthMaterial}
 
@@ -2421,113 +2421,113 @@ pub using @core {type MeshDistanceMaterial}
 
 pub using @core {type MeshLambertMaterial}
 
-pub using @moonbit-community/three/nodes {type MeshLambertNodeMaterial}
+pub using @opraying/three/nodes {type MeshLambertNodeMaterial}
 
 pub using @core {type MeshMatcapMaterial}
 
-pub using @moonbit-community/three/nodes {type MeshMatcapNodeMaterial}
+pub using @opraying/three/nodes {type MeshMatcapNodeMaterial}
 
 pub using @core {type MeshNormalMaterial}
 
-pub using @moonbit-community/three/nodes {type MeshNormalNodeMaterial}
+pub using @opraying/three/nodes {type MeshNormalNodeMaterial}
 
 pub using @core {type MeshPhongMaterial}
 
-pub using @moonbit-community/three/nodes {type MeshPhongNodeMaterial}
+pub using @opraying/three/nodes {type MeshPhongNodeMaterial}
 
 pub using @core {type MeshPhysicalMaterial}
 
-pub using @moonbit-community/three/nodes {type MeshPhysicalNodeMaterial}
+pub using @opraying/three/nodes {type MeshPhysicalNodeMaterial}
 
-pub using @moonbit-community/three/nodes {type MeshSSSNodeMaterial}
+pub using @opraying/three/nodes {type MeshSSSNodeMaterial}
 
 pub using @core {type MeshStandardMaterial}
 
-pub using @moonbit-community/three/nodes {type MeshStandardNodeMaterial}
+pub using @opraying/three/nodes {type MeshStandardNodeMaterial}
 
 pub using @core {type MeshToonMaterial}
 
-pub using @moonbit-community/three/nodes {type MeshToonNodeMaterial}
+pub using @opraying/three/nodes {type MeshToonNodeMaterial}
 
-pub using @moonbit-community/three/nodes {type ModelNode}
+pub using @opraying/three/nodes {type ModelNode}
 
-pub using @moonbit-community/three/nodes {type Node}
+pub using @opraying/three/nodes {type Node}
 
-pub using @moonbit-community/three/nodes {type NodeAttribute}
+pub using @opraying/three/nodes {type NodeAttribute}
 
-pub using @moonbit-community/three/nodes {type NodeBuilder}
+pub using @opraying/three/nodes {type NodeBuilder}
 
-pub using @moonbit-community/three/nodes {type NodeCache}
+pub using @opraying/three/nodes {type NodeCache}
 
-pub using @moonbit-community/three/nodes {type NodeCode}
+pub using @opraying/three/nodes {type NodeCode}
 
-pub using @moonbit-community/three/nodes {type NodeError}
+pub using @opraying/three/nodes {type NodeError}
 
-pub using @moonbit-community/three/nodes {type NodeFrame}
+pub using @opraying/three/nodes {type NodeFrame}
 
-pub using @moonbit-community/three/nodes {type NodeFunctionInput}
+pub using @opraying/three/nodes {type NodeFunctionInput}
 
-pub using @moonbit-community/three/loaders/nodes {type NodeLoader}
+pub using @opraying/three/loaders/nodes {type NodeLoader}
 
-pub using @moonbit-community/three/nodes {type NodeMaterial}
+pub using @opraying/three/nodes {type NodeMaterial}
 
-pub using @moonbit-community/three/nodes {type NodeMaterialInstance}
+pub using @opraying/three/nodes {type NodeMaterialInstance}
 
-pub using @moonbit-community/three/loaders/nodes {type NodeMaterialLoader}
+pub using @opraying/three/loaders/nodes {type NodeMaterialLoader}
 
-pub using @moonbit-community/three/nodes {type NodeMaterialObserver}
+pub using @opraying/three/nodes {type NodeMaterialObserver}
 
-pub using @moonbit-community/three/loaders/nodes {type NodeObjectLoader}
+pub using @opraying/three/loaders/nodes {type NodeObjectLoader}
 
-pub using @moonbit-community/three/nodes {type NodeShaderStage}
+pub using @opraying/three/nodes {type NodeShaderStage}
 
-pub using @moonbit-community/three/nodes {type NodeUniform}
+pub using @opraying/three/nodes {type NodeUniform}
 
-pub using @moonbit-community/three/nodes {type NodeUpdateType}
+pub using @opraying/three/nodes {type NodeUpdateType}
 
-pub using @moonbit-community/three/nodes {type NodeVar}
+pub using @opraying/three/nodes {type NodeVar}
 
-pub using @moonbit-community/three/nodes {type NodeVarying}
+pub using @opraying/three/nodes {type NodeVarying}
 
-pub using @moonbit-community/three/nodes {type NormalMapNode}
+pub using @opraying/three/nodes {type NormalMapNode}
 
 pub using @animation {type NumberKeyframeTrack}
 
 pub using @core {type Object3D}
 
-pub using @moonbit-community/three/nodes {type Object3DNode}
+pub using @opraying/three/nodes {type Object3DNode}
 
 pub using @loaders {type ObjectLoader}
 
 pub using @geometries {type OctahedronGeometry}
 
-pub using @moonbit-community/three/nodes {type OperatorNode}
+pub using @opraying/three/nodes {type OperatorNode}
 
 pub using @core {type OrthographicCamera}
 
-pub using @moonbit-community/three/nodes {type OutputStructNode}
+pub using @opraying/three/nodes {type OutputStructNode}
 
-pub using @moonbit-community/three/nodes {type OverrideContextNode}
+pub using @opraying/three/nodes {type OverrideContextNode}
 
-pub using @moonbit-community/three/nodes {type PMREMGenerator}
+pub using @opraying/three/nodes {type PMREMGenerator}
 
-pub using @moonbit-community/three/nodes {type PMREMNode}
+pub using @opraying/three/nodes {type PMREMNode}
 
-pub using @moonbit-community/three/nodes {type PackFloatNode}
+pub using @opraying/three/nodes {type PackFloatNode}
 
-pub using @moonbit-community/three/nodes {type Packed4x8IntegerNode}
+pub using @opraying/three/nodes {type Packed4x8IntegerNode}
 
-pub using @moonbit-community/three/nodes {type ParameterNode}
+pub using @opraying/three/nodes {type ParameterNode}
 
-pub using @moonbit-community/three/nodes {type PassNode}
+pub using @opraying/three/nodes {type PassNode}
 
 pub using @extras {type Path}
 
 pub using @core {type PerspectiveCamera}
 
-pub using @moonbit-community/three/nodes {type PhongLightingModel}
+pub using @opraying/three/nodes {type PhongLightingModel}
 
-pub using @moonbit-community/three/nodes {type PhysicalLightingModel}
+pub using @opraying/three/nodes {type PhysicalLightingModel}
 
 pub using @math {type Plane}
 
@@ -2539,17 +2539,17 @@ pub using @core {type PointLight}
 
 pub using @helpers {type PointLightHelper}
 
-pub using @moonbit-community/three/nodes {type PointLightNode}
+pub using @opraying/three/nodes {type PointLightNode}
 
-pub using @moonbit-community/three/nodes {type PointShadowNode}
+pub using @opraying/three/nodes {type PointShadowNode}
 
-pub using @moonbit-community/three/nodes {type PointUVNode}
+pub using @opraying/three/nodes {type PointUVNode}
 
 pub using @core {type Points}
 
 pub using @core {type PointsMaterial}
 
-pub using @moonbit-community/three/nodes {type PointsNodeMaterial}
+pub using @opraying/three/nodes {type PointsNodeMaterial}
 
 pub using @helpers {type PolarGridHelper}
 
@@ -2557,19 +2557,19 @@ pub using @geometries {type PolyhedronGeometry}
 
 pub using @audio {type PositionalAudio}
 
-pub using @moonbit-community/three/nodes {type PostProcessing}
+pub using @opraying/three/nodes {type PostProcessing}
 
 pub using @core {type ProjectorLight}
 
-pub using @moonbit-community/three/nodes {type ProjectorLightNode}
+pub using @opraying/three/nodes {type ProjectorLightNode}
 
 pub using @animation {type PropertyBinding}
 
 pub using @animation {type PropertyMixer}
 
-pub using @moonbit-community/three/nodes {type PropertyNode}
+pub using @opraying/three/nodes {type PropertyNode}
 
-pub using @moonbit-community/three/nodes {type QuadMesh}
+pub using @opraying/three/nodes {type QuadMesh}
 
 pub using @extras {type QuadraticBezierCurve}
 
@@ -2581,9 +2581,9 @@ pub using @animation {type QuaternionKeyframeTrack}
 
 pub using @math {type QuaternionLinearInterpolant}
 
-pub using @moonbit-community/three/nodes {type RTTNode}
+pub using @opraying/three/nodes {type RTTNode}
 
-pub using @moonbit-community/three/nodes {type RangeNode}
+pub using @opraying/three/nodes {type RangeNode}
 
 pub using @core {type RawShaderMaterial}
 
@@ -2591,39 +2591,39 @@ pub using @math {type Ray}
 
 pub using @core {type Raycaster}
 
-pub using @moonbit-community/three/nodes {type ReadbackBuffer}
+pub using @opraying/three/nodes {type ReadbackBuffer}
 
 pub using @core {type RectAreaLight}
 
-pub using @moonbit-community/three/nodes {type RectAreaLightNode}
+pub using @opraying/three/nodes {type RectAreaLightNode}
 
-pub using @moonbit-community/three/nodes {type ReferenceAttributeNode}
+pub using @opraying/three/nodes {type ReferenceAttributeNode}
 
-pub using @moonbit-community/three/nodes {type ReferenceBaseNode}
+pub using @opraying/three/nodes {type ReferenceBaseNode}
 
-pub using @moonbit-community/three/nodes {type ReferenceElementNode}
+pub using @opraying/three/nodes {type ReferenceElementNode}
 
-pub using @moonbit-community/three/nodes {type ReferenceNode}
+pub using @opraying/three/nodes {type ReferenceNode}
 
-pub using @moonbit-community/three/nodes {type ReflectorNode}
+pub using @opraying/three/nodes {type ReflectorNode}
 
-pub using @moonbit-community/three/nodes {type RenderOutputNode}
+pub using @opraying/three/nodes {type RenderOutputNode}
 
-pub using @moonbit-community/three/nodes {type RenderPipeline}
+pub using @opraying/three/nodes {type RenderPipeline}
 
 pub using @core {type RenderTarget}
 
 pub using @core {type RenderTarget3D}
 
-pub using @moonbit-community/three/nodes {type Renderer}
+pub using @opraying/three/nodes {type Renderer}
 
-pub using @moonbit-community/three/nodes {type RendererReferenceNode}
+pub using @opraying/three/nodes {type RendererReferenceNode}
 
 pub using @geometries {type RingGeometry}
 
-pub using @moonbit-community/three/nodes {type RotateNode}
+pub using @opraying/three/nodes {type RotateNode}
 
-pub using @moonbit-community/three/nodes {type SampleNode}
+pub using @opraying/three/nodes {type SampleNode}
 
 pub using @core {type Scene}
 
@@ -2631,21 +2631,21 @@ pub using @core {type SceneBackground}
 
 pub using @core {type SceneFog}
 
-pub using @moonbit-community/three/nodes {type ScreenNode}
+pub using @opraying/three/nodes {type ScreenNode}
 
-pub using @moonbit-community/three/nodes {type SetNode}
+pub using @opraying/three/nodes {type SetNode}
 
-pub using @moonbit-community/three/nodes {type ShaderFn}
+pub using @opraying/three/nodes {type ShaderFn}
 
 pub using @core {type ShaderMaterial}
 
-pub using @moonbit-community/three/nodes {type ShadowBaseNode}
+pub using @opraying/three/nodes {type ShadowBaseNode}
 
 pub using @core {type ShadowMaterial}
 
-pub using @moonbit-community/three/nodes {type ShadowNode}
+pub using @opraying/three/nodes {type ShadowNode}
 
-pub using @moonbit-community/three/nodes {type ShadowNodeMaterial}
+pub using @opraying/three/nodes {type ShadowNodeMaterial}
 
 pub using @extras {type Shape}
 
@@ -2671,73 +2671,73 @@ pub using @math {type SphericalHarmonics3}
 
 pub using @extras {type SplineCurve}
 
-pub using @moonbit-community/three/nodes {type SplitNode}
+pub using @opraying/three/nodes {type SplitNode}
 
 pub using @core {type SpotLight}
 
 pub using @helpers {type SpotLightHelper}
 
-pub using @moonbit-community/three/nodes {type SpotLightNode}
+pub using @opraying/three/nodes {type SpotLightNode}
 
 pub using @core {type Sprite}
 
 pub using @core {type SpriteMaterial}
 
-pub using @moonbit-community/three/nodes {type SpriteNodeMaterial}
+pub using @opraying/three/nodes {type SpriteNodeMaterial}
 
-pub using @moonbit-community/three/nodes {type StackNode}
+pub using @opraying/three/nodes {type StackNode}
 
-pub using @moonbit-community/three/nodes {type StackTrace}
+pub using @opraying/three/nodes {type StackTrace}
 
-pub using @moonbit-community/three/nodes {type StandardDrawingPipeline}
+pub using @opraying/three/nodes {type StandardDrawingPipeline}
 
-pub using @moonbit-community/three/renderers/webgpu {type StandardNodeLibrary}
+pub using @opraying/three/renderers/webgpu {type StandardNodeLibrary}
 
 pub using @core {type StereoCamera}
 
-pub using @moonbit-community/three/nodes {type Storage3DTexture}
+pub using @opraying/three/nodes {type Storage3DTexture}
 
-pub using @moonbit-community/three/nodes {type StorageArrayElementNode}
+pub using @opraying/three/nodes {type StorageArrayElementNode}
 
-pub using @moonbit-community/three/nodes {type StorageArrayTexture}
+pub using @opraying/three/nodes {type StorageArrayTexture}
 
-pub using @moonbit-community/three/nodes {type StorageBufferAttribute}
+pub using @opraying/three/nodes {type StorageBufferAttribute}
 
-pub using @moonbit-community/three/nodes {type StorageBufferNode}
+pub using @opraying/three/nodes {type StorageBufferNode}
 
-pub using @moonbit-community/three/nodes {type StorageInstancedBufferAttribute}
+pub using @opraying/three/nodes {type StorageInstancedBufferAttribute}
 
-pub using @moonbit-community/three/nodes {type StorageTexture}
+pub using @opraying/three/nodes {type StorageTexture}
 
-pub using @moonbit-community/three/nodes {type StorageTexture3DNode}
+pub using @opraying/three/nodes {type StorageTexture3DNode}
 
-pub using @moonbit-community/three/nodes {type StorageTextureNode}
+pub using @opraying/three/nodes {type StorageTextureNode}
 
 pub using @animation {type StringKeyframeTrack}
 
-pub using @moonbit-community/three/nodes {type StructNode}
+pub using @opraying/three/nodes {type StructNode}
 
-pub using @moonbit-community/three/nodes {type StructTypeNode}
+pub using @opraying/three/nodes {type StructTypeNode}
 
-pub using @moonbit-community/three/nodes {type SubBuildNode}
+pub using @opraying/three/nodes {type SubBuildNode}
 
-pub using @moonbit-community/three/nodes {type SubgroupFunctionNode}
+pub using @opraying/three/nodes {type SubgroupFunctionNode}
 
-pub using @moonbit-community/three/nodes {type TempNode}
+pub using @opraying/three/nodes {type TempNode}
 
 pub using @geometries {type TetrahedronGeometry}
 
 pub using @core {type Texture}
 
-pub using @moonbit-community/three/nodes {type Texture3DNode}
+pub using @opraying/three/nodes {type Texture3DNode}
 
 pub using @core {type TextureImage}
 
 pub using @loaders {type TextureLoader}
 
-pub using @moonbit-community/three/nodes {type TextureNode}
+pub using @opraying/three/nodes {type TextureNode}
 
-pub using @moonbit-community/three/nodes {type TextureSizeNode}
+pub using @opraying/three/nodes {type TextureSizeNode}
 
 pub using @core {type TextureSource}
 
@@ -2745,9 +2745,9 @@ pub using @extras {type TextureUtils}
 
 pub using @core {type Timer}
 
-pub using @moonbit-community/three/nodes {type ToneMappingNode}
+pub using @opraying/three/nodes {type ToneMappingNode}
 
-pub using @moonbit-community/three/nodes {type ToonOutlinePassNode}
+pub using @opraying/three/nodes {type ToonOutlinePassNode}
 
 pub using @geometries {type TorusGeometry}
 
@@ -2755,7 +2755,7 @@ pub using @geometries {type TorusKnotGeometry}
 
 pub using @math {type Triangle}
 
-pub using @moonbit-community/three/nodes {type TslValue}
+pub using @opraying/three/nodes {type TslValue}
 
 pub using @geometries {type TubeGeometry}
 
@@ -2771,21 +2771,21 @@ pub using @core {type Uint8ClampedBufferAttribute}
 
 pub using @core {type Uniform}
 
-pub using @moonbit-community/three/nodes {type UniformArrayNode}
+pub using @opraying/three/nodes {type UniformArrayNode}
 
-pub using @moonbit-community/three/nodes {type UniformGroupNode}
+pub using @opraying/three/nodes {type UniformGroupNode}
 
-pub using @moonbit-community/three/nodes {type UniformNode}
+pub using @opraying/three/nodes {type UniformNode}
 
 pub using @core {type UniformsGroup}
 
-pub using @moonbit-community/three/nodes {type UnpackFloatNode}
+pub using @opraying/three/nodes {type UnpackFloatNode}
 
-pub using @moonbit-community/three/nodes {type UserDataNode}
+pub using @opraying/three/nodes {type UserDataNode}
 
-pub using @moonbit-community/three/nodes {type VarNode}
+pub using @opraying/three/nodes {type VarNode}
 
-pub using @moonbit-community/three/nodes {type VaryingNode}
+pub using @opraying/three/nodes {type VaryingNode}
 
 pub using @math {type Vector2}
 
@@ -2795,25 +2795,25 @@ pub using @math {type Vector4}
 
 pub using @animation {type VectorKeyframeTrack}
 
-pub using @moonbit-community/three/nodes {type VelocityNode}
+pub using @opraying/three/nodes {type VelocityNode}
 
-pub using @moonbit-community/three/nodes {type VertexColorNode}
+pub using @opraying/three/nodes {type VertexColorNode}
 
 pub using @core {type VideoFrameTexture}
 
 pub using @core {type VideoTexture}
 
-pub using @moonbit-community/three/nodes {type ViewportDepthNode}
+pub using @opraying/three/nodes {type ViewportDepthNode}
 
-pub using @moonbit-community/three/nodes {type ViewportDepthTextureNode}
+pub using @opraying/three/nodes {type ViewportDepthTextureNode}
 
-pub using @moonbit-community/three/nodes {type ViewportSharedTextureNode}
+pub using @opraying/three/nodes {type ViewportSharedTextureNode}
 
-pub using @moonbit-community/three/nodes {type ViewportTextureNode}
+pub using @opraying/three/nodes {type ViewportTextureNode}
 
-pub using @moonbit-community/three/nodes {type VolumeNodeMaterial}
+pub using @opraying/three/nodes {type VolumeNodeMaterial}
 
-pub using @moonbit-community/three/renderers/webgpu {type WGSLNodeBuilder}
+pub using @opraying/three/renderers/webgpu {type WGSLNodeBuilder}
 
 pub using @webgl {type WebGL3DRenderTarget}
 
@@ -2825,19 +2825,19 @@ pub using @webgl_fallback {type WebGLCapabilities}
 
 pub using @webgl {type WebGLRenderTarget}
 
-pub using @moonbit-community/three/renderers/webgpu {type WebGPUBackend}
+pub using @opraying/three/renderers/webgpu {type WebGPUBackend}
 
-pub using @moonbit-community/three/renderers/webgpu {type WebGPURenderer}
+pub using @opraying/three/renderers/webgpu {type WebGPURenderer}
 
-pub using @moonbit-community/three/renderers/webgpu {type WebGPURendererNodes}
+pub using @opraying/three/renderers/webgpu {type WebGPURendererNodes}
 
 pub using @webgl {type WebXRController}
 
 pub using @geometries {type WireframeGeometry}
 
-pub using @moonbit-community/three/nodes {type WorkgroupInfoNode}
+pub using @opraying/three/nodes {type WorkgroupInfoNode}
 
-pub using @moonbit-community/three/nodes {trait IntoTsl}
+pub using @opraying/three/nodes {trait IntoTsl}
 
 pub using @core {trait TypedArrayInit}
 

@@ -1,12 +1,12 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonbit-community/three/loaders"
+package "opraying/three/loaders"
 
 import {
-  "moonbit-community/three/animation",
-  "moonbit-community/three/audio",
-  "moonbit-community/three/core",
-  "moonbit-community/three/extras",
   "moonbitlang/core/json",
+  "opraying/three/animation",
+  "opraying/three/audio",
+  "opraying/three/core",
+  "opraying/three/extras",
 }
 
 // Values

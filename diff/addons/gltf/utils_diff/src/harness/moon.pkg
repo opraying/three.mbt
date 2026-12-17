@@ -1,9 +1,9 @@
 import {
-  "moonbit-community/three/addons/utils" @utils,
-  "moonbit-community/three/core",
-  "moonbit-community/three/math",
-  "moonbit-community/three/geometries",
-  "moonbit-community/three/animation",
+  "opraying/three/addons/utils" @utils,
+  "opraying/three/core",
+  "opraying/three/math",
+  "opraying/three/geometries",
+  "opraying/three/animation",
 }
 
 warnings = "-1-2-3-4-5-6-7-8-9-20-35"

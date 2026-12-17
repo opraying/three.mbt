@@ -1,10 +1,10 @@
 import {
-  "moonbit-community/three/core",
-  "moonbit-community/three/math",
-  "moonbit-community/three/extras",
-  "moonbit-community/three/geometries",
-  "moonbit-community/three/animation",
-  "moonbit-community/three/loaders",
+  "opraying/three/core",
+  "opraying/three/math",
+  "opraying/three/extras",
+  "opraying/three/geometries",
+  "opraying/three/animation",
+  "opraying/three/loaders",
   "moonbitlang/core/json",
 }
 

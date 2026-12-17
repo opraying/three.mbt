@@ -1,8 +1,8 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonbit-community/three/addons/math"
+package "opraying/three/addons/math"
 
 import {
-  "moonbit-community/three/core",
+  "opraying/three/core",
 }
 
 // Values
@@ -14,13 +14,13 @@ pub const LinearDisplayP3ColorSpace : String = "display-p3-linear"
 
 pub const LinearRec2020ColorSpace : String = "rec2020-linear"
 
-pub let display_p3_color_space_impl : @moonbit-community/three/math.ColorSpaceDefinition
+pub let display_p3_color_space_impl : @opraying/three/math.ColorSpaceDefinition
 
-pub let extended_srgb_color_space_impl : @moonbit-community/three/math.ColorSpaceDefinition
+pub let extended_srgb_color_space_impl : @opraying/three/math.ColorSpaceDefinition
 
-pub let linear_display_p3_color_space_impl : @moonbit-community/three/math.ColorSpaceDefinition
+pub let linear_display_p3_color_space_impl : @opraying/three/math.ColorSpaceDefinition
 
-pub let linear_rec2020_color_space_impl : @moonbit-community/three/math.ColorSpaceDefinition
+pub let linear_rec2020_color_space_impl : @opraying/three/math.ColorSpaceDefinition
 
 // Errors
 

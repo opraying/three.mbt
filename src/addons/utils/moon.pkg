@@ -1,16 +1,16 @@
 import {
-  "moonbit-community/three/core",
+  "opraying/three/core",
   "moonbitlang/core/math" @cmath,
-  "moonbit-community/three/loaders",
-  "moonbit-community/three/math",
-  "moonbit-community/three/renderers/webgl",
-  "moonbit-community/three/nodes",
-  "moonbit-community/three/renderers/webgpu",
-  "moonbit-community/three/animation",
+  "opraying/three/loaders",
+  "opraying/three/math",
+  "opraying/three/renderers/webgl",
+  "opraying/three/nodes",
+  "opraying/three/renderers/webgpu",
+  "opraying/three/animation",
 }
 
 warnings = "-79"
 
 import {
-  "moonbit-community/three/geometries",
+  "opraying/three/geometries",
 } for "test"

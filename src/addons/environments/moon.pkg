@@ -1,7 +1,7 @@
 import {
-  "moonbit-community/three/core",
-  "moonbit-community/three/math",
-  "moonbit-community/three/geometries",
+  "opraying/three/core",
+  "opraying/three/math",
+  "opraying/three/geometries",
 }
 
 warnings = "-79"

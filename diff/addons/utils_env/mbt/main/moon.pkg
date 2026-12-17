@@ -1,11 +1,11 @@
 import {
-  "moonbit-community/three/core",
-  "moonbit-community/three/geometries",
-  "moonbit-community/three/math",
-  "moonbit-community/three/nodes",
-  "moonbit-community/three/renderers/webgpu",
-  "moonbit-community/three/addons/utils",
-  "moonbit-community/three/addons/environments",
+  "opraying/three/core",
+  "opraying/three/geometries",
+  "opraying/three/math",
+  "opraying/three/nodes",
+  "opraying/three/renderers/webgpu",
+  "opraying/three/addons/utils",
+  "opraying/three/addons/environments",
 }
 
 warnings = "-1-2-3-6-7-9-20-28-29-35-79"

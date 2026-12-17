@@ -1,11 +1,11 @@
 import {
-  "moonbit-community/three/animation",
-  "moonbit-community/three/audio",
-  "moonbit-community/three/core",
-  "moonbit-community/three/extras",
-  "moonbit-community/three/addons/libs" @libs,
-  "moonbit-community/three/geometries",
-  "moonbit-community/three/math",
+  "opraying/three/animation",
+  "opraying/three/audio",
+  "opraying/three/core",
+  "opraying/three/extras",
+  "opraying/three/addons/libs" @libs,
+  "opraying/three/geometries",
+  "opraying/three/math",
   "moonbitlang/core/async/js_async",
   "moonbitlang/core/json" @json,
 }
