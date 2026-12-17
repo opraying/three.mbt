@@ -238,11 +238,18 @@ fn WebGPUTextureUtils::_release_sampler(
   binding_data : @core.JsValue,
 ) -> Unit {
   if !binding_data.get("sampler").is_undefined() {
-    let key : String = binding_data.get("samplerKey").cast()
-    let sampler_data = self._sampler_cache.get(key).unwrap()
-    sampler_data.used_times -= 1
-    if sampler_data.used_times == 0 {
-      self._sampler_cache.remove(key)
+    let key_val = binding_data.get("samplerKey")
+    if !key_val.is_undefined() {
+      let key : String = key_val.cast()
+      match self._sampler_cache.get(key) {
+        Some(sampler_data) => {
+          sampler_data.used_times -= 1
+          if sampler_data.used_times <= 0 {
+            self._sampler_cache.remove(key)
+          }
+        }
+        None => ()
+      }
     }
     binding_data.set("sampler", @core.JsValue::undefined())
     binding_data.set("samplerKey", @core.JsValue::undefined())
@@ -465,11 +472,11 @@ fn WebGPUTextureUtils::_create_texture(
 
 ///|
 /// `try { f() } catch { }`: `None` when `f` throws.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn wgpu_try_js(f : () -> @core.JsValue) -> @core.JsValue = "(f) => { try { return f(); } catch ( e ) { return undefined; } }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn[T] wgpu_try(f : () -> T) -> T? {
   let v = wgpu_try_js(fn() { @core.JsValue::of(f()) })
   if v.is_undefined() {
@@ -528,8 +535,7 @@ pub fn WebGPUTextureUtils::generate_mipmaps(
   } else {
     None
   }
-  self
-  ._generate_mipmaps(
+  self._generate_mipmaps(
     texture_data.get("texture").cast(),
     encoder?,
     binding_dimension?,
@@ -877,17 +883,17 @@ pub fn WebGPUTextureUtils::update_texture(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn wgpu_request_paint(canvas : @core.JsValue) -> Unit = "(c) => { c.requestPaint(); }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn wgpu_element_image_source(
   image : @core.JsValue,
 ) -> @core.JsValue = "(i) => ( { source: i } )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn wgpu_element_image_destination(
   texture : @gpu.GPUTexture,
   width : Int32,
@@ -895,7 +901,7 @@ extern "js" fn wgpu_element_image_destination(
 ) -> @core.JsValue = "(t, w, h) => ( { destination: { texture: t }, width: w, height: h } )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn wgpu_texture_destination(
   texture : @gpu.GPUTexture,
 ) -> @core.JsValue = "(t) => ( { texture: t } )"
@@ -906,7 +912,7 @@ extern "js" fn wgpu_texture_destination(
 /// images (`has_copy_element_image_to_texture` is false, so the
 /// HTMLTexture branch never reaches the copy), but the wrapper is
 /// well-defined for decoded image objects.
-#cfg(target = "native")
+#cfg(target="native")
 fn wgpu_element_image_source(image : @core.JsValue) -> @core.JsValue {
   let obj = @core.JsValue::object()
   obj.set("source", image)
@@ -1128,7 +1134,7 @@ fn WebGPUTextureUtils::_copy_cube_map_to_texture(
 /// decode (`__native_image` without `__rgba8`, e.g. JPEG) abort with
 /// a clear message instead of reaching `copyExternalImageToTexture`.
 /// JS targets always return `None` (element images upload natively).
-#cfg(target = "js")
+#cfg(target="js")
 fn wgpu_decoded_image_data(
   _image : @core.TextureImage,
   _premultiply_alpha : Bool,
@@ -1137,26 +1143,26 @@ fn wgpu_decoded_image_data(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn wgpu_decoded_rgba_bytes(
   data : @core.JsValue,
   premultiply_alpha : Bool,
 ) -> @core.TypedArray? {
   let bytes : Array[Double] = match data {
     @core.JsValue::ArrV(a) =>
-      a.map(v =>
+      a.map(v => {
         match v {
           @core.JsValue::NumV(n) => n
           _ => 0.0
         }
-      )
+      })
     @core.JsValue::TaV(ta) => ta.to_array()
     _ => return None
   }
   if premultiply_alpha {
     for i in 0..<bytes.length() {
       if i % 4 != 3 {
-        let a = bytes[(i / 4) * 4 + 3]
+        let a = bytes[i / 4 * 4 + 3]
         bytes[i] = (bytes[i] * a / 255.0).round()
       }
     }
@@ -1165,7 +1171,7 @@ fn wgpu_decoded_rgba_bytes(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn wgpu_decoded_image_data(
   image : @core.TextureImage,
   premultiply_alpha : Bool,
@@ -1211,7 +1217,8 @@ fn wgpu_decoded_image_data(
         )
       }
       match wgpu_decoded_rgba_bytes(js.get("data"), premultiply_alpha) {
-        Some(data) if width > 0 && height > 0 &&
+        Some(data) if width > 0 &&
+          height > 0 &&
           data.length() == width * height * 4 =>
           Some(@core.DataImage::new(data~, width~, height~))
         _ => None
@@ -1320,7 +1327,9 @@ fn WebGPUTextureUtils::_generate_mipmaps(
   encoder? : @gpu.GPUCommandEncoder,
   binding_dimension? : String,
 ) -> Unit {
-  self._get_pass_utils().generate_mipmaps(texture_gpu, encoder?, binding_dimension?)
+  self
+  ._get_pass_utils()
+  .generate_mipmaps(texture_gpu, encoder?, binding_dimension?)
 }
 
 ///|
@@ -2088,17 +2097,15 @@ fn _web_gpu_texture_utils_has_wrap_r(texture : @core.Texture) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn wgpu_try_js(f : () -> @core.JsValue) -> @core.JsValue {
-  try {
-    f()
-  } catch {
+  f() catch {
     _ => @core.JsValue::undefined()
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn[T : @core.JsBox + @core.JsUnbox] wgpu_try(f : () -> T) -> T? {
   let v = wgpu_try_js(fn() { @core.JsValue::of(f()) })
   if v.is_undefined() {

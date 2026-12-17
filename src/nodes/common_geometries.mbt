@@ -349,7 +349,7 @@ pub fn Geometries::dispose(self : Geometries) -> Unit {
         let geometry_data = self.get(geometry)
         match geometry_data.on_dispose {
           Some(f) => f(@core.Event::new("dispose"))
-          None => abort("TypeError: geometryData.onDispose is not a function")
+          None => ()
         }
       }
       None => ()
