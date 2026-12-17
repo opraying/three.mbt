@@ -1557,11 +1557,14 @@ fn gltf_use_texture_loader() -> Bool {
 }
 
 ///|
-/// `URL.revokeObjectURL( url )`: a no-op natively (object URLs are never
-/// created — `gltf_create_object_url` stays an aborting stub).
+/// `URL.revokeObjectURL( url )` on native: drops the blob registry
+/// entry minted by `gltf_create_object_url`.
 #cfg(target = "native")
 fn gltf_revoke_object_url(url : JsValue) -> Unit {
-  ignore(url)
+  match url {
+    JsValue::StrV(s) => @base_loaders.js_revoke_object_url(s)
+    _ => ()
+  }
 }
 
 ///|

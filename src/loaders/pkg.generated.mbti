@@ -14,7 +14,15 @@ pub const Loader_DEFAULT_MATERIAL_NAME : String = "__DEFAULT"
 
 pub let default_loading_manager : LoadingManager
 
+pub fn js_create_object_url(@core.JsValue) -> String
+
+pub fn js_revoke_object_url(String) -> Unit
+
 pub async fn[T] loader_promise(((T) -> Unit, (@core.JsValue) -> Unit) -> Unit) -> T raise LoaderError
+
+pub fn register_host_fetcher((String) -> Array[Double]?) -> Unit
+
+pub fn register_host_image_decoder((Array[Double]) -> (Int32, Int32, Array[Double])?) -> Unit
 
 // Errors
 pub(all) suberror LoaderError {

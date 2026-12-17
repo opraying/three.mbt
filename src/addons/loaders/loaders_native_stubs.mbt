@@ -128,9 +128,18 @@ fn draco_task_config(
 }
 
 ///|
+/// `URL.createObjectURL( new Blob( [ bufferView ], { type: mimeType } ) )`
+/// on native: wraps the bufferView bytes in a blob value and
+/// registers them in the loaders blob registry, so the ImageLoader
+/// path resolves the returned `blob:three-<n>` URL like any other.
 #cfg(target = "native")
 fn gltf_create_object_url(buffer : JsValue, mime_type : JsValue) -> String {
-  abort("three: this JS-interop helper has no native twin yet")
+  let bytes = gltf_native_buffer_bytes(buffer)
+  let blob : Map[String, JsValue] = Map([])
+  blob["__bytes"] =
+    JsValue::ArrV(bytes.map(b => JsValue::NumV(b.to_double())))
+  blob["type"] = mime_type
+  @base_loaders.js_create_object_url(JsValue::ObjV(blob))
 }
 
 // The meshopt decoder twins (`gltf_meshopt_decode_async` /

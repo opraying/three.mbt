@@ -501,6 +501,18 @@ extern "js" fn js_has_fetch() -> Bool = "() => typeof fetch !== 'undefined'"
 // --- URL ----------------------------------------------------------------------
 
 ///|
+/// `URL.createObjectURL( blob )`.
+#cfg(target = "js")
+pub extern "js" fn js_create_object_url(blob : JsValue) -> String =
+  "(b) => URL.createObjectURL(b)"
+
+///|
+/// `URL.revokeObjectURL( url )`.
+#cfg(target = "js")
+pub extern "js" fn js_revoke_object_url(url : String) -> Unit =
+  "(u) => URL.revokeObjectURL(u)"
+
+///|
 /// `isBlobURL` from Cache.js.
 #cfg(target = "js")
 extern "js" fn js_is_blob_url(key : String) -> Bool =
@@ -1496,6 +1508,73 @@ fn native_response_bytes(response : JsValue) -> Array[Double] {
 }
 
 ///|
+/// Native `blob:` URL registry: `js_create_object_url` stores a
+/// blob's bytes under a generated `blob:three-<n>` key and
+/// `native_do_fetch` resolves those keys (revoking removes them).
+#cfg(target = "native")
+let _blob_registry : Map[String, Array[Double]] = Map([])
+
+///|
+#cfg(target = "native")
+let _blob_counter : Ref[Int32] = Ref(0)
+
+///|
+/// Host-provided fetcher for `http://` / `https://` URLs on native,
+/// registered by the embedding host app (e.g. a curl/URLSession
+/// bridge). Receives the URL; returns byte values as f64s or `None`
+/// to decline (the fetch then rejects as without a fetcher).
+#cfg(target = "native")
+let _host_fetcher : Ref[((String) -> Array[Double]?)?] = Ref(None)
+
+///|
+/// The bytes of a native blob value: an object carrying `__bytes`
+/// (the shape `response.blob()` produces), a plain byte array, or a
+/// typed array. Anything else yields no bytes.
+#cfg(target = "native")
+fn native_blob_bytes(blob : JsValue) -> Array[Double] {
+  match blob {
+    JsValue::ObjV(m) =>
+      match m.get("__bytes") {
+        Some(JsValue::ArrV(a)) =>
+          a.map(v =>
+            match v {
+              JsValue::NumV(n) => n
+              _ => 0.0
+            }
+          )
+        _ => []
+      }
+    JsValue::ArrV(a) =>
+      a.map(v =>
+        match v {
+          JsValue::NumV(n) => n
+          _ => 0.0
+        }
+      )
+    JsValue::TaV(ta) => ta.to_array()
+    _ => []
+  }
+}
+
+///|
+/// `URL.createObjectURL( blob )` on native: stores the blob's bytes
+/// in the registry under a fresh `blob:three-<n>` URL.
+#cfg(target = "native")
+pub fn js_create_object_url(blob : JsValue) -> String {
+  _blob_counter.val += 1
+  let url = "blob:three-" + _blob_counter.val.to_string()
+  _blob_registry[url] = native_blob_bytes(blob).copy()
+  url
+}
+
+///|
+/// `URL.revokeObjectURL( url )` on native: drops the registry entry.
+#cfg(target = "native")
+pub fn js_revoke_object_url(url : String) -> Unit {
+  ignore(_blob_registry.remove(url))
+}
+
+///|
 #cfg(target = "native")
 fn native_do_fetch(url : String, signal : JsValue) -> JsPromise {
   let aborted = match signal.get("aborted") {
@@ -1525,11 +1604,48 @@ fn native_do_fetch(url : String, signal : JsValue) -> JsPromise {
       ),
     }
   }
+  if lower_url.has_prefix("blob:") {
+    match _blob_registry.get(url) {
+      Some(bytes) => {
+        return {
+          state: Ref(
+            Fulfilled(native_make_response(url, 200, "OK", bytes.copy())),
+          ),
+        }
+      }
+      None => {
+        return { state: Ref(Rejected(native_fetch_error("Failed to fetch"))) }
+      }
+    }
+  }
   if lower_url.has_prefix("http://") || lower_url.has_prefix("https://") {
-    return {
-      state: Ref(
-        Rejected(native_fetch_error("fetch: network unavailable on native target")),
-      ),
+    return match _host_fetcher.val {
+      Some(f) =>
+        match f(url) {
+          Some(bytes) => {
+            state: Ref(
+              Fulfilled(native_make_response(url, 200, "OK", bytes.copy())),
+            ),
+          }
+          None => {
+            state: Ref(
+              Rejected(
+                native_fetch_error(
+                  "fetch: network unavailable on native target",
+                ),
+              ),
+            ),
+          }
+        }
+      None => {
+        state: Ref(
+          Rejected(
+            native_fetch_error(
+              "fetch: network unavailable on native target",
+            ),
+          ),
+        ),
+      }
     }
   }
   let path = if lower_url.has_prefix("file://") {
@@ -1840,6 +1956,22 @@ pub fn register_host_image_decoder(
   f : (Array[Double]) -> (Int32, Int32, Array[Double])?,
 ) -> Unit {
   _host_image_decoder.val = Some(f)
+}
+
+///|
+/// Register the host fetcher used by the native fetch model for
+/// `http://` / `https://` URLs. The fetcher receives the URL and
+/// returns byte values as f64s, or `None` to decline. No-op on JS
+/// (the platform `fetch` is built in there).
+#cfg(target = "js")
+pub fn register_host_fetcher(f : (String) -> Array[Double]?) -> Unit {
+  ignore(f)
+}
+
+///|
+#cfg(target = "native")
+pub fn register_host_fetcher(f : (String) -> Array[Double]?) -> Unit {
+  _host_fetcher.val = Some(f)
 }
 
 ///|
@@ -2881,6 +3013,9 @@ fn js_has_create_image_bitmap() -> Bool {
 }
 
 ///|
+/// Native `fetch` always exists for `data:` / `blob:` / `file:`
+/// URLs; `http://` / `https://` URLs resolve only through a fetcher
+/// registered with `register_host_fetcher`.
 #cfg(target = "native")
 fn js_has_fetch() -> Bool {
   true
@@ -2920,7 +3055,8 @@ fn js_create_image() -> JsValue {
 
 ///|
 /// Native `image.src = url`: resolves the URL synchronously through
-/// the native fetch model (data: URLs and local files), sniffs the
+/// the native fetch model (data:/blob: URLs, local files and
+/// http(s) via a registered host fetcher), sniffs the
 /// size and, for PNG, fills `data` with decoded RGBA8 bytes flagged
 /// `__rgba8` (mirroring `js_create_image_bitmap`). `load` fires on
 /// success (also for sniff-only formats such as JPEG, whose pixels

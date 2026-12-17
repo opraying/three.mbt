@@ -159,3 +159,52 @@ test "native GLTF DataView, text and JSON helpers" {
     gltf_equals_number(gltf_at(JsValue::from_json(@json.parse("[3]")), 0), 3.0),
   )
 }
+
+///|
+/// A `bufferView` image goes through `gltf_create_object_url` into
+/// the loaders blob registry and loads end-to-end (TextureLoader ->
+/// ImageLoader -> native fetch) as the material's base-color texture.
+#cfg(target = "native")
+async test "GLTFLoader loads a bufferView PNG image natively" {
+  // Same triangle BIN prefix as the geometry smoke above, followed
+  // by a 1x1 gray+alpha PNG (68 bytes).
+  let bin : Array[Int32] = [
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0x80, 0x3F, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0x80, 0x3F, 0, 0, 0, 0,
+    0, 0, 1, 0, 2, 0,
+    0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 13, 0x49, 0x48,
+    0x44, 0x52, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4, 0, 0, 0, 0xB5, 0x1C, 0x0C, 2, 0,
+    0, 0, 11, 0x49, 0x44, 0x41, 0x54, 0x78, 0xDA, 0x63, 0xFC, 0x5F, 0x0F, 0, 3,
+    3, 2, 0, 0xEF, 0xA2, 0xA7, 0x5B, 0, 0, 0, 0, 0x49, 0x45, 0x4E, 0x44, 0xAE,
+    0x42, 0x60, 0x82,
+  ]
+  let json = [
+    "{\"asset\":{\"version\":\"2.0\"},\"scene\":0,\"scenes\":[{\"nodes\":[0]}],",
+    "\"nodes\":[{\"name\":\"triangle\",\"mesh\":0}],", "\"meshes\":[{\"primitives\":[{\"attributes\":{\"POSITION\":0},",
+    "\"indices\":1,\"material\":0}]}],", "\"materials\":[{\"pbrMetallicRoughness\":{\"baseColorTexture\":{\"index\":0},\"metallicFactor\":0,\"roughnessFactor\":1}}],",
+    "\"buffers\":[{\"byteLength\":110}],", "\"images\":[{\"mimeType\":\"image/png\",\"bufferView\":2}],",
+    "\"textures\":[{\"source\":0}],", "\"bufferViews\":[", "{\"buffer\":0,\"byteOffset\":0,\"byteLength\":36},",
+    "{\"buffer\":0,\"byteOffset\":36,\"byteLength\":6},", "{\"buffer\":0,\"byteOffset\":42,\"byteLength\":68}],",
+    "\"accessors\":[", "{\"bufferView\":0,\"componentType\":5126,\"count\":3,\"type\":\"VEC3\",",
+    "\"min\":[0,0,0],\"max\":[1,1,0]},", "{\"bufferView\":1,\"componentType\":5123,\"count\":3,\"type\":\"SCALAR\"}]}",
+  ].join("")
+  let glb = gltf_smoke_glb(json, bin)
+  let result = @base_loaders.loader_promise(fn(resolve, reject) {
+    GLTFLoader::new().parse(glb, "", resolve, on_error=reject)
+  })
+  let scene = result.scene.unwrap()
+  let mesh = scene.children[0]
+  match mesh.get_material() {
+    Some(Single(material)) => {
+      guard material.map is Some(texture) else {
+        fail("expected a base color texture from the bufferView image")
+      }
+      assert_eq(texture.width(), 1.0)
+      assert_eq(texture.height(), 1.0)
+      assert_eq(texture.image().width(), 1.0)
+      assert_eq(texture.image().height(), 1.0)
+    }
+    _ => fail("expected a single material with a base color texture")
+  }
+}
