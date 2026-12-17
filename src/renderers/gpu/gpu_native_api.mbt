@@ -409,6 +409,14 @@ pub fn GPU::get_preferred_canvas_format(self : GPU) -> String {
 }
 
 ///|
+/// Preferred canvas format from a concrete device (native twin used
+/// where no ambient `navigator.gpu` exists).
+#cfg(target = "native")
+pub fn GPUDevice::preferred_canvas_format_name(self : GPUDevice) -> String {
+  nformat_name(self.device.preferred_canvas_format())
+}
+
+///|
 #cfg(target = "native")
 fn ffi_gpu_wgsl_language_features(o : GPU) -> @core.JsValue {
   ignore(o)

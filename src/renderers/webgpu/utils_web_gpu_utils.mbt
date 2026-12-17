@@ -240,6 +240,24 @@ pub fn WebGPUUtils::get_sample_count_render_context(
 }
 
 ///|
+/// `navigator.gpu.getPreferredCanvasFormat()` equivalent: on native
+/// there is no ambient navigator, so ask the backend's device.
+#cfg(target = "native")
+fn wgpu_preferred_canvas_format(utils : WebGPUUtils) -> String {
+  match utils.backend().device {
+    Some(d) => d.preferred_canvas_format_name()
+    None => wgpu_navigator_gpu().get_preferred_canvas_format()
+  }
+}
+
+///|
+#cfg(target = "js")
+fn wgpu_preferred_canvas_format(utils : WebGPUUtils) -> String {
+  ignore(utils)
+  wgpu_navigator_gpu().get_preferred_canvas_format()
+}
+
+///|
 /// `getPreferredCanvasFormat()`.
 pub fn WebGPUUtils::get_preferred_canvas_format(self : WebGPUUtils) -> String {
   let parameters = self.backend().base().parameters
@@ -248,7 +266,7 @@ pub fn WebGPUUtils::get_preferred_canvas_format(self : WebGPUUtils) -> String {
     match self._preferred_canvas_format {
       Some(f) => f
       None => {
-        let f = wgpu_navigator_gpu().get_preferred_canvas_format()
+        let f = wgpu_preferred_canvas_format(self)
         self._preferred_canvas_format = Some(f)
         f
       }
