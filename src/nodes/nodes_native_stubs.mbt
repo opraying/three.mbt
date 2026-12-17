@@ -296,7 +296,7 @@ fn projector_light_node_math_min(a : Double, b : Double) -> Double {
 ///|
 #cfg(target = "native")
 fn spot_light_node_cos(x : Double) -> Double {
-  abort("three: this nodes backend/JS helper is not available on the native target")
+  @cmath.cos(x)
 }
 
 
