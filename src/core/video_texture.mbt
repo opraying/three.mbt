@@ -5,6 +5,100 @@
 pub type VideoTexture
 
 ///|
+/// Host-provided video frame source for the native target: given a
+/// video element value (an `ObjV` graph carrying host-defined
+/// fields such as a caps handle), return the current frame as
+/// `(width, height, RGBA8 byte values)`, or `None` when unavailable.
+/// Registered by the embedding host app (e.g. caps `VideoDriver`
+/// backed); on JS the platform `<video>` element is used directly.
+#cfg(target = "native")
+let _host_video_provider : Ref[((JsValue) -> (Int32, Int32, Array[Double])?)?] = {
+  val: None,
+}
+
+///|
+/// Register the host video frame provider used by native
+/// `VideoTexture` uploads and per-frame `Texture.update`.
+/// No-op on JS.
+#cfg(target = "js")
+pub fn register_host_video_provider(
+  f : (JsValue) -> (Int32, Int32, Array[Double])?,
+) -> Unit {
+  ignore(f)
+}
+
+///|
+#cfg(target = "native")
+pub fn register_host_video_provider(
+  f : (JsValue) -> (Int32, Int32, Array[Double])?,
+) -> Unit {
+  _host_video_provider.val = Some(f)
+}
+
+///|
+/// Whether a host video provider is registered (always false on JS).
+#cfg(target = "js")
+pub fn has_host_video_provider() -> Bool {
+  false
+}
+
+///|
+#cfg(target = "native")
+pub fn has_host_video_provider() -> Bool {
+  _host_video_provider.val is Some(_)
+}
+
+///|
+/// Mark a video element as host-driven (native only; no-op on JS
+/// where elements are real DOM nodes).
+#cfg(target = "js")
+fn video_texture_mark_host(video : JsValue) -> Unit {
+  ignore(video)
+}
+
+///|
+#cfg(target = "native")
+fn video_texture_mark_host(video : JsValue) -> Unit {
+  match video {
+    ObjV(m) => m["__host_video"] = BoolV(true)
+    _ => ()
+  }
+}
+
+///|
+#cfg(target = "js")
+fn video_texture_is_host(video : JsValue) -> Bool {
+  ignore(video)
+  false
+}
+
+///|
+#cfg(target = "native")
+fn video_texture_is_host(video : JsValue) -> Bool {
+  match video {
+    ObjV(m) =>
+      match m.get("__host_video") {
+        Some(BoolV(true)) => true
+        _ => false
+      }
+    _ => false
+  }
+}
+
+///|
+/// Pull the current frame from the registered host provider, if
+/// any. Returns `(width, height, RGBA8 byte values)`.
+#cfg(target = "native")
+pub fn host_video_frame(
+  video : JsValue,
+) -> (Int32, Int32, Array[Double])? {
+  match _host_video_provider.val {
+    Some(f) => f(video)
+    None => None
+  }
+}
+
+///|
 #cfg(target = "js")
 extern "js" fn video_texture_has_frame_callback(video : JsValue) -> Bool =
   #|(video) => 'requestVideoFrameCallback' in video
@@ -101,6 +195,12 @@ fn video_texture_construct(
   texture.generate_mipmaps = false
   texture._request_video_frame_callback_id = 0
   let video = video.to_js()
+  // Native host-video: mark the element so the WebGPU upload path
+  // pulls frames from the registered provider instead of treating
+  // it as an undecodable native image.
+  if has_host_video_provider() {
+    video_texture_mark_host(video)
+  }
   fn update_video() -> Unit {
     texture.set_needs_update(true)
     texture._request_video_frame_callback_id = video_texture_request_frame(
@@ -148,7 +248,12 @@ pub fn Texture::update(self : Texture) -> Unit {
     VideoFrameTexture => ()
     VideoTexture => {
       let video = self.image().to_js()
-      if !video_texture_has_frame_callback(video) &&
+      // Host-driven video (native): the provider pulls a fresh
+      // frame at upload time, so every update re-uploads.
+      let host_driven = video_texture_is_host(video)
+      if host_driven {
+        self.set_needs_update(true)
+      } else if !video_texture_has_frame_callback(video) &&
         video_texture_has_current_data(video) {
         self.set_needs_update(true)
       }

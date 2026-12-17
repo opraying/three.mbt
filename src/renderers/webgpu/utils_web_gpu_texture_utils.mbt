@@ -1174,6 +1174,27 @@ fn wgpu_decoded_image_data(
     @core.TextureImage::TextureImage(texture) =>
       wgpu_decoded_image_data(texture.image(), premultiply_alpha)
     @core.TextureImage::DomImage(js) => {
+      // Host-driven video: pull the current frame from the
+      // registered provider and upload it like a decoded image.
+      let host_video = match js.get("__host_video") {
+        @core.JsValue::BoolV(true) => true
+        _ => false
+      }
+      if host_video {
+        match @core.host_video_frame(js) {
+          Some((w, h, rgba)) => {
+            let data_js = @core.JsValue::ArrV(
+              rgba.map(b => @core.JsValue::NumV(b)),
+            )
+            match wgpu_decoded_rgba_bytes(data_js, premultiply_alpha) {
+              Some(data) if w > 0 && h > 0 && data.length() == w * h * 4 =>
+                return Some(@core.DataImage::new(data~, width=w, height=h))
+              _ => ()
+            }
+          }
+          None => ()
+        }
+      }
       let width : Int32 = js.get("width").cast()
       let height : Int32 = js.get("height").cast()
       let marked_decoded = match js.get("__rgba8") {
