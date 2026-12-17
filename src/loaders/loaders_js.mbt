@@ -1813,6 +1813,53 @@ fn native_png_pixel(
 }
 
 ///|
+/// Host-provided image decoder for formats the in-engine PNG decoder
+/// does not cover (JPEG/WebP/GIF/...), registered by the embedding
+/// host app (e.g. ImageIO-backed on macOS). Receives byte values as
+/// f64s; returns `(width, height, rgba8 byte values)` or `None`.
+#cfg(target = "native")
+let _host_image_decoder : Ref[((Array[Double]) -> (Int32, Int32, Array[Double])?)?] = {
+  val: None,
+}
+
+///|
+/// Register the host image decoder used by the native
+/// `createImageBitmap` / `ImageLoader` paths when the in-engine PNG
+/// decoder declines the data. No-op on JS (platform decoders are
+/// built in there).
+#cfg(target = "js")
+pub fn register_host_image_decoder(
+  f : (Array[Double]) -> (Int32, Int32, Array[Double])?,
+) -> Unit {
+  ignore(f)
+}
+
+///|
+#cfg(target = "native")
+pub fn register_host_image_decoder(
+  f : (Array[Double]) -> (Int32, Int32, Array[Double])?,
+) -> Unit {
+  _host_image_decoder.val = Some(f)
+}
+
+///|
+/// Native decode entry: in-engine PNG first, then the registered
+/// host decoder.
+#cfg(target = "native")
+fn native_decode_rgba(
+  bytes : Array[Double],
+) -> (Int32, Int32, Array[Double])? {
+  match native_decode_png_rgba(bytes) {
+    Some(rgba) => Some(rgba)
+    None =>
+      match _host_image_decoder.val {
+        Some(f) => f(bytes)
+        None => None
+      }
+  }
+}
+
+///|
 /// Decodes a PNG byte stream (values are byte numbers in an f64
 /// array) to RGBA8 pixels. Supports color types 0 (gray), 2 (RGB),
 /// 3 (palette, incl. tRNS alpha), 4 (gray+alpha) and 6 (RGBA) at bit
@@ -2747,7 +2794,7 @@ fn js_create_image_bitmap(blob : JsValue, _options : JsValue) -> JsValue {
             byte_values[1].to_int() == 0x50 &&
             byte_values[2].to_int() == 0x4E &&
             byte_values[3].to_int() == 0x47
-          match native_decode_png_rgba(byte_values) {
+          match native_decode_rgba(byte_values) {
             Some((w, h, rgba)) => {
               // Decoded PNG: `data` is RGBA8 bytes, flagged so the
               // WebGPU upload can use the DataTexture write path.
@@ -2795,7 +2842,7 @@ fn js_create_image_bitmap(blob : JsValue, _options : JsValue) -> JsValue {
                       state: Ref(
                         Rejected(
                           js_new_error(
-                            "createImageBitmap: unsupported image data (native decodes PNG only; JPEG is unsupported)",
+                            "createImageBitmap: unsupported image data (no native decoder for this format (register a host image decoder))",
                           ),
                         ),
                       ),
@@ -2826,8 +2873,10 @@ fn js_create_image_bitmap(blob : JsValue, _options : JsValue) -> JsValue {
 ///|
 #cfg(target = "native")
 fn js_has_create_image_bitmap() -> Bool {
-  // Native provides a PNG-only `createImageBitmap` (see above);
-  // JPEG and other formats reject / stay sniff-only placeholders.
+  // Native provides `createImageBitmap` via the in-engine PNG
+  // decoder plus an optional host decoder (see
+  // `register_host_image_decoder`); other formats stay sniff-only
+  // placeholders when no host decoder is registered.
   true
 }
 
@@ -2890,7 +2939,7 @@ fn js_set_image_src(image : JsValue, url : String) -> Unit {
         bytes[1].to_int() == 0x50 &&
         bytes[2].to_int() == 0x4E &&
         bytes[3].to_int() == 0x47
-      match native_decode_png_rgba(bytes) {
+      match native_decode_rgba(bytes) {
         Some((w, h, rgba)) => {
           image.set("width", JsValue::NumV(w.to_double()))
           image.set("height", JsValue::NumV(h.to_double()))
@@ -2930,7 +2979,7 @@ fn js_set_image_src(image : JsValue, url : String) -> Unit {
                   image,
                   "error",
                   js_new_error(
-                    "ImageLoader: unsupported image data (native decodes PNG only; JPEG is unsupported)",
+                    "ImageLoader: unsupported image data (no native decoder for this format (register a host image decoder))",
                   ),
                 )
             }
