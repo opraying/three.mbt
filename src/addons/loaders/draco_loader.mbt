@@ -158,6 +158,7 @@ extern "js" fn draco_sort_raw(
 ) -> Unit = "(a, f) => { a.sort(f); }"
 
 ///|
+#cfg(target = "js")
 fn draco_sort_workers(
   pool : Array[DracoWorker],
   f : (DracoWorker, DracoWorker) -> Double,
@@ -386,6 +387,7 @@ pub fn DRACOLoader::decode_draco_file(
 }
 
 ///|
+#cfg(target = "js")
 fn DRACOLoader::decode_geometry(
   self : DRACOLoader,
   buffer : JsValue,
@@ -509,6 +511,7 @@ fn DRACOLoader::assign_vertex_color_space(
 }
 
 ///|
+#cfg(target = "js")
 fn DRACOLoader::load_library(
   self : DRACOLoader,
   url : String,
@@ -533,6 +536,7 @@ pub fn DRACOLoader::preload(self : DRACOLoader) -> DRACOLoader {
 }
 
 ///|
+#cfg(target = "js")
 fn DRACOLoader::init_decoder(self : DRACOLoader) -> @utils.AddonPromise {
   if self.decoder_pending is Some(pending) {
     return pending
@@ -569,6 +573,7 @@ fn DRACOLoader::init_decoder(self : DRACOLoader) -> @utils.AddonPromise {
 }
 
 ///|
+#cfg(target = "js")
 fn DRACOLoader::get_worker(
   self : DRACOLoader,
   task_id : Int32,
@@ -621,6 +626,7 @@ fn DRACOLoader::get_worker(
 
 ///|
 /// `worker._callbacks[ message.id ]`.
+#cfg(target = "js")
 fn draco_callbacks(
   worker : DracoWorker,
   message : JsValue,
@@ -644,6 +650,7 @@ fn draco_callbacks(
 }
 
 ///|
+#cfg(target = "js")
 fn DRACOLoader::release_task(
   _self : DRACOLoader,
   worker : DracoWorker,
@@ -678,6 +685,7 @@ pub fn DRACOLoader::dispose(self : DRACOLoader) -> DRACOLoader {
 
 ///|
 /// Upstream `DRACOWorker`'s body, sent to the workers verbatim.
+#cfg(target = "js")
 let draco_worker_body : String =
   #|
   #|
