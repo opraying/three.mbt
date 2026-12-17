@@ -133,37 +133,9 @@ fn gltf_create_object_url(buffer : JsValue, mime_type : JsValue) -> String {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
-///|
-#cfg(target = "native")
-fn gltf_meshopt_decode_async(
-  decoder : JsValue,
-  count : JsValue,
-  stride : JsValue,
-  source : JsValue,
-  mode : JsValue,
-  filter : JsValue,
-) -> AddonPromise {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_meshopt_ready(decoder : JsValue) -> AddonPromise {
-  abort("three: this JS-interop helper has no native twin yet")
-}
-
-///|
-#cfg(target = "native")
-fn gltf_meshopt_decode_sync(
-  decoder : JsValue,
-  count : JsValue,
-  stride : JsValue,
-  source : JsValue,
-  mode : JsValue,
-  filter : JsValue,
-) -> JsValue {
-  abort("three: this JS-interop helper has no native twin yet")
-}
+// The meshopt decoder twins (`gltf_meshopt_decode_async` /
+// `gltf_meshopt_ready` / `gltf_meshopt_decode_sync`) live in
+// `meshopt_native_decode.mbt`.
 
 ///|
 // Native twins for the HDR loader's JS helpers. The five upstream

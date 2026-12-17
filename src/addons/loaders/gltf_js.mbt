@@ -448,9 +448,9 @@ fn[T : @core.JsUnbox] gltf_array(value : JsValue) -> Array[T] {
 // are the tagged variants, and an `ArrayBuffer` arrives as `TaV` (a typed
 // array) or as `ArrV` of byte numbers (core's `ArrayBuffer` boxing) — both
 // accepted here; buffers produced here use the `ArrV` form so downstream
-// `cast::<ArrayBuffer>()` round-trips. The meshopt *decoder* calls and
-// `URL.createObjectURL` stay aborting stubs (no native decoder/Blob):
-// documented gaps, see loaders_native_stubs.mbt.
+// `cast::<ArrayBuffer>()` round-trips. The meshopt decoder calls are
+// implemented in `meshopt_native_decode.mbt`; `URL.createObjectURL` stays
+// an aborting stub (no native Blob), see loaders_native_stubs.mbt.
 
 ///|
 /// JS `String( x )` for a number: integers without a decimal point, `NaN`,
