@@ -12,10 +12,12 @@
 //    WebGPUUtils.get_texture_sample_data / WebGPUBackend honour via
 //    render_target.samples) must render and resolve to non-black pixels,
 //    with partially-covered (intermediate) edge pixels along a triangle
-//    diagonal. The renderer-level antialias=true flag is currently reset
-//    to samples()==0 on native by compatibility-mode detection (see the
-//    TODO in the antialias test) — the render-target path is the
-//    supported MSAA route on native today.
+//    diagonal. The renderer-level antialias=true flag reports
+//    samples()==4 on native: the native GPUSupportedFeatures twin reports
+//    the "core-features-and-limits" umbrella (which wgpu-native device
+//    creation never mints as a string, even though native devices are
+//    always created at full core limits), so WebGPUBackend no longer
+//    resets _samples to 0 in compatibility mode.
 //
 // All scenes are 64x64 and read back through pmrem_test_read.
 
@@ -350,7 +352,7 @@ test "native MSAA render target samples=4 resolves non-black" {
 
 ///|
 #cfg(target = "native")
-test "native renderer antialias reset on native, MSAA target resolves" {
+test "native renderer antialias keeps samples=4, MSAA target resolves" {
   let exec = try {
     @WebGPUNative.WgpuExecutor::new()
   } catch {
@@ -365,18 +367,21 @@ test "native renderer antialias reset on native, MSAA target resolves" {
     Some(e) => abort("smoke: renderer init failed: " + e)
     None => ()
   }
-  // TODO(native-msaa): antialias=true should report samples()==4
-  // (Renderer::new sets _samples=4 for antialias, common_renderer.mbt),
-  // but on native it reads back 0: WebGPUBackend init computes
-  // compatibility_mode = !device.features().has("core-features-and-limits")
-  // (web_gpu_backend.mbt:522) and resets renderer._samples = 0 (ibid :525).
-  // The wgpu-native device feature set never contains that browser
-  // compatibility-umbrella string, so native always lands in compatibility
-  // mode. Correcting the detection is engine-wide (depth-texture and
-  // binding branches key off compatibility_mode), so it is deferred; the
-  // explicit RenderTarget(samples=4) path asserted above and below works
-  // today. Pin the observed 0 so a future fix fails here loudly.
-  assert_eq(renderer.samples(), 0)
+  // antialias=true reports samples()==4 (Renderer::new sets _samples=4
+  // for antialias, common_renderer.mbt). Regression pin: WebGPUBackend
+  // init computes compatibility_mode =
+  // !device.features().has("core-features-and-limits")
+  // (web_gpu_backend.mbt) and resets renderer._samples = 0 in
+  // compatibility mode. The wgpu-native feature list never contains that
+  // browser umbrella string (WebGPUNative's conversion drops the
+  // CoreFeaturesAndLimits bit), but native devices are always created at
+  // full core limits, so the native GPUSupportedFeatures twin
+  // (gpu_native_api.mbt) reports the umbrella as present and
+  // compatibility_mode is false on native. Flipping the flag also moves
+  // the audited depth-texture branches (binding sample type, WGSL
+  // texture_depth_2d type and textureLoad) and MRT blending from their
+  // compatibility fallbacks to the core paths.
+  assert_eq(renderer.samples(), 4)
 
   let (scene, camera) = mss_triangle_scene()
   let rt = @core.RenderTarget::new(width=64, height=64, samples=4)

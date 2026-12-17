@@ -490,7 +490,25 @@ pub fn GPUSupportedFeatures::has(
   self : GPUSupportedFeatures,
   name : String,
 ) -> Bool {
-  self.names.contains(name)
+  // "core-features-and-limits" is the browser umbrella feature: a device
+  // reporting it is a core (not compatibility-mode) device, so three.js
+  // keeps MSAA samples and uses depth sample types / texture_depth_2d /
+  // per-target MRT blending (WebGPUBackend init and the branches keyed on
+  // `compatibility_mode`). wgpu-native never mints that string into the
+  // device feature list (the WebGPUNative conversion maps the
+  // CoreFeaturesAndLimits bit to no name, and device creation there
+  // filters it out of the requested features), yet its devices are core
+  // by construction: they are always created with the adapter's full
+  // limits and spec features, never a compatibility feature level with
+  // reduced limits. This twin is only minted from such a device's facts
+  // (GPUAdapter::features / GPUDevice::features above), so report the
+  // umbrella as present on native; the JS twin is the external binding
+  // and is untouched.
+  if name == "core-features-and-limits" {
+    true
+  } else {
+    self.names.contains(name)
+  }
 }
 ///|
 #cfg(target = "native")
