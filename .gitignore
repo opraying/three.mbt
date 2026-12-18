@@ -15,3 +15,5 @@ _site/
 
 # Agent scratch (logs, fixtures, probes)
 scratchpad/
+.direnv/
+.DS_Store
