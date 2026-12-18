@@ -20,13 +20,13 @@ pub fn WebGLProperties::new() -> WebGLProperties {
 
 ///|
 /// `properties.has( object )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub fn[T] WebGLProperties::has(self : WebGLProperties, object : T) -> Bool {
   self.properties.has(@core.JsValue::of(object))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn[T, R] WebGLProperties::get_or_create(
   self : WebGLProperties,
   object : T,
@@ -81,7 +81,7 @@ pub fn WebGLProperties::get_source(
 
 ///|
 /// `properties.remove( object )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub fn[T] WebGLProperties::remove(self : WebGLProperties, object : T) -> Unit {
   self.properties.delete(@core.JsValue::of(object))
 }
@@ -286,7 +286,7 @@ pub fn SourceProperties::new() -> SourceProperties {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn[T : @core.JsBox] WebGLProperties::has(
   self : WebGLProperties,
   object : T,
@@ -295,7 +295,7 @@ pub fn[T : @core.JsBox] WebGLProperties::has(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn[T : @core.JsBox, R : @core.JsBox + @core.JsUnbox] WebGLProperties::get_or_create(
   self : WebGLProperties,
   object : T,
@@ -313,7 +313,7 @@ fn[T : @core.JsBox, R : @core.JsBox + @core.JsUnbox] WebGLProperties::get_or_cre
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn[T : @core.JsBox] WebGLProperties::remove(
   self : WebGLProperties,
   object : T,

@@ -2,7 +2,7 @@
 
 ///|
 /// `context.decodeAudioData( buffer, onSuccess ).catch( onError )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_decode_audio_data(
   context : JsValue,
   buffer : JsValue,
@@ -120,7 +120,7 @@ pub async fn AudioLoader::load_async(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_decode_audio_data(
   _context : JsValue,
   _buffer : JsValue,

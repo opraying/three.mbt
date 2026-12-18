@@ -46,7 +46,7 @@ pub fn load_display_godrays_node() -> Unit {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn godrays_node_math_round(x : Double) -> Double = "Math.round"
 
 ///|

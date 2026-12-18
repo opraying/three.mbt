@@ -2,18 +2,17 @@
 // B44 ones re-encoded by OpenEXR's exrmetrics) against upstream's decoded values.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn exr_test_buffer(bytes : Array[Int32]) -> @core.JsValue {
   @core.JsValue::of(@core.TypedArray::uint8(bytes).buffer())
 }
 
 ///|
-#cfg(target = "js")
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn exr_test_try(f : () -> Unit) -> String = "(f) => { try { f(); return 'ok'; } catch (e) { return e.name + ': ' + e.message; } }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let exr_test_none : Array[Int32] = [
   118, 47, 49, 1, 2, 0, 0, 0, 99, 104, 97, 110, 110, 101, 108, 115, 0, 99, 104, 108,
   105, 115, 116, 0, 55, 0, 0, 0, 66, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0,
@@ -32,7 +31,7 @@ let exr_test_none : Array[Int32] = [
 ]
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let exr_test_zips : Array[Int32] = [
   118, 47, 49, 1, 2, 0, 0, 0, 99, 104, 97, 110, 110, 101, 108, 115, 0, 99, 104, 108,
   105, 115, 116, 0, 55, 0, 0, 0, 66, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0,
@@ -57,7 +56,7 @@ let exr_test_zips : Array[Int32] = [
 ]
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let exr_test_piz : Array[Int32] = [
   118, 47, 49, 1, 2, 0, 0, 0, 99, 104, 97, 110, 110, 101, 108, 115, 0, 99, 104, 108,
   105, 115, 116, 0, 55, 0, 0, 0, 66, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0,
@@ -82,7 +81,7 @@ let exr_test_piz : Array[Int32] = [
 ]
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let exr_test_b44 : Array[Int32] = [
   118, 47, 49, 1, 2, 0, 0, 0, 99, 104, 97, 110, 110, 101, 108, 115, 0, 99, 104, 108,
   105, 115, 116, 0, 55, 0, 0, 0, 66, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0,
@@ -107,7 +106,7 @@ let exr_test_b44 : Array[Int32] = [
 ]
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let exr_test_half : Array[Double] = [
   0.0, 48128.0, 1.0, 15360.0, 17408.0, 13653.0, 31743.0, 15360.0, 15360.0, 0.0, 48128.0,
   15360.0, 31743.0, 14336.0, 15360.0, 15360.0, 48128.0, 1.0, 16384.0, 15360.0, 13653.0,
@@ -115,14 +114,14 @@ let exr_test_half : Array[Double] = [
 ]
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let exr_test_float_rg : Array[Double] = [
   0.0, -1.0, 4.0, 0.333251953125, 1.0, 0.0, 65504.0, 0.5, -1.0, 5.960464477539063e-08,
   0.333251953125, 65504.0,
 ]
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "EXRLoader parses NONE as upstream" {
   let half = EXRLoader::new().parse(exr_test_buffer(exr_test_none))
   assert_eq(half.width, Some(3))
@@ -141,7 +140,7 @@ test "EXRLoader parses NONE as upstream" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "EXRLoader parses ZIPS as upstream" {
   let half = EXRLoader::new().parse(exr_test_buffer(exr_test_zips))
   assert_eq(half.width, Some(3))
@@ -160,7 +159,7 @@ test "EXRLoader parses ZIPS as upstream" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "EXRLoader parses PIZ as upstream" {
   let half = EXRLoader::new().parse(exr_test_buffer(exr_test_piz))
   assert_eq(half.width, Some(3))
@@ -179,7 +178,7 @@ test "EXRLoader parses PIZ as upstream" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "EXRLoader parses B44 as upstream" {
   let half = EXRLoader::new().parse(exr_test_buffer(exr_test_b44))
   assert_eq(half.width, Some(3))
@@ -198,7 +197,7 @@ test "EXRLoader parses B44 as upstream" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "EXRLoader throws upstream's errors" {
   let bad = exr_test_none.copy()
   bad[0] = 0

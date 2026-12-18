@@ -354,17 +354,11 @@ pub fn Shape::from_json(self : Shape, json : Json) -> Shape {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _shape_box_store : Array[Shape] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for Shape with fn js_box(self : Shape) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_shape_box_store, self, "Shape")
-}
-
-///|
-#cfg(target = "native")
-impl @core.JsUnbox for Shape with fn js_unbox(v : @core.JsValue) -> Shape {
-  @core.jsbox_unwrap_value(_shape_box_store, v)
 }

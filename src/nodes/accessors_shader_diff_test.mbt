@@ -8,11 +8,11 @@
 // add the varyings and attributes the build declared.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g2_shader_diff_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.SHADER_DIFF === '1'"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g2_shader_json_fixed(
   code : String,
   result : String,
@@ -24,7 +24,7 @@ extern "js" fn g2_shader_json_fixed(
 ) -> String = "(code, result, vars, uniforms, varyings, attributes, values) => JSON.stringify({ code, result, vars, uniforms, varyings, attributes, values })"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_shader_json(
   code : String,
   result : String,
@@ -47,23 +47,23 @@ fn g2_shader_json(
 
 ///|
 /// JS `String( n )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g2_number(n : Double) -> String = "(n) => String(n)"
 
 ///|
 /// `Array.from( typedArray )` printed as upstream_g2.mjs prints it.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g2_js_value(v : @core.JsValue) -> String = "(v) => ArrayBuffer.isView(v) ? '[' + Array.from(v).map(String).join(',') + ']' : (v !== null && typeof v === 'object' && 'count' in v && 'item_size' in v) ? 'attribute:' + v.count : 'object'"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_numbers(a : Array[Double]) -> String {
   "[" + a.map(g2_number).join(",") + "]"
 }
 
 ///|
 /// `valueString( v )` of upstream_g2.mjs.
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_value_string(v : @nodes.TslValue) -> String {
   match v {
     Undefined => "undefined"
@@ -84,7 +84,7 @@ fn g2_value_string(v : @nodes.TslValue) -> String {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_fmt(s : String?) -> String {
   match s {
     Some(s) => s
@@ -93,25 +93,25 @@ fn g2_fmt(s : String?) -> String {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 struct G2Builder {
   flip_y : Bool
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G2Builder with fn class_name(_) {
   "G2Builder"
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G2Builder with fn is_flip_y(self, _) {
   self.flip_y
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G2Builder with fn generate_texture(
   _,
   _,
@@ -126,7 +126,7 @@ impl @nodes.NodeBuilderClass for G2Builder with fn generate_texture(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G2Builder with fn generate_texture_level(
   _,
   _,
@@ -141,7 +141,7 @@ impl @nodes.NodeBuilderClass for G2Builder with fn generate_texture_level(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G2Builder with fn generate_texture_bias(
   _,
   _,
@@ -157,7 +157,7 @@ impl @nodes.NodeBuilderClass for G2Builder with fn generate_texture_bias(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G2Builder with fn generate_texture_grad(
   _,
   _,
@@ -174,7 +174,7 @@ impl @nodes.NodeBuilderClass for G2Builder with fn generate_texture_grad(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G2Builder with fn generate_texture_compare(
   _,
   _,
@@ -190,7 +190,7 @@ impl @nodes.NodeBuilderClass for G2Builder with fn generate_texture_compare(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G2Builder with fn generate_texture_gather(
   _,
   _,
@@ -206,7 +206,7 @@ impl @nodes.NodeBuilderClass for G2Builder with fn generate_texture_gather(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G2Builder with fn generate_texture_gather_compare(
   _,
   _,
@@ -222,7 +222,7 @@ impl @nodes.NodeBuilderClass for G2Builder with fn generate_texture_gather_compa
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G2Builder with fn generate_texture_load(
   _,
   _,
@@ -237,7 +237,7 @@ impl @nodes.NodeBuilderClass for G2Builder with fn generate_texture_load(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G2Builder with fn generate_storage_texture_load(
   _,
   _,
@@ -252,7 +252,7 @@ impl @nodes.NodeBuilderClass for G2Builder with fn generate_storage_texture_load
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G2Builder with fn generate_texture_store(
   _,
   _,
@@ -266,7 +266,7 @@ impl @nodes.NodeBuilderClass for G2Builder with fn generate_texture_store(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G2Builder with fn generate_texture_size(
   _,
   _,
@@ -278,13 +278,13 @@ impl @nodes.NodeBuilderClass for G2Builder with fn generate_texture_size(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G2Builder with fn get_clip_distance(_, _) {
   "clipDistances"
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G2Builder with fn enable_hardware_clipping(
   _,
   _,
@@ -294,50 +294,50 @@ impl @nodes.NodeBuilderClass for G2Builder with fn enable_hardware_clipping(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G2Builder with fn get_draw_index(_, _) {
   None
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G2Builder with fn is_available(_, _, name) {
   name == "storageBuffer"
 }
 
 ///|
 /// The backend of the G2 renderer: the WebGPU stub, with a uniform buffer limit.
-#cfg(target = "js")
+#cfg(target="js")
 struct G2Backend {
   limit : Int32
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.BackendClass for G2Backend with fn class_name(_) {
   "WebGPUBackend"
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.BackendClass for G2Backend with fn has_flag(_, flag) {
   flag == "isWebGPUBackend"
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.BackendClass for G2Backend with fn coordinate_system(_, _) {
   @core.WebGPUCoordinateSystem
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.BackendClass for G2Backend with fn get_uniform_buffer_limit(self, _) {
   self.limit
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_attribute(n : Int32, item_size : Int32) -> @core.GeometryAttribute {
   Buffer(
     @core.BufferAttribute::new(
@@ -349,7 +349,7 @@ fn g2_attribute(n : Int32, item_size : Int32) -> @core.GeometryAttribute {
 
 ///|
 /// The scenario geometry: 24 vertices with position, normal, uv, uv1, tangent, color.
-#cfg(target = "js")
+#cfg(target="js")
 let g2_geometry : @core.BufferGeometry = {
   let g = @core.BufferGeometry::new()
   g.set_attribute("position", g2_attribute(24, 3)) |> ignore
@@ -363,7 +363,7 @@ let g2_geometry : @core.BufferGeometry = {
 
 ///|
 /// `record` of upstream_g2.mjs.
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_record(
   b : @nodes.NodeBuilder,
   flow : @nodes.FlowData,
@@ -393,7 +393,7 @@ fn g2_record(
 
 ///|
 /// One scenario: its node, the shader stage and whether `isFlipY()` holds.
-#cfg(target = "js")
+#cfg(target="js")
 struct G2Scenario {
   name : String
   make : () -> @nodes.Node
@@ -420,7 +420,7 @@ struct G2Scenario {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2(name : String, make : () -> @nodes.Node) -> G2Scenario {
   {
     name,
@@ -441,26 +441,26 @@ fn g2(name : String, make : () -> @nodes.Node) -> G2Scenario {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_vertex(name : String, make : () -> @nodes.Node) -> G2Scenario {
   { ..g2(name, make), stage: "vertex", }
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_ctx(name : String, make : () -> @nodes.Node) -> G2Scenario {
   { ..g2(name, make), ctx: true, }
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_setup(f : () -> @nodes.Node) -> @core.JsValue {
   @core.JsValue::of(@nodes.ContextSetup::{ f, })
 }
 
 ///|
 /// `materialContext( builder )` of upstream_g2.mjs.
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_material_context(b : @nodes.NodeBuilder) -> Unit {
   b.context.set(
     "setupPositionView",
@@ -498,7 +498,7 @@ fn g2_material_context(b : @nodes.NodeBuilder) -> Unit {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_tex() -> @core.Texture {
   let t = @core.Texture::new()
   t.name = "tex"
@@ -507,11 +507,11 @@ fn g2_tex() -> @core.Texture {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let g2_scene : @core.Object3D = @core.Scene::new()
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_texture_scenarios() -> Array[G2Scenario] {
   [
     g2("g2_texture_sample", fn() { @nodes.texture(g2_tex()) }),
@@ -679,7 +679,7 @@ fn g2_texture_scenarios() -> Array[G2Scenario] {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_accessor_scenarios() -> Array[G2Scenario] {
   [
     // Builtins and plain attributes.
@@ -923,7 +923,7 @@ fn g2_accessor_scenarios() -> Array[G2Scenario] {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g2_set_user_data(
   user_data : @core.JsValue,
   key : String,
@@ -931,7 +931,7 @@ extern "js" fn g2_set_user_data(
 ) -> Unit = "(u, k, v) => { u[k] = v; }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_scenarios() -> Array[G2Scenario] {
   [
     ..g2_texture_scenarios(),
@@ -945,7 +945,7 @@ fn g2_scenarios() -> Array[G2Scenario] {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_skinned_mesh() -> @core.Object3D {
   let g = @core.BufferGeometry::new()
   g.set_attribute("position", g2_attribute(24, 3)) |> ignore
@@ -969,7 +969,7 @@ fn g2_skinned_mesh() -> @core.Object3D {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_morph_mesh() -> @core.Object3D {
   let g = @core.BufferGeometry::new()
   g.set_attribute("position", g2_attribute(24, 3)) |> ignore
@@ -980,7 +980,7 @@ fn g2_morph_mesh() -> @core.Object3D {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_instanced_mesh(colors : Bool) -> @core.Object3D {
   let mesh = @core.InstancedMesh::new(
     geometry=g2_geometry,
@@ -994,7 +994,7 @@ fn g2_instanced_mesh(colors : Bool) -> @core.Object3D {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_batched_mesh() -> @core.Object3D {
   let mesh = @core.BatchedMesh::new(
     2,
@@ -1008,7 +1008,7 @@ fn g2_batched_mesh() -> @core.Object3D {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_clipping_context() -> @nodes.ClippingContext {
   let c = @nodes.ClippingContext::new()
   c.union_planes = [
@@ -1021,7 +1021,7 @@ fn g2_clipping_context() -> @nodes.ClippingContext {
 
 ///|
 /// A scenario built from its object, inside a `Fn` as a material setup calls it.
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_with(
   name : String,
   object : () -> @core.Object3D,
@@ -1036,7 +1036,7 @@ fn g2_with(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_object_scenarios() -> Array[G2Scenario] {
   [
     g2_with("g2_skinning", g2_skinned_mesh, fn(o) {
@@ -1171,7 +1171,7 @@ fn g2_object_scenarios() -> Array[G2Scenario] {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g2 shader scenarios run (compared with upstream by run.mjs)" {
   let renderer = @nodes.Renderer::foundation_stub()
   for scenario in g2_scenarios() {
@@ -1246,7 +1246,7 @@ test "g2 shader scenarios run (compared with upstream by run.mjs)" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_array_camera(multi_view : Bool) -> @core.Object3D {
   let cameras = [@core.PerspectiveCamera::new(), @core.PerspectiveCamera::new()]
   @webgl.set_camera_viewport(
@@ -1267,20 +1267,20 @@ fn g2_array_camera(multi_view : Bool) -> @core.Object3D {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let g2_velocity_mrt : @nodes.Node = @nodes.mrt({
   "output": @nodes.output,
   "velocity": @nodes.velocity,
 })
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_physical(name : String, make : () -> @nodes.Node) -> G2Scenario {
   { ..g2(name, make), physical: true, }
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_more_scenarios() -> Array[G2Scenario] {
   [
     // Array, multiview and orthographic cameras.
@@ -1535,7 +1535,7 @@ fn g2_more_scenarios() -> Array[G2Scenario] {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_storage_instanced_mesh() -> @core.Object3D {
   let mesh = g2_instanced_mesh(false)
   match mesh.kind {
@@ -1550,7 +1550,7 @@ fn g2_storage_instanced_mesh() -> @core.Object3D {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_storage_scenarios() -> Array[G2Scenario] {
   [
     // Storage buffer elements.
@@ -1593,7 +1593,7 @@ fn g2_storage_scenarios() -> Array[G2Scenario] {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_map_scenarios() -> Array[G2Scenario] {
   [
     // Normal and bump maps.
@@ -1627,7 +1627,7 @@ fn g2_map_scenarios() -> Array[G2Scenario] {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_geometry_of(attributes : Array[(String, Int32)]) -> @core.BufferGeometry {
   let g = @core.BufferGeometry::new()
   for a in attributes {
@@ -1637,7 +1637,7 @@ fn g2_geometry_of(attributes : Array[(String, Int32)]) -> @core.BufferGeometry {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_set_geometry(mesh : @core.Object3D, g : @core.BufferGeometry) -> Unit {
   match mesh.kind {
     Mesh(m) => m.geometry = g
@@ -1646,7 +1646,7 @@ fn g2_set_geometry(mesh : @core.Object3D, g : @core.BufferGeometry) -> Unit {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2_variant_scenarios() -> Array[G2Scenario] {
   [
     // Geometry and material variants: flat shading, no tangent, no normal, morph colors.
@@ -1727,31 +1727,31 @@ fn g2_variant_scenarios() -> Array[G2Scenario] {
 // on and off (added by G6 once `Renderer::has_compatibility` existed)
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 struct G2CompatBackend {
   compat : Bool
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.BackendClass for G2CompatBackend with fn class_name(_) {
   "WebGPUBackend"
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.BackendClass for G2CompatBackend with fn has_flag(_, flag) {
   flag == "isWebGPUBackend"
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.BackendClass for G2CompatBackend with fn coordinate_system(_, _) {
   @core.WebGPUCoordinateSystem
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.BackendClass for G2CompatBackend with fn get_uniform_buffer_limit(
   _,
   _,
@@ -1760,7 +1760,7 @@ impl @nodes.BackendClass for G2CompatBackend with fn get_uniform_buffer_limit(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.BackendClass for G2CompatBackend with fn has_compatibility(
   self,
   _,
@@ -1770,7 +1770,7 @@ impl @nodes.BackendClass for G2CompatBackend with fn has_compatibility(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g2c_depth(f : Int32?) -> @core.Texture {
   let t = @core.DepthTexture::new(width=4, height=4)
   if f is Some(_) {
@@ -1780,7 +1780,7 @@ fn g2c_depth(f : Int32?) -> @core.Texture {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g2 compare scenarios run (compared with upstream by run.mjs)" {
   let renderer = @nodes.Renderer::foundation_stub()
   let scenarios : Array[(String, Bool, () -> @nodes.Node)] = [
@@ -1870,37 +1870,19 @@ test "g2 compare scenarios run (compared with upstream by run.mjs)" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @core.JsBox for G2Builder with fn js_box(self : G2Builder) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-impl @core.JsUnbox for G2Builder with fn js_unbox(v : @core.JsValue) -> G2Builder {
-  v.cast()
-}
-
-///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @core.JsBox for G2Backend with fn js_box(self : G2Backend) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-impl @core.JsUnbox for G2Backend with fn js_unbox(v : @core.JsValue) -> G2Backend {
-  v.cast()
-}
-
-///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @core.JsBox for G2CompatBackend with fn js_box(self : G2CompatBackend) -> @core.JsValue {
   @core.JsValue::of(self)
-}
-
-///|
-#cfg(target = "js")
-impl @core.JsUnbox for G2CompatBackend with fn js_unbox(v : @core.JsValue) -> G2CompatBackend {
-  v.cast()
 }

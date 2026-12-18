@@ -5,19 +5,19 @@
 // packed 1-bit gray, and Sub/Up scanline filters without the GPU.
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn wgpu_image_test_rgba(url : String) -> (Double, Double, Array[Double]) {
   let texture = @loaders.TextureLoader::new().load(url)
   let data = match texture.image() {
     @core.TextureImage::DomImage(js) =>
       match js.get("data") {
         @core.JsValue::ArrV(a) =>
-          a.map(v =>
+          a.map(v => {
             match v {
               @core.JsValue::NumV(n) => n
               _ => abort("smoke: non-numeric image data")
             }
-          )
+          })
         _ => abort("smoke: image has no data array")
       }
     _ => abort("smoke: texture image is not a DOM image")
@@ -26,10 +26,14 @@ fn wgpu_image_test_rgba(url : String) -> (Double, Double, Array[Double]) {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native PNG decoder handles RGB, gray, palette and filters" {
-  // 2x1 RGB8: (10,20,30) (200,210,220)
-  let (_, _, rgb) = wgpu_image_test_rgba(
+  let (
+    _,
+    _,
+    // 2x1 RGB8: (10,20,30) (200,210,220)
+    rgb,
+  ) = wgpu_image_test_rgba(
     "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAIAAAB7QOjdAAAAEklEQVR4AQEHAPj/AAoUHsjS3AX3ArNT7gfEAAAAAElFTkSuQmCC",
   )
   assert_eq(rgb, [10.0, 20.0, 30.0, 255.0, 200.0, 210.0, 220.0, 255.0])
@@ -70,22 +74,16 @@ test "native PNG decoder handles RGB, gray, palette and filters" {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native WebGPURenderer renders a PNG image texture" {
-  let exec = try {
-    @WebGPUNative.WgpuExecutor::new()
-  } catch {
+  let exec = @WebGPUNative.WgpuExecutor::new() catch {
     _ => abort("smoke: no native GPU executor available")
   }
   defer exec.destroy()
   let device = @gpu.GPUDevice::from_native(@webgpu_api.GpuDevice::new(exec))
-  let renderer = @webgpu.WebGPURenderer::new(device=device)
+  let renderer = @webgpu.WebGPURenderer::new(device~)
   let init_error : Ref[String?] = Ref(Some("pending"))
-  renderer.init(
-    on_done=e => {
-      init_error.val = e
-    },
-  )
+  renderer.init(on_done=e => init_error.val = e)
   assert_eq(init_error.val, None)
 
   // 2x2 RGBA PNG (stored zlib blocks): top row red/green, bottom
@@ -124,16 +122,9 @@ test "native WebGPURenderer renders a PNG image texture" {
   renderer.render(scene, camera)
 
   let captured : Ref[@core.TypedArray?] = Ref(None)
-  renderer.read_render_target_pixels_async(
-    target,
-    0,
-    0,
-    64,
-    64,
-    ta => {
-      captured.val = ta
-    },
-  )
+  renderer.read_render_target_pixels_async(target, 0, 0, 64, 64, ta => {
+    captured.val = ta
+  })
   let pixels = match captured.val {
     Some(ta) => ta
     None => abort("smoke: no image texture readback")

@@ -4,11 +4,12 @@
 
 ///|
 /// `new StandardNodeLibrary()`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type StandardNodeLibrary
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct StandardNodeLibrary {
   handle : @core.JsValue
 }

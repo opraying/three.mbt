@@ -56,7 +56,7 @@ fn _web_gl_state_reversed_depth_func(depth_func : Int32) -> Int32? {
 
 ///|
 /// `drawBuffersIndexedExt.blendFuncSeparateiOES( ... )` (OES_draw_buffers_indexed).
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _web_gl_state_blend_func_separatei_oes(
   ext : @webgl.GLExtension,
   buf : Int32,
@@ -68,7 +68,7 @@ extern "js" fn _web_gl_state_blend_func_separatei_oes(
 
 ///|
 /// `drawBuffersIndexedExt.blendEquationSeparateiOES( ... )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _web_gl_state_blend_equation_separatei_oes(
   ext : @webgl.GLExtension,
   buf : Int32,
@@ -1210,7 +1210,7 @@ pub fn WebGLState::pixel_storei(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _web_gl_state_pixel_storei_js(
   gl : @webgl.WebGL2RenderingContext,
   name : Int32,

@@ -3,21 +3,21 @@
 // IEEE bits), which compare.sh diffs; the asserted values below come from upstream.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn simplex_test_mulberry32(seed : Int32) -> () -> Double =
   #|(a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul( a ^ a >>> 15, 1 | a ); t = t + Math.imul( t ^ t >>> 7, 61 | t ) ^ t; return ( ( t ^ t >>> 14 ) >>> 0 ) / 4294967296; }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn simplex_test_bits(x : Double) -> String =
   #|(x) => { const f = new Float64Array( [ x ] ); return new BigUint64Array( f.buffer )[ 0 ].toString( 16 ); }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn simplex_test_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.SIMPLEX_DIFF === '1'"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn simplex_test_coord(g : () -> Double, i : Int32) -> Double {
   let r = g()
   match i % 5 {
@@ -30,7 +30,7 @@ fn simplex_test_coord(g : () -> Double, i : Int32) -> Double {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn simplex_test_lines() -> Array[String] {
   let out = []
   let bits = simplex_test_bits
@@ -88,7 +88,7 @@ fn simplex_test_lines() -> Array[String] {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "SimplexNoise matches upstream (seeded)" {
   let lines = simplex_test_lines()
   if simplex_test_enabled() {

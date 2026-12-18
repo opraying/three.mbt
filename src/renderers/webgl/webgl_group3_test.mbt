@@ -4,37 +4,37 @@
 // does, so the mock keeps them in its notes.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_arr(items : Array[@core.JsValue]) -> @core.JsValue {
   @core.JsValue::from_array(items)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_num(value : Double) -> @core.JsValue {
   @core.JsValue::of(value)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_str(value : String) -> @core.JsValue {
   @core.JsValue::of(value)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_nums(values : Array[Double]) -> @core.JsValue {
   g3_arr(values.map(g3_num))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_texture(texture : @core.Texture) -> @core.JsValue {
   g3_str("tex:" + texture.name)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_opt_texture(texture : @core.Texture?) -> @core.JsValue {
   match texture {
     Some(texture) => g3_texture(texture)
@@ -44,7 +44,7 @@ fn g3_opt_texture(texture : @core.Texture?) -> @core.JsValue {
 
 ///|
 /// `ser( value )` of group3_util.mjs.
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_ser(value : @core.UniformValue) -> @core.JsValue {
   match value {
     Null => @core.JsValue::null()
@@ -77,7 +77,7 @@ fn g3_ser(value : @core.UniformValue) -> @core.JsValue {
 
 ///|
 /// `noteLightState( gl, label, state, v0 )` of group3_util.mjs.
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_note_light_state(
   gl : @webgl.WebGL2RenderingContext,
   label : String,
@@ -144,7 +144,7 @@ fn g3_note_light_state(
 
 ///|
 /// `noteUniforms( gl, label, uniforms )` of group3_util.mjs: sorted by name.
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_note_uniforms(
   gl : @webgl.WebGL2RenderingContext,
   label : String,
@@ -157,12 +157,12 @@ fn g3_note_uniforms(
 
 ///|
 /// JS `array.slice().sort()` (UTF-16 order; MoonBit's `String` order differs).
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g3_js_sort(names : FixedArray[String]) -> FixedArray[String] = "(a) => a.slice().sort()"
 
 ///|
 /// Appends `prefix + entry` for every call recorded on `from` to `into`'s log.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g3_merge_log(
   into : @webgl.WebGL2RenderingContext,
   from : @webgl.WebGL2RenderingContext,
@@ -170,7 +170,7 @@ extern "js" fn g3_merge_log(
 ) -> Unit = "(a, b, p) => { for (const e of b.__log) a.__log.push(p + e); }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_named_texture(name : String) -> @core.Texture {
   let texture = @core.Texture::new()
   texture.name = name
@@ -179,48 +179,48 @@ fn g3_named_texture(name : String) -> @core.Texture {
 
 ///|
 /// The fake addon `SunLight` of the lights scenario.
-#cfg(target = "js")
+#cfg(target="js")
 struct G3SunShadow {
   matrices : Array[@math.Matrix4]
   cascades : Array[@math.Vector4]
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @webgl.SunLightShadowSource for G3SunShadow with fn get_matrix(self, j) {
   self.matrices[j]
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @webgl.SunLightShadowSource for G3SunShadow with fn cascade_data(self, j) {
   Vector4(self.cascades[j])
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 struct G3SunExtension {}
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @core.Object3DExtension for G3SunExtension with fn type_name(_) {
   "SunLight"
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @core.Object3DExtension for G3SunExtension with fn construct(_) {
   @core.DirectionalLight::new()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @core.Object3DExtension for G3SunExtension with fn has_flag(_, flag) {
   flag == "isSunLight"
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_place(
   light : @core.Object3D,
   name : String,
@@ -241,13 +241,13 @@ fn g3_place(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_light_names(lights : Array[@core.Object3D]) -> @core.JsValue {
   g3_arr(lights.map(fn(l) { g3_str(l.name) }))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff lights_all" {
   @webgl.uniforms_lib_ltc.ltc_float_1 = Some(g3_named_texture("ltc_float_1"))
   @webgl.uniforms_lib_ltc.ltc_float_2 = Some(g3_named_texture("ltc_float_2"))
@@ -553,24 +553,24 @@ test "diff lights_all" {
 ///|
 /// A stand-in renderer for `WebGLMaterials`/`WebGLBackground` tests that only read
 /// `getRenderTarget()` and `outputColorSpace` (the real one needs every group's work).
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g3_fake_renderer(color_space : String) -> @webgl.WebGLRenderer = "(c) => ({ _output_color_space: c, _current_render_target: undefined })"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g3_set_fake_color_space(
   renderer : @webgl.WebGLRenderer,
   color_space : String,
 ) -> Unit = "(r, c) => { r._output_color_space = c; }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_lib(key : String) -> Map[String, @core.Uniform] {
   @core.clone_uniforms(@shaders.shader_lib.get(key).unwrap().uniforms)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_color_of(
   uniforms : Map[String, @core.Uniform],
   name : String,
@@ -579,7 +579,7 @@ fn g3_color_of(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff materials_all" {
   let gl = mock_gl()
   let properties = @webgl.WebGLProperties::new()
@@ -832,13 +832,13 @@ test "diff materials_all" {
 
 ///|
 /// `MORPH_OPTIONS` of harness/scenarios/morph_all.mjs.
-#cfg(target = "js")
+#cfg(target="js")
 let g3_morph_options : String =
   #|{"parameters":{"MAX_TEXTURE_SIZE":8},"programs":[{"attributes":[],"uniforms":[{"name":"morphTargetBaseInfluence","type":5126},{"name":"morphTargetInfluences[0]","type":5126,"size":4},{"name":"morphTargetsTexture","type":36289},{"name":"morphTargetsTextureSize","type":35667},{"name":"morphTexture","type":35678}]}]}
 
 ///|
 /// A `WebGLProgram` stand-in whose `getUniforms()` returns `uniforms`.
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_fake_program(
   gl : @webgl.WebGL2RenderingContext,
   uniforms : @webgl.WebGLUniforms,
@@ -865,7 +865,7 @@ fn g3_fake_program(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_attr(
   n : Int32,
   size : Int32,
@@ -879,7 +879,7 @@ fn g3_attr(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_set_influences(
   object : @core.Object3D,
   influences : Array[Double],
@@ -891,7 +891,7 @@ fn g3_set_influences(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff morph_all" {
   let gl = mock_gl(options=g3_morph_options)
   let extensions = @webgl.WebGLExtensions::new(gl)
@@ -1003,12 +1003,12 @@ test "diff morph_all" {
 
 ///|
 /// `G3_EXTRA_UNIFORMS` of harness/group3_util.mjs.
-#cfg(target = "js")
+#cfg(target="js")
 let g3_extra_uniforms : String =
   #|[{"name":"envMap","type":35680},{"name":"flipEnvMap","type":5126},{"name":"backgroundBlurriness","type":5126},{"name":"backgroundIntensity","type":5126},{"name":"backgroundRotation","type":35675},{"name":"t2D","type":35678},{"name":"uvTransform","type":35675},{"name":"lodBias","type":5126},{"name":"sourceLod","type":5126},{"name":"sourceSize","type":5124},{"name":"sigma","type":5126},{"name":"tDiffuse","type":35678},{"name":"shadow_pass","type":35678},{"name":"resolution","type":35664},{"name":"radius","type":5126},{"name":"referencePosition","type":35665},{"name":"nearDistance","type":5126},{"name":"farDistance","type":5126},{"name":"spotShadowMap[0]","type":35682},{"name":"pointShadowMap[0]","type":36293},{"name":"spotLightMatrix[0]","type":35676},{"name":"pointShadowMatrix[0]","type":35676},{"name":"alphaTest","type":5126},{"name":"envMapIntensity","type":5126}]
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g3_add_uniforms(
   options : String,
   extra : String,
@@ -1023,27 +1023,27 @@ extern "js" fn g3_add_uniforms(
 
 ///|
 /// `g3Options( mockOptions, extra, unlit )` of harness/group3_util.mjs.
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_options(extra~ : String = "{}", unlit~ : Bool = false) -> String {
   g3_add_uniforms(renderer_mock_options(extra), g3_extra_uniforms, unlit)
 }
 
 ///|
 /// `gl.__log.push( line )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g3_log_push(
   gl : @webgl.WebGL2RenderingContext,
   line : String,
 ) -> Unit = "(gl, l) => { gl.__log.push(l); }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_dom(width : Int32, height : Int32) -> @core.TextureImage {
   DomImage(@core.JsValue::from_json({ "width": width, "height": height }))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_renderer(
   gl : @webgl.WebGL2RenderingContext,
   output_buffer_type~ : Int32 = @core.UnsignedByteType,
@@ -1056,7 +1056,7 @@ fn g3_renderer(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff background_all" {
   let gl = mock_gl(options=g3_options())
   let renderer = g3_renderer(gl)
@@ -1136,7 +1136,7 @@ test "diff background_all" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_opt_int(value : Int32?) -> @core.JsValue {
   match value {
     Some(v) => g3_num(v.to_double())
@@ -1145,7 +1145,7 @@ fn g3_opt_int(value : Int32?) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_mesh(
   geometry : @core.BufferGeometry,
   material : @core.Material,
@@ -1154,7 +1154,7 @@ fn g3_mesh(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff shadow_all" {
   let gl = mock_gl(
     options=g3_options(extra="{\"parameters\":{\"MAX_TEXTURE_SIZE\":2048}}"),
@@ -1370,7 +1370,7 @@ test "diff shadow_all" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_equirect(size? : (Int32, Int32)) -> @core.Texture {
   let t = match size {
     Some((w, h)) => @core.Texture::new(image=g3_dom(w, h))
@@ -1384,7 +1384,7 @@ fn g3_equirect(size? : (Int32, Int32)) -> @core.Texture {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_cube(n : Int32, size~ : Int32 = 4) -> @core.Texture {
   let t = @core.CubeTexture::new(
     images=Array::makei(n, fn(_) { g3_dom(size, size) }),
@@ -1394,14 +1394,14 @@ fn g3_cube(n : Int32, size~ : Int32 = 4) -> @core.Texture {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_material_of(mesh : @core.Object3D) -> @core.Material {
   guard mesh.get_material() is Some(Single(material)) else { abort("material") }
   material
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff env_all" {
   let gl = mock_gl(options=g3_options(unlit=true))
   let renderer = g3_renderer(gl)
@@ -1475,7 +1475,7 @@ test "diff env_all" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g3_describe_target(t : @core.RenderTarget) -> @core.JsValue {
   let texture = t.texture()
   g3_arr([
@@ -1500,7 +1500,7 @@ fn g3_describe_target(t : @core.RenderTarget) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff pmrem_all" {
   let gl = mock_gl(options=g3_options(unlit=true))
   let renderer = g3_renderer(gl)
@@ -1577,7 +1577,7 @@ test "diff pmrem_all" {
 
 ///|
 /// The fake post-processing passes of output_all.mjs.
-#cfg(target = "js")
+#cfg(target="js")
 struct G3Effect {
   name : String
   gl : @webgl.WebGL2RenderingContext
@@ -1590,7 +1590,7 @@ struct G3Effect {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn G3Effect::tid(self : G3Effect, t : @core.RenderTarget?) -> @core.JsValue {
   guard t is Some(t) else { return @core.JsValue::null() }
   let mut i = -1
@@ -1615,7 +1615,7 @@ fn G3Effect::tid(self : G3Effect, t : @core.RenderTarget?) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @webgl.WebGLOutputEffect for G3Effect with fn render(
   self,
   r,
@@ -1651,31 +1651,31 @@ impl @webgl.WebGLOutputEffect for G3Effect with fn render(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @webgl.WebGLOutputEffect for G3Effect with fn enabled(self) {
   self.enabled
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @webgl.WebGLOutputEffect for G3Effect with fn needs_swap(self) {
   self.needs_swap
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @webgl.WebGLOutputEffect for G3Effect with fn is_render_pass(self) {
   self.render_pass is Some(_)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @webgl.WebGLOutputEffect for G3Effect with fn needs_depth_texture(self) {
   self.needs_depth_texture
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @webgl.WebGLOutputEffect for G3Effect with fn set_size(self, w, h) {
   if self.has_set_size {
     mock_note(
@@ -1687,7 +1687,7 @@ impl @webgl.WebGLOutputEffect for G3Effect with fn set_size(self, w, h) {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @webgl.WebGLOutputEffect for G3Effect with fn set_depth_texture(self, t) {
   let (w, h) = match t.image() {
     DataImage(d) => (d.width.to_double(), d.height.to_double())
@@ -1701,7 +1701,7 @@ impl @webgl.WebGLOutputEffect for G3Effect with fn set_depth_texture(self, t) {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff output_all" {
   let gl = mock_gl(options=g3_options(unlit=true))
   let renderer = g3_renderer(gl, output_buffer_type=@core.HalfFloatType)

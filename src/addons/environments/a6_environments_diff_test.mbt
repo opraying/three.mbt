@@ -5,7 +5,7 @@
 
 ///|
 /// The harness helpers of common.js (diff/addons/utils_env), embedded verbatim.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn a6_common() -> @core.JsValue =
   #|() =>
   #|// Shared by both sides (embedded verbatim in the MoonBit tests as an extern).
@@ -35,21 +35,21 @@ extern "js" fn a6_common() -> @core.JsValue =
   #|})()
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn a6e_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.A6_DIFF === '1'"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn a6e_canon(c : @core.JsValue, value : @core.JsValue) -> String = "(c, v) => c.canon(v)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn[T] a6e_js(value : T) -> @core.JsValue {
   @core.JsValue::of(value)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6e_emit(name : String, value : @core.JsValue) -> Unit {
   let s = a6e_canon(a6_common(), value)
   if a6e_enabled() {
@@ -58,7 +58,7 @@ fn a6e_emit(name : String, value : @core.JsValue) -> Unit {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6e_material(o : @core.Object3D) -> @core.Material? {
   match o.get_material() {
     Some(Single(m)) => Some(m)
@@ -67,7 +67,7 @@ fn a6e_material(o : @core.Object3D) -> @core.Material? {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6e_describe(scene : @core.Object3D) -> @core.JsValue {
   scene.update_matrix_world()
   let objects : Array[@core.JsValue] = []
@@ -159,7 +159,7 @@ fn a6e_describe(scene : @core.Object3D) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "a6 environments" {
   a6e_emit("env_room", a6e_describe(@environments.RoomEnvironment::new()))
   a6e_emit(

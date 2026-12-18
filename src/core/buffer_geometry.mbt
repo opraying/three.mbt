@@ -22,10 +22,11 @@ let _buffer_geometry_box_morph_targets : @math.Box3 = @math.Box3::new()
 let _buffer_geometry_vector : @math.Vector3 = @math.Vector3::new(0.0, 0.0, 0.0)
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn buffer_geometry_infinity() -> Double = "() => Infinity"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn buffer_geometry_infinity() -> Double {
   1.0 / 0.0
 }
@@ -91,7 +92,7 @@ pub(open) trait GeometryIndex {
 
 ///|
 /// `T` is a number type: `Array[Double]` or `Array[Int]`, the same values in JS.
-#cfg(target = "js")
+#cfg(target="js")
 pub impl[T] GeometryIndex for Array[T] with fn to_geometry_index(self) {
   let index : Array[Double] = JsValue::of(self).cast()
   Some(
@@ -105,8 +106,9 @@ pub impl[T] GeometryIndex for Array[T] with fn to_geometry_index(self) {
   )
 }
 
-#cfg(target = "native")
-pub impl[T: JsBox] GeometryIndex for Array[T] with fn to_geometry_index(self) {
+///|
+#cfg(target="native")
+pub impl[T : JsBox] GeometryIndex for Array[T] with fn to_geometry_index(self) {
   let js = JsValue::of(self)
   let index : Array[Double] = js.cast()
   Some(
@@ -119,6 +121,7 @@ pub impl[T: JsBox] GeometryIndex for Array[T] with fn to_geometry_index(self) {
     ),
   )
 }
+
 ///|
 pub impl GeometryIndex for BufferAttribute with fn to_geometry_index(self) {
   Some(Buffer(self))
@@ -876,91 +879,48 @@ pub fn BufferGeometry::to_non_indexed(self : BufferGeometry) -> BufferGeometry {
 
 ///|
 /// A JS `WeakMap`, for what `GeometryParameters` and `BufferGeometry` have no field for.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 priv type GeometryWeakTable
 
-#cfg(target = "native")
-priv struct GeometryWeakTable {
-  entries : Array[(JsValue, JsValue)]
-}
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn GeometryWeakTable::new() -> GeometryWeakTable = "() => new WeakMap()"
 
-#cfg(target = "native")
-fn GeometryWeakTable::new() -> GeometryWeakTable {
-  { entries: [], }
-}
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn GeometryWeakTable::has(
   self : GeometryWeakTable,
   key : JsValue,
 ) -> Bool = "(table, key) => table.has(key)"
 
-#cfg(target = "native")
-fn GeometryWeakTable::has(self : GeometryWeakTable, key : JsValue) -> Bool {
-  for (k, _) in self.entries {
-    if k.strict_equal(key) {
-      return true
-    }
-  }
-  false
-}
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn GeometryWeakTable::get(
   self : GeometryWeakTable,
   key : JsValue,
 ) -> JsValue = "(table, key) => table.get(key)"
 
-#cfg(target = "native")
-fn GeometryWeakTable::get(self : GeometryWeakTable, key : JsValue) -> JsValue {
-  for (k, v) in self.entries {
-    if k.strict_equal(key) {
-      return v
-    }
-  }
-  JsValue::undefined()
-}
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn GeometryWeakTable::set(
   self : GeometryWeakTable,
   key : JsValue,
   value : JsValue,
 ) -> Unit = "(table, key, value) => { table.set(key, value); }"
 
-#cfg(target = "native")
-fn GeometryWeakTable::set(
-  self : GeometryWeakTable,
-  key : JsValue,
-  value : JsValue,
-) -> Unit {
-  for i in 0..<self.entries.length() {
-    if self.entries[i].0.strict_equal(key) {
-      self.entries[i] = (key, value)
-      return
-    }
-  }
-  self.entries.push((key, value))
-}
-
 ///|
 /// The lazy values of each `GeometryParameters`, keyed by its `values` map.
+#cfg(target="js")
 let _buffer_geometry_lazy_values : GeometryWeakTable = GeometryWeakTable::new()
 
 ///|
 /// The `toJSON` override of each geometry whose class has one.
+#cfg(target="js")
 let _buffer_geometry_to_json_hooks : GeometryWeakTable = GeometryWeakTable::new()
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn GeometryParameters::lazy_values(
   self : GeometryParameters,
 ) -> Map[String, () -> Json]? {
@@ -972,16 +932,18 @@ fn GeometryParameters::lazy_values(
   }
 }
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 let _lazy_native_entries : Array[(Map[String, Json], Map[String, () -> Json])] = []
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn GeometryParameters::lazy_values(
   self : GeometryParameters,
 ) -> Map[String, () -> Json]? {
-  for (vals, lazy) in _lazy_native_entries {
+  for (vals, lazy_map) in _lazy_native_entries {
     if physical_equal(vals, self.values) {
-      return Some(lazy)
+      return Some(lazy_map)
     }
   }
   None
@@ -993,7 +955,7 @@ fn GeometryParameters::lazy_values(
 /// keeps a `null` placeholder at `key`, which fixes the key order; the function wins over
 /// it. `BufferGeometry::copy` carries the function over, as upstream's `Object.assign`
 /// carries the reference.
-#cfg(target = "js")
+#cfg(target="js")
 pub fn GeometryParameters::set_lazy(
   self : GeometryParameters,
   key : String,
@@ -1012,7 +974,8 @@ pub fn GeometryParameters::set_lazy(
   }
 }
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub fn GeometryParameters::set_lazy(
   self : GeometryParameters,
   key : String,
@@ -1024,10 +987,7 @@ pub fn GeometryParameters::set_lazy(
   match self.lazy_values() {
     Some(lazy_values) => lazy_values[key] = value
     None =>
-      _lazy_native_entries.push((
-        self.values,
-        Map::from_array([(key, value)]),
-      ))
+      _lazy_native_entries.push((self.values, Map::from_array([(key, value)])))
   }
 }
 
@@ -1062,7 +1022,7 @@ pub fn GeometryParameters::resolved_values(
 
 ///|
 /// `Object.assign( {}, source )`, carrying the lazy values over.
-#cfg(target = "js")
+#cfg(target="js")
 fn GeometryParameters::copy_values(
   source : GeometryParameters?,
 ) -> GeometryParameters {
@@ -1080,7 +1040,8 @@ fn GeometryParameters::copy_values(
   parameters
 }
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn GeometryParameters::copy_values(
   source : GeometryParameters?,
 ) -> GeometryParameters {
@@ -1099,7 +1060,7 @@ fn GeometryParameters::copy_values(
 /// Sets the `toJSON` override of a subclass in `geometries`, which `to_json` runs on the
 /// data upstream's `super.toJSON()` returns. It belongs to the class: `clone` gives it
 /// to the new geometry and `copy` keeps the target's.
-#cfg(target = "js")
+#cfg(target="js")
 pub fn BufferGeometry::set_to_json_hook(
   self : BufferGeometry,
   hook : (BufferGeometry, Map[String, Json]) -> Unit,
@@ -1107,12 +1068,14 @@ pub fn BufferGeometry::set_to_json_hook(
   _buffer_geometry_to_json_hooks.set(JsValue::of(self), JsValue::of(hook))
 }
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 let _to_json_hooks_native : Array[
   (BufferGeometry, (BufferGeometry, Map[String, Json]) -> Unit),
 ] = []
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub fn BufferGeometry::set_to_json_hook(
   self : BufferGeometry,
   hook : (BufferGeometry, Map[String, Json]) -> Unit,
@@ -1127,7 +1090,7 @@ pub fn BufferGeometry::set_to_json_hook(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn BufferGeometry::to_json_hook(
   self : BufferGeometry,
 ) -> ((BufferGeometry, Map[String, Json]) -> Unit)? {
@@ -1139,7 +1102,8 @@ fn BufferGeometry::to_json_hook(
   }
 }
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn BufferGeometry::to_json_hook(
   self : BufferGeometry,
 ) -> ((BufferGeometry, Map[String, Json]) -> Unit)? {

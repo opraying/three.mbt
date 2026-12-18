@@ -1659,11 +1659,11 @@ pub fn Node::to_json(self : Node, meta? : @core.JsValue) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_new_array() -> @core.JsValue = "() => []"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_set_index(
   array : @core.JsValue,
   index : Int32,
@@ -1671,19 +1671,19 @@ extern "js" fn js_set_index(
 ) -> Unit = "(a, i, v) => { a[i] = v; }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_is_string(value : @core.JsValue) -> Bool = "(v) => typeof v === 'string'"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_delete(object : @core.JsValue, key : String) -> Unit = "(o, k) => { delete o[k]; }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_length(array : @core.JsValue) -> Int32 = "(a) => a.length"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_extract_from_cache(cache : @core.JsValue) -> @core.JsValue =
   #|(cache) => {
   #|  const values = [];

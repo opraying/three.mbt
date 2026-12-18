@@ -2,7 +2,7 @@
 // are compared with upstream in webgl_renderer_diff_test.mbt).
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "WebGLRenderer scene callbacks and CubeCameraRenderer" {
   let gl = mock_gl(options=renderer_mock_options("{}"))
   let canvas = renderer_mock_canvas(gl, 64, 32)
@@ -38,7 +38,7 @@ test "WebGLRenderer scene callbacks and CubeCameraRenderer" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "WebGLRenderer compile and render lists" {
   let gl = mock_gl(options=renderer_mock_options("{}"))
   let renderer = renderer_new(gl, renderer_mock_canvas(gl, 64, 32))
@@ -68,7 +68,7 @@ test "WebGLRenderer compile and render lists" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "WebGLCubeRenderTarget clear restores the render target" {
   let gl = mock_gl(options=renderer_mock_options("{}"))
   let renderer = renderer_new(gl, renderer_mock_canvas(gl, 64, 32))

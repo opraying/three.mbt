@@ -8,20 +8,20 @@
 // from those 16 bytes during development and is embedded verbatim.
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let ktx2_test_pixels : Array[Int32] = [
   255, 0, 0, 255, 0, 255, 0, 128, 0, 0, 255, 64, 1, 2, 3, 4,
 ]
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let ktx2_test_zstd_frame : Array[Int32] = [
-  40, 181, 47, 253, 36, 16, 129, 0, 0, 255, 0, 0, 255, 0, 255, 0, 128, 0, 0,
-  255, 64, 1, 2, 3, 4, 225, 229, 169, 35,
+  40, 181, 47, 253, 36, 16, 129, 0, 0, 255, 0, 0, 255, 0, 255, 0, 128, 0, 0, 255,
+  64, 1, 2, 3, 4, 225, 229, 169, 35,
 ]
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_test_push_u32(bytes : Array[Int32], v : Int32) -> Unit {
   bytes.push(v & 255)
   bytes.push((v >> 8) & 255)
@@ -30,14 +30,14 @@ fn ktx2_test_push_u32(bytes : Array[Int32], v : Int32) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_test_push_u64(bytes : Array[Int32], v : Int32) -> Unit {
   ktx2_test_push_u32(bytes, v)
   ktx2_test_push_u32(bytes, 0)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_test_push_u16(bytes : Array[Int32], v : Int32) -> Unit {
   bytes.push(v & 255)
   bytes.push((v >> 8) & 255)
@@ -49,7 +49,7 @@ fn ktx2_test_push_u16(bytes : Array[Int32], v : Int32) -> Unit {
 /// one `ktxTest` key/value entry, then the level bytes. Layout
 /// offsets are fixed: header ends at 80, level index is 24 bytes,
 /// DFD at 104 (92 bytes), KV at 196 (16 bytes), level at 212.
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_test_build(
   level_data : Array[Int32],
   scheme : Int32,
@@ -113,13 +113,13 @@ fn ktx2_test_build(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_test_buffer(bytes : Array[Int32]) -> @core.JsValue {
   @core.JsValue::of(@core.TypedArray::uint8(bytes).buffer())
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_test_assert_container(
   container : @libs.KTX2Container,
   scheme : Int32,
@@ -151,7 +151,7 @@ fn ktx2_test_assert_container(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_test_assert_texture(texture : @core.Texture) -> Unit raise {
   assert_eq(texture.format, @core.RGBAFormat)
   assert_eq(texture.type_, @core.UnsignedByteType)
@@ -166,13 +166,10 @@ fn ktx2_test_assert_texture(texture : @core.Texture) -> Unit raise {
       assert_eq(image.height, 2)
       let data = image.data.unwrap()
       assert_eq(data.type_name(), "Uint8Array")
-      assert_eq(
-        data.to_array(),
-        [
-          255.0, 0.0, 0.0, 255.0, 0.0, 255.0, 0.0, 128.0, 0.0, 0.0, 255.0,
-          64.0, 1.0, 2.0, 3.0, 4.0,
-        ],
-      )
+      assert_eq(data.to_array(), [
+        255.0, 0.0, 0.0, 255.0, 0.0, 255.0, 0.0, 128.0, 0.0, 0.0, 255.0, 64.0, 1.0,
+        2.0, 3.0, 4.0,
+      ])
     }
     _ => assert_eq(true, false)
   }
@@ -181,10 +178,8 @@ fn ktx2_test_assert_texture(texture : @core.Texture) -> Unit raise {
 ///|
 /// `KTX2Loader::parse` with a config that needs no transcoder
 /// detection; the native promise model settles synchronously.
-#cfg(target = "native")
-fn ktx2_test_parse(
-  bytes : Array[Int32],
-) -> (@core.Texture?, @core.JsValue?) {
+#cfg(target="native")
+fn ktx2_test_parse(bytes : Array[Int32]) -> (@core.Texture?, @core.JsValue?) {
   let loader = KTX2Loader::new()
   loader.worker_config = Some({
     astc_supported: false,
@@ -206,21 +201,15 @@ fn ktx2_test_parse(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native KTX2Loader parses uncompressed RGBA8" {
   let bytes = ktx2_test_build(
     ktx2_test_pixels,
     @libs.KHR_SUPERCOMPRESSION_NONE,
     16,
   )
-  let container = @libs.read(
-    ktx2_new_uint8_array(ktx2_test_buffer(bytes)),
-  )
-  ktx2_test_assert_container(
-    container,
-    @libs.KHR_SUPERCOMPRESSION_NONE,
-    16,
-  )
+  let container = @libs.read(ktx2_new_uint8_array(ktx2_test_buffer(bytes)))
+  ktx2_test_assert_container(container, @libs.KHR_SUPERCOMPRESSION_NONE, 16)
   assert_eq(
     container.levels[0].level_data.to_array(),
     ktx2_test_pixels.map(b => b.to_double()),
@@ -231,16 +220,14 @@ test "native KTX2Loader parses uncompressed RGBA8" {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native KTX2Loader parses zstd-supercompressed RGBA8" {
   let bytes = ktx2_test_build(
     ktx2_test_zstd_frame,
     @libs.KHR_SUPERCOMPRESSION_ZSTD,
     16,
   )
-  let container = @libs.read(
-    ktx2_new_uint8_array(ktx2_test_buffer(bytes)),
-  )
+  let container = @libs.read(ktx2_new_uint8_array(ktx2_test_buffer(bytes)))
   ktx2_test_assert_container(
     container,
     @libs.KHR_SUPERCOMPRESSION_ZSTD,

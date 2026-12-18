@@ -1099,17 +1099,17 @@ pub let tri_table : FixedArray[Int32] = [
 ]
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _marching_cubes_box_store : Array[MarchingCubes] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for MarchingCubes with fn js_box(self : MarchingCubes) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_marching_cubes_box_store, self, "MarchingCubes")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsUnbox for MarchingCubes with fn js_unbox(v : @core.JsValue) -> MarchingCubes {
   @core.jsbox_unwrap_value(_marching_cubes_box_store, v)
 }

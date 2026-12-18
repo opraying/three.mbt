@@ -11,7 +11,7 @@
 // `RangeError:`-prefixed message, mirroring JS.
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_native_bpe(name : String) -> Int32 {
   match name {
     "Float32Array" | "Uint32Array" | "Int32Array" => 4
@@ -22,11 +22,15 @@ fn exr_native_bpe(name : String) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_native_relative_index(index : Int32, len : Int32) -> Int32 {
   if index < 0 {
     let r = len + index
-    if r < 0 { 0 } else { r }
+    if r < 0 {
+      0
+    } else {
+      r
+    }
   } else if index > len {
     len
   } else {
@@ -38,7 +42,7 @@ fn exr_native_relative_index(index : Int32, len : Int32) -> Int32 {
 /// JS relative-index resolution for a `Double` end index: `NaN` is 0,
 /// fractions truncate toward zero, negatives count from the end, and the
 /// result is clamped to `[0, len]`.
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_native_relative_double_index(value : Double, len : Int32) -> Int32 {
   if value != value {
     0
@@ -46,7 +50,11 @@ fn exr_native_relative_double_index(value : Double, len : Int32) -> Int32 {
     let t = value.trunc()
     if t < 0.0 {
       let r = len.to_double() + t
-      if r < 0.0 { 0 } else { r.to_int() }
+      if r < 0.0 {
+        0
+      } else {
+        r.to_int()
+      }
     } else if t > len.to_double() {
       len
     } else {
@@ -57,7 +65,7 @@ fn exr_native_relative_double_index(value : Double, len : Int32) -> Int32 {
 
 ///|
 /// `x | 0` (JS ToInt32).
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_to_int32(x : Double) -> Int32 {
   if x != x || x == 1.0 / 0.0 || x == -1.0 / 0.0 {
     0
@@ -75,7 +83,7 @@ fn exr_to_int32(x : Double) -> Int32 {
 
 ///|
 /// JS `String( number )`.
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_number_string(value : Double) -> String {
   if value != value {
     "NaN"
@@ -92,7 +100,7 @@ fn exr_number_string(value : Double) -> String {
 
 ///|
 /// JS `String( value )`.
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_native_js_to_string(value : @core.JsValue) -> String {
   match value {
     @core.JsValue::Null => "null"
@@ -117,13 +125,13 @@ fn exr_native_js_to_string(value : @core.JsValue) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_js_string_of(value : @core.JsValue) -> String {
   exr_native_js_to_string(value)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_dv_view(view : ExrDataView) -> @core.TypedArray {
   match view.handle {
     @core.JsValue::TaV(ta) => ta
@@ -136,7 +144,7 @@ fn exr_dv_view(view : ExrDataView) -> @core.TypedArray {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_dv_check(view : @core.TypedArray, offset : Int32, size : Int32) -> Unit {
   if offset < 0 || offset > view.length() - size {
     abort("RangeError: Offset is outside the bounds of the DataView")
@@ -144,13 +152,13 @@ fn exr_dv_check(view : @core.TypedArray, offset : Int32, size : Int32) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_dv_byte(view : @core.TypedArray, offset : Int32) -> Int32 {
   view.get_int(offset)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_dv_read_uint(
   view : @core.TypedArray,
   offset : Int32,
@@ -168,7 +176,7 @@ fn exr_dv_read_uint(
 
 ///|
 /// JS ToUint32/ToUint16 value wrapping as a `UInt64`.
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_dv_wrap_u64(value : Double, bits : Int32) -> UInt64 {
   if value != value {
     0UL
@@ -189,7 +197,7 @@ fn exr_dv_wrap_u64(value : Double, bits : Int32) -> UInt64 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_dv_write_uint(
   view : @core.TypedArray,
   offset : Int32,
@@ -205,7 +213,7 @@ fn exr_dv_write_uint(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ExrDataView::of_buffer(buffer : @core.ArrayBuffer) -> ExrDataView {
   {
     handle: @core.JsValue::TaV(
@@ -215,7 +223,7 @@ fn ExrDataView::of_buffer(buffer : @core.ArrayBuffer) -> ExrDataView {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ExrDataView::new(
   buffer : @core.ArrayBuffer,
   offset : Int32,
@@ -246,13 +254,13 @@ fn ExrDataView::new(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ExrDataView::buffer(self : ExrDataView) -> @core.ArrayBuffer {
   exr_dv_view(self).buffer()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ExrDataView::get_uint32(
   self : ExrDataView,
   offset : Int32,
@@ -262,7 +270,7 @@ fn ExrDataView::get_uint32(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ExrDataView::get_int32(
   self : ExrDataView,
   offset : Int32,
@@ -274,7 +282,7 @@ fn ExrDataView::get_int32(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ExrDataView::get_uint16(
   self : ExrDataView,
   offset : Int32,
@@ -286,7 +294,7 @@ fn ExrDataView::get_uint16(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ExrDataView::get_uint8(self : ExrDataView, offset : Int32) -> Int32 {
   let view = exr_dv_view(self)
   exr_dv_check(view, offset, 1)
@@ -294,14 +302,18 @@ fn ExrDataView::get_uint8(self : ExrDataView, offset : Int32) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ExrDataView::get_int8(self : ExrDataView, offset : Int32) -> Int32 {
   let byte = self.get_uint8(offset)
-  if byte > 127 { byte - 256 } else { byte }
+  if byte > 127 {
+    byte - 256
+  } else {
+    byte
+  }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ExrDataView::get_float32(
   self : ExrDataView,
   offset : Int32,
@@ -318,7 +330,7 @@ fn ExrDataView::get_float32(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ExrDataView::get_big_int64_number(
   self : ExrDataView,
   offset : Int32,
@@ -330,7 +342,7 @@ fn ExrDataView::get_big_int64_number(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ExrDataView::set_uint16(
   self : ExrDataView,
   offset : Int32,
@@ -347,7 +359,7 @@ fn ExrDataView::set_uint16(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ExrDataView::set_uint32(
   self : ExrDataView,
   offset : Int32,
@@ -364,7 +376,7 @@ fn ExrDataView::set_uint32(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ExrDataView::set_float32(
   self : ExrDataView,
   offset : Int32,
@@ -383,14 +395,14 @@ fn ExrDataView::set_float32(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_array_buffer_byte_length(buffer : @core.ArrayBuffer) -> Int32 {
   buffer.byte_length()
 }
 
 ///|
 /// `buffer.slice( start, end )`: a copy with its own buffer.
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_array_buffer_slice(
   buffer : @core.ArrayBuffer,
   start : Int32,
@@ -405,19 +417,19 @@ fn exr_array_buffer_slice(
 
 ///|
 /// `array.slice( start, end )` with an end that may exceed the `Int` range.
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_typed_slice(
   array : @core.TypedArray,
   start : Int32,
   end : Double,
 ) -> @core.TypedArray {
   let e = exr_native_relative_double_index(end, array.length())
-  array.slice(start=start, end=e)
+  array.slice(start~, end=e)
 }
 
 ///|
 /// `new globalThis[ name ]( length )`, with a length that may be fractional.
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_new_typed(name : String, length : Double) -> @core.TypedArray {
   if length != length {
     @core.TypedArray::new_by_name(name, 0)
@@ -432,7 +444,7 @@ fn exr_new_typed(name : String, length : Double) -> @core.TypedArray {
 
 ///|
 /// `new globalThis[ name ]( buffer, byteOffset, length )`.
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_typed_view(
   name : String,
   buffer : @core.ArrayBuffer,
@@ -442,24 +454,21 @@ fn exr_typed_view(
   if length < 0 {
     abort("RangeError: Invalid typed array length: " + length.to_string())
   }
-  @core.TypedArray::view_by_name(
-    name,
-    buffer,
-    byte_offset=byte_offset,
-    length=length,
-  )
+  @core.TypedArray::view_by_name(name, buffer, byte_offset~, length~)
 }
 
 ///|
 /// `new globalThis[ name ]( buffer )`.
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_typed_of_buffer(
   name : String,
   buffer : @core.ArrayBuffer,
 ) -> @core.TypedArray {
   if buffer.byte_length() % exr_native_bpe(name) != 0 {
     abort(
-      "RangeError: byte length of " + name + " should be a multiple of " +
+      "RangeError: byte length of " +
+      name +
+      " should be a multiple of " +
       exr_native_bpe(name).to_string(),
     )
   }
@@ -468,7 +477,7 @@ fn exr_typed_of_buffer(
 
 ///|
 /// `array.fill( value )` with `start`/`end`.
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_typed_fill(
   array : @core.TypedArray,
   value : Double,
@@ -486,7 +495,7 @@ fn exr_typed_fill(
 ///|
 /// WHATWG UTF-8 decoding with `TextDecoder` defaults (`fatal: false`):
 /// invalid sequences become U+FFFD and a leading BOM is stripped.
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_native_utf8_decode_bytes(bytes : Array[Int32]) -> String {
   let mut i = 0
   if bytes.length() >= 3 &&
@@ -526,7 +535,7 @@ fn exr_native_utf8_decode_bytes(bytes : Array[Int32]) -> String {
         needed = 3
         code_point = byte & 0x07
       } else {
-        builder.write_char(Char::from_int(0xFFFD))
+        builder.write_char((0xFFFD).unsafe_to_char())
       }
       i += 1
       continue
@@ -537,7 +546,7 @@ fn exr_native_utf8_decode_bytes(bytes : Array[Int32]) -> String {
       code_point = 0
       lower = 0x80
       upper = 0xBF
-      builder.write_char(Char::from_int(0xFFFD))
+      builder.write_char((0xFFFD).unsafe_to_char())
       continue
     }
     lower = 0x80
@@ -553,14 +562,14 @@ fn exr_native_utf8_decode_bytes(bytes : Array[Int32]) -> String {
     i += 1
   }
   if needed != 0 {
-    builder.write_char(Char::from_int(0xFFFD))
+    builder.write_char((0xFFFD).unsafe_to_char())
   }
   builder.to_string()
 }
 
 ///|
 /// `new TextDecoder().decode( bytes )`.
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_text_decode(bytes : @core.TypedArray) -> String {
   let elems : Array[Int32] = []
   for i in 0..<bytes.length() {
@@ -570,10 +579,8 @@ fn exr_text_decode(bytes : @core.TypedArray) -> String {
 }
 
 ///|
-#cfg(target = "native")
-fn exr_native_array_buffer_from_js(
-  buffer : @core.JsValue,
-) -> @core.ArrayBuffer {
+#cfg(target="native")
+fn exr_native_array_buffer_from_js(buffer : @core.JsValue) -> @core.ArrayBuffer {
   match buffer {
     @core.JsValue::TaV(ta) => ta.buffer()
     @core.JsValue::ArrV(_) => {
@@ -589,7 +596,7 @@ fn exr_native_array_buffer_from_js(
 
 ///|
 /// `new Uint8Array( buffer )`.
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_new_uint8_from_buffer(buffer : @core.JsValue) -> @core.TypedArray {
   match buffer {
     @core.JsValue::TaV(ta) =>
@@ -617,7 +624,7 @@ fn exr_new_uint8_from_buffer(buffer : @core.JsValue) -> @core.TypedArray {
 
 ///|
 /// `new DataView( buffer )` for an `ArrayBuffer` arriving as a `JsValue`.
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_data_view_from_js(buffer : @core.JsValue) -> ExrDataView {
   match buffer {
     @core.JsValue::TaV(ta) => {
@@ -634,61 +641,61 @@ fn exr_data_view_from_js(buffer : @core.JsValue) -> ExrDataView {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_throw_error(message : String) -> Unit {
   abort(message)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_throw_type_error(message : String) -> Unit {
   abort("TypeError: " + message)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_console_warn(message : String) -> Unit {
   eprintln(message)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_console_error(message : String, value : Int32) -> Unit {
   eprintln(message + " " + value.to_string())
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_math_pow(x : Double, y : Double) -> Double {
   @cmath.pow(x, y)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_math_log(x : Double) -> Double {
   @cmath.ln(x)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_math_log2(x : Double) -> Double {
   @cmath.log2(x)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_math_cos(x : Double) -> Double {
   @cmath.cos(x)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_math_abs(x : Double) -> Double {
   x.abs()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_math_max(x : Double, y : Double) -> Double {
   if x != x || y != y {
     0.0 / 0.0
@@ -700,7 +707,7 @@ fn exr_math_max(x : Double, y : Double) -> Double {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_math_min(x : Double, y : Double) -> Double {
   if x != x || y != y {
     0.0 / 0.0
@@ -712,43 +719,43 @@ fn exr_math_min(x : Double, y : Double) -> Double {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_math_floor(x : Double) -> Double {
   x.floor()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_math_ceil(x : Double) -> Double {
   x.ceil()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_math_trunc(x : Double) -> Double {
   x.trunc()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_js_object() -> @core.JsValue {
   @core.JsValue::object()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_js_set(o : @core.JsValue, k : String, v : @core.JsValue) -> Unit {
   o.set(k, v)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_js_array(values : FixedArray[@core.JsValue]) -> @core.JsValue {
   @core.JsValue::ArrV(Array::from_fixed_array(values))
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_js_bool(value : Bool) -> @core.JsValue {
   @core.JsValue::BoolV(value)
 }
@@ -756,14 +763,14 @@ fn exr_js_bool(value : Bool) -> @core.JsValue {
 ///|
 /// JS `s.length` is a UTF-16 code-unit count; EXR names reaching this
 /// helper are ASCII, where char count and code units agree.
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_string_length(s : String) -> Int32 {
   let cs : Array[Char] = s.iter().collect()
   cs.length()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_last_index_of_dot(s : String) -> Int32 {
   let cs : Array[Char] = s.iter().collect()
   let mut result = -1
@@ -776,7 +783,7 @@ fn exr_last_index_of_dot(s : String) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_substring_from(s : String, start : Int32) -> String {
   let cs : Array[Char] = s.iter().collect()
   let from = if start < 0 { 0 } else { start }
@@ -796,7 +803,7 @@ fn exr_substring_from(s : String, start : Int32) -> String {
 ///|
 /// `array[ index ]` with a JS number index (`undefined` past the end,
 /// surfaced here as `NaN`).
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_typed_get_number(array : @core.TypedArray, index : Double) -> Double {
   if index != index ||
     index != index.trunc() ||
@@ -811,7 +818,7 @@ fn exr_typed_get_number(array : @core.TypedArray, index : Double) -> Double {
 ///|
 /// `array[ index ] = value` for a JS number index (out-of-range writes
 /// are dropped).
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_typed_set_at(
   array : @core.TypedArray,
   index : Double,
@@ -827,29 +834,9 @@ fn exr_typed_set_at(
 
 ///|
 /// `({ header })`, the `extra` upstream stores on the texture data.
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_tex_extra(header : @core.JsValue) -> @core.JsValue {
   let obj : Map[String, @core.JsValue] = Map([])
   obj["header"] = header
   @core.JsValue::ObjV(obj)
-}
-
-///|
-#cfg(target = "native")
-fn exr_test_try(f : () -> Unit) -> String {
-  try {
-    f()
-    "ok"
-  } catch {
-    e => {
-      let s = e.to_string()
-      if s.has_prefix("TypeError:") ||
-        s.has_prefix("RangeError:") ||
-        s.has_prefix("Error:") {
-        s
-      } else {
-        "Error: " + s
-      }
-    }
-  }
 }

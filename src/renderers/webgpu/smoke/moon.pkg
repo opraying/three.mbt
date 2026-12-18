@@ -1,16 +1,16 @@
 import {
   "opraying/three/core",
   "opraying/three/geometries",
-  "opraying/three/loaders" @loaders,
+  "opraying/three/loaders",
   "opraying/three/math",
   "opraying/three/nodes",
-  "opraying/three/renderers/gpu" @gpu,
-  "opraying/three/renderers/webgpu" @webgpu,
-  "opraying/three/addons/environments" @environments,
-  "opraying/three/addons/tsl" @tsl,
+  "opraying/three/renderers/gpu",
+  "opraying/three/renderers/webgpu",
+  "opraying/three/addons/environments",
+  "opraying/three/addons/tsl",
   "opraying/webgpu/WebGPU" @webgpu_api,
   "opraying/webgpu/WebGPUNative",
-}
+} for "test"
 
 warnings = "-79"
 

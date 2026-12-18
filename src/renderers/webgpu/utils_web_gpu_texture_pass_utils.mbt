@@ -260,8 +260,7 @@ pub fn WebGPUTexturePassUtils::flip_y(
     None => texture_gpu.texture_binding_view_dimension()
   }
   let copy_transfer_pipeline = self.get_transfer_pipeline(
-    format,
-    copy_dimension,
+    format, copy_dimension,
   )
   let flip_transfer_pipeline = self.get_transfer_pipeline(
     format,
@@ -347,13 +346,8 @@ pub fn WebGPUTexturePassUtils::flip_y(
     pass_encoder.end()
   }
   pass(
-    copy_transfer_pipeline,
-    texture_gpu,
-    copy_dimension,
-    base_array_layer,
-    temp_texture,
-    0,
-    false,
+    copy_transfer_pipeline, texture_gpu, copy_dimension, base_array_layer, temp_texture,
+    0, false,
   )
   pass(
     flip_transfer_pipeline,

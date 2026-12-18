@@ -37,7 +37,7 @@ let _node_builder_component_type_ranks : Map[String, Int32] = {
 
 ///|
 /// `_toFloat( value )`, upstream's body verbatim (it relies on JS `String( n )`).
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _node_builder_to_float(value : @core.JsValue) -> String =
   #|( value ) => {
   #|  if ( /e/g.test( value ) ) {
@@ -50,26 +50,26 @@ extern "js" fn _node_builder_to_float(value : @core.JsValue) -> String =
 
 ///|
 /// `${ Math.trunc( value ) }`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _node_builder_trunc_string(value : @core.JsValue) -> String = "(v) => `${ Math.trunc( v ) }`"
 
 ///|
 /// The `uint` constant: `value >= 0 ? `${ Math.trunc( value ) }u` : '0u'`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _node_builder_uint_string(value : @core.JsValue) -> String = "(v) => v >= 0 ? `${ Math.trunc( v ) }u` : '0u'"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _node_builder_truthy(value : @core.JsValue) -> Bool = "(v) => v ? true : false"
 
 ///|
 /// `Math.trunc( value )` of a JS value.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _node_builder_trunc(value : @core.JsValue) -> Double = "(v) => Math.trunc( v )"
 
 ///|
 /// `new RegExp( source ).test( value )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _node_builder_regex_test(
   source : String,
   value : String,
@@ -77,12 +77,12 @@ extern "js" fn _node_builder_regex_test(
 
 ///|
 /// `/vec([2-4])/.exec( type )`: the number, or -1.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _node_builder_vec_num(type_ : String) -> Int32 = "(t) => { const m = /vec([2-4])/.exec( t ); return m !== null ? Number( m[ 1 ] ) : -1; }"
 
 ///|
 /// The component type that `/(b|i|u|)(vec|mat)([2-4])/` gives; `''` for `null`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _node_builder_component_type_of(type_ : String) -> String =
   #|( type ) => {
   #|  const componentType = /(b|i|u|)(vec|mat)([2-4])/.exec( type );
@@ -95,7 +95,7 @@ extern "js" fn _node_builder_component_type_of(type_ : String) -> String =
 
 ///|
 /// `string.replace( a, b )` (first occurrence).
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _node_builder_replace(
   s : String,
   a : String,
@@ -104,12 +104,12 @@ extern "js" fn _node_builder_replace(
 
 ///|
 /// `code.trimEnd().endsWith( ';' )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _node_builder_ends_with_semicolon(code : String) -> Bool = "(c) => c.trimEnd().endsWith( ';' )"
 
 ///|
 /// `a + b + c` with JS `+` (for `getHash`, where the shaders may be `null`).
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _node_builder_js_concat3(
   a : @core.JsValue,
   b : @core.JsValue,
@@ -118,7 +118,7 @@ extern "js" fn _node_builder_js_concat3(
 
 ///|
 /// `yieldToMain()`: resolves after `scheduler.yield()` or the next animation frame.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _node_builder_yield_to_main(callback : () -> Unit) -> Unit =
   #|( callback ) => {
   #|  if ( typeof self !== 'undefined' && typeof self.scheduler !== 'undefined' && typeof self.scheduler.yield !== 'undefined' ) {
@@ -422,7 +422,7 @@ pub(all) enum ContextValue {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub fn[T] ContextValue::cast(self : ContextValue) -> T? {
   match self {
     Other(v) => Some(v.cast())
@@ -4721,7 +4721,7 @@ pub fn RenderTargetOptions::new(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn[T : @core.JsUnbox] ContextValue::cast(self : ContextValue) -> T? {
   match self {
     Other(v) => Some(v.cast())

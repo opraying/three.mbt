@@ -278,7 +278,7 @@ fn tsl_core_is_primitive(value : TslValue) -> Bool {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn tsl_core_js_is_primitive(value : @core.JsValue) -> Bool = "(v) => typeof v !== 'object' && typeof v !== 'function'"
 
 ///|

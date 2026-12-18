@@ -3,23 +3,17 @@
 // (coverage audit row: lights/shadows were compile-only before).
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native WebGPURenderer casts shadows" {
-  let exec = try {
-    @WebGPUNative.WgpuExecutor::new()
-  } catch {
+  let exec = @WebGPUNative.WgpuExecutor::new() catch {
     _ => abort("smoke: no native GPU executor available")
   }
   defer exec.destroy()
   let device = @gpu.GPUDevice::from_native(@webgpu_api.GpuDevice::new(exec))
-  let renderer = @webgpu.WebGPURenderer::new(device=device)
+  let renderer = @webgpu.WebGPURenderer::new(device~)
   renderer.shadow_map.enabled = true
   let init_error : Ref[String?] = Ref(Some("pending"))
-  renderer.init(
-    on_done=e => {
-      init_error.val = e
-    },
-  )
+  renderer.init(on_done=e => init_error.val = e)
   assert_eq(init_error.val, None)
 
   let scene = @core.Scene::new()
@@ -73,7 +67,10 @@ test "native WebGPURenderer casts shadows" {
   ignore(scene.add(ambient))
 
   let camera = @core.PerspectiveCamera::new(
-    fov=55.0, aspect=1.0, near=0.1, far=100.0,
+    fov=55.0,
+    aspect=1.0,
+    near=0.1,
+    far=100.0,
   )
   ignore(camera.position.set(0.0, 3.4, 7.0))
   camera.look_at(@math.Vector3::new(0.0, 0.6, 0.0))
@@ -83,16 +80,9 @@ test "native WebGPURenderer casts shadows" {
   renderer.render(scene, camera)
 
   let captured : Ref[@core.TypedArray?] = Ref(None)
-  renderer.read_render_target_pixels_async(
-    target,
-    0,
-    0,
-    256,
-    256,
-    ta => {
-      captured.val = ta
-    },
-  )
+  renderer.read_render_target_pixels_async(target, 0, 0, 256, 256, ta => {
+    captured.val = ta
+  })
   let pixels = match captured.val {
     Some(ta) => ta
     None => abort("smoke: no shadow readback")

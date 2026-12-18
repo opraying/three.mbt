@@ -96,7 +96,7 @@ fn webgl_shadow_map_set_camera_far(
 
 ///|
 /// `( layers.mask & 0xFFFFFFFE ) !== 0`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn webgl_shadow_map_has_non_default_layers(mask : Double) -> Bool = "(m) => (m & 0xFFFFFFFE) !== 0"
 
 ///|

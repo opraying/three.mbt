@@ -32,23 +32,23 @@ let _pmrem_origin : @math.Vector3 = @math.Vector3::new(0.0, 0.0, 0.0)
 let _pmrem_clear_color : @math.Color = @math.Color::new(1.0, 1.0, 1.0)
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn pmrem_math_log2(x : Double) -> Double = "Math.log2"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn pmrem_math_pow(x : Double, y : Double) -> Double = "Math.pow"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn pmrem_math_min(x : Double, y : Double) -> Double = "Math.min"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn pmrem_math_max(x : Double, y : Double) -> Double = "Math.max"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn pmrem_math_sqrt(x : Double) -> Double = "Math.sqrt"
 
 ///|

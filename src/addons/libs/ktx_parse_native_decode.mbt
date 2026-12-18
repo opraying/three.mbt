@@ -12,7 +12,7 @@
 // `try` cannot catch an abort; `read` surfaces the failing offset).
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx_parse_native_view(dv : KtxParseDataView) -> @core.TypedArray {
   match dv.handle {
     @core.JsValue::TaV(ta) => ta
@@ -21,7 +21,7 @@ fn ktx_parse_native_view(dv : KtxParseDataView) -> @core.TypedArray {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx_parse_native_byte(view : @core.TypedArray, offset : Int32) -> Int32 {
   if offset < 0 || offset >= view.byte_length() {
     abort("RangeError: Offset is outside the bounds of the DataView")
@@ -30,7 +30,7 @@ fn ktx_parse_native_byte(view : @core.TypedArray, offset : Int32) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx_parse_native_check_span(
   buffer_length : Int32,
   start : Int32,
@@ -42,7 +42,7 @@ fn ktx_parse_native_check_span(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx_parse_native_bytes_of(t : @core.TypedArray) -> Array[Int32] {
   let view = @core.TypedArray::view_by_name(
     "Uint8Array",
@@ -57,7 +57,7 @@ fn ktx_parse_native_bytes_of(t : @core.TypedArray) -> Array[Int32] {
 /// WHATWG UTF-8 decoding with `TextDecoder` defaults (`fatal: false`):
 /// invalid sequences become U+FFFD (maximal-subpart replacement) and a
 /// leading BOM is stripped.
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx_parse_native_utf8_decode(bytes : Array[Int32]) -> String {
   let mut i = 0
   if bytes.length() >= 3 &&
@@ -97,7 +97,7 @@ fn ktx_parse_native_utf8_decode(bytes : Array[Int32]) -> String {
         needed = 3
         code_point = byte & 0x07
       } else {
-        builder.write_char(Int::unsafe_to_char(0xFFFD))
+        builder.write_char(Int32::unsafe_to_char(0xFFFD))
       }
       i += 1
       continue
@@ -108,7 +108,7 @@ fn ktx_parse_native_utf8_decode(bytes : Array[Int32]) -> String {
       code_point = 0
       lower = 0x80
       upper = 0xBF
-      builder.write_char(Int::unsafe_to_char(0xFFFD))
+      builder.write_char(Int32::unsafe_to_char(0xFFFD))
       continue
     }
     lower = 0x80
@@ -124,14 +124,14 @@ fn ktx_parse_native_utf8_decode(bytes : Array[Int32]) -> String {
     i += 1
   }
   if needed != 0 {
-    builder.write_char(Int::unsafe_to_char(0xFFFD))
+    builder.write_char(Int32::unsafe_to_char(0xFFFD))
   }
   builder.to_string()
 }
 
 ///|
 /// `new DataView( t.buffer, t.byteOffset + byte_offset, byte_length )`.
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx_parse_data_view(
   t : @core.TypedArray,
   byte_offset : Double,
@@ -145,24 +145,20 @@ fn ktx_parse_data_view(
     "Uint8Array",
     t.buffer(),
     byte_offset=start,
-    length=length,
+    length~,
   )
   { handle: @core.JsValue::TaV(view), }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx_parse_get_uint8(dv : KtxParseDataView, o : Int32) -> Int32 {
   ktx_parse_native_byte(ktx_parse_native_view(dv), o)
 }
 
 ///|
-#cfg(target = "native")
-fn ktx_parse_get_uint16(
-  dv : KtxParseDataView,
-  o : Int32,
-  le : Bool,
-) -> Int32 {
+#cfg(target="native")
+fn ktx_parse_get_uint16(dv : KtxParseDataView, o : Int32, le : Bool) -> Int32 {
   let view = ktx_parse_native_view(dv)
   let b0 = ktx_parse_native_byte(view, o)
   let b1 = ktx_parse_native_byte(view, o + 1)
@@ -174,7 +170,7 @@ fn ktx_parse_get_uint16(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx_parse_get_uint32_number(
   dv : KtxParseDataView,
   o : Int32,
@@ -195,12 +191,8 @@ fn ktx_parse_get_uint32_number(
 }
 
 ///|
-#cfg(target = "native")
-fn ktx_parse_get_int32(
-  dv : KtxParseDataView,
-  o : Int32,
-  le : Bool,
-) -> Int32 {
+#cfg(target="native")
+fn ktx_parse_get_int32(dv : KtxParseDataView, o : Int32, le : Bool) -> Int32 {
   let u = ktx_parse_get_uint32_number(dv, o, le)
   if u >= 2147483648.0 {
     (u - 4294967296.0).to_int()
@@ -211,7 +203,7 @@ fn ktx_parse_get_int32(
 
 ///|
 /// `new Uint8Array( dv.buffer, dv.byteOffset + offset, length )`.
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx_parse_view_bytes(
   dv : KtxParseDataView,
   offset : Int32,
@@ -223,13 +215,13 @@ fn ktx_parse_view_bytes(
     "Uint8Array",
     view.buffer(),
     byte_offset=view.byte_offset() + offset,
-    length=length,
+    length~,
   )
 }
 
 ///|
 /// `new Uint8Array( t.buffer, t.byteOffset + offset, length )`.
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx_parse_sub_bytes(
   t : @core.TypedArray,
   offset : Double,
@@ -250,7 +242,7 @@ fn ktx_parse_sub_bytes(
 ///|
 /// JS `x | 0` (`ToInt32`): `NaN` and infinities become 0, everything
 /// else wraps modulo 2^32 into the signed range.
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx_parse_double_to_int(x : Double) -> Int32 {
   if x != x || x == 1.0 / 0.0 || x == -1.0 / 0.0 {
     return 0
@@ -267,14 +259,14 @@ fn ktx_parse_double_to_int(x : Double) -> Int32 {
 
 ///|
 /// `new TextDecoder().decode( t )`.
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx_parse_si(t : @core.TypedArray) -> String {
   ktx_parse_native_utf8_decode(ktx_parse_native_bytes_of(t))
 }
 
 ///|
 /// `/^ktx/i`: the key starts with `ktx`, case-insensitively.
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx_parse_is_ktx_key(key : String) -> Bool {
   let cs : Array[Char] = key.iter().collect()
   cs.length() >= 3 &&
@@ -286,7 +278,7 @@ fn ktx_parse_is_ktx_key(key : String) -> Bool {
 ///|
 /// `t.substring( 0, t.lastIndexOf( "\0" ) )`: everything before the
 /// last NUL (empty when there is none, as JS clamps the negative end).
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx_parse_strip_nul(t : String) -> String {
   let cs : Array[Char] = t.iter().collect()
   let mut last = -1
@@ -306,7 +298,7 @@ fn ktx_parse_strip_nul(t : String) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx_parse_throw_error(message : String) -> Unit {
   abort(message)
 }

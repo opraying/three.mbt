@@ -212,11 +212,11 @@ fn WebGLQueryFuture::then(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _webgl_timestamp_frame_of(uid : String) -> Int32 = "(uid) => { const match = uid.match( /^(.*):f([0-9]+)$/ ); return parseInt( match[ 2 ] ); }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _webgl_timestamp_number(value : @core.JsValue) -> Double = "(v) => Number( v ) / 1e6"
 
 ///|

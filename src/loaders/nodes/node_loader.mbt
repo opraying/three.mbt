@@ -31,15 +31,15 @@ pub impl @loaders.LoaderLike for NodeLoader with fn loader(self) {
 pub impl @loaders.LoaderSettings for NodeLoader
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn node_loader_json_parse(text : String) -> @core.JsValue = "(t) => JSON.parse(t)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn node_loader_delete(object : @core.JsValue, key : String) -> Unit = "(o, k) => { delete o[k]; }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn node_loader_array(
   value : @core.JsValue,
 ) -> FixedArray[@core.JsValue] = "(v) => v"
@@ -196,7 +196,7 @@ pub fn NodeLoader::create_node_from_type(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn node_loader_json_parse(text : String) -> @core.JsValue {
   let ok = Ref(true)
   let parsed = @json.parse(text) catch {
@@ -213,7 +213,7 @@ fn node_loader_json_parse(text : String) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn node_loader_delete(object : @core.JsValue, key : String) -> Unit {
   match object {
     @core.JsValue::ObjV(m) => ignore(m.remove(key))
@@ -222,7 +222,7 @@ fn node_loader_delete(object : @core.JsValue, key : String) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn node_loader_array(value : @core.JsValue) -> FixedArray[@core.JsValue] {
   match value {
     @core.JsValue::ArrV(items) => FixedArray::from_array(items)

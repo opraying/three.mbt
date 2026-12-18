@@ -4,25 +4,25 @@
 // DenoiseNode, boxBlur and Shape.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5s_t(name : String) -> @nodes.Node {
   @nodes.texture(a5_tex(name))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5s_v4(name : String) -> @nodes.Node {
   @nodes.vec4_of([0.1, 0.2, 0.3, 0.4]).to_var(name~)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5s_opts(entries : Array[(String, &@nodes.IntoTsl)]) -> @nodes.TslValue {
   @tsl.addon_options(entries)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "a5 simple shader scenarios (compared with upstream by run.mjs)" {
   a5_run(
     fn() {

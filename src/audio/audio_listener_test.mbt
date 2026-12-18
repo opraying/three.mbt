@@ -1,7 +1,7 @@
 // Upstream test/unit/src/audio/AudioListener.tests.js.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "AudioListener: Extending" {
   let ctx = mock_audio()
   let object = @audio.AudioListener::new()
@@ -14,7 +14,7 @@ test "AudioListener: Extending" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "AudioListener: Instancing" {
   let ctx = mock_audio()
   let object = @audio.AudioListener::new()
@@ -28,7 +28,7 @@ test "AudioListener: Instancing" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "AudioListener: type" {
   let ctx = mock_audio()
   let object = @audio.AudioListener::new()
@@ -37,7 +37,7 @@ test "AudioListener: type" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "AudioListener: updateMatrixWorld runs through the extension" {
   let ctx = mock_audio()
   let listener = @audio.AudioListener::new()

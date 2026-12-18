@@ -13,7 +13,7 @@
 // drawing buffer) works too.
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn scene_scale_stats(
   px : @core.TypedArray,
   w : Int32,
@@ -38,7 +38,7 @@ fn scene_scale_stats(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn scene_scale_scene(env : @core.Texture) -> (@core.Object3D, @core.Object3D) {
   let scene : @core.Object3D = @core.Scene::new()
   scene.as_scene().environment = Some(env)
@@ -70,7 +70,7 @@ fn scene_scale_scene(env : @core.Texture) -> (@core.Object3D, @core.Object3D) {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn scene_scale_env(renderer : @nodes.Renderer) -> @core.Texture {
   let pmrem = @nodes.PMREMGenerator::new(renderer)
   let room = @environments.RoomEnvironment::new()
@@ -80,7 +80,7 @@ fn scene_scale_env(renderer : @nodes.Renderer) -> @core.Texture {
 ///|
 /// Renders one fresh pass(+bloom) pipeline at ACES `exposure` into a
 /// 256x256 target and returns readback stats.
-#cfg(target = "native")
+#cfg(target="native")
 fn scene_scale_pipeline(
   renderer : @nodes.Renderer,
   env : @core.Texture,
@@ -110,7 +110,7 @@ fn scene_scale_pipeline(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native RenderPipeline ACES exposure at scene scale is not black" {
   let (renderer, exec) = pmrem_test_renderer()
   defer exec.destroy()
@@ -155,22 +155,20 @@ test "native RenderPipeline ACES exposure at scene scale is not black" {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native RenderPipeline device-only renderer ACES bloom is not black" {
   // The demo's renderer shape: device only, no canvas/context (the
   // native stub canvas fixes the drawing buffer at 300x150 while the
   // output target is 256x256).
-  let exec = try {
-    @WebGPUNative.WgpuExecutor::new()
-  } catch {
+  let exec = @WebGPUNative.WgpuExecutor::new() catch {
     _ => abort("smoke: no native GPU executor available")
   }
   defer exec.destroy()
   let api_device = @webgpu_api.GpuDevice::new(exec)
   let device = @gpu.GPUDevice::from_native(api_device)
-  let renderer = @webgpu.WebGPURenderer::new(device=device)
+  let renderer = @webgpu.WebGPURenderer::new(device~)
   let init_error : Ref[String?] = Ref(Some("pending"))
-  renderer.init(on_done=e => { init_error.val = e })
+  renderer.init(on_done=e => init_error.val = e)
   match init_error.val {
     Some(e) => abort("smoke: renderer init failed: " + e)
     None => ()

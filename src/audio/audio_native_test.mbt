@@ -2,7 +2,7 @@
 // native; graph values round-trip through the JsValue object graph).
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native audio stub: context and gain param round-trip" {
   @audio.AudioContext::set_context(
     @audio.AudioContext::of_js(@core.JsValue::undefined()),

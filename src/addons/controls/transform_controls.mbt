@@ -3272,49 +3272,59 @@ pub fn TransformControlsPlane::new() -> @core.Object3D {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _transform_controls_root_box_store : Array[TransformControlsRoot] = []
 
 ///|
-#cfg(target = "native")
-impl @core.JsBox for TransformControlsRoot with fn js_box(self : TransformControlsRoot) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_transform_controls_root_box_store, self, "TransformControlsRoot")
+#cfg(target="native")
+impl @core.JsBox for TransformControlsRoot with fn js_box(
+  self : TransformControlsRoot,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _transform_controls_root_box_store, self, "TransformControlsRoot",
+  )
 }
 
 ///|
-#cfg(target = "native")
-impl @core.JsUnbox for TransformControlsRoot with fn js_unbox(v : @core.JsValue) -> TransformControlsRoot {
-  @core.jsbox_unwrap_value(_transform_controls_root_box_store, v)
-}
-
-///|
-#cfg(target = "native")
+#cfg(target="native")
 let _transform_controls_gizmo_box_store : Array[TransformControlsGizmo] = []
 
 ///|
-#cfg(target = "native")
-impl @core.JsBox for TransformControlsGizmo with fn js_box(self : TransformControlsGizmo) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_transform_controls_gizmo_box_store, self, "TransformControlsGizmo")
+#cfg(target="native")
+impl @core.JsBox for TransformControlsGizmo with fn js_box(
+  self : TransformControlsGizmo,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _transform_controls_gizmo_box_store, self, "TransformControlsGizmo",
+  )
 }
 
 ///|
-#cfg(target = "native")
-impl @core.JsUnbox for TransformControlsGizmo with fn js_unbox(v : @core.JsValue) -> TransformControlsGizmo {
+#cfg(target="native")
+impl @core.JsUnbox for TransformControlsGizmo with fn js_unbox(
+  v : @core.JsValue,
+) -> TransformControlsGizmo {
   @core.jsbox_unwrap_value(_transform_controls_gizmo_box_store, v)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _transform_controls_plane_box_store : Array[TransformControlsPlane] = []
 
 ///|
-#cfg(target = "native")
-impl @core.JsBox for TransformControlsPlane with fn js_box(self : TransformControlsPlane) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_transform_controls_plane_box_store, self, "TransformControlsPlane")
+#cfg(target="native")
+impl @core.JsBox for TransformControlsPlane with fn js_box(
+  self : TransformControlsPlane,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _transform_controls_plane_box_store, self, "TransformControlsPlane",
+  )
 }
 
 ///|
-#cfg(target = "native")
-impl @core.JsUnbox for TransformControlsPlane with fn js_unbox(v : @core.JsValue) -> TransformControlsPlane {
+#cfg(target="native")
+impl @core.JsUnbox for TransformControlsPlane with fn js_unbox(
+  v : @core.JsValue,
+) -> TransformControlsPlane {
   @core.jsbox_unwrap_value(_transform_controls_plane_box_store, v)
 }

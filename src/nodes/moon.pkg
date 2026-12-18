@@ -1,11 +1,13 @@
 import {
   "opraying/three/core",
-  "opraying/three/loaders" @loaders,
+  "opraying/three/loaders",
   "moonbitlang/core/math" @cmath,
-  "moonbitlang/core/json" @json,
+  "moonbitlang/core/json",
   "opraying/three/geometries",
   "opraying/three/math",
   "opraying/three/renderers/webgl",
 }
 
-warnings = "-79"
+// some imports are only referenced by target-gated code
+
+warnings = "-79-unused_package"

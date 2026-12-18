@@ -119,17 +119,11 @@ pub fn PolarGridHelper::new(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _polar_grid_helper_box_store : Array[PolarGridHelper] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for PolarGridHelper with fn js_box(self : PolarGridHelper) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_polar_grid_helper_box_store, self, "PolarGridHelper")
-}
-
-///|
-#cfg(target = "native")
-impl @core.JsUnbox for PolarGridHelper with fn js_unbox(v : @core.JsValue) -> PolarGridHelper {
-  @core.jsbox_unwrap_value(_polar_grid_helper_box_store, v)
 }

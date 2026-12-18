@@ -15,7 +15,7 @@
 // fifos start at 0xFFFFFFFF); valid streams decode identically.
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn meshopt_error_message(code : Int32) -> String {
   if code == -100 {
     "Assertion failed"
@@ -25,7 +25,7 @@ fn meshopt_error_message(code : Int32) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn meshopt_js_int(value : JsValue) -> Int32 {
   let n = gltf_to_number_value(value)
   if n != n {
@@ -36,7 +36,7 @@ fn meshopt_js_int(value : JsValue) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn meshopt_js_string(value : JsValue) -> String? {
   match value {
     JsValue::StrV(s) => Some(s)
@@ -47,7 +47,7 @@ fn meshopt_js_string(value : JsValue) -> String? {
 ///|
 /// Zigzag-decode a non-negative integer held in `Int64` (already masked to
 /// its bit width): `(v >> 1) ^ -(v & 1)`.
-#cfg(target = "native")
+#cfg(target="native")
 fn meshopt_dezig(v : Int64) -> Int64 {
   let mag = v >> 1
   if (v & 1L) == 1L {
@@ -62,11 +62,8 @@ fn meshopt_dezig(v : Int64) -> Int64 {
 /// starting at `offs`, masked to 32 bits. Returns `(-1, offs)` when the
 /// bytes run past the end of `source` (unreachable for callers that
 /// pre-check against their safe-end bound).
-#cfg(target = "native")
-fn meshopt_read_vbyte(
-  source : Array[Int32],
-  offs : Int32,
-) -> (Int64, Int32) {
+#cfg(target="native")
+fn meshopt_read_vbyte(source : Array[Int32], offs : Int32) -> (Int64, Int32) {
   if offs < 0 || offs >= source.length() {
     return (-1L, offs)
   }
@@ -95,7 +92,7 @@ fn meshopt_read_vbyte(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn meshopt_write_index(
   target : Array[Int32],
   offs : Int32,
@@ -116,7 +113,7 @@ fn meshopt_write_index(
 
 ///|
 /// Round to nearest, ties to even (the SIMD/WASM filter rounding).
-#cfg(target = "native")
+#cfg(target="native")
 fn meshopt_round_nearest_even(x : Double) -> Int64 {
   if x != x {
     return 0L
@@ -135,7 +132,7 @@ fn meshopt_round_nearest_even(x : Double) -> Int64 {
     base
   } else if diff > 0.5 {
     base + 1L
-  } else if (base % 2L) == 0L {
+  } else if base % 2L == 0L {
     base
   } else {
     base + 1L
@@ -143,7 +140,7 @@ fn meshopt_round_nearest_even(x : Double) -> Int64 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn meshopt_write_u16(
   target : Array[Int32],
   offs : Int32,
@@ -154,7 +151,7 @@ fn meshopt_write_u16(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn meshopt_read_s16(target : Array[Int32], offs : Int32) -> Int64 {
   let v = target[offs] | (target[offs + 1] << 8)
   if v >= 32768 {
@@ -165,13 +162,13 @@ fn meshopt_read_s16(target : Array[Int32], offs : Int32) -> Int64 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn meshopt_read_u16(target : Array[Int32], offs : Int32) -> Int64 {
   (target[offs] | (target[offs + 1] << 8)).to_int64()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn meshopt_sign_extend_byte(b : Int32) -> Int64 {
   if b >= 128 {
     b.to_int64() - 256L
@@ -184,7 +181,7 @@ fn meshopt_sign_extend_byte(b : Int32) -> Int64 {
 /// `meshopt_decodeFilterOct` (scalar form): `z` is reconstructed from the
 /// stored 1.0 component, the octahedral fixup applies for `z < 0`, and the
 /// result is renormalised to the component's max int. W is preserved.
-#cfg(target = "native")
+#cfg(target="native")
 fn meshopt_filter_oct(
   target : Array[Int32],
   count : Int32,
@@ -239,7 +236,7 @@ fn meshopt_filter_oct(
 /// `meshopt_decodeFilterQuat`: the largest component is reconstructed from
 /// the unit-length constraint; its index rides in the low two bits of the
 /// fourth component.
-#cfg(target = "native")
+#cfg(target="native")
 fn meshopt_filter_quat(target : Array[Int32], count : Int32) -> Unit {
   let scale = 32767.0 / 2.0.sqrt()
   let mut elem = 0
@@ -270,7 +267,7 @@ fn meshopt_filter_quat(target : Array[Int32], count : Int32) -> Unit {
 
 ///|
 /// Exact power of two for `e` in the range float32 exponents can name.
-#cfg(target = "native")
+#cfg(target="native")
 fn meshopt_pow2i(e : Int32) -> Double {
   let mut value = 1.0
   let mut k = if e < 0 { -e } else { e }
@@ -285,8 +282,12 @@ fn meshopt_pow2i(e : Int32) -> Double {
 /// `meshopt_decodeFilterExp`: each word is `2^E * M` with a signed 24-bit
 /// mantissa `M`; the exponent byte is sign-extended and the float32
 /// exponent field wraps exactly as upstream's bit construction does.
-#cfg(target = "native")
-fn meshopt_filter_exp(target : Array[Int32], count : Int32, stride : Int32) -> Unit {
+#cfg(target="native")
+fn meshopt_filter_exp(
+  target : Array[Int32],
+  count : Int32,
+  stride : Int32,
+) -> Unit {
   let words = count * (stride / 4)
   let mut i = 0
   while i < words {
@@ -327,7 +328,7 @@ fn meshopt_filter_exp(target : Array[Int32], count : Int32, stride : Int32) -> U
 /// `meshopt_decodeFilterColor`: YCoCg(+A) to RGBA. The scale is recovered
 /// from the highest set bit of alpha (upstream's bit-smear of the stored
 /// alpha payload).
-#cfg(target = "native")
+#cfg(target="native")
 fn meshopt_filter_color(
   target : Array[Int32],
   count : Int32,
@@ -366,11 +367,7 @@ fn meshopt_filter_color(
     let g = y + cg
     let b = y - co - cg
     let a = ((alpha << 1) & smear) | (alpha & 1L)
-    let ss = if smear == 0L {
-      0.0
-    } else {
-      max_int / smear.to_double()
-    }
+    let ss = if smear == 0L { 0.0 } else { max_int / smear.to_double() }
     let rf = meshopt_round_nearest_even(r.to_double() * ss)
     let gf = meshopt_round_nearest_even(g.to_double() * ss)
     let bf = meshopt_round_nearest_even(b.to_double() * ss)
@@ -394,7 +391,7 @@ fn meshopt_filter_color(
 /// `meshopt_decodeVertexBuffer` (versions 0 and 1). Returns an upstream
 /// error code: 0 on success, -1 bad header/version, -2 truncated input,
 /// -3 trailing-byte mismatch, -100 parameter assertion.
-#cfg(target = "native")
+#cfg(target="native")
 fn meshopt_decode_vertex(
   target : Array[Int32],
   count : Int32,
@@ -498,8 +495,10 @@ fn meshopt_decode_vertex(
         if len - src_offs < 24 {
           return -2
         }
-        let hdr_mode =
-          (source[header_offs + (group >> 2)] >> ((group & 3) << 1)) & 3
+        let hdr_mode = (
+            source[header_offs + (group >> 2)] >> ((group & 3) << 1)
+          ) &
+          3
         let mode_bits = if version == 0 {
           [0, 2, 4, 8][hdr_mode]
         } else if control_mode == 0 {
@@ -515,8 +514,7 @@ fn meshopt_decode_vertex(
           src_offs += 2
           let mut m = 0
           while m < 16 {
-            let mut delta =
-              (source[src_base + (m >> 3)] >> (m & 7)) & 1
+            let mut delta = (source[src_base + (m >> 3)] >> (m & 7)) & 1
             if delta == 1 {
               if src_offs >= len {
                 return -2
@@ -533,8 +531,7 @@ fn meshopt_decode_vertex(
           let mut m = 0
           while m < 16 {
             let shift = 6 - ((m & 3) << 1)
-            let mut delta =
-              (source[src_base + (m >> 2)] >> shift) & 3
+            let mut delta = (source[src_base + (m >> 2)] >> shift) & 3
             if delta == 3 {
               if src_offs >= len {
                 return -2
@@ -551,8 +548,7 @@ fn meshopt_decode_vertex(
           let mut m = 0
           while m < 16 {
             let shift = 4 - ((m & 1) << 2)
-            let mut delta =
-              (source[src_base + (m >> 1)] >> shift) & 15
+            let mut delta = (source[src_base + (m >> 1)] >> shift) & 15
             if delta == 15 {
               if src_offs >= len {
                 return -2
@@ -653,7 +649,7 @@ fn meshopt_decode_vertex(
 
 ///|
 /// `meshopt_decodeIndexBuffer` (versions 0 and 1, triangle lists).
-#cfg(target = "native")
+#cfg(target="native")
 fn meshopt_decode_index(
   target : Array[Int32],
   count : Int32,
@@ -867,7 +863,7 @@ fn meshopt_decode_index(
 
 ///|
 /// `meshopt_decodeIndexSequence` (versions 0 and 1).
-#cfg(target = "native")
+#cfg(target="native")
 fn meshopt_decode_sequence(
   target : Array[Int32],
   count : Int32,
@@ -919,7 +915,7 @@ fn meshopt_decode_sequence(
 /// parameters (unknown mode is upstream's table-lookup assertion),
 /// allocates `count * stride` zeroed bytes and decodes into them.
 /// Returns the bytes plus an upstream error code (0 on success).
-#cfg(target = "native")
+#cfg(target="native")
 fn meshopt_decode_gltf(
   count_v : JsValue,
   stride_v : JsValue,
@@ -995,8 +991,10 @@ fn meshopt_decode_gltf(
         }
       }
     }
-    Some("TRIANGLES") => meshopt_decode_index(target, count, stride, source_bytes)
-    Some("INDICES") => meshopt_decode_sequence(target, count, stride, source_bytes)
+    Some("TRIANGLES") =>
+      meshopt_decode_index(target, count, stride, source_bytes)
+    Some("INDICES") =>
+      meshopt_decode_sequence(target, count, stride, source_bytes)
     _ => -100
   }
   (target, code)
@@ -1008,7 +1006,7 @@ fn meshopt_decode_gltf(
 /// the promise settles immediately (rejected with upstream's
 /// `Malformed buffer data: <code>` error on malformed input, as the JS
 /// decoder's promise rejects when its worker/decode step throws).
-#cfg(target = "native")
+#cfg(target="native")
 fn gltf_meshopt_decode_async(
   decoder : JsValue,
   count : JsValue,
@@ -1024,9 +1022,7 @@ fn gltf_meshopt_decode_async(
       @utils.addon_new_error(meshopt_error_message(code)),
     )
   } else {
-    @utils.AddonPromise::resolve(
-      JsValue::of(@core.TypedArray::uint8(bytes)),
-    )
+    @utils.AddonPromise::resolve(JsValue::of(@core.TypedArray::uint8(bytes)))
   }
 }
 
@@ -1034,7 +1030,7 @@ fn gltf_meshopt_decode_async(
 /// `decoder.ready`: the native decoder needs no initialisation, so this
 /// is an already-resolved promise, as the JS decoder's `ready` is once its
 /// WASM instance has loaded.
-#cfg(target = "native")
+#cfg(target="native")
 fn gltf_meshopt_ready(decoder : JsValue) -> AddonPromise {
   ignore(decoder)
   @utils.AddonPromise::resolve(JsValue::Undefined)
@@ -1044,7 +1040,7 @@ fn gltf_meshopt_ready(decoder : JsValue) -> AddonPromise {
 /// `new ArrayBuffer( count * stride )` filled by
 /// `decoder.decodeGltfBuffer( ... )`. Throws (aborts) with upstream's
 /// error text on malformed input, mirroring the JS decoder.
-#cfg(target = "native")
+#cfg(target="native")
 fn gltf_meshopt_decode_sync(
   decoder : JsValue,
   count : JsValue,

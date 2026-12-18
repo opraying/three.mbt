@@ -142,17 +142,17 @@ pub extend SpotLightHelper with @core.Object3DExtension::{
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _spot_light_helper_box_store : Array[SpotLightHelper] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for SpotLightHelper with fn js_box(self : SpotLightHelper) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_spot_light_helper_box_store, self, "SpotLightHelper")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsUnbox for SpotLightHelper with fn js_unbox(v : @core.JsValue) -> SpotLightHelper {
   @core.jsbox_unwrap_value(_spot_light_helper_box_store, v)
 }

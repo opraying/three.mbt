@@ -3,7 +3,7 @@
 // (diff/addons/controls, `node run.mjs`).
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn camera_at(x : Double, y : Double, z : Double) -> @core.Object3D {
   let camera = @core.PerspectiveCamera::new(
     fov=50.0,
@@ -16,13 +16,13 @@ fn camera_at(x : Double, y : Double, z : Double) -> @core.Object3D {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn approx_eq(a : Double, b : Double) -> Bool {
   (a - b).abs() < 1.0e-9
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "OrbitControls orbits and resets" {
   let camera = camera_at(0.0, 0.0, 10.0)
   let controls = @controls.OrbitControls::new(camera)
@@ -43,7 +43,7 @@ test "OrbitControls orbits and resets" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "OrbitControls update reports changes and damping coasts" {
   let camera = camera_at(3.0, 4.0, 10.0)
   let controls = @controls.OrbitControls::new(camera)
@@ -59,7 +59,7 @@ test "OrbitControls update reports changes and damping coasts" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "OrbitControls drives the base Controls" {
   let controls = @controls.OrbitControls::new(camera_at(0.0, 0.0, 5.0))
   controls.auto_rotate = true
@@ -70,7 +70,7 @@ test "OrbitControls drives the base Controls" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "MapControls defaults" {
   let controls = @controls.MapControls::new(camera_at(0.0, 10.0, 0.0))
   assert_true(controls.is_map_controls())
@@ -83,7 +83,7 @@ test "MapControls defaults" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "TrackballControls update and reset" {
   let camera = camera_at(0.0, 0.0, 10.0)
   let controls = @controls.TrackballControls::new(camera)
@@ -96,7 +96,7 @@ test "TrackballControls update and reset" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "FlyControls and FirstPersonControls move the camera" {
   let camera = camera_at(0.0, 0.0, 0.0)
   let fly = @controls.FlyControls::new(camera)
@@ -112,7 +112,7 @@ test "FlyControls and FirstPersonControls move the camera" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "PointerLockControls moves parallel to the ground" {
   let camera = camera_at(0.0, 1.0, 0.0)
   camera.update_matrix()
@@ -129,7 +129,7 @@ test "PointerLockControls moves parallel to the ground" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "TransformControls properties fire events" {
   let camera = camera_at(3.0, 4.0, 6.0)
   let controls = @controls.TransformControls::new(camera)
@@ -161,7 +161,7 @@ test "TransformControls properties fire events" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "ArcballControls mouse actions" {
   let camera = camera_at(0.0, 0.0, 10.0)
   let controls = @controls.ArcballControls::new(camera)
@@ -183,7 +183,7 @@ test "ArcballControls mouse actions" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "DragControls defaults" {
   let controls = @controls.DragControls::new([], camera_at(0.0, 0.0, 5.0))
   assert_true(controls.recursive)

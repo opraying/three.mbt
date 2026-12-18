@@ -83,20 +83,22 @@ let _catmull_rom_py : CatmullRomCubicPoly = CatmullRomCubicPoly::new()
 let _catmull_rom_pz : CatmullRomCubicPoly = CatmullRomCubicPoly::new()
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn catmull_rom_math_pow(base : Double, exponent : Double) -> Double = "Math.pow"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn catmull_rom_math_pow(base : Double, exponent : Double) -> Double {
   @cmath.pow(base, exponent)
 }
 
 ///|
 /// JS `%`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn catmull_rom_rem(a : Double, b : Double) -> Double = "(a, b) => a % b"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn catmull_rom_rem(a : Double, b : Double) -> Double {
   a % b
 }
@@ -288,21 +290,13 @@ fn CatmullRomCurve3Data::from_json(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _catmull_rom_data_store : Array[CatmullRomCurve3Data] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for CatmullRomCurve3Data with fn js_box(
   self : CatmullRomCurve3Data,
 ) -> @core.JsValue {
   @core.jsbox_wrap_value(_catmull_rom_data_store, self)
-}
-
-///|
-#cfg(target = "native")
-impl @core.JsUnbox for CatmullRomCurve3Data with fn js_unbox(
-  v : @core.JsValue,
-) -> CatmullRomCurve3Data {
-  @core.jsbox_unwrap_value(_catmull_rom_data_store, v)
 }

@@ -430,17 +430,17 @@ fn LensflareMesh::on_before_render(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _lensflare_mesh_box_store : Array[LensflareMesh] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for LensflareMesh with fn js_box(self : LensflareMesh) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_lensflare_mesh_box_store, self, "LensflareMesh")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsUnbox for LensflareMesh with fn js_unbox(v : @core.JsValue) -> LensflareMesh {
   @core.jsbox_unwrap_value(_lensflare_mesh_box_store, v)
 }

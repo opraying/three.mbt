@@ -4,7 +4,7 @@
 
 ///|
 /// `inspect` (the package defines its own `inspect`, TSL's).
-#cfg(target = "js")
+#cfg(target="js")
 fn tsl_inspect(value : &Show, content~ : String) -> Unit raise {
   let actual = value.to_string()
   if actual != content {
@@ -13,7 +13,7 @@ fn tsl_inspect(value : &Show, content~ : String) -> Unit raise {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn tsl_opt(value : String?) -> String {
   match value {
     Some(s) => "Some(\{s})"
@@ -22,7 +22,7 @@ fn tsl_opt(value : String?) -> String {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn tsl_test_value(value : @nodes.TslValue) -> String {
   match value {
     Number(d) => d.to_string()
@@ -41,7 +41,7 @@ fn tsl_test_value(value : @nodes.TslValue) -> String {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn tsl_test_describe(node : @nodes.Node) -> String {
   let (value, weak) = match @nodes.ConstNode::of(node) {
     Some(c) => (tsl_test_value(c.input.value), c.is_weak.to_string())
@@ -53,7 +53,7 @@ fn tsl_test_describe(node : @nodes.Node) -> String {
 
 ///|
 /// The number of a `fn<id>` layout name.
-#cfg(target = "js")
+#cfg(target="js")
 fn tsl_test_fn_number(name : String) -> Int32 {
   let mut n = 0
   for c in name {
@@ -65,13 +65,13 @@ fn tsl_test_fn_number(name : String) -> Int32 {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn shared(value : @nodes.TslValue) -> @nodes.Node {
   @nodes.node_object(value)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "shared constants" {
   // nodeObject( v ) returns the same constant for cached numbers and booleans
   tsl_inspect(
@@ -101,7 +101,7 @@ test "shared constants" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "convert type scalars" {
   let f = @nodes.float(0.5)
   tsl_inspect(
@@ -160,7 +160,7 @@ test "convert type scalars" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "convert type vectors" {
   tsl_inspect(
     tsl_test_describe(@nodes.vec3(0.1)),
@@ -212,7 +212,7 @@ test "convert type vectors" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "const node type and defined" {
   let x = @nodes.ConstNode::new(Number(2.0), node_type="float")
   let v = @nodes.vec3(x)
@@ -239,7 +239,7 @@ test "const node type and defined" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "node utils" {
   tsl_inspect(
     tsl_opt(@nodes.get_value_type(Number(1.0))),
@@ -322,7 +322,7 @@ test "node utils" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "swizzles and elements" {
   let x = @nodes.ConstNode::new(Number(2.0), node_type="float")
   assert_true(x.xyz().same(x.rgb()))
@@ -362,7 +362,7 @@ test "swizzles and elements" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "fn layouts and calls" {
   let f1 = @nodes.fn_(
     fn(_, _) { None },
@@ -421,7 +421,7 @@ test "fn layouts and calls" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "fn inputs" {
   let a = @nodes.ConstNode::new(Number(1.0), node_type="float")
   let b = @nodes.ConstNode::new(Number(2.0), node_type="float")

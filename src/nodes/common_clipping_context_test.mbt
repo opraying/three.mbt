@@ -1,7 +1,7 @@
 // Port of test/unit/src/renderers/common/ClippingContext.tests.js.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn clipping_context_test_distance(
   point : @math.Vector3,
   plane : @math.Vector4,
@@ -10,7 +10,7 @@ fn clipping_context_test_distance(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn clipping_context_test_group(
   planes : Array[@math.Plane],
   clip_intersection~ : Bool = false,
@@ -27,7 +27,7 @@ fn clipping_context_test_group(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "ClippingContext updateGlobal" {
   let scene = @core.Scene::new()
   let root = @nodes.ClippingContext::new()

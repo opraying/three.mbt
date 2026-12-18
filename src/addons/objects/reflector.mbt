@@ -399,17 +399,17 @@ let _reflector_fragment_shader : String =
   #|		}
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _reflector_box_store : Array[Reflector] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for Reflector with fn js_box(self : Reflector) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_reflector_box_store, self, "Reflector")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsUnbox for Reflector with fn js_unbox(v : @core.JsValue) -> Reflector {
   @core.jsbox_unwrap_value(_reflector_box_store, v)
 }

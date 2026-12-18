@@ -7,7 +7,7 @@
 
 ///|
 /// Advances the global id counters to the values upstream's harness uses.
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_align() -> Unit {
   fn advance(name : String, target : Int32, f : () -> Int32) -> Unit {
     let mut id = f()
@@ -36,7 +36,7 @@ fn g10_align() -> Unit {
 
 ///|
 /// The fake `self` / `requestAnimationFrame` of common.mjs.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g10_install_frames(gl : @webgl.WebGL2RenderingContext) -> Unit =
   #|( gl ) => {
   #|  const callbacks = [];
@@ -49,7 +49,7 @@ extern "js" fn g10_install_frames(gl : @webgl.WebGL2RenderingContext) -> Unit =
 
 ///|
 /// `makeCanvas( gl, width, height )` of common.mjs.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g10_make_canvas(
   gl : @webgl.WebGL2RenderingContext,
   width : Int32,
@@ -65,13 +65,14 @@ extern "js" fn g10_make_canvas(
 
 ///|
 /// A scenario's renderer: `makeRenderer( options, mockOptions )` of common.mjs.
+#cfg(target="js")
 priv struct G10Context {
   renderer : @nodes.Renderer
   gl : @webgl.WebGL2RenderingContext
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_make_renderer(
   width~ : Int32 = 300,
   height~ : Int32 = 150,
@@ -111,7 +112,7 @@ fn g10_make_renderer(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_box(material : @core.Material) -> @core.Object3D {
   @core.Mesh::new(
     geometry=@geometries.BoxGeometry::new(width=1, height=1, depth=1),
@@ -120,7 +121,7 @@ fn g10_box(material : @core.Material) -> @core.Object3D {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_camera() -> @core.Object3D {
   let c = @core.PerspectiveCamera::new(fov=50, aspect=2, near=0.1, far=100)
   c.position.set(0, 0, 3) |> ignore
@@ -128,7 +129,7 @@ fn g10_camera() -> @core.Object3D {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_basic(hex : Int32) -> @core.Material {
   let m = @nodes.MeshBasicNodeMaterial::new()
   m.color = Some(@math.Color::from_hex(hex))
@@ -137,7 +138,7 @@ fn g10_basic(hex : Int32) -> @core.Material {
 
 ///|
 /// Runs a scenario when `G10_DIFF=1` (the harness selects one with `-f`).
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_scenario(name : String, f : () -> @webgl.WebGL2RenderingContext) -> Unit {
   if !g10_diff_enabled() {
     return
@@ -150,7 +151,7 @@ fn g10_scenario(name : String, f : () -> @webgl.WebGL2RenderingContext) -> Unit 
 ///|
 /// `g10_scenario` for a scenario that finishes in a callback (promises settle after the
 /// test body returns, as upstream's `await`s do).
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_scenario_async(
   name : String,
   f : ((@webgl.WebGL2RenderingContext) -> Unit) -> Unit,
@@ -163,7 +164,7 @@ fn g10_scenario_async(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff init_basic" {
   g10_scenario("init_basic", fn() {
     let { renderer, gl, } = g10_make_renderer()
@@ -187,7 +188,7 @@ test "g10diff init_basic" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff render_basic" {
   g10_scenario("render_basic", fn() {
     let { renderer, gl, } = g10_make_renderer()
@@ -201,7 +202,7 @@ test "g10diff render_basic" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_params(pairs : Array[(String, @core.JsValue)]) -> @core.JsValue {
   let p = @core.JsValue::object()
   for pair in pairs {
@@ -211,7 +212,7 @@ fn g10_params(pairs : Array[(String, @core.JsValue)]) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_add_box(
   scene : @core.Object3D,
   material : @core.Material,
@@ -227,13 +228,13 @@ fn g10_add_box(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_shadow(light : @core.Object3D) -> @core.LightShadow {
   light.as_light().shadow.unwrap()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff init_options" {
   g10_scenario("init_options", fn() {
     let { renderer, gl, } = g10_make_renderer(
@@ -270,7 +271,7 @@ test "g10diff init_options" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff init_no_extensions" {
   g10_scenario("init_no_extensions", fn() {
     let { renderer, gl, } = g10_make_renderer(
@@ -305,7 +306,7 @@ test "g10diff init_no_extensions" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff materials_unlit" {
   g10_scenario("materials_unlit", fn() {
     let { renderer, gl, } = g10_make_renderer()
@@ -362,7 +363,7 @@ test "g10diff materials_unlit" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff materials_lit" {
   g10_scenario("materials_lit", fn() {
     let { renderer, gl, } = g10_make_renderer()
@@ -429,7 +430,7 @@ test "g10diff materials_lit" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff shadows" {
   g10_scenario("shadows", fn() {
     let { renderer, gl, } = g10_make_renderer()
@@ -462,7 +463,7 @@ test "g10diff shadows" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff shadows_point" {
   g10_scenario("shadows_point", fn() {
     let { renderer, gl, } = g10_make_renderer()
@@ -486,7 +487,7 @@ test "g10diff shadows_point" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_data_texture(
   data : @core.TypedArray,
   format : Int32,
@@ -499,7 +500,7 @@ fn g10_data_texture(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_basic_map(map : @core.Texture) -> @core.Material {
   let m = @nodes.MeshBasicNodeMaterial::new()
   m.map = Some(map)
@@ -507,7 +508,7 @@ fn g10_basic_map(map : @core.Texture) -> @core.Material {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_basic_color_node(node : @nodes.Node) -> @core.Material {
   let m = @nodes.MeshBasicNodeMaterial::new()
   @nodes.NodeMaterial::of(m).unwrap().color_node = Some(node)
@@ -515,7 +516,7 @@ fn g10_basic_color_node(node : @nodes.Node) -> @core.Material {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff textures_formats" {
   g10_scenario("textures_formats", fn() {
     let { renderer, gl, } = g10_make_renderer()
@@ -584,7 +585,7 @@ test "g10diff textures_formats" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff textures_kinds" {
   g10_scenario("textures_kinds", fn() {
     let { renderer, gl, } = g10_make_renderer()
@@ -660,7 +661,7 @@ test "g10diff textures_kinds" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff render_targets" {
   g10_scenario("render_targets", fn() {
     let { renderer, gl, } = g10_make_renderer()
@@ -686,11 +687,11 @@ test "g10diff render_targets" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g10_array_from(a : @core.TypedArray) -> @core.JsValue = "(a) => Array.from( a )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff render_targets_mrt" {
   g10_scenario("render_targets_mrt", fn() {
     let { renderer, gl, } = g10_make_renderer()
@@ -729,7 +730,7 @@ test "g10diff render_targets_mrt" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff copies" {
   g10_scenario("copies", fn() {
     let { renderer, gl, } = g10_make_renderer()
@@ -776,7 +777,7 @@ test "g10diff copies" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff geometry_kinds" {
   g10_scenario("geometry_kinds", fn() {
     let { renderer, gl, } = g10_make_renderer()
@@ -844,14 +845,14 @@ test "g10diff geometry_kinds" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g10_concat_logs(
   a : @webgl.WebGL2RenderingContext,
   b : @webgl.WebGL2RenderingContext,
 ) -> Unit = "(a, b) => { a.__log.push( ...b.__log ); }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff batched_mesh" {
   g10_scenario("batched_mesh", fn() {
     let out = g10_mock_gl()
@@ -883,15 +884,15 @@ test "g10diff batched_mesh" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g10_ffi_clear(gl : @webgl.WebGL2RenderingContext) -> Unit = "(gl) => gl.__clear()"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g10_float32_array_from(buffer : @core.JsValue) -> @core.JsValue = "(b) => Array.from( new Float32Array( b ) )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff compute_transform_feedback" {
   g10_scenario("compute_transform_feedback", fn() {
     let { renderer, gl, } = g10_make_renderer()
@@ -925,7 +926,7 @@ test "g10diff compute_transform_feedback" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff compute_then_render" {
   g10_scenario("compute_then_render", fn() {
     let { renderer, gl, } = g10_make_renderer()
@@ -957,7 +958,7 @@ test "g10diff compute_then_render" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff queries" {
   g10_scenario("queries", fn() {
     let { renderer, gl, } = g10_make_renderer(
@@ -995,7 +996,7 @@ test "g10diff queries" {
 ///|
 /// `renderer.isOccluded( object )` as upstream notes it: `renderContext && ...` is
 /// `null` outside a render.
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_occluded(
   renderer : @nodes.Renderer,
   object : @core.Object3D,
@@ -1008,7 +1009,7 @@ fn g10_occluded(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_cube_texture() -> @core.Texture {
   let face = fn() -> @core.TextureImage {
     DataImage(
@@ -1028,7 +1029,7 @@ fn g10_cube_texture() -> @core.Texture {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff background_environment" {
   g10_scenario("background_environment", fn() {
     let { renderer, gl, } = g10_make_renderer()
@@ -1052,7 +1053,7 @@ test "g10diff background_environment" {
 
 ///|
 /// A known foundation difference: see scenarios.mjs.
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff background_cube" {
   g10_scenario("background_cube", fn() {
     let { renderer, gl, } = g10_make_renderer()
@@ -1065,7 +1066,7 @@ test "g10diff background_cube" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff fog_tone_mapping" {
   g10_scenario("fog_tone_mapping", fn() {
     let { renderer, gl, } = g10_make_renderer()
@@ -1098,7 +1099,7 @@ test "g10diff fog_tone_mapping" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff post_processing" {
   g10_scenario("post_processing", fn() {
     let { renderer, gl, } = g10_make_renderer()
@@ -1115,7 +1116,7 @@ test "g10diff post_processing" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff clear_resize_dispose" {
   g10_scenario("clear_resize_dispose", fn() {
     let { renderer, gl, } = g10_make_renderer(
@@ -1151,7 +1152,7 @@ test "g10diff clear_resize_dispose" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff cube_render_target" {
   g10_scenario("cube_render_target", fn() {
     let { renderer, gl, } = g10_make_renderer()
@@ -1171,7 +1172,7 @@ test "g10diff cube_render_target" {
 
 ///|
 /// A known difference outside this package: see scenarios.mjs.
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff environment_cube" {
   g10_scenario("environment_cube", fn() {
     let { renderer, gl, } = g10_make_renderer()
@@ -1184,7 +1185,7 @@ test "g10diff environment_cube" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff compute_pbo_render" {
   g10_scenario("compute_pbo_render", fn() {
     let { renderer, gl, } = g10_make_renderer()
@@ -1213,7 +1214,7 @@ test "g10diff compute_pbo_render" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff compile_async_parallel" {
   g10_scenario_async("compile_async_parallel", fn(done) {
     let { renderer, gl, } = g10_make_renderer()
@@ -1232,7 +1233,7 @@ test "g10diff compile_async_parallel" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10diff user_context" {
   g10_scenario("user_context", fn() {
     let gl = g10_mock_gl()

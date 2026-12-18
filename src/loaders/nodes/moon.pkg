@@ -11,4 +11,6 @@ import {
   "moonbitlang/core/env",
 } for "test"
 
-warnings = "-79"
+// some imports are only referenced by target-gated code
+
+warnings = "-79-unused_package"

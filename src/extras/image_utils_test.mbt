@@ -1,11 +1,12 @@
 // Upstream has no test file for ImageUtils. Node has no DOM, so this covers the data path.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn image_with_data(values : @core.JsValue) -> @core.JsValue =
   #|(values) => ({ data: new Float32Array( values ), width: values.length, height: 1 })
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn image_with_data(values : @core.JsValue) -> @core.JsValue {
   match values {
     @core.JsValue::ArrV(a) => {
@@ -20,10 +21,11 @@ fn image_with_data(values : @core.JsValue) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn image_first_value(image : @core.JsValue) -> Double = "(image) => image.data[ 0 ]"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn image_first_value(image : @core.JsValue) -> Double {
   match image.get("data") {
     @core.JsValue::ArrV(a) =>
@@ -36,10 +38,11 @@ fn image_first_value(image : @core.JsValue) -> Double {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn fround(x : Double) -> Double = "Math.fround"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn fround(x : Double) -> Double {
   Float::from_double(x).to_double()
 }

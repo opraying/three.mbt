@@ -732,19 +732,19 @@ fn webxr_set_near_far(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn webxr_layers_with_eyes(mask : Double) -> Double = "(m) => m | 0b110"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn webxr_layers_left(mask : Double) -> Double = "(m) => m & ~0b100"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn webxr_layers_right(mask : Double) -> Double = "(m) => m & ~0b010"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn webxr_math_atan(x : Double) -> Double = "Math.atan"
 
 ///|
@@ -1097,17 +1097,17 @@ pub fn WebXRManager::dispose(_self : WebXRManager) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
-let _web_x_r_render_target_extension_box_store : Array[WebXRRenderTargetExtension] = []
+#cfg(target="native")
+let _web_x_r_render_target_extension_box_store : Array[
+  WebXRRenderTargetExtension,
+] = []
 
 ///|
-#cfg(target = "native")
-impl @core.JsBox for WebXRRenderTargetExtension with fn js_box(self : WebXRRenderTargetExtension) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_web_x_r_render_target_extension_box_store, self, "WebXRRenderTargetExtension")
-}
-
-///|
-#cfg(target = "native")
-impl @core.JsUnbox for WebXRRenderTargetExtension with fn js_unbox(v : @core.JsValue) -> WebXRRenderTargetExtension {
-  @core.jsbox_unwrap_value(_web_x_r_render_target_extension_box_store, v)
+#cfg(target="native")
+impl @core.JsBox for WebXRRenderTargetExtension with fn js_box(
+  self : WebXRRenderTargetExtension,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _web_x_r_render_target_extension_box_store, self, "WebXRRenderTargetExtension",
+  )
 }

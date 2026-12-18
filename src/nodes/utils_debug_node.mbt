@@ -39,7 +39,7 @@ pub impl NodeClass for DebugNode with fn analyze(self, _, builder, _) {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn utils_debug_node_untab(code : String) -> String =
   #|(c) => c.replace( /^\t/mg, '' )
 

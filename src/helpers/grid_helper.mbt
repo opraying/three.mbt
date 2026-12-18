@@ -98,17 +98,11 @@ pub fn GridHelper::new(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _grid_helper_box_store : Array[GridHelper] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for GridHelper with fn js_box(self : GridHelper) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_grid_helper_box_store, self, "GridHelper")
-}
-
-///|
-#cfg(target = "native")
-impl @core.JsUnbox for GridHelper with fn js_unbox(v : @core.JsValue) -> GridHelper {
-  @core.jsbox_unwrap_value(_grid_helper_box_store, v)
 }

@@ -29,17 +29,17 @@ pub fn load_web_gpu_texture_utils() -> Unit {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn web_gpu_texture_utils_create_canvas() -> @core.JsValue = "() => document.createElement('canvas')"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn web_gpu_texture_utils_get_context_2d(
   canvas : @core.JsValue,
 ) -> @core.JsValue = "(c) => c.getContext('2d')"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn web_gpu_texture_utils_set_size(
   canvas : @core.JsValue,
   width : Double,
@@ -47,7 +47,7 @@ extern "js" fn web_gpu_texture_utils_set_size(
 ) -> Unit = "(c, w, h) => { c.width = w; c.height = h; }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn web_gpu_texture_utils_draw_image(
   context : @core.JsValue,
   image : @core.JsValue,
@@ -56,7 +56,7 @@ extern "js" fn web_gpu_texture_utils_draw_image(
 ) -> Unit = "(c, i, w, h) => c.drawImage(i, 0, 0, w, h)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn web_gpu_texture_utils_get_number(
   object : @core.JsValue,
   key : String,
@@ -81,14 +81,14 @@ fn web_gpu_texture_utils_image_size(
 
 ///|
 /// Runs `f` `ticks` microtasks later, where upstream's `await` chains resume.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn web_gpu_texture_utils_after_ticks(
   ticks : Int32,
   f : () -> Unit,
 ) -> Unit = "(n, f) => { const step = (k) => { if (k === 0) f(); else queueMicrotask(() => step(k - 1)); }; step(n); }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn web_gpu_texture_utils_math_min(a : Double, b : Double) -> Double = "Math.min"
 
 ///|

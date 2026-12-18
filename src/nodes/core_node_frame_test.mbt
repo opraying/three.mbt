@@ -1,7 +1,7 @@
 // NodeFrame update bookkeeping (upstream NodeFrame.js semantics).
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "NodeFrame updates frame nodes once per frame and render nodes once per render" {
   let frame = @nodes.NodeFrame::new()
   let calls = Ref(0)
@@ -49,7 +49,7 @@ test "NodeFrame updates frame nodes once per frame and render nodes once per ren
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "NodeFrame update advances the frame and the clock" {
   let frame = @nodes.NodeFrame::new()
   frame.update()
@@ -62,7 +62,7 @@ test "NodeFrame update advances the frame and the clock" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "UniformNode onUpdate stores a returned value" {
   let frame = @nodes.NodeFrame::new()
   let u = @nodes.uniform(1).on_frame_update(fn(_, _) { Some(true) })

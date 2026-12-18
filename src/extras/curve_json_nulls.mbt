@@ -7,28 +7,31 @@
 // `null` itself.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn curve_json_nulls_new() -> @core.JsValue = "() => new WeakMap()"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 priv struct CurveJsonNulls {
   entries : Array[(@core.JsValue, Array[String])]
 }
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn curve_json_nulls_new() -> CurveJsonNulls {
   { entries: [], }
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let _curve_json_nulls : @core.JsValue = curve_json_nulls_new()
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 let _curve_json_nulls : CurveJsonNulls = curve_json_nulls_new()
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn curve_json_nulls_mark(
   map : @core.JsValue,
   target : @core.JsValue,
@@ -36,7 +39,7 @@ extern "js" fn curve_json_nulls_mark(
 ) -> Unit = "(m, t, k) => { let s = m.get(t); if (s === undefined) { s = new Set(); m.set(t, s); } s.add(k); }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn curve_json_nulls_has(
   map : @core.JsValue,
   target : @core.JsValue,
@@ -44,7 +47,7 @@ extern "js" fn curve_json_nulls_has(
 ) -> Bool = "(m, t, k) => { const s = m.get(t); return s !== undefined && s.has(k); }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn curve_json_nulls_copy(
   map : @core.JsValue,
   source : @core.JsValue,
@@ -53,19 +56,20 @@ extern "js" fn curve_json_nulls_copy(
 
 ///|
 /// Remembers that `target`'s field `key` was read as `null`.
-#cfg(target = "js")
+#cfg(target="js")
 fn[T] curve_null_mark(target : T, key : String) -> Unit {
   curve_json_nulls_mark(_curve_json_nulls, @core.JsValue::of(target), key)
 }
 
-#cfg(target = "native")
-fn[T: @core.JsBox] curve_null_mark(target : T, key : String) -> Unit {
+///|
+#cfg(target="native")
+fn[T : @core.JsBox] curve_null_mark(target : T, key : String) -> Unit {
   curve_json_nulls_mark(_curve_json_nulls, @core.JsValue::of(target), key)
 }
 
 ///|
 /// `source`'s `null` marks, given to `target` (replacing its own), as a copy does.
-#cfg(target = "js")
+#cfg(target="js")
 fn[T] curve_null_copy(source : T, target : T) -> Unit {
   curve_json_nulls_copy(
     _curve_json_nulls,
@@ -74,8 +78,9 @@ fn[T] curve_null_copy(source : T, target : T) -> Unit {
   )
 }
 
-#cfg(target = "native")
-fn[T: @core.JsBox] curve_null_copy(source : T, target : T) -> Unit {
+///|
+#cfg(target="native")
+fn[T : @core.JsBox] curve_null_copy(source : T, target : T) -> Unit {
   curve_json_nulls_copy(
     _curve_json_nulls,
     @core.JsValue::of(source),
@@ -85,7 +90,7 @@ fn[T: @core.JsBox] curve_null_copy(source : T, target : T) -> Unit {
 
 ///|
 /// `value` of `target`'s field `key` as upstream's `toJSON` writes it.
-#cfg(target = "js")
+#cfg(target="js")
 fn[T] curve_json_field(target : T, key : String, value : Double) -> Json {
   if value == 0.0 &&
     curve_json_nulls_has(_curve_json_nulls, @core.JsValue::of(target), key) {
@@ -95,8 +100,13 @@ fn[T] curve_json_field(target : T, key : String, value : Double) -> Json {
   }
 }
 
-#cfg(target = "native")
-fn[T: @core.JsBox] curve_json_field(target : T, key : String, value : Double) -> Json {
+///|
+#cfg(target="native")
+fn[T : @core.JsBox] curve_json_field(
+  target : T,
+  key : String,
+  value : Double,
+) -> Json {
   if value == 0.0 &&
     curve_json_nulls_has(_curve_json_nulls, @core.JsValue::of(target), key) {
     Json::null()
@@ -107,7 +117,7 @@ fn[T: @core.JsBox] curve_json_field(target : T, key : String, value : Double) ->
 
 ///|
 /// `data[ key ]` assigned to `target`'s field `key`: a number, or 0 for `null`.
-#cfg(target = "js")
+#cfg(target="js")
 fn[T] curve_json_double_of(target : T, json : Json, key : String) -> Double {
   let value = curve_json_get(json, key)
   if value is Null {
@@ -116,8 +126,13 @@ fn[T] curve_json_double_of(target : T, json : Json, key : String) -> Double {
   curve_json_number(value)
 }
 
-#cfg(target = "native")
-fn[T: @core.JsBox] curve_json_double_of(target : T, json : Json, key : String) -> Double {
+///|
+#cfg(target="native")
+fn[T : @core.JsBox] curve_json_double_of(
+  target : T,
+  json : Json,
+  key : String,
+) -> Double {
   let value = curve_json_get(json, key)
   if value is Null {
     curve_null_mark(target, key)
@@ -165,7 +180,7 @@ fn[V : CurveVector] curve_copy_vector(target : V, source : V) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn curve_json_nulls_mark(
   map : CurveJsonNulls,
   target : @core.JsValue,
@@ -183,7 +198,7 @@ fn curve_json_nulls_mark(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn curve_json_nulls_has(
   map : CurveJsonNulls,
   target : @core.JsValue,
@@ -198,7 +213,7 @@ fn curve_json_nulls_has(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn curve_json_nulls_copy(
   map : CurveJsonNulls,
   source : @core.JsValue,
@@ -225,21 +240,4 @@ fn curve_json_nulls_copy(
     Some(keys) => map.entries.push((target, keys))
     None => ()
   }
-}
-
-///|
-#cfg(target = "native")
-impl[V: CurveVector] @core.JsBox for Curve[V] with fn js_box(self : Curve[V]) -> @core.JsValue {
-  @core.JsValue::from_json(self.to_json())
-}
-
-///|
-#cfg(target = "native")
-impl[V: CurveVector] @core.JsUnbox for Curve[V] with fn js_unbox(
-  v : @core.JsValue,
-) -> Curve[V] {
-  // Boxing (for null-marking identity) is content-based via
-  // `to_json`; unboxing a full curve object is not supported
-  // (no call site casts a Curve back on the native target).
-  abort("JsUnbox for Curve: reconstruction from JsValue is not supported on native")
 }

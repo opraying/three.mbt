@@ -198,7 +198,7 @@ fn GLTFLightsExtension::load_light(
 
 ///|
 /// `lightDef.spot = lightDef.spot || {}` and the cone angle defaults.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn gltf_spot_defaults(light_def : JsValue) -> Unit =
   #|(lightDef) => {
   #|  lightDef.spot = lightDef.spot || {};
@@ -1507,13 +1507,13 @@ impl GLTFPlugin for GLTFMeshGpuInstancing with fn create_node_mesh(
 
 ///|
 /// `Object.assign( {}, o )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn gltf_object_assign_copy(o : JsValue) -> JsValue = "(o) => Object.assign({}, o)"
 
 ///|
 /// The order `for ( const k in object )` visits these keys: integer-like keys first,
 /// ascending, then the others in insertion order.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn gltf_js_key_order_fixed(
   keys : FixedArray[String],
 ) -> FixedArray[String] =

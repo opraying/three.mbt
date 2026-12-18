@@ -1,17 +1,12 @@
 // Upstream src/textures/HTMLTexture.js. `dispose` dispatches from texture.mbt.
 
 ///|
-#cfg(target = "js")
+/// Opaque class marker (instances are `Texture`s with `texture_type` set).
 #external
 pub type HTMLTexture
 
-#cfg(target = "native")
-pub struct HTMLTexture {
-  dummy : Int32
-}
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn html_texture_request_paint(
   element : JsValue,
   on_paint : () -> Unit,
@@ -27,7 +22,7 @@ extern "js" fn html_texture_request_paint(
   #|}
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn html_texture_request_paint(element : JsValue, on_paint : () -> Unit) -> Unit {
   // Native stand-in for the DOM `requestPaint` walk: the element
   // is a JsValue object graph; record the handler on its
@@ -49,7 +44,8 @@ fn html_texture_request_paint(element : JsValue, on_paint : () -> Unit) -> Unit 
   }
 }
 
-#cfg(target = "js")
+///|
+#cfg(target="js")
 extern "js" fn html_texture_clear_paint(image : JsValue) -> Unit =
   #|(image) => {
   #|  const parent = image ? image.parentNode : null;
@@ -96,7 +92,7 @@ fn html_texture_dispose(texture : Texture) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn html_texture_clear_paint(image : JsValue) -> Unit {
   match image {
     ObjV(m) =>

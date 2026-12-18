@@ -162,11 +162,11 @@ fn loop_node_bound_string(value : TslValue) -> String {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn loop_node_js_number(value : String) -> Double = "(s) => Number( s )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn loop_node_strip_update(code : String) -> String =
   #|(c) => c.replace( /\t|;/g, '' )
 

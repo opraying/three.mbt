@@ -7,7 +7,7 @@ using @core {type JsValue}
 
 ///|
 /// A JS `Promise`, used to rebuild upstream's `.then` chains step by step.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 priv type JsPromise
 
@@ -16,7 +16,7 @@ priv type JsPromise
 /// `JsValue`; `then` chains run inline (the host fetch is
 /// synchronous on native, so no pending state ever materializes
 /// in loader flows).
-#cfg(target = "native")
+#cfg(target="native")
 priv enum PromiseState {
   Fulfilled(JsValue)
   Rejected(JsValue)
@@ -24,78 +24,71 @@ priv enum PromiseState {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 priv struct JsPromise {
   state : Ref[PromiseState]
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn JsPromise::then_(
   self : JsPromise,
   on_fulfilled : (JsValue) -> JsValue,
 ) -> JsPromise = "(p, f) => p.then(f)"
 
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn JsPromise::then2(
   self : JsPromise,
   on_fulfilled : (JsValue) -> JsValue,
   on_rejected : (JsValue) -> JsValue,
 ) -> JsPromise = "(p, f, r) => p.then(f, r)"
 
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn JsPromise::catch_(
   self : JsPromise,
   on_rejected : (JsValue) -> JsValue,
 ) -> JsPromise = "(p, f) => p.catch(f)"
 
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn JsPromise::finally_(
   self : JsPromise,
   on_finally : () -> Unit,
 ) -> JsPromise = "(p, f) => p.finally(f)"
 
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn JsPromise::to_js(self : JsPromise) -> JsValue = "(p) => p"
-
 
 ///|
 /// `cached.then` is truthy: the value is a thenable.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_is_thenable(value : JsValue) -> Bool = "(v) => v.then ? true : false"
 
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_as_promise(value : JsValue) -> JsPromise = "(v) => v"
-
 
 ///|
 /// Throws `value`, as upstream `throw err` inside a promise callback.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_throw(value : JsValue) -> JsValue = "(e) => { throw e; }"
-
 
 ///|
 /// `try { f() } catch ( e ) { ... }`: returns `undefined` when `f` did not throw.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_try(f : () -> Unit) -> JsTryResult =
   #|(f) => { try { f(); return { ok: true }; } catch (e) { return { ok: false, error: e }; } }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 #external
 priv type JsTryResult
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 priv struct JsTryResult {
   ok_flag : Bool
   value_field : JsValue
@@ -103,65 +96,55 @@ priv struct JsTryResult {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn JsTryResult::ok(self : JsTryResult) -> Bool = "(r) => r.ok"
 
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn JsTryResult::error(self : JsTryResult) -> JsValue = "(r) => r.error"
-
 
 ///|
 /// `new Error( message )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_new_error(message : String) -> JsValue = "(m) => new Error(m)"
-
 
 ///|
 /// `e.message`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_error_message(error : JsValue) -> JsValue = "(e) => e.message"
-
 
 ///|
 /// `JSON.parse( text )` inside `try`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_try_json_parse(text : JsValue) -> JsTryResult =
   #|(t) => { try { return { ok: true, value: JSON.parse(t) }; } catch (e) { return { ok: false, error: e }; } }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn JsTryResult::value(self : JsTryResult) -> JsValue = "(r) => r.value"
-
 
 ///|
 /// `setTimeout( f, 0 )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_set_timeout(f : () -> Unit, delay : Double) -> Unit = "(f, d) => { setTimeout(f, d); }"
-
 
 ///|
 /// `url.normalize( 'NFC' )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_normalize_nfc(url : String) -> String = "(s) => s.normalize('NFC')"
 
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_string(value : JsValue) -> String = "(v) => String(v)"
 
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_from_string(value : String) -> JsValue = "(v) => v"
-
 
 ///|
 /// Logs `value` after a message, as upstream's `console.error( message, value )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_console_error(message : String, value : JsValue) -> Unit = "(m, v) => console.error(m, v)"
-
 
 ///|
 /// Upstream `error( e )` from `utils.js`, which prints an `Error` object.
@@ -173,64 +156,60 @@ fn loaders_error_value(value : JsValue) -> Unit {
 
 ///|
 /// A JS `AbortController`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type AbortController
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct AbortController {
   signal_obj : Map[String, JsValue]
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn AbortController::new() -> AbortController = "() => new AbortController()"
 
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn AbortController::abort(self : AbortController) -> Unit = "(c) => c.abort()"
-
 
 ///|
 /// `controller.signal`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn AbortController::signal(self : AbortController) -> JsValue = "(c) => c.signal"
-
 
 ///|
 /// `controller.signal.aborted`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn AbortController::aborted(self : AbortController) -> Bool = "(c) => c.signal.aborted"
 
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn AbortController::same(
   self : AbortController,
   other : AbortController,
 ) -> Bool = "(a, b) => a === b"
 
-
 ///|
 /// `( typeof AbortSignal.any === 'function' ) ? AbortSignal.any( [ a.signal, b.signal ] ) : a.signal`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_abort_signal(
   own : AbortController,
   manager : AbortController,
 ) -> JsValue =
   #|(a, b) => (typeof AbortSignal.any === 'function') ? AbortSignal.any([a.signal, b.signal]) : a.signal
 
-
 // --- RegExp -------------------------------------------------------------------
 
 ///|
 /// A JS `RegExp`, as `LoadingManager.addHandler` takes.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type RegExp
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct RegExp {
   nodes : Array[RxNode]
   global_flag : Bool
@@ -242,48 +221,39 @@ pub struct RegExp {
 
 ///|
 /// `new RegExp( pattern, flags )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn RegExp::new(pattern : String, flags? : String) -> RegExp =
   #|(p, f) => new RegExp(p, f === undefined ? '' : f)
 
-
-
 ///|
 /// `regex.test( text )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn RegExp::test_(self : RegExp, text : String) -> Bool = "(r, s) => r.test(s)"
-
-
 
 ///|
 /// `regex.global`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn RegExp::global(self : RegExp) -> Bool = "(r) => r.global"
-
-
 
 ///|
 /// `regex.lastIndex = value`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn RegExp::set_last_index(self : RegExp, value : Int32) -> Unit = "(r, v) => { r.lastIndex = v; }"
 
-
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn RegExp::same(self : RegExp, other : RegExp) -> Bool = "(a, b) => a === b"
-
-
 
 // --- ProgressEvent ------------------------------------------------------------
 
 ///|
 /// The `ProgressEvent` that `onProgress` callbacks receive.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type ProgressEvent
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct ProgressEvent {
   loaded_value : Double
   total_value : Double
@@ -292,7 +262,7 @@ pub struct ProgressEvent {
 
 ///|
 /// `new ProgressEvent( 'progress', { lengthComputable, loaded, total } )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ProgressEvent::new(
   type_ : String,
   length_computable : Bool,
@@ -301,23 +271,19 @@ extern "js" fn ProgressEvent::new(
 ) -> ProgressEvent =
   #|(t, c, l, n) => new ProgressEvent(t, { lengthComputable: c, loaded: l, total: n })
 
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn ProgressEvent::loaded(self : ProgressEvent) -> Double = "(e) => e.loaded"
 
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn ProgressEvent::total(self : ProgressEvent) -> Double = "(e) => e.total"
 
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn ProgressEvent::length_computable(
   self : ProgressEvent,
 ) -> Bool = "(e) => e.lengthComputable"
-
 
 ///|
 pub fn ProgressEvent::to_js(self : ProgressEvent) -> JsValue {
@@ -338,7 +304,7 @@ fn request_header_object(header : Map[String, String]) -> JsValue {
 
 ///|
 /// `new Request( url, { headers: new Headers( header ), credentials, priority, cache, signal } )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_new_request(
   url : String,
   header : JsValue,
@@ -352,12 +318,12 @@ extern "js" fn js_new_request(
   #|})
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_fetch(request : JsValue) -> JsPromise = "(r) => fetch(r)"
 
 ///|
 /// `fetch( url, { credentials, headers, priority, cache, signal } )`, as `ImageBitmapLoader`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_fetch_options(
   url : String,
   credentials : String,
@@ -377,12 +343,12 @@ extern "js" fn js_fetch_options(
   #|}
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_response_status(response : JsValue) -> Double = "(r) => r.status"
 
 ///|
 /// The `HttpError` upstream throws for a status other than 200 and 0.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_http_error(response : JsValue) -> JsValue =
   #|(response) => {
   #|  const e = new Error(`fetch for "${response.url}" responded with ${response.status}: ${response.statusText}`);
@@ -392,17 +358,17 @@ extern "js" fn js_http_error(response : JsValue) -> JsValue =
 
 ///|
 /// `typeof ReadableStream === 'undefined' || response.body === undefined || response.body.getReader === undefined`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_response_has_no_reader(response : JsValue) -> Bool =
   #|(r) => typeof ReadableStream === 'undefined' || r.body === undefined || r.body.getReader === undefined
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_response_reader(response : JsValue) -> JsValue = "(r) => r.body.getReader()"
 
 ///|
 /// `contentLength ? parseInt( contentLength ) : 0` with the `X-File-Size` fallback.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_response_total(response : JsValue) -> Double =
   #|(r) => {
   #|  const contentLength = r.headers.get('X-File-Size') || r.headers.get('Content-Length');
@@ -410,40 +376,40 @@ extern "js" fn js_response_total(response : JsValue) -> Double =
   #|}
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_reader_read(reader : JsValue) -> JsPromise = "(r) => r.read()"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_chunk_done(chunk : JsValue) -> Bool = "(c) => c.done"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_chunk_value(chunk : JsValue) -> JsValue = "(c) => c.value"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_byte_length(value : JsValue) -> Double = "(v) => v.byteLength"
 
 ///|
 /// `new Response( new ReadableStream( { start( controller ) { start( controller ); } } ) )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_stream_response(start : (JsValue) -> Unit) -> JsValue =
   #|(start) => new Response(new ReadableStream({ start(controller) { start(controller); } }))
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_controller_close(controller : JsValue) -> Unit = "(c) => c.close()"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_controller_enqueue(
   controller : JsValue,
   value : JsValue,
 ) -> Unit = "(c, v) => c.enqueue(v)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_controller_error(
   controller : JsValue,
   error : JsValue,
@@ -451,12 +417,12 @@ extern "js" fn js_controller_error(
 
 ///|
 /// `response.arrayBuffer()`, `.blob()`, `.json()` or `.text()`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_response_body(response : JsValue, name : String) -> JsValue = "(r, m) => r[m]()"
 
 ///|
 /// The `'document'` branch: `response.text().then( text => new DOMParser().parseFromString( text, mimeType ) )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_response_document(
   response : JsValue,
   mime_type : String,
@@ -468,7 +434,7 @@ extern "js" fn js_response_document(
 
 ///|
 /// The default branch with a mime type: sniffs the charset and decodes with `TextDecoder`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_response_decode(
   response : JsValue,
   mime_type : String,
@@ -483,7 +449,7 @@ extern "js" fn js_response_decode(
 
 ///|
 /// `createImageBitmap( blob, Object.assign( {}, options, { colorSpaceConversion: 'none' } ) )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_create_image_bitmap(
   blob : JsValue,
   options : JsValue,
@@ -491,30 +457,28 @@ extern "js" fn js_create_image_bitmap(
   #|(blob, options) => createImageBitmap(blob, Object.assign({}, options, { colorSpaceConversion: 'none' }))
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_has_create_image_bitmap() -> Bool = "() => typeof createImageBitmap !== 'undefined'"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_has_fetch() -> Bool = "() => typeof fetch !== 'undefined'"
 
 // --- URL ----------------------------------------------------------------------
 
 ///|
 /// `URL.createObjectURL( blob )`.
-#cfg(target = "js")
-pub extern "js" fn js_create_object_url(blob : JsValue) -> String =
-  "(b) => URL.createObjectURL(b)"
+#cfg(target="js")
+pub extern "js" fn js_create_object_url(blob : JsValue) -> String = "(b) => URL.createObjectURL(b)"
 
 ///|
 /// `URL.revokeObjectURL( url )`.
-#cfg(target = "js")
-pub extern "js" fn js_revoke_object_url(url : String) -> Unit =
-  "(u) => URL.revokeObjectURL(u)"
+#cfg(target="js")
+pub extern "js" fn js_revoke_object_url(url : String) -> Unit = "(u) => URL.revokeObjectURL(u)"
 
 ///|
 /// `isBlobURL` from Cache.js.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_is_blob_url(key : String) -> Bool =
   #|(key) => {
   #|  try {
@@ -530,18 +494,17 @@ extern "js" fn js_is_blob_url(key : String) -> Bool =
 
 ///|
 /// `createElementNS( 'img' )` from utils.js.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_create_image() -> JsValue = "() => document.createElementNS('http://www.w3.org/1999/xhtml', 'img')"
 
 ///|
 /// `image.src = url`. On native the twin (below) fetches and decodes
 /// synchronously, then fires `load`/`error` on the element.
-#cfg(target = "js")
-extern "js" fn js_set_image_src(image : JsValue, url : String) -> Unit =
-  "(i, u) => { i.src = u; }"
+#cfg(target="js")
+extern "js" fn js_set_image_src(image : JsValue, url : String) -> Unit = "(i, u) => { i.src = u; }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_add_event_listener(
   target : JsValue,
   type_ : String,
@@ -549,7 +512,7 @@ extern "js" fn js_add_event_listener(
 ) -> Unit = "(t, n, f) => t.addEventListener(n, f, false)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_remove_event_listener(
   target : JsValue,
   type_ : String,
@@ -557,12 +520,12 @@ extern "js" fn js_remove_event_listener(
 ) -> Unit = "(t, n, f) => t.removeEventListener(n, f, false)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_image_complete(image : JsValue) -> Bool = "(i) => i.complete === true"
 
 ///|
 /// `image instanceof HTMLImageElement`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_is_html_image_element(value : JsValue) -> Bool =
   #|(v) => typeof HTMLImageElement !== 'undefined' && v instanceof HTMLImageElement
 
@@ -570,60 +533,51 @@ extern "js" fn js_is_html_image_element(value : JsValue) -> Bool =
 
 ///|
 /// A JS `WeakMap`, keyed by object identity as upstream's.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 priv type JsWeakMap
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 priv struct JsWeakMap {
   entries : Array[(JsValue, JsValue)]
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn JsWeakMap::new() -> JsWeakMap = "() => new WeakMap()"
 
-
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn JsWeakMap::get(self : JsWeakMap, key : JsValue) -> JsValue = "(m, k) => m.get(k)"
 
-
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn JsWeakMap::set(
   self : JsWeakMap,
   key : JsValue,
   value : JsValue,
 ) -> Unit = "(m, k, v) => { m.set(k, v); }"
 
-
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn JsWeakMap::has(self : JsWeakMap, key : JsValue) -> Bool = "(m, k) => m.has(k)"
 
-
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn JsWeakMap::delete(self : JsWeakMap, key : JsValue) -> Unit = "(m, k) => { m.delete(k); }"
-
-
 
 // --- url tests from ObjectLoader and LoaderUtils --------------------------------
 
 ///|
 /// `/^(\/\/)|([a-z]+:(\/\/)?)/i.test( url )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_is_absolute_image_url(url : String) -> Bool =
   #|(u) => /^(\/\/)|([a-z]+:(\/\/)?)/i.test(u)
 
 ///|
 /// `LoaderUtils.resolveURL` on JS strings, with its regular expressions.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_loader_utils_resolve_url(
   url : JsValue,
   path : String,
@@ -641,7 +595,7 @@ extern "js" fn js_loader_utils_resolve_url(
 
 ///|
 /// `buffer.slice( 0 )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_slice_buffer(buffer : JsValue) -> JsValue = "(b) => b.slice(0)"
 
 // --- promises for loadAsync -------------------------------------------------------
@@ -649,7 +603,7 @@ extern "js" fn js_slice_buffer(buffer : JsValue) -> JsValue = "(b) => b.slice(0)
 ///|
 /// `new Promise( ( resolve, reject ) => executor( resolve, reject ) )` whose result
 /// carries the rejection value, so that `load_async` can raise it as `LoaderError`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_settle_promise(
   executor : ((JsValue) -> Unit, (JsValue) -> Unit) -> Unit,
 ) -> @js_async.Promise[JsTryResult] =
@@ -659,11 +613,11 @@ extern "js" fn js_settle_promise(
   #|))
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _promise_store : Array[JsPromise] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn promise_box(p : JsPromise) -> JsValue {
   for i in 0..<_promise_store.length() {
     if physical_equal(_promise_store[i], p) {
@@ -679,7 +633,7 @@ fn promise_box(p : JsPromise) -> JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn promise_from_js(value : JsValue) -> JsPromise {
   match value {
     JsValue::ObjV(m) =>
@@ -698,7 +652,7 @@ fn promise_from_js(value : JsValue) -> JsPromise {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn promise_then(
   p : JsPromise,
   on_fulfilled : (JsValue) -> JsValue,
@@ -716,7 +670,7 @@ fn promise_then(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn promise_adopt(result : JsValue) -> JsPromise {
   match result {
     JsValue::ObjV(m) =>
@@ -728,10 +682,8 @@ fn promise_adopt(result : JsValue) -> JsPromise {
   }
 }
 
-
-
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for ProgressEvent with fn js_box(self : ProgressEvent) -> JsValue {
   let obj : Map[String, JsValue] = Map([])
   obj["loaded"] = JsValue::NumV(self.loaded_value)
@@ -741,35 +693,11 @@ impl @core.JsBox for ProgressEvent with fn js_box(self : ProgressEvent) -> JsVal
 }
 
 ///|
-#cfg(target = "native")
-impl @core.JsUnbox for ProgressEvent with fn js_unbox(v : JsValue) -> ProgressEvent {
-  match v {
-    JsValue::ObjV(m) => {
-      let num_of = fn(key : String) -> Double {
-        match m.get(key) {
-          Some(JsValue::NumV(n)) => n
-          _ => 0.0
-        }
-      }
-      {
-        loaded_value: num_of("loaded"),
-        total_value: num_of("total"),
-        length_computable_value: match m.get("lengthComputable") {
-          Some(JsValue::BoolV(b)) => b
-          _ => false
-        },
-      }
-    }
-    _ => abort("JsValue cast: expected ProgressEvent object")
-  }
-}
-
-///|
 /// Native RegExp subset engine: literals, `.`, classes with
 /// ranges/negation, `\d\D\w\W\s\S` escapes, anchors, groups,
 /// alternation, and greedy/lazy quantifiers (`* + ? {n,m}`).
 /// Lookarounds are rejected at construction.
-#cfg(target = "native")
+#cfg(target="native")
 enum RxNode {
   Lit(Char)
   AnyChar
@@ -782,40 +710,18 @@ enum RxNode {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _rx_next_id_counter : Ref[Int32] = Ref(0)
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_next_id() -> Int32 {
   _rx_next_id_counter.val += 1
   _rx_next_id_counter.val
 }
 
 ///|
-#cfg(target = "native")
-fn rx_is_digit(c : Char) -> Bool {
-  c >= '0' && c <= '9'
-}
-
-///|
-#cfg(target = "native")
-fn rx_is_word(c : Char) -> Bool {
-  (c >= '0' && c <= '9') ||
-  (c >= 'a' && c <= 'z') ||
-  (c >= 'A' && c <= 'Z') ||
-  c == '_'
-}
-
-///|
-#cfg(target = "native")
-fn rx_is_space(c : Char) -> Bool {
-  c == ' ' || c == '\t' || c == '\n' || c == '\r' ||
-  c == '\u{000C}' || c == '\u{000B}'
-}
-
-///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_class_ranges(kind : Char) -> (Array[(Char, Char)], Bool) {
   match kind {
     'd' => ([('0', '9')], false)
@@ -828,7 +734,7 @@ fn rx_class_ranges(kind : Char) -> (Array[(Char, Char)], Bool) {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_parse(pattern : String) -> Array[RxNode] {
   let cs : Array[Char] = pattern.iter().collect()
   let pos : Ref[Int32] = Ref(0)
@@ -840,7 +746,7 @@ fn rx_parse(pattern : String) -> Array[RxNode] {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_parse_alt(cs : Array[Char], pos : Ref[Int32]) -> Array[RxNode] {
   let branches : Array[Array[RxNode]] = []
   branches.push(rx_parse_seq(cs, pos))
@@ -856,7 +762,7 @@ fn rx_parse_alt(cs : Array[Char], pos : Ref[Int32]) -> Array[RxNode] {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_parse_seq(cs : Array[Char], pos : Ref[Int32]) -> Array[RxNode] {
   let nodes : Array[RxNode] = []
   while pos.val < cs.length() && cs[pos.val] != '|' && cs[pos.val] != ')' {
@@ -867,8 +773,12 @@ fn rx_parse_seq(cs : Array[Char], pos : Ref[Int32]) -> Array[RxNode] {
 }
 
 ///|
-#cfg(target = "native")
-fn rx_parse_quantifier(cs : Array[Char], pos : Ref[Int32], atom : RxNode) -> RxNode {
+#cfg(target="native")
+fn rx_parse_quantifier(
+  cs : Array[Char],
+  pos : Ref[Int32],
+  atom : RxNode,
+) -> RxNode {
   if pos.val >= cs.length() {
     return atom
   }
@@ -894,11 +804,11 @@ fn rx_parse_quantifier(cs : Array[Char], pos : Ref[Int32], atom : RxNode) -> RxN
           pos.val = save
           return atom
         }
-        Some(lo_v) => {
+        Some(lo_v) =>
           if pos.val < cs.length() && cs[pos.val] == ',' {
             pos.val += 1
             match rx_parse_decimal(cs, pos) {
-              Some(hi_v) => {
+              Some(hi_v) =>
                 if pos.val < cs.length() && cs[pos.val] == '}' {
                   pos.val += 1
                   (lo_v, hi_v)
@@ -906,7 +816,6 @@ fn rx_parse_quantifier(cs : Array[Char], pos : Ref[Int32], atom : RxNode) -> RxN
                   pos.val = save
                   return atom
                 }
-              }
               None =>
                 if pos.val < cs.length() && cs[pos.val] == '}' {
                   pos.val += 1
@@ -923,7 +832,6 @@ fn rx_parse_quantifier(cs : Array[Char], pos : Ref[Int32], atom : RxNode) -> RxN
             pos.val = save
             return atom
           }
-        }
       }
     }
     _ => return atom
@@ -938,7 +846,7 @@ fn rx_parse_quantifier(cs : Array[Char], pos : Ref[Int32], atom : RxNode) -> RxN
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_parse_decimal(cs : Array[Char], pos : Ref[Int32]) -> Int32? {
   let lo = pos.val
   let mut v = 0
@@ -946,18 +854,24 @@ fn rx_parse_decimal(cs : Array[Char], pos : Ref[Int32]) -> Int32? {
     v = v * 10 + (cs[pos.val].to_int() - '0'.to_int())
     pos.val += 1
   }
-  if pos.val == lo { None } else { Some(v) }
+  if pos.val == lo {
+    None
+  } else {
+    Some(v)
+  }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_parse_atom(cs : Array[Char], pos : Ref[Int32]) -> RxNode {
   let c = cs[pos.val]
   match c {
     '(' => {
       pos.val += 1
-      if pos.val + 1 < cs.length() && cs[pos.val] == '?' &&
-        pos.val + 2 < cs.length() && cs[pos.val + 1] == ':' {
+      if pos.val + 1 < cs.length() &&
+        cs[pos.val] == '?' &&
+        pos.val + 2 < cs.length() &&
+        cs[pos.val + 1] == ':' {
         pos.val += 2
       }
       let branches = rx_parse_alt(cs, pos)
@@ -1009,7 +923,7 @@ fn rx_parse_atom(cs : Array[Char], pos : Ref[Int32]) -> RxNode {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_parse_class(cs : Array[Char], pos : Ref[Int32]) -> RxNode {
   // pos at '['
   pos.val += 1
@@ -1025,7 +939,7 @@ fn rx_parse_class(cs : Array[Char], pos : Ref[Int32]) -> RxNode {
     first = false
     let lo = rx_class_char(cs, pos)
     match lo {
-      ClassRel(sub_ranges, sub_neg) => {
+      ClassRel(sub_ranges, sub_neg) =>
         if sub_neg {
           // Negated shorthands inside classes (\D etc.) become
           // complement ranges over the BMP-ish ASCII span; loader
@@ -1038,9 +952,9 @@ fn rx_parse_class(cs : Array[Char], pos : Ref[Int32]) -> RxNode {
             ranges.push((a, b))
           }
         }
-      }
-      Lit(lo_c) => {
-        if pos.val + 1 < cs.length() && cs[pos.val] == '-' &&
+      Lit(lo_c) =>
+        if pos.val + 1 < cs.length() &&
+          cs[pos.val] == '-' &&
           cs[pos.val + 1] != ']' {
           pos.val += 1
           match rx_class_char(cs, pos) {
@@ -1050,7 +964,6 @@ fn rx_parse_class(cs : Array[Char], pos : Ref[Int32]) -> RxNode {
         } else {
           ranges.push((lo_c, lo_c))
         }
-      }
       _ => abort("RegExp: invalid class atom")
     }
   }
@@ -1062,7 +975,7 @@ fn rx_parse_class(cs : Array[Char], pos : Ref[Int32]) -> RxNode {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_class_char(cs : Array[Char], pos : Ref[Int32]) -> RxNode {
   if pos.val >= cs.length() {
     abort("RegExp: unterminated character class")
@@ -1092,17 +1005,17 @@ fn rx_class_char(cs : Array[Char], pos : Ref[Int32]) -> RxNode {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_lower(c : Char) -> Char {
   if c >= 'A' && c <= 'Z' {
-    Char::from_int(c.to_int() + 32)
+    (c.to_int() + 32).unsafe_to_char()
   } else {
     c
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_char_eq(a : Char, b : Char, ignore_case : Bool) -> Bool {
   if ignore_case {
     rx_lower(a) == rx_lower(b)
@@ -1112,7 +1025,7 @@ fn rx_char_eq(a : Char, b : Char, ignore_case : Bool) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_class_test(
   ranges : Array[(Char, Char)],
   neg : Bool,
@@ -1128,12 +1041,19 @@ fn rx_class_test(
     false
   }
   let hit = test_one(c) ||
-    (ignore_case && (test_one(rx_lower(c)) || test_one(Char::from_int(c.to_int() - 32))))
-  if neg { !hit } else { hit }
+    (
+      ignore_case &&
+      (test_one(rx_lower(c)) || test_one((c.to_int() - 32).unsafe_to_char()))
+    )
+  if neg {
+    !hit
+  } else {
+    hit
+  }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_match_seq(
   nodes : Array[RxNode],
   idx : Int32,
@@ -1146,18 +1066,13 @@ fn rx_match_seq(
   if idx >= nodes.length() {
     return k(pos)
   }
-  rx_match_node(
-    nodes[idx],
-    text,
-    pos,
-    ignore_case,
-    multiline,
-    fn(p2) { rx_match_seq(nodes, idx + 1, text, p2, ignore_case, multiline, k) },
-  )
+  rx_match_node(nodes[idx], text, pos, ignore_case, multiline, fn(p2) {
+    rx_match_seq(nodes, idx + 1, text, p2, ignore_case, multiline, k)
+  })
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_match_node(
   node : RxNode,
   text : Array[Char],
@@ -1170,7 +1085,9 @@ fn rx_match_node(
     Lit(c) =>
       pos < text.length() && rx_char_eq(c, text[pos], ignore_case) && k(pos + 1)
     AnyChar =>
-      pos < text.length() && text[pos] != '\n' && text[pos] != '\r' &&
+      pos < text.length() &&
+      text[pos] != '\n' &&
+      text[pos] != '\r' &&
       k(pos + 1)
     ClassRel(ranges, neg) =>
       pos < text.length() &&
@@ -1179,8 +1096,10 @@ fn rx_match_node(
     StartA =>
       (pos == 0 || (multiline && pos > 0 && text[pos - 1] == '\n')) && k(pos)
     EndA =>
-      (pos == text.length() ||
-        (multiline && pos < text.length() && text[pos] == '\n')) &&
+      (
+        pos == text.length() ||
+        (multiline && pos < text.length() && text[pos] == '\n')
+      ) &&
       k(pos)
     Seq(items) => rx_match_seq(items, 0, text, pos, ignore_case, multiline, k)
     Alt(alts) => {
@@ -1194,12 +1113,14 @@ fn rx_match_node(
       false
     }
     Rep(inner, minv, maxv, greedy) =>
-      rx_match_rep(inner, minv, maxv, greedy, 0, text, pos, ignore_case, multiline, k)
+      rx_match_rep(
+        inner, minv, maxv, greedy, 0, text, pos, ignore_case, multiline, k,
+      )
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_match_rep(
   inner : RxNode,
   minv : Int32,
@@ -1219,7 +1140,18 @@ fn rx_match_rep(
         if p2 == pos {
           false
         } else {
-          rx_match_rep(inner, minv, maxv, greedy, count + 1, text, p2, ignore_case, multiline, k)
+          rx_match_rep(
+            inner,
+            minv,
+            maxv,
+            greedy,
+            count + 1,
+            text,
+            p2,
+            ignore_case,
+            multiline,
+            k,
+          )
         }
       }) {
       return true
@@ -1237,7 +1169,18 @@ fn rx_match_rep(
         if p2 == pos {
           false
         } else {
-          rx_match_rep(inner, minv, maxv, greedy, count + 1, text, p2, ignore_case, multiline, k)
+          rx_match_rep(
+            inner,
+            minv,
+            maxv,
+            greedy,
+            count + 1,
+            text,
+            p2,
+            ignore_case,
+            multiline,
+            k,
+          )
         }
       })
     }
@@ -1246,12 +1189,16 @@ fn rx_match_rep(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_test(re : RegExp, text : String) -> Bool {
   let cs : Array[Char] = text.iter().collect()
   let start_at = if re.global_flag {
     let v = re.last_index.val
-    if v < 0 { 0 } else { v }
+    if v < 0 {
+      0
+    } else {
+      v
+    }
   } else {
     0
   }
@@ -1285,11 +1232,11 @@ fn rx_test(re : RegExp, text : String) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 extern "C" fn three_file_size(path : String) -> Int64 = "mbt_three_file_size"
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 extern "C" fn three_read_file(
   path : String,
   buf : FixedArray[Byte],
@@ -1297,13 +1244,13 @@ extern "C" fn three_read_file(
 ) -> Int32 = "mbt_three_read_file"
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn native_read_file(path : String) -> Array[Double]? {
   let size = three_file_size(path)
   if size < 0L {
     return None
   }
-  let buf = FixedArray::makei(size.to_int(), fn(_i) { (0U).to_byte() })
+  let buf = FixedArray::makei(size.to_int(), fn(_i) { 0U.to_byte() })
   let got = three_read_file(path, buf, 0)
   if got < 0 {
     return None
@@ -1312,7 +1259,7 @@ fn native_read_file(path : String) -> Array[Double]? {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn native_utf8_encode_char(c : Char, out : Array[Double]) -> Array[Double] {
   let cp = c.to_int()
   if cp < 0x80 {
@@ -1334,34 +1281,34 @@ fn native_utf8_encode_char(c : Char, out : Array[Double]) -> Array[Double] {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn native_utf8_decode(bytes : Array[Double]) -> String {
   let b = StringBuilder()
   let mut i = 0
   while i < bytes.length() {
     let b0 = bytes[i].to_int() & 0xFF
     if b0 < 0x80 {
-      b.write_char(Char::from_int(b0))
+      b.write_char(b0.unsafe_to_char())
       i += 1
     } else if b0 >= 0xC2 && b0 <= 0xDF && i + 1 < bytes.length() {
       let cp = ((b0 & 0x1F) << 6) | (bytes[i + 1].to_int() & 0x3F)
-      b.write_char(Char::from_int(cp))
+      b.write_char(cp.unsafe_to_char())
       i += 2
     } else if b0 >= 0xE0 && b0 <= 0xEF && i + 2 < bytes.length() {
       let cp = ((b0 & 0x0F) << 12) |
         ((bytes[i + 1].to_int() & 0x3F) << 6) |
         (bytes[i + 2].to_int() & 0x3F)
-      b.write_char(Char::from_int(cp))
+      b.write_char(cp.unsafe_to_char())
       i += 3
     } else if b0 >= 0xF0 && b0 <= 0xF4 && i + 3 < bytes.length() {
       let cp = ((b0 & 0x07) << 18) |
         ((bytes[i + 1].to_int() & 0x3F) << 12) |
         ((bytes[i + 2].to_int() & 0x3F) << 6) |
         (bytes[i + 3].to_int() & 0x3F)
-      b.write_char(Char::from_int(cp))
+      b.write_char(cp.unsafe_to_char())
       i += 4
     } else {
-      b.write_char(Char::from_int(0xFFFD))
+      b.write_char((0xFFFD).unsafe_to_char())
       i += 1
     }
   }
@@ -1369,7 +1316,7 @@ fn native_utf8_decode(bytes : Array[Double]) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn native_utf8_len(s : String) -> Int32 {
   let out : Array[Double] = []
   for c in s.iter() {
@@ -1379,7 +1326,7 @@ fn native_utf8_len(s : String) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn native_percent_decode_bytes(payload : String) -> Array[Double] {
   let cs : Array[Char] = payload.iter().collect()
   let out : Array[Double] = []
@@ -1404,7 +1351,7 @@ fn native_percent_decode_bytes(payload : String) -> Array[Double] {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn hex_digit_val2(c : Char) -> Int32? {
   match c {
     '0' => Some(0)
@@ -1428,7 +1375,7 @@ fn hex_digit_val2(c : Char) -> Int32? {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn native_base64_decode(payload : String) -> Array[Double] {
   let cs : Array[Char] = payload.iter().collect()
   let out : Array[Double] = []
@@ -1436,9 +1383,9 @@ fn native_base64_decode(payload : String) -> Array[Double] {
   let mut nbits = 0
   for c in cs {
     let v = match c {
-      'A'..='Z' => Some(c.to_int() - 'A'.to_int())
-      'a'..='z' => Some(c.to_int() - 'a'.to_int() + 26)
-      '0'..='9' => Some(c.to_int() - '0'.to_int() + 52)
+      'A'..<='Z' => Some(c.to_int() - 'A'.to_int())
+      'a'..<='z' => Some(c.to_int() - 'a'.to_int() + 26)
+      '0'..<='9' => Some(c.to_int() - '0'.to_int() + 52)
       '+' => Some(62)
       '/' => Some(63)
       _ => None
@@ -1459,7 +1406,7 @@ fn native_base64_decode(payload : String) -> Array[Double] {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn native_abort_error() -> JsValue {
   let obj : Map[String, JsValue] = Map([])
   obj["name"] = JsValue::StrV("AbortError")
@@ -1468,13 +1415,13 @@ fn native_abort_error() -> JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn native_fetch_error(message : String) -> JsValue {
   js_new_error(message)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn native_make_response(
   url : String,
   status : Int32,
@@ -1493,16 +1440,16 @@ fn native_make_response(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn native_response_bytes(response : JsValue) -> Array[Double] {
   match response.get("__bytes") {
     JsValue::ArrV(a) =>
-      a.map(v =>
+      a.map(v => {
         match v {
           JsValue::NumV(n) => n
           _ => 0.0
         }
-      )
+      })
     _ => []
   }
 }
@@ -1511,11 +1458,11 @@ fn native_response_bytes(response : JsValue) -> Array[Double] {
 /// Native `blob:` URL registry: `js_create_object_url` stores a
 /// blob's bytes under a generated `blob:three-<n>` key and
 /// `native_do_fetch` resolves those keys (revoking removes them).
-#cfg(target = "native")
+#cfg(target="native")
 let _blob_registry : Map[String, Array[Double]] = Map([])
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _blob_counter : Ref[Int32] = Ref(0)
 
 ///|
@@ -1523,34 +1470,34 @@ let _blob_counter : Ref[Int32] = Ref(0)
 /// registered by the embedding host app (e.g. a curl/URLSession
 /// bridge). Receives the URL; returns byte values as f64s or `None`
 /// to decline (the fetch then rejects as without a fetcher).
-#cfg(target = "native")
+#cfg(target="native")
 let _host_fetcher : Ref[((String) -> Array[Double]?)?] = Ref(None)
 
 ///|
 /// The bytes of a native blob value: an object carrying `__bytes`
 /// (the shape `response.blob()` produces), a plain byte array, or a
 /// typed array. Anything else yields no bytes.
-#cfg(target = "native")
+#cfg(target="native")
 fn native_blob_bytes(blob : JsValue) -> Array[Double] {
   match blob {
     JsValue::ObjV(m) =>
       match m.get("__bytes") {
         Some(JsValue::ArrV(a)) =>
-          a.map(v =>
+          a.map(v => {
             match v {
               JsValue::NumV(n) => n
               _ => 0.0
             }
-          )
+          })
         _ => []
       }
     JsValue::ArrV(a) =>
-      a.map(v =>
+      a.map(v => {
         match v {
           JsValue::NumV(n) => n
           _ => 0.0
         }
-      )
+      })
     JsValue::TaV(ta) => ta.to_array()
     _ => []
   }
@@ -1559,7 +1506,7 @@ fn native_blob_bytes(blob : JsValue) -> Array[Double] {
 ///|
 /// `URL.createObjectURL( blob )` on native: stores the blob's bytes
 /// in the registry under a fresh `blob:three-<n>` URL.
-#cfg(target = "native")
+#cfg(target="native")
 pub fn js_create_object_url(blob : JsValue) -> String {
   _blob_counter.val += 1
   let url = "blob:three-" + _blob_counter.val.to_string()
@@ -1569,13 +1516,13 @@ pub fn js_create_object_url(blob : JsValue) -> String {
 
 ///|
 /// `URL.revokeObjectURL( url )` on native: drops the registry entry.
-#cfg(target = "native")
+#cfg(target="native")
 pub fn js_revoke_object_url(url : String) -> Unit {
   ignore(_blob_registry.remove(url))
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn native_do_fetch(url : String, signal : JsValue) -> JsPromise {
   let aborted = match signal.get("aborted") {
     JsValue::BoolV(b) => b
@@ -1588,7 +1535,7 @@ fn native_do_fetch(url : String, signal : JsValue) -> JsPromise {
   if lower_url.has_prefix("data:") {
     let comma = js_last_index_of(url, ",")
     if comma < 0 {
-      return { state: Ref(Rejected(native_fetch_error("Failed to fetch"))) }
+      return { state: Ref(Rejected(native_fetch_error("Failed to fetch"))), }
     }
     let meta = js_substring(url, 5, comma)
     let payload = js_substring(url, comma + 1, -1)
@@ -1599,53 +1546,50 @@ fn native_do_fetch(url : String, signal : JsValue) -> JsPromise {
       native_percent_decode_bytes(payload)
     }
     return {
-      state: Ref(
-        Fulfilled(native_make_response(url, 200, "OK", bytes)),
-      ),
+      state: Ref(Fulfilled(native_make_response(url, 200, "OK", bytes))),
     }
   }
   if lower_url.has_prefix("blob:") {
     match _blob_registry.get(url) {
-      Some(bytes) => {
+      Some(bytes) =>
         return {
           state: Ref(
             Fulfilled(native_make_response(url, 200, "OK", bytes.copy())),
           ),
         }
-      }
-      None => {
-        return { state: Ref(Rejected(native_fetch_error("Failed to fetch"))) }
-      }
+      None =>
+        return { state: Ref(Rejected(native_fetch_error("Failed to fetch"))), }
     }
   }
   if lower_url.has_prefix("http://") || lower_url.has_prefix("https://") {
     return match _host_fetcher.val {
       Some(f) =>
         match f(url) {
-          Some(bytes) => {
-            state: Ref(
-              Fulfilled(native_make_response(url, 200, "OK", bytes.copy())),
-            ),
-          }
-          None => {
-            state: Ref(
-              Rejected(
-                native_fetch_error(
-                  "fetch: network unavailable on native target",
+          Some(bytes) =>
+            {
+              state: Ref(
+                Fulfilled(native_make_response(url, 200, "OK", bytes.copy())),
+              ),
+            }
+          None =>
+            {
+              state: Ref(
+                Rejected(
+                  native_fetch_error(
+                    "fetch: network unavailable on native target",
+                  ),
                 ),
               ),
-            ),
-          }
+            }
         }
-      None => {
-        state: Ref(
-          Rejected(
-            native_fetch_error(
-              "fetch: network unavailable on native target",
+      None =>
+        {
+          state: Ref(
+            Rejected(
+              native_fetch_error("fetch: network unavailable on native target"),
             ),
           ),
-        ),
-      }
+        }
     }
   }
   let path = if lower_url.has_prefix("file://") {
@@ -1661,30 +1605,14 @@ fn native_do_fetch(url : String, signal : JsValue) -> JsPromise {
   let path = native_percent_decode_bytes(path)
   let path_str = native_utf8_decode(path)
   match native_read_file(path_str) {
-    Some(bytes) => {
-      state: Ref(Fulfilled(native_make_response(url, 200, "OK", bytes))),
-    }
-    None => {
-      state: Ref(Rejected(native_fetch_error("Failed to fetch")))
-    }
+    Some(bytes) =>
+      { state: Ref(Fulfilled(native_make_response(url, 200, "OK", bytes))), }
+    None => { state: Ref(Rejected(native_fetch_error("Failed to fetch"))), }
   }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn native_utf8_encode_char_array(s : String) -> Array[Double] {
   let out : Array[Double] = []
   for c in s.iter() {
@@ -1693,28 +1621,24 @@ fn native_utf8_encode_char_array(s : String) -> Array[Double] {
   out
 }
 
-
-
-
-
-
-
-
-
-
-
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn native_url_scheme(s : String) -> String? {
   let cs : Array[Char] = s.iter().collect()
-  if cs.is_empty() || !((cs[0] >= 'a' && cs[0] <= 'z') || (cs[0] >= 'A' && cs[0] <= 'Z')) {
+  if cs.is_empty() ||
+    !((cs[0] >= 'a' && cs[0] <= 'z') || (cs[0] >= 'A' && cs[0] <= 'Z')) {
     return None
   }
   let mut i = 0
   while i < cs.length() &&
-    ((cs[i] >= 'a' && cs[i] <= 'z') || (cs[i] >= 'A' && cs[i] <= 'Z') ||
-      (cs[i] >= '0' && cs[i] <= '9') || cs[i] == '+' || cs[i] == '-' ||
-      cs[i] == '.') {
+        (
+          (cs[i] >= 'a' && cs[i] <= 'z') ||
+          (cs[i] >= 'A' && cs[i] <= 'Z') ||
+          (cs[i] >= '0' && cs[i] <= '9') ||
+          cs[i] == '+' ||
+          cs[i] == '-' ||
+          cs[i] == '.'
+        ) {
     i += 1
   }
   if i < cs.length() && cs[i] == ':' {
@@ -1724,15 +1648,12 @@ fn native_url_scheme(s : String) -> String? {
   }
 }
 
-
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _image_listeners : Array[(JsValue, String, (JsValue) -> Unit)] = []
 
-
-
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_fire_event(target : JsValue, type_ : String, event : JsValue) -> Unit {
   let handlers : Array[(JsValue) -> Unit] = []
   for (t, ty, f) in _image_listeners {
@@ -1745,15 +1666,10 @@ fn js_fire_event(target : JsValue, type_ : String, event : JsValue) -> Unit {
   }
 }
 
-
-
-
-
-
 ///|
 /// Image dimension sniffing for PNG/JPEG/GIF/BMP/WebP (VP8X)
 /// byte streams (values are byte numbers in an f64 array).
-#cfg(target = "native")
+#cfg(target="native")
 fn native_sniff_image_size(bytes : Array[Double]) -> (Int32, Int32)? {
   let byte_at = fn(i : Int32) -> Int32 {
     if i >= 0 && i < bytes.length() {
@@ -1763,23 +1679,29 @@ fn native_sniff_image_size(bytes : Array[Double]) -> (Int32, Int32)? {
     }
   }
   let be32 = fn(at : Int32) -> Int32 {
-    (byte_at(at) << 24) | (byte_at(at + 1) << 16) |
-    (byte_at(at + 2) << 8) | byte_at(at + 3)
+    (byte_at(at) << 24) |
+    (byte_at(at + 1) << 16) |
+    (byte_at(at + 2) << 8) |
+    byte_at(at + 3)
   }
-  let le16 = fn(at : Int32) -> Int32 {
-    byte_at(at) | (byte_at(at + 1) << 8)
-  }
+  let le16 = fn(at : Int32) -> Int32 { byte_at(at) | (byte_at(at + 1) << 8) }
   let le32 = fn(at : Int32) -> Int32 {
-    byte_at(at) | (byte_at(at + 1) << 8) |
-    (byte_at(at + 2) << 16) | (byte_at(at + 3) << 24)
+    byte_at(at) |
+    (byte_at(at + 1) << 8) |
+    (byte_at(at + 2) << 16) |
+    (byte_at(at + 3) << 24)
   }
   if bytes.length() >= 24 &&
-    byte_at(0) == 0x89 && byte_at(1) == 0x50 && byte_at(2) == 0x4E &&
+    byte_at(0) == 0x89 &&
+    byte_at(1) == 0x50 &&
+    byte_at(2) == 0x4E &&
     byte_at(3) == 0x47 {
     return Some((be32(16), be32(20)))
   }
   if bytes.length() >= 10 &&
-    byte_at(0) == 0x47 && byte_at(1) == 0x49 && byte_at(2) == 0x46 {
+    byte_at(0) == 0x47 &&
+    byte_at(1) == 0x49 &&
+    byte_at(2) == 0x46 {
     return Some((le16(6), le16(8)))
   }
   if bytes.length() >= 26 && byte_at(0) == 0x42 && byte_at(1) == 0x4D {
@@ -1788,10 +1710,17 @@ fn native_sniff_image_size(bytes : Array[Double]) -> (Int32, Int32)? {
     return Some((w, if h < 0 { -h } else { h }))
   }
   if bytes.length() >= 30 &&
-    byte_at(0) == 0x52 && byte_at(1) == 0x49 && byte_at(2) == 0x46 &&
-    byte_at(3) == 0x46 && byte_at(8) == 0x57 && byte_at(9) == 0x45 &&
-    byte_at(10) == 0x42 && byte_at(11) == 0x50 {
-    if byte_at(12) == 0x56 && byte_at(13) == 0x50 && byte_at(14) == 0x38 &&
+    byte_at(0) == 0x52 &&
+    byte_at(1) == 0x49 &&
+    byte_at(2) == 0x46 &&
+    byte_at(3) == 0x46 &&
+    byte_at(8) == 0x57 &&
+    byte_at(9) == 0x45 &&
+    byte_at(10) == 0x42 &&
+    byte_at(11) == 0x50 {
+    if byte_at(12) == 0x56 &&
+      byte_at(13) == 0x50 &&
+      byte_at(14) == 0x38 &&
       byte_at(15) == 0x58 {
       let w = 1 + (byte_at(24) | (byte_at(25) << 8) | (byte_at(26) << 16))
       let h = 1 + (byte_at(27) | (byte_at(28) << 8) | (byte_at(29) << 16))
@@ -1827,7 +1756,7 @@ fn native_sniff_image_size(bytes : Array[Double]) -> (Int32, Int32)? {
 
 ///|
 /// Paeth predictor for PNG scanline unfiltering.
-#cfg(target = "native")
+#cfg(target="native")
 fn native_png_paeth(a : Int32, b : Int32, c : Int32) -> Int32 {
   let p = a + b - c
   let pa = (p - a).abs()
@@ -1845,7 +1774,7 @@ fn native_png_paeth(a : Int32, b : Int32, c : Int32) -> Int32 {
 ///|
 /// Reverses one PNG scanline filter (0 None, 1 Sub, 2 Up, 3 Average,
 /// 4 Paeth). `bpp` is the filter bytes-per-pixel (at least 1).
-#cfg(target = "native")
+#cfg(target="native")
 fn native_png_unfilter(
   filter : Int32,
   cur : Array[Int32],
@@ -1873,7 +1802,7 @@ fn native_png_unfilter(
 ///|
 /// One decoded pixel as `(r, g, b, a)` bytes (0-255) from an
 /// unfiltered scanline row.
-#cfg(target = "native")
+#cfg(target="native")
 fn native_png_pixel(
   row : Array[Int32],
   px : Int32,
@@ -1886,12 +1815,17 @@ fn native_png_pixel(
   if bit_depth < 8 {
     let bit_pos = px * bit_depth
     let byte = row[bit_pos / 8]
-    let shift = 8 - bit_depth - (bit_pos % 8)
+    let shift = 8 - bit_depth - bit_pos % 8
     let sample = (byte >> shift) & ((1 << bit_depth) - 1)
     if color_type == 3 {
       let alpha = if sample < trns.length() { trns[sample] } else { 255 }
       if sample * 3 + 2 < palette.length() {
-        (palette[sample * 3], palette[sample * 3 + 1], palette[sample * 3 + 2], alpha)
+        (
+          palette[sample * 3],
+          palette[sample * 3 + 1],
+          palette[sample * 3 + 2],
+          alpha,
+        )
       } else {
         (255, 0, 255, 255)
       }
@@ -1908,7 +1842,12 @@ fn native_png_pixel(
         let sample = row[base]
         let alpha = if sample < trns.length() { trns[sample] } else { 255 }
         if sample * 3 + 2 < palette.length() {
-          (palette[sample * 3], palette[sample * 3 + 1], palette[sample * 3 + 2], alpha)
+          (
+            palette[sample * 3],
+            palette[sample * 3 + 1],
+            palette[sample * 3 + 2],
+            alpha,
+          )
         } else {
           (255, 0, 255, 255)
         }
@@ -1933,17 +1872,17 @@ fn native_png_pixel(
 /// does not cover (JPEG/WebP/GIF/...), registered by the embedding
 /// host app (e.g. ImageIO-backed on macOS). Receives byte values as
 /// f64s; returns `(width, height, rgba8 byte values)` or `None`.
-#cfg(target = "native")
-let _host_image_decoder : Ref[((Array[Double]) -> (Int32, Int32, Array[Double])?)?] = {
-  val: None,
-}
+#cfg(target="native")
+let _host_image_decoder : Ref[
+  ((Array[Double]) -> (Int32, Int32, Array[Double])?)?,
+] = { val: None, }
 
 ///|
 /// Register the host image decoder used by the native
 /// `createImageBitmap` / `ImageLoader` paths when the in-engine PNG
 /// decoder declines the data. No-op on JS (platform decoders are
 /// built in there).
-#cfg(target = "js")
+#cfg(target="js")
 pub fn register_host_image_decoder(
   f : (Array[Double]) -> (Int32, Int32, Array[Double])?,
 ) -> Unit {
@@ -1951,7 +1890,7 @@ pub fn register_host_image_decoder(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn register_host_image_decoder(
   f : (Array[Double]) -> (Int32, Int32, Array[Double])?,
 ) -> Unit {
@@ -1963,13 +1902,13 @@ pub fn register_host_image_decoder(
 /// `http://` / `https://` URLs. The fetcher receives the URL and
 /// returns byte values as f64s, or `None` to decline. No-op on JS
 /// (the platform `fetch` is built in there).
-#cfg(target = "js")
+#cfg(target="js")
 pub fn register_host_fetcher(f : (String) -> Array[Double]?) -> Unit {
   ignore(f)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn register_host_fetcher(f : (String) -> Array[Double]?) -> Unit {
   _host_fetcher.val = Some(f)
 }
@@ -1977,10 +1916,8 @@ pub fn register_host_fetcher(f : (String) -> Array[Double]?) -> Unit {
 ///|
 /// Native decode entry: in-engine PNG first, then the registered
 /// host decoder.
-#cfg(target = "native")
-fn native_decode_rgba(
-  bytes : Array[Double],
-) -> (Int32, Int32, Array[Double])? {
+#cfg(target="native")
+fn native_decode_rgba(bytes : Array[Double]) -> (Int32, Int32, Array[Double])? {
   match native_decode_png_rgba(bytes) {
     Some(rgba) => Some(rgba)
     None =>
@@ -1999,7 +1936,7 @@ fn native_decode_rgba(
 /// Adam7 interlacing. `tRNS` transparency for gray/RGB is ignored.
 /// Returns `None` for non-PNG or unsupported/corrupt data; JPEG and
 /// other formats are not decoded on native (documented gap).
-#cfg(target = "native")
+#cfg(target="native")
 fn native_decode_png_rgba(
   bytes : Array[Double],
 ) -> (Int32, Int32, Array[Double])? {
@@ -2022,8 +1959,10 @@ fn native_decode_png_rgba(
     return None
   }
   let be32_at = fn(at : Int32) -> Int32 {
-    (byte_at(at) << 24) | (byte_at(at + 1) << 16) |
-    (byte_at(at + 2) << 8) | byte_at(at + 3)
+    (byte_at(at) << 24) |
+    (byte_at(at + 1) << 16) |
+    (byte_at(at + 2) << 8) |
+    byte_at(at + 3)
   }
   let mut width = 0
   let mut height = 0
@@ -2102,8 +2041,7 @@ fn native_decode_png_rgba(
       bit_depth == 8 ||
       bit_depth == 16
     2 => bit_depth == 8 || bit_depth == 16
-    3 =>
-      bit_depth == 1 || bit_depth == 2 || bit_depth == 4 || bit_depth == 8
+    3 => bit_depth == 1 || bit_depth == 2 || bit_depth == 4 || bit_depth == 8
     4 => bit_depth == 8 || bit_depth == 16
     _ => bit_depth == 8 || bit_depth == 16
   }
@@ -2120,18 +2058,8 @@ fn native_decode_png_rgba(
     ((idat[1] >> 5) & 1) != 0 {
     return None
   }
-  let inflate_failed = Ref(false)
-  let inflated = @libs.unzlib_sync(@core.TypedArray::uint8(idat)) catch {
-    _ => {
-      inflate_failed.val = true
-      @core.TypedArray::uint8(0)
-    }
-  }
-  if inflate_failed.val {
-    return None
-  }
-  let raw : Array[Int32] =
-    inflated.to_array().map(v => v.to_int() & 0xFF)
+  let inflated = @libs.unzlib_sync(@core.TypedArray::uint8(idat))
+  let raw : Array[Int32] = inflated.to_array().map(v => v.to_int() & 0xFF)
   let bits_per_pixel = channels * bit_depth
   let filter_bpp = if bits_per_pixel < 8 { 1 } else { (bits_per_pixel + 7) / 8 }
   let rgba : Array[Double] = Array::makei(width * height * 4, _ => 0.0)
@@ -2165,8 +2093,9 @@ fn native_decode_png_rgba(
       if filter > 4 {
         return None
       }
-      let cur : Array[Int32] =
-        Array::makei(row_bytes, i => raw[stream_pos + 1 + i])
+      let cur : Array[Int32] = Array::makei(row_bytes, i => {
+        raw[stream_pos + 1 + i]
+      })
       stream_pos += 1 + row_bytes
       let row = native_png_unfilter(filter, cur, prev, filter_bpp)
       prev = row
@@ -2188,7 +2117,7 @@ fn native_decode_png_rgba(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn native_js_value_to_string(value : JsValue) -> String {
   match value {
     JsValue::Null => "null"
@@ -2198,20 +2127,23 @@ fn native_js_value_to_string(value : JsValue) -> String {
     JsValue::NumV(n) => anim_number_like_string(n)
     JsValue::StrV(s) => s
     JsValue::ArrV(a) =>
-      a.map(v =>
+      a
+      .map(v => {
         match v {
           JsValue::Null | JsValue::Undefined => ""
           other => native_js_value_to_string(other)
         }
-      ).join(",")
+      })
+      .join(",")
     JsValue::ObjV(_) => "[object Object]"
-    JsValue::TaV(ta) => ta.to_array().map(v => anim_number_like_string(v)).join(",")
+    JsValue::TaV(ta) =>
+      ta.to_array().map(v => anim_number_like_string(v)).join(",")
     JsValue::JsonFnV(_) | JsValue::UnitFnV(_) => ""
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn anim_number_like_string(x : Double) -> String {
   if x != x {
     return "NaN"
@@ -2230,7 +2162,7 @@ fn anim_number_like_string(x : Double) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn JsPromise::then_(
   self : JsPromise,
   on_fulfilled : (JsValue) -> JsValue,
@@ -2239,7 +2171,7 @@ fn JsPromise::then_(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn JsPromise::then2(
   self : JsPromise,
   on_fulfilled : (JsValue) -> JsValue,
@@ -2249,24 +2181,17 @@ fn JsPromise::then2(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn JsPromise::catch_(
   self : JsPromise,
   on_rejected : (JsValue) -> JsValue,
 ) -> JsPromise {
-  promise_then(
-    self,
-    v => v,
-    Some(on_rejected),
-  )
+  promise_then(self, v => v, Some(on_rejected))
 }
 
 ///|
-#cfg(target = "native")
-fn JsPromise::finally_(
-  self : JsPromise,
-  on_finally : () -> Unit,
-) -> JsPromise {
+#cfg(target="native")
+fn JsPromise::finally_(self : JsPromise, on_finally : () -> Unit) -> JsPromise {
   match self.state.val {
     Pending => self
     _ => {
@@ -2277,13 +2202,13 @@ fn JsPromise::finally_(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn JsPromise::to_js(self : JsPromise) -> JsValue {
   promise_box(self)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_is_thenable(value : JsValue) -> Bool {
   match value {
     @core.JsValue::ObjV(m) => m.contains("$promise")
@@ -2292,13 +2217,13 @@ fn js_is_thenable(value : JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_as_promise(value : JsValue) -> JsPromise {
   promise_from_js(value)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_throw(value : JsValue) -> JsValue {
   let obj : Map[String, JsValue] = Map([])
   obj["$throw"] = value
@@ -2306,40 +2231,37 @@ fn js_throw(value : JsValue) -> JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_try(f : () -> Unit) -> JsTryResult {
-  try {
-    f()
-    { ok_flag: true, value_field: JsValue::Undefined, error_field: JsValue::Undefined, }
-  } catch {
-    _ => {
-      ok_flag: false,
-      value_field: JsValue::Undefined,
-      error_field: js_new_error("js_try: callback failed"),
-    }
+  // Native callbacks cannot raise, so the call always completes.
+  f()
+  {
+    ok_flag: true,
+    value_field: JsValue::Undefined,
+    error_field: JsValue::Undefined,
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn JsTryResult::ok(self : JsTryResult) -> Bool {
   self.ok_flag
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn JsTryResult::error(self : JsTryResult) -> JsValue {
   self.error_field
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn JsTryResult::value(self : JsTryResult) -> JsValue {
   self.value_field
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_new_error(message : String) -> JsValue {
   let obj : Map[String, JsValue] = Map([])
   obj["message"] = JsValue::StrV(message)
@@ -2347,7 +2269,7 @@ fn js_new_error(message : String) -> JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_error_message(error : JsValue) -> JsValue {
   match error.get("message") {
     JsValue::Undefined => JsValue::StrV(native_js_value_to_string(error))
@@ -2356,7 +2278,7 @@ fn js_error_message(error : JsValue) -> JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_try_json_parse(text : JsValue) -> JsTryResult {
   let text_str = js_string(text)
   let ok = Ref(true)
@@ -2382,37 +2304,37 @@ fn js_try_json_parse(text : JsValue) -> JsTryResult {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_set_timeout(f : () -> Unit, _delay : Double) -> Unit {
   f()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_normalize_nfc(url : String) -> String {
   js_normalize_nfc_impl(url)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_string(value : JsValue) -> String {
   native_js_value_to_string(value)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_from_string(value : String) -> JsValue {
   JsValue::StrV(value)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_console_error(message : String, value : JsValue) -> Unit {
   eprintln(message + native_js_value_to_string(value))
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn AbortController::new() -> AbortController {
   let signal_obj : Map[String, JsValue] = Map([])
   signal_obj["aborted"] = JsValue::BoolV(false)
@@ -2420,13 +2342,13 @@ pub fn AbortController::new() -> AbortController {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn AbortController::signal(self : AbortController) -> JsValue {
   JsValue::ObjV(self.signal_obj)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn AbortController::aborted(self : AbortController) -> Bool {
   match self.signal_obj.get("aborted") {
     Some(JsValue::BoolV(b)) => b
@@ -2435,7 +2357,7 @@ pub fn AbortController::aborted(self : AbortController) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn AbortController::same(
   self : AbortController,
   other : AbortController,
@@ -2444,13 +2366,16 @@ pub fn AbortController::same(
 }
 
 ///|
-#cfg(target = "native")
-fn js_abort_signal(own : AbortController, _manager : AbortController) -> JsValue {
+#cfg(target="native")
+fn js_abort_signal(
+  own : AbortController,
+  _manager : AbortController,
+) -> JsValue {
   own.signal()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn RegExp::new(pattern : String, flags? : String) -> RegExp {
   let flag_str = flags.unwrap_or("")
   {
@@ -2464,49 +2389,49 @@ pub fn RegExp::new(pattern : String, flags? : String) -> RegExp {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn RegExp::test_(self : RegExp, text : String) -> Bool {
   rx_test(self, text)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn RegExp::global(self : RegExp) -> Bool {
   self.global_flag
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn RegExp::set_last_index(self : RegExp, value : Int32) -> Unit {
   self.last_index.val = value
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn RegExp::same(self : RegExp, other : RegExp) -> Bool {
   self.id == other.id
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn ProgressEvent::total(self : ProgressEvent) -> Double {
   self.total_value
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn ProgressEvent::length_computable(self : ProgressEvent) -> Bool {
   self.length_computable_value
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn JsWeakMap::new() -> JsWeakMap {
   { entries: [], }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn JsWeakMap::get(self : JsWeakMap, key : JsValue) -> JsValue {
   for (k2, v) in self.entries {
     if k2.strict_equal(key) {
@@ -2517,12 +2442,8 @@ fn JsWeakMap::get(self : JsWeakMap, key : JsValue) -> JsValue {
 }
 
 ///|
-#cfg(target = "native")
-fn JsWeakMap::set(
-  self : JsWeakMap,
-  key : JsValue,
-  value : JsValue,
-) -> Unit {
+#cfg(target="native")
+fn JsWeakMap::set(self : JsWeakMap, key : JsValue, value : JsValue) -> Unit {
   for i in 0..<self.entries.length() {
     if self.entries[i].0.strict_equal(key) {
       self.entries[i] = (key, value)
@@ -2533,7 +2454,7 @@ fn JsWeakMap::set(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn JsWeakMap::has(self : JsWeakMap, key : JsValue) -> Bool {
   for (k2, _) in self.entries {
     if k2.strict_equal(key) {
@@ -2544,7 +2465,7 @@ fn JsWeakMap::has(self : JsWeakMap, key : JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn JsWeakMap::delete(self : JsWeakMap, key : JsValue) -> Unit {
   let mut i = 0
   while i < self.entries.length() {
@@ -2557,7 +2478,7 @@ fn JsWeakMap::delete(self : JsWeakMap, key : JsValue) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_new_request(
   url : String,
   header : JsValue,
@@ -2577,7 +2498,7 @@ fn js_new_request(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_fetch_options(
   url : String,
   credentials : String,
@@ -2586,12 +2507,14 @@ fn js_fetch_options(
   cache : String,
   signal : JsValue,
 ) -> JsPromise {
-  let request = js_new_request(url, header, credentials, priority, cache, signal)
+  let request = js_new_request(
+    url, header, credentials, priority, cache, signal,
+  )
   js_fetch(request)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_response_status(response : JsValue) -> Double {
   match response.get("status") {
     JsValue::NumV(n) => n
@@ -2600,7 +2523,7 @@ fn js_response_status(response : JsValue) -> Double {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_http_error(response : JsValue) -> JsValue {
   let url = match response.get("url") {
     JsValue::StrV(u) => u
@@ -2615,22 +2538,21 @@ fn js_http_error(response : JsValue) -> JsValue {
     _ => ""
   }
   let obj : Map[String, JsValue] = Map([])
-  obj["message"] =
-    JsValue::StrV(
-      "fetch for \"" + url + "\" responded with " + status + ": " + status_text,
-    )
+  obj["message"] = JsValue::StrV(
+    "fetch for \"" + url + "\" responded with " + status + ": " + status_text,
+  )
   obj["response"] = response
   JsValue::ObjV(obj)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_response_has_no_reader(_response : JsValue) -> Bool {
   false
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_response_reader(response : JsValue) -> JsValue {
   let reader : Map[String, JsValue] = Map([])
   reader["__bytes"] = response.get("__bytes")
@@ -2639,7 +2561,7 @@ fn js_response_reader(response : JsValue) -> JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_response_total(response : JsValue) -> Double {
   let headers = response.get("headers")
   let content_length = match headers.get("X-File-Size") {
@@ -2664,12 +2586,16 @@ fn js_response_total(response : JsValue) -> Double {
         break
       }
     }
-    if any { v } else { 0.0 }
+    if any {
+      v
+    } else {
+      0.0
+    }
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_reader_read(reader : JsValue) -> JsPromise {
   let make_chunk : (Bool, JsValue) -> JsPromise = (done, value) => {
     let chunk : Map[String, JsValue] = Map([])
@@ -2699,7 +2625,7 @@ fn js_reader_read(reader : JsValue) -> JsPromise {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_chunk_done(chunk : JsValue) -> Bool {
   match chunk.get("done") {
     JsValue::BoolV(b) => b
@@ -2708,13 +2634,13 @@ fn js_chunk_done(chunk : JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_chunk_value(chunk : JsValue) -> JsValue {
   chunk.get("value")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_byte_length(value : JsValue) -> Double {
   match value {
     @core.JsValue::TaV(ta) => ta.byte_length().to_double()
@@ -2730,7 +2656,7 @@ fn js_byte_length(value : JsValue) -> Double {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_stream_response(start : (JsValue) -> Unit) -> JsValue {
   let controller : Map[String, JsValue] = Map([])
   controller["__chunks"] = JsValue::ArrV([])
@@ -2770,7 +2696,7 @@ fn js_stream_response(start : (JsValue) -> Unit) -> JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_controller_close(controller : JsValue) -> Unit {
   match controller {
     JsValue::ObjV(m) => m["__closed"] = JsValue::BoolV(true)
@@ -2779,7 +2705,7 @@ fn js_controller_close(controller : JsValue) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_controller_enqueue(controller : JsValue, value : JsValue) -> Unit {
   match controller {
     JsValue::ObjV(m) =>
@@ -2792,7 +2718,7 @@ fn js_controller_enqueue(controller : JsValue, value : JsValue) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_controller_error(controller : JsValue, error : JsValue) -> Unit {
   match controller {
     JsValue::ObjV(m) => {
@@ -2804,7 +2730,7 @@ fn js_controller_error(controller : JsValue, error : JsValue) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_response_body(response : JsValue, name : String) -> JsValue {
   let errored = match response.get("__errored") {
     JsValue::BoolV(b) => b
@@ -2837,13 +2763,9 @@ fn js_response_body(response : JsValue, name : String) -> JsValue {
         }
       }
       if ok.val {
-        promise_box({
-          state: Ref(Fulfilled(JsValue::from_json(parsed))),
-        })
+        promise_box({ state: Ref(Fulfilled(JsValue::from_json(parsed))), })
       } else {
-        promise_box({
-          state: Ref(Rejected(js_new_error("JSON parse error"))),
-        })
+        promise_box({ state: Ref(Rejected(js_new_error("JSON parse error"))), })
       }
     }
     "blob" => {
@@ -2861,7 +2783,7 @@ fn js_response_body(response : JsValue, name : String) -> JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_response_document(response : JsValue, _mime_type : String) -> JsValue {
   let text_promise = js_response_body(response, "text")
   promise_then(
@@ -2876,7 +2798,7 @@ fn js_response_document(response : JsValue, _mime_type : String) -> JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_response_decode(response : JsValue, mime_type : String) -> JsValue {
   let lower_mime = js_to_lower_case(mime_type)
   let label = {
@@ -2896,7 +2818,10 @@ fn js_response_decode(response : JsValue, mime_type : String) -> JsValue {
       b.to_string()
     }
   }
-  if label == "" || label == "utf-8" || label == "utf8" || label == "unicode-1-1-utf-8" {
+  if label == "" ||
+    label == "utf-8" ||
+    label == "utf8" ||
+    label == "unicode-1-1-utf-8" {
     let bytes = native_response_bytes(response)
     promise_box({
       state: Ref(Fulfilled(JsValue::StrV(native_utf8_decode(bytes)))),
@@ -2909,18 +2834,18 @@ fn js_response_decode(response : JsValue, mime_type : String) -> JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_create_image_bitmap(blob : JsValue, _options : JsValue) -> JsValue {
   match blob {
     JsValue::ObjV(m) =>
       match m.get("__bytes") {
         Some(JsValue::ArrV(bytes)) => {
-          let byte_values : Array[Double] = bytes.map(v =>
+          let byte_values : Array[Double] = bytes.map(v => {
             match v {
               JsValue::NumV(n) => n
               _ => 0.0
             }
-          )
+          })
           let is_png = byte_values.length() >= 8 &&
             byte_values[0].to_int() == 0x89 &&
             byte_values[1].to_int() == 0x50 &&
@@ -2933,14 +2858,11 @@ fn js_create_image_bitmap(blob : JsValue, _options : JsValue) -> JsValue {
               let img : Map[String, JsValue] = Map([])
               img["width"] = JsValue::NumV(w.to_double())
               img["height"] = JsValue::NumV(h.to_double())
-              img["data"] =
-                JsValue::ArrV(rgba.map(b => JsValue::NumV(b)))
+              img["data"] = JsValue::ArrV(rgba.map(b => JsValue::NumV(b)))
               img["__rgba8"] = JsValue::BoolV(true)
               img["__native_image"] = JsValue::BoolV(true)
               img["complete"] = JsValue::BoolV(true)
-              promise_box({
-                state: Ref(Fulfilled(JsValue::ObjV(img))),
-              })
+              promise_box({ state: Ref(Fulfilled(JsValue::ObjV(img))), })
             }
             None =>
               if is_png {
@@ -2965,9 +2887,7 @@ fn js_create_image_bitmap(blob : JsValue, _options : JsValue) -> JsValue {
                     img["data"] = JsValue::ArrV(bytes)
                     img["__native_image"] = JsValue::BoolV(true)
                     img["complete"] = JsValue::BoolV(true)
-                    promise_box({
-                      state: Ref(Fulfilled(JsValue::ObjV(img))),
-                    })
+                    promise_box({ state: Ref(Fulfilled(JsValue::ObjV(img))), })
                   }
                   None =>
                     promise_box({
@@ -2985,8 +2905,7 @@ fn js_create_image_bitmap(blob : JsValue, _options : JsValue) -> JsValue {
         }
         _ =>
           match (m.get("width"), m.get("height")) {
-            (Some(_), Some(_)) =>
-              promise_box({ state: Ref(Fulfilled(blob)), })
+            (Some(_), Some(_)) => promise_box({ state: Ref(Fulfilled(blob)), })
             _ =>
               promise_box({
                 state: Ref(
@@ -2997,13 +2916,15 @@ fn js_create_image_bitmap(blob : JsValue, _options : JsValue) -> JsValue {
       }
     _ =>
       promise_box({
-        state: Ref(Rejected(js_new_error("createImageBitmap: unsupported blob"))),
+        state: Ref(
+          Rejected(js_new_error("createImageBitmap: unsupported blob")),
+        ),
       })
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_has_create_image_bitmap() -> Bool {
   // Native provides `createImageBitmap` via the in-engine PNG
   // decoder plus an optional host decoder (see
@@ -3016,13 +2937,13 @@ fn js_has_create_image_bitmap() -> Bool {
 /// Native `fetch` always exists for `data:` / `blob:` / `file:`
 /// URLs; `http://` / `https://` URLs resolve only through a fetcher
 /// registered with `register_host_fetcher`.
-#cfg(target = "native")
+#cfg(target="native")
 fn js_has_fetch() -> Bool {
   true
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_is_blob_url(key : String) -> Bool {
   let cs : Array[Char] = key.iter().collect()
   let mut idx = -1
@@ -3031,11 +2952,7 @@ fn js_is_blob_url(key : String) -> Bool {
       idx = i
     }
   }
-  let rest = if idx >= 0 {
-    js_substring(key, idx + 1, -1)
-  } else {
-    key
-  }
+  let rest = if idx >= 0 { js_substring(key, idx + 1, -1) } else { key }
   match native_url_scheme(rest) {
     Some(scheme) => scheme == "blob"
     None => false
@@ -3043,7 +2960,7 @@ fn js_is_blob_url(key : String) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_create_image() -> JsValue {
   let obj : Map[String, JsValue] = Map([])
   obj["complete"] = JsValue::BoolV(false)
@@ -3061,7 +2978,7 @@ fn js_create_image() -> JsValue {
 /// `__rgba8` (mirroring `js_create_image_bitmap`). `load` fires on
 /// success (also for sniff-only formats such as JPEG, whose pixels
 /// stay undecoded) and `error` on failure.
-#cfg(target = "native")
+#cfg(target="native")
 fn js_set_image_src(image : JsValue, url : String) -> Unit {
   image.set("src", js_from_string(url))
   let signal_obj : Map[String, JsValue] = Map([])
@@ -3079,10 +2996,7 @@ fn js_set_image_src(image : JsValue, url : String) -> Unit {
         Some((w, h, rgba)) => {
           image.set("width", JsValue::NumV(w.to_double()))
           image.set("height", JsValue::NumV(h.to_double()))
-          image.set(
-            "data",
-            JsValue::ArrV(rgba.map(b => JsValue::NumV(b))),
-          )
+          image.set("data", JsValue::ArrV(rgba.map(b => JsValue::NumV(b))))
           image.set("__rgba8", JsValue::BoolV(true))
           image.set("__native_image", JsValue::BoolV(true))
           image.set("complete", JsValue::BoolV(true))
@@ -3127,9 +3041,8 @@ fn js_set_image_src(image : JsValue, url : String) -> Unit {
   }
 }
 
-
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_remove_event_listener(
   target : JsValue,
   type_ : String,
@@ -3146,9 +3059,8 @@ fn js_remove_event_listener(
   }
 }
 
-
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_image_complete(image : JsValue) -> Bool {
   match image.get("complete") {
     JsValue::BoolV(b) => b
@@ -3157,7 +3069,7 @@ fn js_image_complete(image : JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_is_html_image_element(value : JsValue) -> Bool {
   match value {
     JsValue::ObjV(m) => m.contains("complete") && m.contains("src")
@@ -3166,7 +3078,7 @@ fn js_is_html_image_element(value : JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_is_absolute_image_url(url : String) -> Bool {
   if url.has_prefix("//") {
     return true
@@ -3178,7 +3090,7 @@ fn js_is_absolute_image_url(url : String) -> Bool {
     if (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') {
       let mut j = i
       while j < cs.length() &&
-        ((cs[j] >= 'a' && cs[j] <= 'z') || (cs[j] >= 'A' && cs[j] <= 'Z')) {
+            ((cs[j] >= 'a' && cs[j] <= 'z') || (cs[j] >= 'A' && cs[j] <= 'Z')) {
         j += 1
       }
       if j < cs.length() && cs[j] == ':' {
@@ -3193,7 +3105,7 @@ fn js_is_absolute_image_url(url : String) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_loader_utils_resolve_url(url : JsValue, path : String) -> String {
   let url_str = match url {
     JsValue::StrV(s) => s
@@ -3244,7 +3156,7 @@ fn js_loader_utils_resolve_url(url : JsValue, path : String) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_slice_buffer(buffer : JsValue) -> JsValue {
   match buffer {
     JsValue::ArrV(a) => JsValue::ArrV(a.copy())
@@ -3266,7 +3178,7 @@ fn js_slice_buffer(buffer : JsValue) -> JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn AbortController::abort(self : AbortController) -> Unit {
   self.signal_obj["aborted"] = JsValue::BoolV(true)
   let signal = JsValue::ObjV(self.signal_obj)
@@ -3274,7 +3186,7 @@ pub fn AbortController::abort(self : AbortController) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn ProgressEvent::new(
   _type_ : String,
   length_computable : Bool,
@@ -3289,7 +3201,7 @@ pub fn ProgressEvent::new(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_fetch(request : JsValue) -> JsPromise {
   let url = match request.get("url") {
     JsValue::StrV(s) => s
@@ -3300,12 +3212,14 @@ fn js_fetch(request : JsValue) -> JsPromise {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_to_lower_case(s : String) -> String {
   let b = StringBuilder()
   for c in s {
     if c >= 'A' && c <= 'Z' {
-      b.write_char(Int::unsafe_to_char(c.to_int() - 'A'.to_int() + 'a'.to_int()))
+      b.write_char(
+        Int32::unsafe_to_char(c.to_int() - 'A'.to_int() + 'a'.to_int()),
+      )
     } else {
       b.write_char(c)
     }
@@ -3314,7 +3228,7 @@ fn js_to_lower_case(s : String) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_substring(s : String, start : Int32, end : Int32) -> String {
   let cs : Array[Char] = s.iter().collect()
   let mut a = start
@@ -3338,7 +3252,7 @@ fn js_substring(s : String, start : Int32, end : Int32) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_last_index_of(s : String, needle : String) -> Int32 {
   let cs : Array[Char] = s.iter().collect()
   let ns : Array[Char] = needle.iter().collect()
@@ -3365,7 +3279,7 @@ fn js_last_index_of(s : String, needle : String) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_add_event_listener(
   target : JsValue,
   type_ : String,
@@ -3380,13 +3294,13 @@ fn js_add_event_listener(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn ProgressEvent::loaded(self : ProgressEvent) -> Double {
   self.loaded_value
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn nfc_compose_pair(base : Int32, mark : Int32) -> Int32 {
   match (base << 16) | mark {
     3932984 => 8814
@@ -3977,7 +3891,7 @@ fn nfc_compose_pair(base : Int32, mark : Int32) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_normalize_nfc_impl(s : String) -> String {
   let out : Array[Int32] = []
   for c in s {
@@ -3997,28 +3911,28 @@ fn js_normalize_nfc_impl(s : String) -> String {
   }
   let sb = StringBuilder()
   for cp in out {
-    sb.write_char(Int::unsafe_to_char(cp))
+    sb.write_char(Int32::unsafe_to_char(cp))
   }
   sb.to_string()
 }
 
 ///|
 /// A fulfilled native promise as a JS value (for cross-package interop).
-#cfg(target = "native")
+#cfg(target="native")
 pub fn promise_fulfilled_value(value : JsValue) -> JsValue {
   promise_box({ state: Ref(Fulfilled(value)), })
 }
 
 ///|
 /// A rejected native promise as a JS value.
-#cfg(target = "native")
+#cfg(target="native")
 pub fn promise_rejected_value(error : JsValue) -> JsValue {
   promise_box({ state: Ref(Rejected(error)), })
 }
 
 ///|
 /// `p.then( ok, on_error )` for a boxed native promise value.
-#cfg(target = "native")
+#cfg(target="native")
 pub fn promise_then_value(
   p : JsValue,
   ok : (JsValue) -> Unit,
@@ -4043,13 +3957,13 @@ pub fn promise_then_value(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn promise_is_thenable_value(value : JsValue) -> Bool {
   js_is_thenable(value)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn promise_resolve_value(value : JsValue) -> JsValue {
   if js_is_thenable(value) {
     value
@@ -4059,16 +3973,13 @@ pub fn promise_resolve_value(value : JsValue) -> JsValue {
 }
 
 ///|
-#cfg(target = "native")
-pub fn promise_chain_value(
-  p : JsValue,
-  f : (JsValue) -> JsValue,
-) -> JsValue {
+#cfg(target="native")
+pub fn promise_chain_value(p : JsValue, f : (JsValue) -> JsValue) -> JsValue {
   promise_box(promise_then(promise_from_js(p), f, None))
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn promise_chain2_value(
   p : JsValue,
   f : (JsValue) -> JsValue,
@@ -4078,22 +3989,13 @@ pub fn promise_chain2_value(
 }
 
 ///|
-#cfg(target = "native")
-pub fn promise_catch_value(
-  p : JsValue,
-  r : (JsValue) -> JsValue,
-) -> JsValue {
-  promise_box(
-    promise_then(
-      promise_from_js(p),
-      v => v,
-      Some(r),
-    ),
-  )
+#cfg(target="native")
+pub fn promise_catch_value(p : JsValue, r : (JsValue) -> JsValue) -> JsValue {
+  promise_box(promise_then(promise_from_js(p), v => v, Some(r)))
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn promise_all_value(values : JsValue) -> JsValue {
   match values {
     JsValue::ArrV(items) => {
@@ -4102,10 +4004,7 @@ pub fn promise_all_value(values : JsValue) -> JsValue {
       for item in items {
         match promise_from_js(item).state.val {
           Fulfilled(v) => results.push(v)
-          Rejected(e) =>
-            if failure.val is None {
-              failure.val = Some(e)
-            }
+          Rejected(e) => if failure.val is None { failure.val = Some(e) }
           Pending =>
             abort("Promise.all: pending promise in the sync promise model")
         }
@@ -4120,7 +4019,7 @@ pub fn promise_all_value(values : JsValue) -> JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn promise_new_value(
   executor : ((JsValue) -> Unit, (JsValue) -> Unit) -> Unit,
 ) -> JsValue {
@@ -4128,16 +4027,14 @@ pub fn promise_new_value(
   let resolve : (JsValue) -> Unit = v => {
     state.val = promise_from_js(v).state.val
   }
-  let reject : (JsValue) -> Unit = e => {
-    state.val = Rejected(e)
-  }
+  let reject : (JsValue) -> Unit = e => state.val = Rejected(e)
   executor(resolve, reject)
   promise_box({ state, })
 }
 
 ///|
 /// A promise that never settles in the sync model (e.g. `device.lost`).
-#cfg(target = "native")
+#cfg(target="native")
 pub fn promise_pending_value() -> JsValue {
   promise_box({ state: Ref(Pending), })
 }

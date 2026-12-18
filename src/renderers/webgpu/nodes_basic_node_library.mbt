@@ -62,11 +62,12 @@ fn _wgsl_add_tone_mappings(library : @nodes.NodeLibrary) -> Unit {
 
 ///|
 /// `new BasicNodeLibrary()`: a `NodeLibrary` with the tone mapping functions.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type BasicNodeLibrary
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct BasicNodeLibrary {
   handle : @core.JsValue
 }

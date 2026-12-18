@@ -4,11 +4,12 @@
 
 ///|
 /// A JS typed array (`Float32Array`, `Uint16Array`, ...).
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type TypedArray
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct TypedArray {
   name : String
   buffer : ArrayBuffer
@@ -18,11 +19,12 @@ pub struct TypedArray {
 
 ///|
 /// A JS `ArrayBuffer`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type ArrayBuffer
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct ArrayBuffer {
   bytes : Ref[FixedArray[Byte]]
   uuid_cache : Ref[String?]
@@ -35,35 +37,38 @@ pub(open) trait TypedArrayInit {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl TypedArrayInit for Int32 with fn to_js_init(self) {
   JsValue::of(self)
 }
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub impl TypedArrayInit for Int32 with fn to_js_init(self) {
   JsValue::NumV(self.to_double())
 }
 
 ///|
 /// `T` is a number type: `Array[Double]` or `Array[Int]`.
-#cfg(target = "js")
+#cfg(target="js")
 pub impl[T] TypedArrayInit for Array[T] with fn to_js_init(self) {
   JsValue::of(FixedArray::from_array(self[:]))
 }
 
-#cfg(target = "native")
-pub impl[T: JsBox] TypedArrayInit for Array[T] with fn to_js_init(self) {
+///|
+#cfg(target="native")
+pub impl[T : JsBox] TypedArrayInit for Array[T] with fn to_js_init(self) {
   JsValue::ArrV(self.map(v => v.js_box()))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl TypedArrayInit for TypedArray with fn to_js_init(self) {
   JsValue::of(self)
 }
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub impl TypedArrayInit for TypedArray with fn to_js_init(self) {
   JsValue::TaV(self)
 }
@@ -72,14 +77,14 @@ pub impl TypedArrayInit for TypedArray with fn to_js_init(self) {
 pub extend TypedArray with TypedArrayInit::{to_js_init}
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn typed_array_new_by_name(
   name : String,
   init : JsValue,
 ) -> TypedArray = "(n, i) => new globalThis[n](i)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn typed_array_view_by_name(
   name : String,
   buffer : ArrayBuffer,
@@ -181,10 +186,11 @@ pub fn[A : TypedArrayInit] TypedArray::int8(init : A) -> TypedArray {
 
 ///|
 /// `array.constructor.name`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn TypedArray::type_name(self : TypedArray) -> String = "(a) => a.constructor.name"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub fn TypedArray::type_name(self : TypedArray) -> String {
   self.name
 }
@@ -206,61 +212,78 @@ pub fn TypedArray::kind(self : TypedArray) -> @math.TypedArrayKind {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn TypedArray::length(self : TypedArray) -> Int32 = "(a) => a.length"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub fn TypedArray::length(self : TypedArray) -> Int32 {
   self.len
 }
 
 ///|
 #alias("_[_]")
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn TypedArray::get(self : TypedArray, index : Int32) -> Double = "(a, i) => a[i]"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 #alias("_[_]")
 pub fn TypedArray::get(self : TypedArray, index : Int32) -> Double {
   if index < 0 || index >= self.len {
     return 0.0 / 0.0
   }
-  ta_decode(self.name, self.buffer.bytes.val, self.byte_offset + index * ta_bpe(self.name))
+  ta_decode(
+    self.name,
+    self.buffer.bytes.val,
+    self.byte_offset + index * ta_bpe(self.name),
+  )
 }
 
 ///|
 #alias("_[_]=_")
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn TypedArray::set(
   self : TypedArray,
   index : Int32,
   value : Double,
 ) -> Unit = "(a, i, v) => { a[i] = v; }"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 #alias("_[_]=_")
-pub fn TypedArray::set(self : TypedArray, index : Int32, value : Double) -> Unit {
+pub fn TypedArray::set(
+  self : TypedArray,
+  index : Int32,
+  value : Double,
+) -> Unit {
   if index < 0 || index >= self.len {
     return
   }
-  ta_encode_into(self.name, self.buffer.bytes.val, self.byte_offset + index * ta_bpe(self.name), value)
+  ta_encode_into(
+    self.name,
+    self.buffer.bytes.val,
+    self.byte_offset + index * ta_bpe(self.name),
+    value,
+  )
 }
 
 ///|
 /// `array[ index ] | 0`, for index data.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn TypedArray::get_int(
   self : TypedArray,
   index : Int32,
 ) -> Int32 = "(a, i) => a[i] | 0"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub fn TypedArray::get_int(self : TypedArray, index : Int32) -> Int32 {
   ta_to_int32(self.get(index))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn typed_array_set_from(
   array : TypedArray,
   source : JsValue,
@@ -278,7 +301,7 @@ pub fn[A : TypedArrayInit] TypedArray::set_from(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn typed_array_slice(
   array : TypedArray,
   start : Int32,
@@ -303,7 +326,7 @@ pub fn TypedArray::slice(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn typed_array_subarray(
   array : TypedArray,
   start : Int32,
@@ -328,32 +351,33 @@ pub fn TypedArray::subarray(
 }
 
 ///|
-#cfg(target = "js")
-extern "js" fn typed_array_to_fixed(array : TypedArray) -> FixedArray[Double] = "(a) => Array.from(a)" 
+#cfg(target="js")
+extern "js" fn typed_array_to_fixed(array : TypedArray) -> FixedArray[Double] = "(a) => Array.from(a)"
 
 ///|
 /// `Array.from( array )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub fn TypedArray::to_array(self : TypedArray) -> Array[Double] {
   Array::from_fixed_array(typed_array_to_fixed(self))
 }
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub fn TypedArray::to_array(self : TypedArray) -> Array[Double] {
   Array::makei(self.len, i => self.get(i))
 }
 
 ///|
 /// `new array.constructor( array )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn TypedArray::clone(self : TypedArray) -> TypedArray = "(a) => new a.constructor(a)"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub fn TypedArray::clone(self : TypedArray) -> TypedArray {
-  let copied = FixedArray::makei(
-    self.byte_length(),
-    fn(i) { self.buffer.bytes.val[self.byte_offset + i] },
-  )
+  let copied = FixedArray::makei(self.byte_length(), fn(i) {
+    self.buffer.bytes.val[self.byte_offset + i]
+  })
   {
     name: self.name,
     buffer: { bytes: Ref(copied), uuid_cache: Ref(None), },
@@ -373,13 +397,14 @@ pub fn[A : TypedArrayInit] TypedArray::new_like(
 
 ///|
 /// `new array.constructor( buffer )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn TypedArray::new_like_from_buffer(
   self : TypedArray,
   buffer : ArrayBuffer,
 ) -> TypedArray = "(a, b) => new a.constructor(b)"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub fn TypedArray::new_like_from_buffer(
   self : TypedArray,
   buffer : ArrayBuffer,
@@ -393,10 +418,11 @@ pub fn TypedArray::new_like_from_buffer(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn TypedArray::fill(self : TypedArray, value : Double) -> Unit = "(a, v) => a.fill(v)"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub fn TypedArray::fill(self : TypedArray, value : Double) -> Unit {
   for i in 0..<self.len {
     self.set(i, value)
@@ -404,65 +430,71 @@ pub fn TypedArray::fill(self : TypedArray, value : Double) -> Unit {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn TypedArray::buffer(self : TypedArray) -> ArrayBuffer = "(a) => a.buffer"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub fn TypedArray::buffer(self : TypedArray) -> ArrayBuffer {
   self.buffer
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn TypedArray::byte_offset(self : TypedArray) -> Int32 = "(a) => a.byteOffset"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub fn TypedArray::byte_offset(self : TypedArray) -> Int32 {
   self.byte_offset
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn TypedArray::byte_length(self : TypedArray) -> Int32 = "(a) => a.byteLength"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub fn TypedArray::byte_length(self : TypedArray) -> Int32 {
   self.len * ta_bpe(self.name)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn TypedArray::bytes_per_element(self : TypedArray) -> Int32 = "(a) => a.BYTES_PER_ELEMENT"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub fn TypedArray::bytes_per_element(self : TypedArray) -> Int32 {
   ta_bpe(self.name)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn ArrayBuffer::new(byte_length : Int32) -> ArrayBuffer = "(n) => new ArrayBuffer(n)"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub fn ArrayBuffer::new(byte_length : Int32) -> ArrayBuffer {
   {
-    bytes: Ref(FixedArray::makei(byte_length, fn(_i) { (0U).to_byte() })),
+    bytes: Ref(FixedArray::makei(byte_length, fn(_i) { 0U.to_byte() })),
     uuid_cache: Ref(None),
   }
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn ArrayBuffer::byte_length(self : ArrayBuffer) -> Int32 = "(b) => b.byteLength"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub fn ArrayBuffer::byte_length(self : ArrayBuffer) -> Int32 {
   self.bytes.val.length()
 }
 
 ///|
 /// The uuid upstream stores as `buffer._uuid`, generated on first use.
-#cfg(target = "js")
+#cfg(target="js")
 pub fn ArrayBuffer::uuid(self : ArrayBuffer) -> String {
   let holder = JsValue::of(self)
   let existing = holder.get("_uuid")
@@ -475,7 +507,8 @@ pub fn ArrayBuffer::uuid(self : ArrayBuffer) -> String {
   }
 }
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub fn ArrayBuffer::uuid(self : ArrayBuffer) -> String {
   match self.uuid_cache.val {
     Some(u) => u
@@ -493,7 +526,7 @@ pub fn ArrayBuffer::uuid(self : ArrayBuffer) -> String {
 /// conversion semantics applied on every read/write (Float32
 /// rounding, Uint8Clamped rounding, integer wrapping), so views
 /// and reinterpretation behave as in JS.
-#cfg(target = "native")
+#cfg(target="native")
 fn ta_bpe(name : String) -> Int32 {
   match name {
     "Float32Array" | "Uint32Array" | "Int32Array" => 4
@@ -504,29 +537,34 @@ fn ta_bpe(name : String) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ta_read_uint(bytes : FixedArray[Byte], offset : Int32, n : Int32) -> UInt64 {
   let mut v = 0UL
   let mut i = n - 1
   while i >= 0 {
-    v = (v << 8) | (bytes[offset + i].to_uint64())
+    v = (v << 8) | bytes[offset + i].to_uint64()
     i -= 1
   }
   v
 }
 
 ///|
-#cfg(target = "native")
-fn ta_write_uint(bytes : FixedArray[Byte], offset : Int32, n : Int32, v : UInt64) -> Unit {
+#cfg(target="native")
+fn ta_write_uint(
+  bytes : FixedArray[Byte],
+  offset : Int32,
+  n : Int32,
+  v : UInt64,
+) -> Unit {
   for i in 0..<n {
     bytes[offset + i] = ((v >> (i * 8)) & 0xFFUL).to_byte()
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ta_f32_of_bits(bits : UInt32) -> Double {
-  let sign = if (bits >> 31) == 1U { -1.0 } else { 1.0 }
+  let sign = if bits >> 31 == 1U { -1.0 } else { 1.0 }
   let exp = ((bits >> 23) & 0xFFU).reinterpret_as_int()
   let mant = (bits & 0x7FFFFFU).to_int64().to_double()
   if exp == 0 {
@@ -543,7 +581,7 @@ fn ta_f32_of_bits(bits : UInt32) -> Double {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ta_pow2(n : Int32) -> Double {
   let mut r = 1.0
   if n >= 0 {
@@ -551,7 +589,7 @@ fn ta_pow2(n : Int32) -> Double {
       r *= 2.0
     }
   } else {
-    for _ in 0..<(-n) {
+    for _ in 0..<-n {
       r /= 2.0
     }
   }
@@ -559,7 +597,7 @@ fn ta_pow2(n : Int32) -> Double {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ta_wrap_unsigned(v : Double, bits : Int32) -> Double {
   if v != v {
     return 0.0
@@ -567,19 +605,27 @@ fn ta_wrap_unsigned(v : Double, bits : Int32) -> Double {
   let modulus = ta_pow2(bits)
   let t = v.trunc()
   let m = t % modulus
-  if m < 0.0 { m + modulus } else { m }
+  if m < 0.0 {
+    m + modulus
+  } else {
+    m
+  }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ta_wrap_signed(v : Double, bits : Int32) -> Double {
   let u = ta_wrap_unsigned(v, bits)
   let half = ta_pow2(bits - 1)
-  if u >= half { u - ta_pow2(bits) } else { u }
+  if u >= half {
+    u - ta_pow2(bits)
+  } else {
+    u
+  }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ta_clamped_round(v : Double) -> Double {
   if v != v {
     return 0.0
@@ -599,7 +645,7 @@ fn ta_clamped_round(v : Double) -> Double {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ta_convert(name : String, v : Double) -> Double {
   match name {
     "Float32Array" => Float::from_double(v).to_double()
@@ -615,41 +661,57 @@ fn ta_convert(name : String, v : Double) -> Double {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ta_decode(name : String, bytes : FixedArray[Byte], offset : Int32) -> Double {
   match name {
-    "Float32Array" =>
-      ta_f32_of_bits(ta_read_uint(bytes, offset, 4).to_uint())
+    "Float32Array" => ta_f32_of_bits(ta_read_uint(bytes, offset, 4).to_uint())
     "Float64Array" =>
-      ta_read_uint(bytes, offset, 8).reinterpret_as_int64().reinterpret_as_double()
-    "Uint8Array" | "Uint8ClampedArray" =>
-      (bytes[offset].to_uint64()).to_double()
+      ta_read_uint(bytes, offset, 8)
+      .reinterpret_as_int64()
+      .reinterpret_as_double()
+    "Uint8Array" | "Uint8ClampedArray" => bytes[offset].to_uint64().to_double()
     "Uint16Array" => ta_read_uint(bytes, offset, 2).to_double()
-    "Int16Array" => ta_wrap_signed(ta_read_uint(bytes, offset, 2).to_double(), 16)
+    "Int16Array" =>
+      ta_wrap_signed(ta_read_uint(bytes, offset, 2).to_double(), 16)
     "Int8Array" => ta_wrap_signed(ta_read_uint(bytes, offset, 1).to_double(), 8)
-    "Int32Array" => ta_wrap_signed(ta_read_uint(bytes, offset, 4).to_double(), 32)
+    "Int32Array" =>
+      ta_wrap_signed(ta_read_uint(bytes, offset, 4).to_double(), 32)
     _ => ta_read_uint(bytes, offset, 4).to_double()
   }
 }
 
 ///|
-#cfg(target = "native")
-fn ta_encode_into(name : String, bytes : FixedArray[Byte], offset : Int32, v : Double) -> Unit {
+#cfg(target="native")
+fn ta_encode_into(
+  name : String,
+  bytes : FixedArray[Byte],
+  offset : Int32,
+  v : Double,
+) -> Unit {
   let c = ta_convert(name, v)
   match name {
     "Float32Array" =>
-      ta_write_uint(bytes, offset, 4, Float::from_double(c).reinterpret_as_uint().to_uint64())
-    "Float64Array" =>
-      ta_write_uint(bytes, offset, 8, c.reinterpret_as_int64().to_uint64())
+      ta_write_uint(
+        bytes,
+        offset,
+        4,
+        Float::from_double(c).reinterpret_as_uint().to_uint64(),
+      )
+    "Float64Array" => ta_write_uint(bytes, offset, 8, c.reinterpret_as_uint64())
     "Uint16Array" | "Uint32Array" | "Uint8Array" | "Uint8ClampedArray" =>
       ta_write_uint(bytes, offset, ta_bpe(name), c.to_uint64())
     _ =>
-      ta_write_uint(bytes, offset, ta_bpe(name), c.to_int64().to_uint64())
+      ta_write_uint(
+        bytes,
+        offset,
+        ta_bpe(name),
+        c.to_int64().reinterpret_as_uint64(),
+      )
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ta_to_int32(x : Double) -> Int32 {
   if x != x || x == 1.0 / 0.0 || x == -1.0 / 0.0 {
     return 0
@@ -665,7 +727,7 @@ fn ta_to_int32(x : Double) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn typed_array_new_by_name(name : String, init : JsValue) -> TypedArray {
   let bpe = ta_bpe(name)
   match init {
@@ -677,7 +739,7 @@ fn typed_array_new_by_name(name : String, init : JsValue) -> TypedArray {
       {
         name,
         buffer: {
-          bytes: Ref(FixedArray::makei(len * bpe, fn(_i) { (0U).to_byte() })),
+          bytes: Ref(FixedArray::makei(len * bpe, fn(_i) { 0U.to_byte() })),
           uuid_cache: Ref(None),
         },
         byte_offset: 0,
@@ -694,7 +756,9 @@ fn typed_array_new_by_name(name : String, init : JsValue) -> TypedArray {
         )
       }
     ArrV(elems) => {
-      let bytes = FixedArray::makei(elems.length() * bpe, fn(_i) { (0U).to_byte() })
+      let bytes = FixedArray::makei(elems.length() * bpe, fn(_i) {
+        0U.to_byte()
+      })
       let arr : TypedArray = {
         name,
         buffer: { bytes: Ref(bytes), uuid_cache: Ref(None), },
@@ -714,7 +778,7 @@ fn typed_array_new_by_name(name : String, init : JsValue) -> TypedArray {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn typed_array_view_by_name(
   name : String,
   buffer : ArrayBuffer,
@@ -734,8 +798,12 @@ fn typed_array_view_by_name(
 }
 
 ///|
-#cfg(target = "native")
-fn typed_array_set_from(array : TypedArray, source : JsValue, offset : Int32) -> Unit {
+#cfg(target="native")
+fn typed_array_set_from(
+  array : TypedArray,
+  source : JsValue,
+  offset : Int32,
+) -> Unit {
   match source {
     ArrV(elems) => {
       if offset < 0 || offset + elems.length() > array.len {
@@ -761,11 +829,15 @@ fn typed_array_set_from(array : TypedArray, source : JsValue, offset : Int32) ->
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ta_relative_index(index : Int32, len : Int32) -> Int32 {
   if index < 0 {
     let r = len + index
-    if r < 0 { 0 } else { r }
+    if r < 0 {
+      0
+    } else {
+      r
+    }
   } else if index > len {
     len
   } else {
@@ -774,8 +846,12 @@ fn ta_relative_index(index : Int32, len : Int32) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
-fn typed_array_slice(array : TypedArray, start : Int32, end : JsValue) -> TypedArray {
+#cfg(target="native")
+fn typed_array_slice(
+  array : TypedArray,
+  start : Int32,
+  end : JsValue,
+) -> TypedArray {
   let len = array.len
   let s = ta_relative_index(start, len)
   let e = match end {
@@ -783,10 +859,9 @@ fn typed_array_slice(array : TypedArray, start : Int32, end : JsValue) -> TypedA
     _ => len
   }
   let count = if e > s { e - s } else { 0 }
-  let out_bytes = FixedArray::makei(
-    count * ta_bpe(array.name),
-    i => array.buffer.bytes.val[array.byte_offset + s * ta_bpe(array.name) + i],
-  )
+  let out_bytes = FixedArray::makei(count * ta_bpe(array.name), i => {
+    array.buffer.bytes.val[array.byte_offset + s * ta_bpe(array.name) + i]
+  })
   {
     name: array.name,
     buffer: { bytes: Ref(out_bytes), uuid_cache: Ref(None), },
@@ -796,8 +871,12 @@ fn typed_array_slice(array : TypedArray, start : Int32, end : JsValue) -> TypedA
 }
 
 ///|
-#cfg(target = "native")
-fn typed_array_subarray(array : TypedArray, start : Int32, end : JsValue) -> TypedArray {
+#cfg(target="native")
+fn typed_array_subarray(
+  array : TypedArray,
+  start : Int32,
+  end : JsValue,
+) -> TypedArray {
   let len = array.len
   let s = ta_relative_index(start, len)
   let e = match end {
@@ -814,42 +893,42 @@ fn typed_array_subarray(array : TypedArray, start : Int32, end : JsValue) -> Typ
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl JsBox for TypedArray with fn js_box(self : TypedArray) -> JsValue {
   JsValue::TaV(self)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl JsUnbox for TypedArray with fn js_unbox(v : JsValue) -> TypedArray {
   match v {
     JsValue::TaV(ta) => ta
-    ArrV(elems) => typed_array_new_by_name("Float64Array", v)
+    ArrV(_elems) => typed_array_new_by_name("Float64Array", v)
     _ => abort("JsValue cast: expected typed array, got " + v.kind_name())
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl JsBox for ArrayBuffer with fn js_box(self : ArrayBuffer) -> JsValue {
   ArrV(
-    Array::makei(self.bytes.val.length(), i =>
+    Array::makei(self.bytes.val.length(), i => {
       JsValue::NumV(self.bytes.val[i].to_uint64().to_double())
-    ),
+    }),
   )
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl JsUnbox for ArrayBuffer with fn js_unbox(v : JsValue) -> ArrayBuffer {
   match v {
     ArrV(elems) => {
-      let bytes = FixedArray::makei(elems.length(), i =>
+      let bytes = FixedArray::makei(elems.length(), i => {
         match elems[i] {
           NumV(n) => n.to_int64().to_byte()
           _ => abort("JsValue cast: non-byte element in ArrayBuffer")
         }
-      )
+      })
       { bytes: Ref(bytes), uuid_cache: Ref(None), }
     }
     _ => abort("JsValue cast: expected array, got " + v.kind_name())
@@ -857,13 +936,13 @@ pub impl JsUnbox for ArrayBuffer with fn js_unbox(v : JsValue) -> ArrayBuffer {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl TypedArrayInit for JsValue with fn to_js_init(self : JsValue) -> JsValue {
   self
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn ArrayBuffer::to_bytes_copy(self : ArrayBuffer) -> Bytes {
   let raw = self.bytes.val
   let out : Array[Byte] = []
@@ -874,7 +953,7 @@ pub fn ArrayBuffer::to_bytes_copy(self : ArrayBuffer) -> Bytes {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn ArrayBuffer::u64_at(self : ArrayBuffer, index : Int32) -> UInt64 {
   let raw = self.bytes.val
   let base = index * 8
@@ -887,9 +966,8 @@ pub fn ArrayBuffer::u64_at(self : ArrayBuffer, index : Int32) -> UInt64 {
   result
 }
 
-
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn ArrayBuffer::from_shared_ref(
   shared : Ref[FixedArray[Byte]],
 ) -> ArrayBuffer {

@@ -3,7 +3,7 @@
 // FinalizationRegistry).
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native WeakMap round-trip" {
   let m : @webgl.WeakMap[@core.Object3D, Int32] = @webgl.WeakMap::new()
   let key = @core.Object3D::new()
@@ -17,18 +17,20 @@ test "native WeakMap round-trip" {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native WeakRef deref returns the target" {
   let target = @core.Object3D::new()
   let r = @webgl.WeakRef::new(target)
-  assert_eq(r.deref().is_some(), true)
+  assert_true(r.deref() is Some(_))
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native FinalizationRegistry records without firing" {
-  let reg : @webgl.FinalizationRegistry[String] =
-    @webgl.FinalizationRegistry::new(held => ignore(held))
+  let reg : @webgl.FinalizationRegistry[String] = @webgl.FinalizationRegistry::new(held => {
+      ignore(held)
+    },
+  )
   let target = @core.Object3D::new()
   reg.register(target, "held-value", "token-1")
   reg.unregister("token-1")

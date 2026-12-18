@@ -71,12 +71,12 @@ fn[T] stable_sort_range(
 
 ///|
 /// JS `Math.min`, which propagates NaN.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn js_math_min(a : Double, b : Double) -> Double = "Math.min"
 
 ///|
 /// JS `Math.max`, which propagates NaN.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn js_math_max(a : Double, b : Double) -> Double = "Math.max"
 
 ///|
@@ -92,13 +92,13 @@ pub fn[T] truncate_array(array : Array[T], n : Int32) -> Unit {
 /// upstream also leaves `undefined` until a later initialization step assigns them, such
 /// as the modules `WebGLRenderer` creates in `initGLContext`. Reading one before it is
 /// assigned fails as upstream would.
-#cfg(target = "js")
+#cfg(target="js")
 pub fn[T] uninitialized() -> T {
   @core.JsValue::undefined().cast()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_js_try(f : () -> Unit) -> @core.JsValue =
   #|(f) => { try { f(); return undefined; } catch (e) { return String(e); } }
 
@@ -113,36 +113,43 @@ pub fn js_try(f : () -> Unit) -> String? {
 ///|
 /// Native twin: `undefined` has no generic native inhabitant, and the
 /// WebGL renderer that consumes these fields is JS-only on native.
-#cfg(target = "native")
+#cfg(target="native")
 pub fn[T] uninitialized() -> T {
-  abort("three: uninitialized() has no native inhabitant; WebGLRenderer is JS-only on native")
+  abort(
+    "three: uninitialized() has no native inhabitant; WebGLRenderer is JS-only on native",
+  )
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ffi_js_try(f : () -> Unit) -> @core.JsValue {
-  try {
-    f()
-    @core.JsValue::Undefined
-  } catch {
-    _ => @core.JsValue::StrV("error")
-  }
+  // Native callbacks cannot raise, so there is no error to capture.
+  f()
+  @core.JsValue::Undefined
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn js_math_min(a : Double, b : Double) -> Double {
   if a != a || b != b {
     return 0.0 / 0.0
   }
-  if a < b { a } else { b }
+  if a < b {
+    a
+  } else {
+    b
+  }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn js_math_max(a : Double, b : Double) -> Double {
   if a != a || b != b {
     return 0.0 / 0.0
   }
-  if a > b { a } else { b }
+  if a > b {
+    a
+  } else {
+    b
+  }
 }

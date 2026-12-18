@@ -2,62 +2,73 @@
 // mix signed and unsigned results, which `mask` keeps as a Double.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn layers_set_mask(layer : Int32) -> Double = "(l) => ( 1 << l | 0 ) >>> 0"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn layers_set_mask(layer : Int32) -> Double {
   (1UL << (layer & 31)).to_double()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn layers_enable_mask(mask : Double, layer : Int32) -> Double = "(m, l) => m | ( 1 << l | 0 )"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn layers_u32_of(x : Double) -> UInt64 {
   let t = x.trunc()
   let m = t % 4294967296.0
-  if m < 0.0 { (m + 4294967296.0).to_uint64() } else { m.to_uint64() }
+  if m < 0.0 {
+    (m + 4294967296.0).to_uint64()
+  } else {
+    m.to_uint64()
+  }
 }
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn layers_from_u32(v : UInt64) -> Double {
   if v >= 0x80000000UL {
-    (v.to_int64() - 4294967296L).to_double()
+    (v.reinterpret_as_int64() - 4294967296L).to_double()
   } else {
     v.to_double()
   }
 }
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn layers_enable_mask(mask : Double, layer : Int32) -> Double {
   layers_from_u32(layers_u32_of(mask) | (1UL << (layer & 31)))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn layers_toggle_mask(mask : Double, layer : Int32) -> Double = "(m, l) => m ^ ( 1 << l | 0 )"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn layers_toggle_mask(mask : Double, layer : Int32) -> Double {
   layers_from_u32(layers_u32_of(mask) ^ (1UL << (layer & 31)))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn layers_disable_mask(mask : Double, layer : Int32) -> Double = "(m, l) => m & ~ ( 1 << l | 0 )"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn layers_disable_mask(mask : Double, layer : Int32) -> Double {
   layers_from_u32(layers_u32_of(mask) & (0xFFFFFFFFUL ^ (1UL << (layer & 31))))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn layers_masks_overlap(a : Double, b : Double) -> Bool = "(a, b) => ( a & b ) !== 0"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn layers_masks_overlap(a : Double, b : Double) -> Bool {
   (layers_u32_of(a) & layers_u32_of(b)) != 0UL
 }

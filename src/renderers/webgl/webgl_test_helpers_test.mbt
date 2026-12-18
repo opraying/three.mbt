@@ -4,11 +4,11 @@
 // upstream three.js driven through the same mock. See PORTING.md.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let mock_module : @core.JsValue = ffi_mock_gl_module(())
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_mock_create(
   module_ : @core.JsValue,
   options : String,
@@ -16,20 +16,20 @@ extern "js" fn ffi_mock_create(
 
 ///|
 /// A mock context; `options` is the JSON options object of `createMockGL`.
-#cfg(target = "js")
+#cfg(target="js")
 fn mock_gl(options~ : String = "{}") -> @webgl.WebGL2RenderingContext {
   ffi_mock_create(mock_module, options)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_mock_log(
   gl : @webgl.WebGL2RenderingContext,
 ) -> FixedArray[String] = "(gl) => gl.__log.slice()"
 
 ///|
 /// The calls recorded so far, one `name(args)` string each.
-#cfg(target = "js")
+#cfg(target="js")
 fn mock_log(gl : @webgl.WebGL2RenderingContext) -> Array[String] {
   Array::from_fixed_array(ffi_mock_log(gl))
 }
@@ -37,12 +37,12 @@ fn mock_log(gl : @webgl.WebGL2RenderingContext) -> Array[String] {
 ///|
 /// Clears the recorded calls.
 #warnings("-unused_value")
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn mock_clear(gl : @webgl.WebGL2RenderingContext) -> Unit = "(gl) => gl.__clear()"
 
 ///|
 /// Records `# label <JSON of value>`, for results that are not GL calls.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn mock_note(
   gl : @webgl.WebGL2RenderingContext,
   label : String,
@@ -51,7 +51,7 @@ extern "js" fn mock_note(
 
 ///|
 /// `mock_note` for a number.
-#cfg(target = "js")
+#cfg(target="js")
 fn note_num(
   gl : @webgl.WebGL2RenderingContext,
   label : String,
@@ -62,7 +62,7 @@ fn note_num(
 
 ///|
 /// `mock_note` for an integer.
-#cfg(target = "js")
+#cfg(target="js")
 fn note_int(
   gl : @webgl.WebGL2RenderingContext,
   label : String,
@@ -73,7 +73,7 @@ fn note_int(
 
 ///|
 /// `mock_note` for a boolean.
-#cfg(target = "js")
+#cfg(target="js")
 fn note_bool(
   gl : @webgl.WebGL2RenderingContext,
   label : String,
@@ -84,7 +84,7 @@ fn note_bool(
 
 ///|
 /// `mock_note` for a string.
-#cfg(target = "js")
+#cfg(target="js")
 fn note_str(
   gl : @webgl.WebGL2RenderingContext,
   label : String,
@@ -95,7 +95,7 @@ fn note_str(
 
 ///|
 /// `mock_note` for an optional integer; `None` is noted as `null`.
-#cfg(target = "js")
+#cfg(target="js")
 fn note_opt_int(
   gl : @webgl.WebGL2RenderingContext,
   label : String,
@@ -108,16 +108,16 @@ fn note_opt_int(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn diff_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.WEBGL_DIFF === '1'"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_log_json(gl : @webgl.WebGL2RenderingContext) -> String = "(gl) => JSON.stringify(gl.__log)"
 
 ///|
 /// Prints the log for run_diff.mjs when `WEBGL_DIFF=1`; returns the log either way.
-#cfg(target = "js")
+#cfg(target="js")
 fn emit_log(name : String, gl : @webgl.WebGL2RenderingContext) -> Array[String] {
   if diff_enabled() {
     println("@@WEBGL_LOG " + name + " " + ffi_log_json(gl))
@@ -126,7 +126,7 @@ fn emit_log(name : String, gl : @webgl.WebGL2RenderingContext) -> Array[String] 
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_mock_animation_context(
   module_ : @core.JsValue,
   gl : @webgl.WebGL2RenderingContext,
@@ -134,7 +134,7 @@ extern "js" fn ffi_mock_animation_context(
 
 ///|
 /// A `requestAnimationFrame` provider that records into `gl`'s log.
-#cfg(target = "js")
+#cfg(target="js")
 fn mock_animation_context(
   gl : @webgl.WebGL2RenderingContext,
 ) -> @webgl.AnimationFrameProvider {
@@ -143,7 +143,7 @@ fn mock_animation_context(
 
 ///|
 /// Runs the pending animation frames with `time`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn mock_tick(
   context : @webgl.AnimationFrameProvider,
   time : Double,

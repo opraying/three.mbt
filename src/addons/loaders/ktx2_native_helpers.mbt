@@ -2,7 +2,7 @@
 // cache global initializes at package load, so these must never abort).
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_key_equal(a : @core.JsValue, b : @core.JsValue) -> Bool {
   if a.strict_equal(b) {
     return true
@@ -39,10 +39,8 @@ fn ktx2_key_equal(a : @core.JsValue, b : @core.JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
-fn ktx2_weak_entries(
-  map : Ktx2WeakMap,
-) -> Array[@core.JsValue] {
+#cfg(target="native")
+fn ktx2_weak_entries(map : Ktx2WeakMap) -> Array[@core.JsValue] {
   match map.handle.get("__entries") {
     @core.JsValue::ArrV(items) => items
     _ => []
@@ -50,7 +48,7 @@ fn ktx2_weak_entries(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_weak_map_new() -> Ktx2WeakMap {
   let obj : Map[String, @core.JsValue] = Map([])
   obj["__entries"] = @core.JsValue::ArrV([])
@@ -58,7 +56,7 @@ fn ktx2_weak_map_new() -> Ktx2WeakMap {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_weak_map_has(map : Ktx2WeakMap, key : @core.JsValue) -> Bool {
   for entry in ktx2_weak_entries(map) {
     match entry {
@@ -73,11 +71,8 @@ fn ktx2_weak_map_has(map : Ktx2WeakMap, key : @core.JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
-fn ktx2_weak_map_get(
-  map : Ktx2WeakMap,
-  key : @core.JsValue,
-) -> @core.JsValue {
+#cfg(target="native")
+fn ktx2_weak_map_get(map : Ktx2WeakMap, key : @core.JsValue) -> @core.JsValue {
   for entry in ktx2_weak_entries(map) {
     match entry {
       @core.JsValue::ArrV(pair) =>
@@ -91,7 +86,7 @@ fn ktx2_weak_map_get(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_weak_map_set(
   map : Ktx2WeakMap,
   key : @core.JsValue,
@@ -128,19 +123,19 @@ fn ktx2_weak_map_set(
 // message rather than minting a worker URL.
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_console_warn(message : String) -> Unit {
   eprintln(message)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_has_msc_transcoder() -> Bool {
   false
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_navigator_is_linux_desktop() -> Bool {
   false
 }
@@ -150,7 +145,7 @@ fn ktx2_navigator_is_linux_desktop() -> Bool {
 /// ASTC HDR profile counts as unsupported (the raw-texture path only
 /// consults this for Basis UASTC HDR detection, which stays on the
 /// JS/wasm transcoder path anyway).
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_astc_has_hdr_profile(extension : @webgl.GLExtension) -> Bool {
   ignore(extension)
   false
@@ -160,7 +155,7 @@ fn ktx2_astc_has_hdr_profile(extension : @webgl.GLExtension) -> Bool {
 /// Basis-only: called from `KTX2Loader::init` to mint the transcoder
 /// worker's source URL. There is no native Basis transcoder, so this
 /// aborts with a documented message instead of a generic stub abort.
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_create_object_url(body : String) -> String {
   ignore(body)
   abort(
@@ -173,14 +168,14 @@ fn ktx2_create_object_url(body : String) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_revoke_object_url(url : String) -> Unit {
   @base_loaders.js_revoke_object_url(url)
 }
 
 ///|
 /// `b.slice( 0 )`: a copy of the buffer's bytes.
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_array_buffer_slice0(buffer : @core.JsValue) -> @core.JsValue {
   match buffer {
     @core.JsValue::ArrV(elems) => @core.JsValue::ArrV(elems.copy())
@@ -192,7 +187,7 @@ fn ktx2_array_buffer_slice0(buffer : @core.JsValue) -> @core.JsValue {
 ///|
 /// `new Uint8Array( b )`: a native `ArrayBuffer` boxes to `ArrV` of
 /// byte numbers and a typed array to `TaV`.
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_new_uint8_array(buffer : @core.JsValue) -> @core.TypedArray {
   match buffer {
     @core.JsValue::TaV(ta) =>
@@ -217,7 +212,7 @@ fn ktx2_new_uint8_array(buffer : @core.JsValue) -> @core.TypedArray {
 
 ///|
 /// `fn.substring( fn.indexOf( '{' ) + 1, fn.lastIndexOf( '}' ) )`.
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_function_body(source : String) -> String {
   let cs : Array[Char] = source.iter().collect()
   let mut first = -1
@@ -242,7 +237,7 @@ fn ktx2_function_body(source : String) -> String {
 
 ///|
 /// `new <name>( d.buffer, d.byteOffset, d.byteLength / <name>.BYTES_PER_ELEMENT )`.
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_level_view(
   name : String,
   level_data : @core.TypedArray,
@@ -262,7 +257,7 @@ fn ktx2_level_view(
 
 ///|
 /// `d.subarray( s, e )`; fractional bounds truncate as in JS.
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_subarray(
   data : @core.TypedArray,
   start : Double,
@@ -274,7 +269,7 @@ fn ktx2_subarray(
 ///|
 /// `promise.then( f )` with `f` possibly `undefined` (identity), or a
 /// boxed `Ktx2Callback` whose return value becomes the resolution.
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_promise_then(
   promise : @utils.AddonPromise,
   f : @core.JsValue,
@@ -295,7 +290,7 @@ fn ktx2_promise_then(
 ///|
 /// `promise.catch( f )` with `f` possibly `undefined` (the rejection
 /// propagates unchanged, so the promise itself is returned).
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_promise_catch(
   promise : @utils.AddonPromise,
   f : @core.JsValue,
@@ -315,7 +310,7 @@ fn ktx2_promise_catch(
 ///|
 /// `_createTextureFrom`'s destructuring, which throws a `TypeError`
 /// without `data`.
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_destructure_transcode_result(
   transcode_result : @core.JsValue,
 ) -> @core.JsValue {
@@ -342,7 +337,7 @@ fn ktx2_destructure_transcode_result(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_js_length(array : @core.JsValue) -> Int32 {
   match array {
     @core.JsValue::ArrV(elems) => elems.length()
@@ -353,7 +348,7 @@ fn ktx2_js_length(array : @core.JsValue) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_js_at(array : @core.JsValue, i : Int32) -> @core.JsValue {
   match array {
     @core.JsValue::ArrV(elems) =>
@@ -369,7 +364,7 @@ fn ktx2_js_at(array : @core.JsValue, i : Int32) -> @core.JsValue {
 
 ///|
 /// JS `v | 0` (`ToInt32`).
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_native_to_int32(x : Double) -> Int32 {
   if x != x || x == 1.0 / 0.0 || x == -1.0 / 0.0 {
     return 0
@@ -385,7 +380,7 @@ fn ktx2_native_to_int32(x : Double) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ktx2_js_int(value : @core.JsValue) -> Int32 {
   match value {
     @core.JsValue::NumV(n) => ktx2_native_to_int32(n)

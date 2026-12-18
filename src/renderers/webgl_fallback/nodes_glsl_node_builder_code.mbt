@@ -1036,5 +1036,5 @@ pub fn GLSLNodeBuilder::uniform_gpu(
 
 ///|
 /// `string.slice( start, end )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _glsl_js_slice(s : String, start : Int32, end : Int32) -> String = "(s, a, b) => s.slice( a, b )"

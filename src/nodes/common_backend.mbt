@@ -635,7 +635,7 @@ pub(all) struct Backend {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn backend_assign_object(
   parameters : @core.JsValue,
 ) -> @core.JsValue = "(p) => Object.assign( {}, p )"
@@ -1091,18 +1091,18 @@ pub fn Backend::get_occlusion_data(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn backend_new_weak_map() -> @core.JsValue = "() => new WeakMap()"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn backend_weak_map_get(
   map : @core.JsValue,
   key : @core.JsValue,
 ) -> @core.JsValue = "(m, k) => m.get( k )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn backend_weak_map_set(
   map : @core.JsValue,
   key : @core.JsValue,
@@ -1171,7 +1171,7 @@ pub fn Backend::get_clear_color_base(self : Backend) -> Color4 {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn backend_dom_set_engine(
   dom_element : @core.JsValue,
   value : String,
@@ -1522,11 +1522,11 @@ pub fn Backend::delete_bind_group_data(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn backend_nan() -> Double = "() => NaN"
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn backend_assign_object(parameters : @core.JsValue) -> @core.JsValue {
   match parameters {
     @core.JsValue::ObjV(m) => {
@@ -1541,7 +1541,7 @@ fn backend_assign_object(parameters : @core.JsValue) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn backend_dom_set_engine(dom_element : @core.JsValue, value : String) -> Unit {
   match dom_element {
     @core.JsValue::ObjV(m) => m["data-engine"] = @core.JsValue::StrV(value)

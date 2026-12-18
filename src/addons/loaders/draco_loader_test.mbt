@@ -1,5 +1,5 @@
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "DRACOLoader defaults" {
   let loader = @loaders.DRACOLoader::new()
   inspect(
@@ -26,7 +26,7 @@ test "DRACOLoader defaults" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "DRACOLoader decoder paths" {
   let loader = @loaders.DRACOLoader::new()
   let same = loader.set_decoder_path("https://example.com/draco/")
@@ -57,7 +57,7 @@ test "DRACOLoader decoder paths" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "DRACOLoader JS decoder needs the default paths" {
   let loader = @loaders.DRACOLoader::new().set_decoder_path_config(
     "a.js", "b.wasm",

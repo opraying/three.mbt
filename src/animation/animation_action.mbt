@@ -654,21 +654,17 @@ pub fn animation_event_loop_delta(event : @core.Event) -> Double? {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _animation_action_box_store : Array[AnimationAction] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for AnimationAction with fn js_box(
-  self : AnimationAction,
-) -> @core.JsValue {
+#cfg(target="native")
+pub impl @core.JsBox for AnimationAction with fn js_box(self : AnimationAction) -> @core.JsValue {
   @core.jsbox_wrap_value(_animation_action_box_store, self)
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for AnimationAction with fn js_unbox(
-  v : @core.JsValue,
-) -> AnimationAction {
+#cfg(target="native")
+pub impl @core.JsUnbox for AnimationAction with fn js_unbox(v : @core.JsValue) -> AnimationAction {
   @core.jsbox_unwrap_value(_animation_action_box_store, v)
 }

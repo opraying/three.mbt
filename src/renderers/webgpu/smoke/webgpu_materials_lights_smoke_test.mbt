@@ -11,8 +11,13 @@
 // `material_node_cos`), after which the spot case renders lit.
 
 ///|
-#cfg(target = "native")
-fn ml_set_color(material : @core.Material, r : Double, g : Double, b : Double) -> Unit {
+#cfg(target="native")
+fn ml_set_color(
+  material : @core.Material,
+  r : Double,
+  g : Double,
+  b : Double,
+) -> Unit {
   match material.color {
     Some(c) => ignore(c.set(r, g, b))
     None => abort("smoke: material has no color")
@@ -20,7 +25,7 @@ fn ml_set_color(material : @core.Material, r : Double, g : Double, b : Double) -
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ml_sphere_geometry() -> @core.BufferGeometry {
   @geometries.SphereGeometry::new(
     radius=1.0,
@@ -30,7 +35,7 @@ fn ml_sphere_geometry() -> @core.BufferGeometry {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ml_render_mesh(
   renderer : @nodes.Renderer,
   geometry : @core.BufferGeometry,
@@ -41,7 +46,7 @@ fn ml_render_mesh(
   let scene = @core.Scene::new()
   scene.as_scene().environment = env
   let mesh = @core.Mesh::new(
-    geometry=geometry,
+    geometry~,
     material=@core.MaterialSlot::Single(material),
   )
   ignore(scene.add(mesh))
@@ -50,13 +55,15 @@ fn ml_render_mesh(
     match light.as_light().kind {
       @core.LightKind::DirectionalLight(_) =>
         ignore(scene.add(light.light_target()))
-      @core.LightKind::SpotLight(_) =>
-        ignore(scene.add(light.light_target()))
+      @core.LightKind::SpotLight(_) => ignore(scene.add(light.light_target()))
       _ => ()
     }
   }
   let camera = @core.PerspectiveCamera::new(
-    fov=50.0, aspect=1.0, near=0.1, far=100.0,
+    fov=50.0,
+    aspect=1.0,
+    near=0.1,
+    far=100.0,
   )
   ignore(camera.position.set(0.0, 0.0, 3.0))
   camera.look_at(@math.Vector3::new(0.0, 0.0, 0.0))
@@ -68,7 +75,7 @@ fn ml_render_mesh(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ml_render_sphere(
   renderer : @nodes.Renderer,
   material : @core.Material,
@@ -79,21 +86,25 @@ fn ml_render_sphere(
 }
 
 ///|
-#cfg(target = "native")
-fn ml_pixel(px : @core.TypedArray, x : Int, y : Int) -> (Double, Double, Double) {
+#cfg(target="native")
+fn ml_pixel(
+  px : @core.TypedArray,
+  x : Int32,
+  y : Int32,
+) -> (Double, Double, Double) {
   let i = (y * 64 + x) * 4
   (px.get(i), px.get(i + 1), px.get(i + 2))
 }
 
 ///|
-#cfg(target = "native")
-fn ml_lum(px : @core.TypedArray, x : Int, y : Int) -> Double {
+#cfg(target="native")
+fn ml_lum(px : @core.TypedArray, x : Int32, y : Int32) -> Double {
   let (r, g, b) = ml_pixel(px, x, y)
   r * 0.299 + g * 0.587 + b * 0.114
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ml_mean_disc(px : @core.TypedArray) -> (Double, Double, Double) {
   let mut sr = 0.0
   let mut sg = 0.0
@@ -116,7 +127,7 @@ fn ml_mean_disc(px : @core.TypedArray) -> (Double, Double, Double) {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ml_disc_range(px : @core.TypedArray) -> (Double, Double) {
   let mut mn = 1000000.0
   let mut mx = -1.0
@@ -139,7 +150,7 @@ fn ml_disc_range(px : @core.TypedArray) -> (Double, Double) {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ml_max_channel(px : @core.TypedArray) -> Double {
   let mut mx = -1.0
   for y in 0..<64 {
@@ -160,8 +171,8 @@ fn ml_max_channel(px : @core.TypedArray) -> Double {
 }
 
 ///|
-#cfg(target = "native")
-fn ml_nonblack(px : @core.TypedArray) -> Int {
+#cfg(target="native")
+fn ml_nonblack(px : @core.TypedArray) -> Int32 {
   let mut count = 0
   for y in 0..<64 {
     for x in 0..<64 {
@@ -175,24 +186,24 @@ fn ml_nonblack(px : @core.TypedArray) -> Int {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ml_dir_light() -> @core.Object3D {
   ml_dir_light_intensity(2.5)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ml_dir_light_intensity(intensity : Double) -> @core.Object3D {
   let light = @core.DirectionalLight::new(
     color=@math.Color::new(1.0, 1.0, 1.0),
-    intensity=intensity,
+    intensity~,
   )
   ignore(light.position.set(2.0, 3.0, 4.0))
   light
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ml_point_light() -> @core.Object3D {
   let light = @core.PointLight::new(
     color=@math.Color::new(1.0, 1.0, 1.0),
@@ -205,7 +216,7 @@ fn ml_point_light() -> @core.Object3D {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ml_spot_light() -> @core.Object3D {
   let light = @core.SpotLight::new(
     color=@math.Color::new(1.0, 1.0, 1.0),
@@ -221,7 +232,7 @@ fn ml_spot_light() -> @core.Object3D {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ml_hemi_light() -> @core.Object3D {
   @core.HemisphereLight::new(
     sky_color=@math.Color::new(1.0, 1.0, 1.0),
@@ -231,7 +242,7 @@ fn ml_hemi_light() -> @core.Object3D {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ml_grey_standard() -> @core.Material {
   let material = @core.MeshStandardMaterial::new()
   ml_set_color(material, 0.85, 0.85, 0.85)
@@ -241,7 +252,7 @@ fn ml_grey_standard() -> @core.Material {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native MeshBasicMaterial is unlit red-dominant" {
   let (renderer, exec) = pmrem_test_renderer()
   defer exec.destroy()
@@ -261,11 +272,11 @@ test "native MeshBasicMaterial is unlit red-dominant" {
   let (mr0, _, _) = ml_mean_disc(unlit)
   let (mr1, _, _) = ml_mean_disc(lit)
   assert_true(mr0 > 120.0)
-  assert_true((mr1 - mr0 < 15.0) && (mr0 - mr1 < 15.0))
+  assert_true(mr1 - mr0 < 15.0 && mr0 - mr1 < 15.0)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native MeshLambertMaterial is lit green-dominant and dark unlit" {
   let (renderer, exec) = pmrem_test_renderer()
   defer exec.destroy()
@@ -287,7 +298,7 @@ test "native MeshLambertMaterial is lit green-dominant and dark unlit" {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native MeshPhongMaterial is lit blue-dominant and dark unlit" {
   let (renderer, exec) = pmrem_test_renderer()
   defer exec.destroy()
@@ -312,7 +323,7 @@ test "native MeshPhongMaterial is lit blue-dominant and dark unlit" {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native MeshStandardMaterial extremes and envmap" {
   let (renderer, exec) = pmrem_test_renderer()
   defer exec.destroy()
@@ -326,7 +337,12 @@ test "native MeshStandardMaterial extremes and envmap" {
     material.metalness = Some(0.0)
     material
   }
-  let diffuse = ml_render_sphere(renderer, make_diffuse(), [ml_dir_light()], None)
+  let diffuse = ml_render_sphere(
+    renderer,
+    make_diffuse(),
+    [ml_dir_light()],
+    None,
+  )
   let (dr, dg, _) = ml_mean_disc(diffuse)
   assert_true(dr > 70.0)
   assert_true(dr > dg + 20.0)
@@ -357,14 +373,17 @@ test "native MeshStandardMaterial extremes and envmap" {
     material
   }
   let rough_metal = ml_render_sphere(
-    renderer, make_rough_metal(), [ml_dir_light()], Some(env),
+    renderer,
+    make_rough_metal(),
+    [ml_dir_light()],
+    Some(env),
   )
   assert_true(ml_nonblack(rough_metal) > 200)
   assert_true(ml_max_channel(rough_metal) > 70.0)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native MeshPhysicalMaterial clearcoat renders non-black" {
   let (renderer, exec) = pmrem_test_renderer()
   defer exec.destroy()
@@ -378,7 +397,10 @@ test "native MeshPhysicalMaterial clearcoat renders non-black" {
     material
   }
   let coated = ml_render_sphere(
-    renderer, make(1.0), [ml_dir_light_intensity(1.5)], None,
+    renderer,
+    make(1.0),
+    [ml_dir_light_intensity(1.5)],
+    None,
   )
   let (mr, mg, _) = ml_mean_disc(coated)
   let (mn, mx) = ml_disc_range(coated)
@@ -387,7 +409,10 @@ test "native MeshPhysicalMaterial clearcoat renders non-black" {
   assert_true(mr > mg + 20.0)
   assert_true(mx - mn > 30.0)
   let plain = ml_render_sphere(
-    renderer, make(0.0), [ml_dir_light_intensity(1.5)], None,
+    renderer,
+    make(0.0),
+    [ml_dir_light_intensity(1.5)],
+    None,
   )
   assert_true(ml_nonblack(plain) > 300)
   // Measured on Metal: cc1 max channel 255 vs cc0 143 — the sharp
@@ -396,7 +421,7 @@ test "native MeshPhysicalMaterial clearcoat renders non-black" {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native MeshNormalMaterial encodes view normals" {
   let (renderer, exec) = pmrem_test_renderer()
   defer exec.destroy()
@@ -416,7 +441,7 @@ test "native MeshNormalMaterial encodes view normals" {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native lights brighten a standard sphere vs unlit" {
   let (renderer, exec) = pmrem_test_renderer()
   defer exec.destroy()
@@ -450,19 +475,17 @@ test "native lights brighten a standard sphere vs unlit" {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native directional shadow darkens lit ground at 64x64" {
-  let exec = try {
-    @WebGPUNative.WgpuExecutor::new()
-  } catch {
+  let exec = @WebGPUNative.WgpuExecutor::new() catch {
     _ => abort("smoke: no native GPU executor available")
   }
   defer exec.destroy()
   let device = @gpu.GPUDevice::from_native(@webgpu_api.GpuDevice::new(exec))
-  let renderer = @webgpu.WebGPURenderer::new(device=device)
+  let renderer = @webgpu.WebGPURenderer::new(device~)
   renderer.shadow_map.enabled = true
   let init_error : Ref[String?] = Ref(Some("pending"))
-  renderer.init(on_done=e => { init_error.val = e })
+  renderer.init(on_done=e => init_error.val = e)
   assert_eq(init_error.val, None)
   let build = (cast_shadow : Bool) => {
     let scene = @core.Scene::new()
@@ -502,7 +525,10 @@ test "native directional shadow darkens lit ground at 64x64" {
     )
     ignore(scene.add(ambient))
     let camera = @core.PerspectiveCamera::new(
-      fov=55.0, aspect=1.0, near=0.1, far=100.0,
+      fov=55.0,
+      aspect=1.0,
+      near=0.1,
+      far=100.0,
     )
     ignore(camera.position.set(0.0, 3.4, 7.0))
     camera.look_at(@math.Vector3::new(0.0, 0.6, 0.0))
@@ -547,7 +573,7 @@ test "native directional shadow darkens lit ground at 64x64" {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native basic geometries render non-black" {
   let (renderer, exec) = pmrem_test_renderer()
   defer exec.destroy()
@@ -558,7 +584,11 @@ test "native basic geometries render non-black" {
   }
   let geometries : Array[@core.BufferGeometry] = [
     @geometries.BoxGeometry::new(width=1.4, height=1.4, depth=1.4),
-    @geometries.CylinderGeometry::new(radius_top=0.8, radius_bottom=0.8, height=1.6),
+    @geometries.CylinderGeometry::new(
+      radius_top=0.8,
+      radius_bottom=0.8,
+      height=1.6,
+    ),
     @geometries.TorusGeometry::new(radius=0.8, tube=0.32),
     @geometries.PlaneGeometry::new(width=2.0, height=2.0),
     @geometries.CircleGeometry::new(radius=1.0),

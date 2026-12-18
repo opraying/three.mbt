@@ -214,7 +214,7 @@ fn gltf_three_attribute_name(name : String) -> String {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn gltf_to_lower_case(s : String) -> String = "(s) => s.toLowerCase()"
 
 ///|

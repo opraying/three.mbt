@@ -808,7 +808,7 @@ pub fn GLTFParser::load_texture_image(
 
 ///|
 /// `o[ k ]` with any key value.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn gltf_index_any(object : JsValue, key : JsValue) -> JsValue = "(o, k) => o[k]"
 
 ///|
@@ -977,7 +977,7 @@ pub fn GLTFParser::assign_texture(
 
 ///|
 /// `v > 0`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn gltf_greater_than_zero(v : JsValue) -> Bool = "(v) => v > 0"
 
 ///|

@@ -22,7 +22,7 @@
 // All scenes are 64x64 and read back through pmrem_test_read.
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn mss_count_diff(
   a : @core.TypedArray,
   b : @core.TypedArray,
@@ -44,7 +44,7 @@ fn mss_count_diff(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn mss_lit_count(px : @core.TypedArray) -> Int32 {
   let mut lit = 0
   for i in 0..<(64 * 64) {
@@ -57,7 +57,7 @@ fn mss_lit_count(px : @core.TypedArray) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn mss_max(px : @core.TypedArray) -> Double {
   let mut mx = -1.0
   for i in 0..<(64 * 64) {
@@ -73,7 +73,7 @@ fn mss_max(px : @core.TypedArray) -> Double {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn mss_render(
   renderer : @nodes.Renderer,
   scene : @core.Object3D,
@@ -87,10 +87,13 @@ fn mss_render(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn mss_camera() -> @core.Object3D {
   let camera = @core.PerspectiveCamera::new(
-    fov=60.0, aspect=1.0, near=0.1, far=100.0
+    fov=60.0,
+    aspect=1.0,
+    near=0.1,
+    far=100.0,
   )
   camera.position.z = 3.0
   camera.look_at(@math.Vector3::new(0.0, 0.0, 0.0))
@@ -98,7 +101,7 @@ fn mss_camera() -> @core.Object3D {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn mss_standard(r : Double, g : Double, b : Double) -> @core.Material {
   let material = @core.MeshStandardMaterial::new()
   match material.color {
@@ -111,27 +114,32 @@ fn mss_standard(r : Double, g : Double, b : Double) -> @core.Material {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn mss_lights(scene : @core.Object3D) -> Unit {
   let sun = @core.DirectionalLight::new(
-    color=@math.Color::new(1.0, 1.0, 1.0), intensity=3.0
+    color=@math.Color::new(1.0, 1.0, 1.0),
+    intensity=3.0,
   )
   ignore(sun.position.set(0.5, 1.5, 2.0))
   ignore(scene.add(sun))
   let ambient = @core.AmbientLight::new(
-    color=@math.Color::new(0.5, 0.5, 0.55), intensity=0.6
+    color=@math.Color::new(0.5, 0.5, 0.55),
+    intensity=0.6,
   )
   ignore(scene.add(ambient))
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native morph target influence 1 vs 0 moves pixels" {
   let (renderer, exec) = pmrem_test_renderer()
   defer exec.destroy()
 
   let geometry = @geometries.PlaneGeometry::new(
-    width=2.0, height=1.0, width_segments=8.0, height_segments=8.0
+    width=2.0,
+    height=1.0,
+    width_segments=8.0,
+    height_segments=8.0,
   )
   let position = match geometry.get_attribute("position") {
     Some(@core.GeometryAttribute::Buffer(a)) => a
@@ -151,26 +159,20 @@ test "native morph target influence 1 vs 0 moves pixels" {
     morph_normals.push(0.0)
     morph_normals.push(0.7071)
   }
-  geometry.morph_attributes.set(
-    "position",
-    [
-      @core.GeometryAttribute::Buffer(
-        @core.Float32BufferAttribute::new(morph_positions, 3),
-      )
-    ]
-  )
-  geometry.morph_attributes.set(
-    "normal",
-    [
-      @core.GeometryAttribute::Buffer(
-        @core.Float32BufferAttribute::new(morph_normals, 3),
-      )
-    ]
-  )
+  geometry.morph_attributes.set("position", [
+    @core.GeometryAttribute::Buffer(
+      @core.Float32BufferAttribute::new(morph_positions, 3),
+    ),
+  ])
+  geometry.morph_attributes.set("normal", [
+    @core.GeometryAttribute::Buffer(
+      @core.Float32BufferAttribute::new(morph_normals, 3),
+    ),
+  ])
 
   let mesh = @core.Mesh::new(
-    geometry=geometry,
-    material=@core.MaterialSlot::Single(mss_standard(0.85, 0.25, 0.1))
+    geometry~,
+    material=@core.MaterialSlot::Single(mss_standard(0.85, 0.25, 0.1)),
   )
   let scene = @core.Scene::new()
   ignore(scene.add(mesh))
@@ -203,7 +205,7 @@ test "native morph target influence 1 vs 0 moves pixels" {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native skinned mesh bone rotation bends pixels" {
   let (renderer, exec) = pmrem_test_renderer()
   defer exec.destroy()
@@ -211,7 +213,10 @@ test "native skinned mesh bone rotation bends pixels" {
   // Plane strip along X: left vertices follow bone 0, right vertices
   // follow bone 1, the centre column blends 50/50.
   let geometry = @geometries.PlaneGeometry::new(
-    width=2.0, height=0.6, width_segments=4.0, height_segments=1.0
+    width=2.0,
+    height=0.6,
+    width_segments=4.0,
+    height_segments=1.0,
   )
   let position = match geometry.get_attribute("position") {
     Some(@core.GeometryAttribute::Buffer(a)) => a
@@ -239,21 +244,23 @@ test "native skinned mesh bone rotation bends pixels" {
   }
   ignore(
     geometry.set_attribute(
-      "skinIndex", @core.Uint16BufferAttribute::new(skin_index, 4)
-    )
+      "skinIndex",
+      @core.Uint16BufferAttribute::new(skin_index, 4),
+    ),
   )
   ignore(
     geometry.set_attribute(
-      "skinWeight", @core.Float32BufferAttribute::new(skin_weight, 4)
-    )
+      "skinWeight",
+      @core.Float32BufferAttribute::new(skin_weight, 4),
+    ),
   )
 
   let root = @core.Bone::new()
   let child = @core.Bone::new()
   ignore(root.add(child))
   let mesh = @core.SkinnedMesh::new(
-    geometry=geometry,
-    material=@core.MaterialSlot::Single(mss_standard(0.9, 0.35, 0.1))
+    geometry~,
+    material=@core.MaterialSlot::Single(mss_standard(0.9, 0.35, 0.1)),
   )
   ignore(mesh.add(root))
   mesh.update_matrix_world(force=true)
@@ -291,16 +298,17 @@ test "native skinned mesh bone rotation bends pixels" {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn mss_triangle_scene() -> (@core.Object3D, @core.Object3D) {
   let geometry = @core.BufferGeometry::new()
   ignore(
     geometry.set_attribute(
       "position",
       @core.Float32BufferAttribute::new(
-        [-0.5, -0.5, 0.0, 0.5, -0.5, 0.0, 0.0, 0.5, 0.0], 3
-      )
-    )
+        [-0.5, -0.5, 0.0, 0.5, -0.5, 0.0, 0.0, 0.5, 0.0],
+        3,
+      ),
+    ),
   )
   let material = @core.MeshBasicMaterial::new()
   match material.color {
@@ -308,7 +316,8 @@ fn mss_triangle_scene() -> (@core.Object3D, @core.Object3D) {
     None => abort("smoke: material has no color")
   }
   let mesh = @core.Mesh::new(
-    geometry=geometry, material=@core.MaterialSlot::Single(material)
+    geometry~,
+    material=@core.MaterialSlot::Single(material),
   )
   let scene = @core.Scene::new()
   ignore(scene.add(mesh))
@@ -316,7 +325,7 @@ fn mss_triangle_scene() -> (@core.Object3D, @core.Object3D) {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native MSAA render target samples=4 resolves non-black" {
   let (renderer, exec) = pmrem_test_renderer()
   defer exec.destroy()
@@ -351,18 +360,16 @@ test "native MSAA render target samples=4 resolves non-black" {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native renderer antialias keeps samples=4, MSAA target resolves" {
-  let exec = try {
-    @WebGPUNative.WgpuExecutor::new()
-  } catch {
+  let exec = @WebGPUNative.WgpuExecutor::new() catch {
     _ => abort("smoke: no native GPU executor available")
   }
   defer exec.destroy()
   let device = @gpu.GPUDevice::from_native(@webgpu_api.GpuDevice::new(exec))
-  let renderer = @webgpu.WebGPURenderer::new(device=device, antialias=true)
+  let renderer = @webgpu.WebGPURenderer::new(device~, antialias=true)
   let init_error : Ref[String?] = Ref(Some("pending"))
-  renderer.init(on_done=e => { init_error.val = e })
+  renderer.init(on_done=e => init_error.val = e)
   match init_error.val {
     Some(e) => abort("smoke: renderer init failed: " + e)
     None => ()

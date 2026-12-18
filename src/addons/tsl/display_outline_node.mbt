@@ -1,7 +1,7 @@
 // examples/jsm/tsl/display/OutlineNode.js
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn outline_node_math_round(x : Double) -> Double = "Math.round"
 
 ///|

@@ -113,17 +113,17 @@ pub extend PlaneHelper with @core.Object3DExtension::{
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _plane_helper_box_store : Array[PlaneHelper] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for PlaneHelper with fn js_box(self : PlaneHelper) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_plane_helper_box_store, self, "PlaneHelper")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsUnbox for PlaneHelper with fn js_unbox(v : @core.JsValue) -> PlaneHelper {
   @core.jsbox_unwrap_value(_plane_helper_box_store, v)
 }

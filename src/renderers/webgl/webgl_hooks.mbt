@@ -234,11 +234,11 @@ pub fn set_interleaved_buffer_source(
 ///|
 /// Native identity boxing for the addon source trait objects held in
 /// the registration WeakMaps above.
-#cfg(target = "native")
+#cfg(target="native")
 let _light_probe_grid_source_store : Array[&LightProbeGridSource] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsBox for &LightProbeGridSource with fn js_box(
   self : &LightProbeGridSource,
 ) -> @core.JsValue {
@@ -246,7 +246,7 @@ pub impl @core.JsBox for &LightProbeGridSource with fn js_box(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for &LightProbeGridSource with fn js_unbox(
   v : @core.JsValue,
 ) -> &LightProbeGridSource {
@@ -254,11 +254,11 @@ pub impl @core.JsUnbox for &LightProbeGridSource with fn js_unbox(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _sun_light_shadow_source_store : Array[&SunLightShadowSource] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsBox for &SunLightShadowSource with fn js_box(
   self : &SunLightShadowSource,
 ) -> @core.JsValue {
@@ -266,7 +266,7 @@ pub impl @core.JsBox for &SunLightShadowSource with fn js_box(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for &SunLightShadowSource with fn js_unbox(
   v : @core.JsValue,
 ) -> &SunLightShadowSource {

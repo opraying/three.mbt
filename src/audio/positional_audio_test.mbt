@@ -1,7 +1,7 @@
 // Upstream test/unit/src/audio/PositionalAudio.tests.js.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "PositionalAudio: Extending" {
   let ctx = mock_audio()
   let object = @audio.PositionalAudio::new(@audio.AudioListener::new())
@@ -14,7 +14,7 @@ test "PositionalAudio: Extending" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "PositionalAudio: Instancing" {
   let ctx = mock_audio()
   let object = @audio.PositionalAudio::new(@audio.AudioListener::new())

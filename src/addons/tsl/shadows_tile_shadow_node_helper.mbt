@@ -73,7 +73,7 @@ fn tile_shadow_node_helper_material(mesh : @core.Object3D) -> @core.Material {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn tile_shadow_node_helper_math_floor(x : Double) -> Double = "Math.floor"
 
 ///|
@@ -232,17 +232,21 @@ pub fn TileShadowNodeHelper::debug_meshes(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _tile_shadow_node_helper_box_store : Array[TileShadowNodeHelper] = []
 
 ///|
-#cfg(target = "native")
-impl @core.JsBox for TileShadowNodeHelper with fn js_box(self : TileShadowNodeHelper) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_tile_shadow_node_helper_box_store, self, "TileShadowNodeHelper")
+#cfg(target="native")
+impl @core.JsBox for TileShadowNodeHelper with fn js_box(
+  self : TileShadowNodeHelper,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _tile_shadow_node_helper_box_store, self, "TileShadowNodeHelper",
+  )
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsUnbox for TileShadowNodeHelper with fn js_unbox(v : @core.JsValue) -> TileShadowNodeHelper {
   @core.jsbox_unwrap_value(_tile_shadow_node_helper_box_store, v)
 }

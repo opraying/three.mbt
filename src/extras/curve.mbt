@@ -9,7 +9,7 @@
 
 ///|
 /// The vector operations curves need, implemented by `@math.Vector2` and `@math.Vector3`.
-#cfg(target = "js")
+#cfg(target="js")
 pub trait CurveVector {
   /// `new Vector2()` or `new Vector3()`.
   fn zero() -> Self
@@ -37,7 +37,8 @@ pub trait CurveVector {
   fn frenet_tangent_at(Curve[Self], Double) -> @math.Vector3
 }
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub trait CurveVector: @core.JsBox {
   /// `new Vector2()` or `new Vector3()`.
   fn zero() -> Self
@@ -335,10 +336,11 @@ let curve_epsilon : Double = 2.220446049250313e-16
 let curve_two_pi : Double = 3.141592653589793 * 2.0
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn curve_math_floor(x : Double) -> Double = "Math.floor"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn curve_math_floor(x : Double) -> Double {
   x.floor()
 }

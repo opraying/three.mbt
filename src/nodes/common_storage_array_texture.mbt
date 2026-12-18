@@ -73,17 +73,15 @@ fn _storage_array_texture_set_size3(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _storage_array_texture_box_store : Array[StorageArrayTexture] = []
 
 ///|
-#cfg(target = "native")
-impl @core.JsBox for StorageArrayTexture with fn js_box(self : StorageArrayTexture) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_storage_array_texture_box_store, self, "StorageArrayTexture")
-}
-
-///|
-#cfg(target = "native")
-impl @core.JsUnbox for StorageArrayTexture with fn js_unbox(v : @core.JsValue) -> StorageArrayTexture {
-  @core.jsbox_unwrap_value(_storage_array_texture_box_store, v)
+#cfg(target="native")
+impl @core.JsBox for StorageArrayTexture with fn js_box(
+  self : StorageArrayTexture,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _storage_array_texture_box_store, self, "StorageArrayTexture",
+  )
 }

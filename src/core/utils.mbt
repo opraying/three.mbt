@@ -2,52 +2,63 @@
 // (see PORTING.md) so that one file changes when a real `utils` exists.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn utils_math_max(a : Double, b : Double) -> Double = "Math.max"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn utils_math_max(a : Double, b : Double) -> Double {
   @math.js_max_semantics(a, b)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn utils_math_round(a : Double) -> Double = "Math.round"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn utils_math_round(a : Double) -> Double {
   if a != a || a == 1.0 / 0.0 || a == -1.0 / 0.0 {
     return a
   }
   let r = (a + 0.5).floor()
-  if r == 0.0 && a < 0.0 { -0.0 } else { r }
+  if r == 0.0 && a < 0.0 {
+    -0.0
+  } else {
+    r
+  }
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn utils_is_finite(a : Double) -> Bool = "isFinite"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn utils_is_finite(a : Double) -> Bool {
   a == a && a != 1.0 / 0.0 && a != -1.0 / 0.0
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn utils_performance_now() -> Double = "() => performance.now()"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 extern "C" fn three_perf_now_ms() -> Double = "mbt_three_perf_now_ms"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 let _perf_mock_now : Ref[Double?] = Ref(None)
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub fn utils_performance_set_mock(now : Double?) -> Unit {
   _perf_mock_now.val = now
 }
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub fn utils_performance_advance_mock(delta : Double) -> Unit {
   match _perf_mock_now.val {
     Some(t) => _perf_mock_now.val = Some(t + delta)
@@ -55,7 +66,8 @@ pub fn utils_performance_advance_mock(delta : Double) -> Unit {
   }
 }
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn utils_performance_now() -> Double {
   match _perf_mock_now.val {
     Some(t) => t

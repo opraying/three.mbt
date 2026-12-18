@@ -4,21 +4,22 @@
 // `zstd_native_wbtest.mbt`.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn fflate_test_try(f : () -> Unit) -> String = "(f) => { try { f(); return 'ok'; } catch (e) { return e.message + ' code=' + e.code; } }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn fflate_test_text(a : @core.TypedArray) -> String = "(a) => new TextDecoder().decode(a)"
 
 ///|
+#cfg(target="js")
 let fflate_test_hello : Array[Int32] = [
   120, 156, 203, 72, 205, 201, 201, 87, 200, 192, 32, 171, 114, 50, 147, 0, 152,
   120, 10, 130,
 ]
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "unzlib_sync inflates a zlib stream" {
   let out = unzlib_sync(@core.TypedArray::uint8(fflate_test_hello))
   assert_eq(fflate_test_text(out), "hello hello hello hello zlib")
@@ -26,7 +27,7 @@ test "unzlib_sync inflates a zlib stream" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "unzlib_sync throws fflate's errors" {
   assert_eq(
     fflate_test_try(() => ignore(unzlib_sync(@core.TypedArray::uint8(0)))),

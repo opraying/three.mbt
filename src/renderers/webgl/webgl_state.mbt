@@ -323,6 +323,7 @@ pub(all) struct BoundTexture {
 }
 
 ///|
+
 ///|
 /// program -> (uniforms group id -> block index) mapping value.
 pub struct UboMapping {
@@ -408,7 +409,7 @@ fn WebGLState::set_current_premultiplied(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn webgl_state_parse_version(gl_version : String) -> Double =
   #|(v) => {
   #|  if (v.indexOf('WebGL') !== -1) return parseFloat(/^WebGL (\d)/.exec(v)[1]);
@@ -1616,21 +1617,17 @@ pub fn WebGLState::reset(self : WebGLState) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _ubo_mapping_box_store : Array[UboMapping] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for UboMapping with fn js_box(
-  self : UboMapping,
-) -> @core.JsValue {
+#cfg(target="native")
+pub impl @core.JsBox for UboMapping with fn js_box(self : UboMapping) -> @core.JsValue {
   @core.jsbox_wrap_value(_ubo_mapping_box_store, self)
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for UboMapping with fn js_unbox(
-  v : @core.JsValue,
-) -> UboMapping {
+#cfg(target="native")
+pub impl @core.JsUnbox for UboMapping with fn js_unbox(v : @core.JsValue) -> UboMapping {
   @core.jsbox_unwrap_value(_ubo_mapping_box_store, v)
 }

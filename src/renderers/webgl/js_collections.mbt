@@ -4,28 +4,29 @@
 // Values must not be `Option`, `Unit` or anything else whose JS form can be `undefined`.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 #external
 type JsWeakMap
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 struct JsWeakMap {
   entries : Array[(@core.JsValue, @core.JsValue)]
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_weak_map_new() -> JsWeakMap = "() => new WeakMap()"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_weak_map_get(
   map : JsWeakMap,
   key : @core.JsValue,
 ) -> @core.JsValue = "(m, k) => m.get(k)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_weak_map_set(
   map : JsWeakMap,
   key : @core.JsValue,
@@ -33,11 +34,11 @@ extern "js" fn js_weak_map_set(
 ) -> Unit = "(m, k, v) => { m.set(k, v); }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_weak_map_has(map : JsWeakMap, key : @core.JsValue) -> Bool = "(m, k) => m.has(k)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_weak_map_delete(map : JsWeakMap, key : @core.JsValue) -> Unit = "(m, k) => { m.delete(k); }"
 
 ///|
@@ -55,7 +56,7 @@ pub fn[K, V] WeakMap::new() -> WeakMap[K, V] {
 
 ///|
 /// `map.get( key )`; `undefined` is `None`.
-#cfg(target = "js")
+#cfg(target="js")
 pub fn[K, V] WeakMap::get(self : WeakMap[K, V], key : K) -> V? {
   let value = js_weak_map_get(self.map, @core.JsValue::of(key))
   if value.is_undefined() {
@@ -67,54 +68,56 @@ pub fn[K, V] WeakMap::get(self : WeakMap[K, V], key : K) -> V? {
 
 ///|
 /// `map.set( key, value )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub fn[K, V] WeakMap::set(self : WeakMap[K, V], key : K, value : V) -> Unit {
   js_weak_map_set(self.map, @core.JsValue::of(key), @core.JsValue::of(value))
 }
 
 ///|
 /// `map.has( key )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub fn[K, V] WeakMap::has(self : WeakMap[K, V], key : K) -> Bool {
   js_weak_map_has(self.map, @core.JsValue::of(key))
 }
 
 ///|
 /// `map.delete( key )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub fn[K, V] WeakMap::delete(self : WeakMap[K, V], key : K) -> Unit {
   js_weak_map_delete(self.map, @core.JsValue::of(key))
 }
 
 ///|
 /// A JS `WeakRef` to a `T`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type WeakRef[T]
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
+#warnings("-unused_type_variable")
 pub struct WeakRef[T] {
   handle : @core.JsValue
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_weak_ref_new(target : @core.JsValue) -> @core.JsValue = "(t) => new WeakRef(t)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_weak_ref_deref(ref_ : @core.JsValue) -> @core.JsValue = "(r) => r.deref()"
 
 ///|
 /// `new WeakRef( target )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub fn[T] WeakRef::new(target : T) -> WeakRef[T] {
   ffi_weak_ref_new(@core.JsValue::of(target)).cast()
 }
 
 ///|
 /// `ref.deref()`; a collected target is `None`.
-#cfg(target = "js")
+#cfg(target="js")
 pub fn[T] WeakRef::deref(self : WeakRef[T]) -> T? {
   let value = ffi_weak_ref_deref(@core.JsValue::of(self))
   if value.is_undefined() {
@@ -126,23 +129,25 @@ pub fn[T] WeakRef::deref(self : WeakRef[T]) -> T? {
 
 ///|
 /// A JS `FinalizationRegistry` whose held values are `H`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type FinalizationRegistry[H]
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
+#warnings("-unused_type_variable")
 pub struct FinalizationRegistry[H] {
   handle : @core.JsValue
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_finalization_registry_new(
   callback : (@core.JsValue) -> Unit,
 ) -> @core.JsValue = "(f) => new FinalizationRegistry(f)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_finalization_registry_register(
   registry : @core.JsValue,
   target : @core.JsValue,
@@ -151,7 +156,7 @@ extern "js" fn ffi_finalization_registry_register(
 ) -> Unit = "(r, t, h, k) => r.register(t, h, k)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_finalization_registry_unregister(
   registry : @core.JsValue,
   token : @core.JsValue,
@@ -159,7 +164,7 @@ extern "js" fn ffi_finalization_registry_unregister(
 
 ///|
 /// `new FinalizationRegistry( callback )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub fn[H] FinalizationRegistry::new(
   callback : (H) -> Unit,
 ) -> FinalizationRegistry[H] {
@@ -168,7 +173,7 @@ pub fn[H] FinalizationRegistry::new(
 
 ///|
 /// `registry.register( target, held, token )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub fn[H, T, K] FinalizationRegistry::register(
   self : FinalizationRegistry[H],
   target : T,
@@ -185,7 +190,7 @@ pub fn[H, T, K] FinalizationRegistry::register(
 
 ///|
 /// `registry.unregister( token )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub fn[H, K] FinalizationRegistry::unregister(
   self : FinalizationRegistry[H],
   token : K,
@@ -196,9 +201,8 @@ pub fn[H, K] FinalizationRegistry::unregister(
   )
 }
 
-
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_key_equal(a : @core.JsValue, b : @core.JsValue) -> Bool {
   if a.strict_equal(b) {
     return true
@@ -237,13 +241,13 @@ fn js_key_equal(a : @core.JsValue, b : @core.JsValue) -> Bool {
 
 ///|
 /// Native `WeakMap` over a typed side table (identity via `strict_equal`).
-#cfg(target = "native")
+#cfg(target="native")
 fn js_weak_map_new() -> JsWeakMap {
   { entries: [], }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_weak_map_get(map : JsWeakMap, key : @core.JsValue) -> @core.JsValue {
   for (k2, v) in map.entries {
     if js_key_equal(k2, key) {
@@ -254,7 +258,7 @@ fn js_weak_map_get(map : JsWeakMap, key : @core.JsValue) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_weak_map_set(
   map : JsWeakMap,
   key : @core.JsValue,
@@ -270,7 +274,7 @@ fn js_weak_map_set(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_weak_map_has(map : JsWeakMap, key : @core.JsValue) -> Bool {
   for (k2, _) in map.entries {
     if js_key_equal(k2, key) {
@@ -281,7 +285,7 @@ fn js_weak_map_has(map : JsWeakMap, key : @core.JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_weak_map_delete(map : JsWeakMap, key : @core.JsValue) -> Unit {
   let mut i = 0
   while i < map.entries.length() {
@@ -294,19 +298,17 @@ fn js_weak_map_delete(map : JsWeakMap, key : @core.JsValue) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn[K : @core.JsBox, V : @core.JsBox] WeakMap::set(
   self : WeakMap[K, V],
   key : K,
   value : V,
 ) -> Unit {
-  js_weak_map_set(
-    self.map, @core.JsValue::of(key), @core.JsValue::of(value),
-  )
+  js_weak_map_set(self.map, @core.JsValue::of(key), @core.JsValue::of(value))
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn[K : @core.JsBox, V : @core.JsUnbox] WeakMap::get(
   self : WeakMap[K, V],
   key : K,
@@ -320,13 +322,13 @@ pub fn[K : @core.JsBox, V : @core.JsUnbox] WeakMap::get(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn[K : @core.JsBox, V] WeakMap::has(self : WeakMap[K, V], key : K) -> Bool {
   js_weak_map_has(self.map, @core.JsValue::of(key))
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn[K : @core.JsBox, V] WeakMap::delete(
   self : WeakMap[K, V],
   key : K,
@@ -337,21 +339,22 @@ pub fn[K : @core.JsBox, V] WeakMap::delete(
 ///|
 /// Native `WeakRef` registry: targets are held strongly (no GC
 /// finalization on native — documented divergence), by index.
-#cfg(target = "native")
+#cfg(target="native")
 let _weak_ref_targets : Array[@core.JsValue] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ffi_weak_ref_new(target : @core.JsValue) -> @core.JsValue {
   _weak_ref_targets.push(target)
   let obj : Map[String, @core.JsValue] = Map([])
-  obj["$weakref"] =
-    @core.JsValue::NumV((_weak_ref_targets.length() - 1).to_double())
+  obj["$weakref"] = @core.JsValue::NumV(
+    (_weak_ref_targets.length() - 1).to_double(),
+  )
   @core.JsValue::ObjV(obj)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ffi_weak_ref_deref(ref_ : @core.JsValue) -> @core.JsValue {
   match ref_ {
     @core.JsValue::ObjV(m) =>
@@ -364,29 +367,27 @@ fn ffi_weak_ref_deref(ref_ : @core.JsValue) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
-pub impl[T] @core.JsBox for WeakRef[T] with fn js_box(
-  self : WeakRef[T],
-) -> @core.JsValue {
+#cfg(target="native")
+pub impl[T] @core.JsBox for WeakRef[T] with fn js_box(self : WeakRef[T]) -> @core.JsValue {
   self.handle
 }
 
 ///|
-#cfg(target = "native")
-pub impl[T] @core.JsUnbox for WeakRef[T] with fn js_unbox(
-  v : @core.JsValue,
-) -> WeakRef[T] {
+#cfg(target="native")
+pub impl[T] @core.JsUnbox for WeakRef[T] with fn js_unbox(v : @core.JsValue) -> WeakRef[
+  T,
+] {
   { handle: v, }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn[T : @core.JsBox] WeakRef::new(target : T) -> WeakRef[T] {
   { handle: ffi_weak_ref_new(@core.JsValue::of(target)), }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn[T : @core.JsUnbox] WeakRef::deref(self : WeakRef[T]) -> T? {
   let value = ffi_weak_ref_deref(self.handle)
   if value.is_undefined() {
@@ -399,27 +400,28 @@ pub fn[T : @core.JsUnbox] WeakRef::deref(self : WeakRef[T]) -> T? {
 ///|
 /// Native `FinalizationRegistry`: entries are recorded but the
 /// callback never fires (no GC finalization on native).
-#cfg(target = "native")
+#cfg(target="native")
 let _fin_callbacks : Array[(@core.JsValue) -> Unit] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _fin_entries : Array[(Int32, @core.JsValue)] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ffi_finalization_registry_new(
   callback : (@core.JsValue) -> Unit,
 ) -> @core.JsValue {
   _fin_callbacks.push(callback)
   let obj : Map[String, @core.JsValue] = Map([])
-  obj["$finreg"] =
-    @core.JsValue::NumV((_fin_callbacks.length() - 1).to_double())
+  obj["$finreg"] = @core.JsValue::NumV(
+    (_fin_callbacks.length() - 1).to_double(),
+  )
   @core.JsValue::ObjV(obj)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ffi_fin_reg_id(registry : @core.JsValue) -> Int32 {
   match registry {
     @core.JsValue::ObjV(m) =>
@@ -432,7 +434,7 @@ fn ffi_fin_reg_id(registry : @core.JsValue) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ffi_finalization_registry_register(
   registry : @core.JsValue,
   _target : @core.JsValue,
@@ -443,7 +445,7 @@ fn ffi_finalization_registry_register(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ffi_finalization_registry_unregister(
   registry : @core.JsValue,
   token : @core.JsValue,
@@ -461,7 +463,7 @@ fn ffi_finalization_registry_unregister(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl[H] @core.JsBox for FinalizationRegistry[H] with fn js_box(
   self : FinalizationRegistry[H],
 ) -> @core.JsValue {
@@ -469,7 +471,7 @@ pub impl[H] @core.JsBox for FinalizationRegistry[H] with fn js_box(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl[H] @core.JsUnbox for FinalizationRegistry[H] with fn js_unbox(
   v : @core.JsValue,
 ) -> FinalizationRegistry[H] {
@@ -477,17 +479,15 @@ pub impl[H] @core.JsUnbox for FinalizationRegistry[H] with fn js_unbox(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn[H : @core.JsUnbox] FinalizationRegistry::new(
   callback : (H) -> Unit,
 ) -> FinalizationRegistry[H] {
-  {
-    handle: ffi_finalization_registry_new(held => callback(held.cast())),
-  }
+  { handle: ffi_finalization_registry_new(held => callback(held.cast())), }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn[H : @core.JsBox, T : @core.JsBox, K : @core.JsBox] FinalizationRegistry::register(
   self : FinalizationRegistry[H],
   target : T,
@@ -503,7 +503,7 @@ pub fn[H : @core.JsBox, T : @core.JsBox, K : @core.JsBox] FinalizationRegistry::
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn[H, K : @core.JsBox] FinalizationRegistry::unregister(
   self : FinalizationRegistry[H],
   token : K,
@@ -513,7 +513,7 @@ pub fn[H, K : @core.JsBox] FinalizationRegistry::unregister(
 
 ///|
 /// A `WeakMap` value boxed whole (its entry pairs, already boxed).
-#cfg(target = "native")
+#cfg(target="native")
 pub impl[K, V] @core.JsBox for WeakMap[K, V] with fn js_box(
   self : WeakMap[K, V],
 ) -> @core.JsValue {
@@ -523,7 +523,7 @@ pub impl[K, V] @core.JsBox for WeakMap[K, V] with fn js_box(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl[K, V] @core.JsUnbox for WeakMap[K, V] with fn js_unbox(
   v : @core.JsValue,
 ) -> WeakMap[K, V] {

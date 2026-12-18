@@ -3,11 +3,12 @@
 
 ///|
 /// `WebGPURenderer` of WebGPURenderer.Nodes.js.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type WebGPURendererNodes
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct WebGPURendererNodes {
   handle : @core.JsValue
 }

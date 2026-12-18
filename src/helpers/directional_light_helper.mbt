@@ -172,17 +172,23 @@ pub extend DirectionalLightHelper with @core.Object3DExtension::{
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _directional_light_helper_box_store : Array[DirectionalLightHelper] = []
 
 ///|
-#cfg(target = "native")
-impl @core.JsBox for DirectionalLightHelper with fn js_box(self : DirectionalLightHelper) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_directional_light_helper_box_store, self, "DirectionalLightHelper")
+#cfg(target="native")
+impl @core.JsBox for DirectionalLightHelper with fn js_box(
+  self : DirectionalLightHelper,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _directional_light_helper_box_store, self, "DirectionalLightHelper",
+  )
 }
 
 ///|
-#cfg(target = "native")
-impl @core.JsUnbox for DirectionalLightHelper with fn js_unbox(v : @core.JsValue) -> DirectionalLightHelper {
+#cfg(target="native")
+impl @core.JsUnbox for DirectionalLightHelper with fn js_unbox(
+  v : @core.JsValue,
+) -> DirectionalLightHelper {
   @core.jsbox_unwrap_value(_directional_light_helper_box_store, v)
 }

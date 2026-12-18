@@ -3,7 +3,7 @@
 // become extension flags.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "WebGLRenderTarget Extending" {
   let object = @webgl.WebGLRenderTarget::new()
   assert_true(object.has_extension_flag("isWebGLRenderTarget"))
@@ -26,7 +26,7 @@ test "WebGLRenderTarget Extending" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "WebGLRenderTarget Instancing and dispose" {
   let object = @webgl.WebGLRenderTarget::new()
   inspect(object.width, content="1")
@@ -42,7 +42,7 @@ test "WebGLRenderTarget Instancing and dispose" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "WebGL3DRenderTarget Extending" {
   let object = @webgl.WebGL3DRenderTarget::new()
   assert_true(object.has_extension_flag("isWebGLRenderTarget"))
@@ -68,7 +68,7 @@ test "WebGL3DRenderTarget Extending" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "WebGLArrayRenderTarget Extending" {
   let object = @webgl.WebGLArrayRenderTarget::new()
   assert_true(object.has_extension_flag("isWebGLRenderTarget"))
@@ -89,7 +89,7 @@ test "WebGLArrayRenderTarget Extending" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "WebGLCubeRenderTarget Extending" {
   let object = @webgl.WebGLCubeRenderTarget::new()
   assert_true(object.has_extension_flag("isWebGLRenderTarget"))
@@ -108,7 +108,7 @@ test "WebGLCubeRenderTarget Extending" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "WebGLCubeRenderTarget Instancing" {
   let object = @webgl.WebGLCubeRenderTarget::new(size=8)
   inspect(object.width, content="8")

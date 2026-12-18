@@ -2,11 +2,12 @@
 
 ///|
 /// Marker for `ComputePipeline`; `new` returns a `Pipeline`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type ComputePipeline
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct ComputePipeline {
   handle : @core.JsValue
 }

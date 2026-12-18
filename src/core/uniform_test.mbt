@@ -22,7 +22,7 @@ test "Uniform clone" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn test_clonable() -> @core.JsValue =
   #|() => ({ n: 1, clone() { return { n: 2 }; } })
 
@@ -40,12 +40,12 @@ test "Uniform clone of an opaque value calls its clone" {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn test_clonable() -> @core.JsValue {
   let obj : Map[String, @core.JsValue] = Map([])
   obj["n"] = @core.JsValue::NumV(1.0)
   obj["clone"] = @core.JsValue::JsonFnV(fn() {
-    Json::object({"n": Json::number(2)})
+    Json::object({ "n": Json::number(2) })
   })
   @core.JsValue::ObjV(obj)
 }

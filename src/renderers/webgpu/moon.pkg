@@ -1,6 +1,6 @@
 import {
   "opraying/three/core",
-  "opraying/three/loaders" @loaders,
+  "opraying/three/loaders",
   "opraying/three/math",
   "opraying/three/nodes",
   "opraying/three/renderers/gpu",
@@ -8,5 +8,6 @@ import {
   "opraying/three/renderers/webgl_fallback",
 }
 
-warnings = "-79"
+// some imports are only referenced by target-gated code
 
+warnings = "-79-unused_package"

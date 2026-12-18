@@ -3,7 +3,7 @@
 
 ///|
 /// CASES of harness/scenarios/programs_common.cjs, verbatim.
-#cfg(target = "js")
+#cfg(target="js")
 let programs_cases_json : String =
   #|[
   #|{"label":"basic","material":"MeshBasicMaterial"},
@@ -93,12 +93,12 @@ let programs_cases_json : String =
   #|]
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn grid_json_parse(text : String) -> @core.JsValue = "(s) => JSON.parse(s)"
 
 ///|
 /// The mock canvas of programs_common.cjs (`createCanvas`).
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn grid_canvas(
   gl : @webgl.WebGL2RenderingContext,
   width : Int32,
@@ -112,22 +112,22 @@ extern "js" fn grid_canvas(
 
 ///|
 /// JS `a < b` on strings, for `Array.prototype.sort`'s default order.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn grid_js_compare(a : String, b : String) -> Double = "(a, b) => a < b ? -1 : a > b ? 1 : 0"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn grid_js_string(value : @core.JsValue) -> String = "(v) => String(v)"
 
 ///|
 /// `gl.__log` of another mock, noted as one value.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn grid_log_value(
   gl : @webgl.WebGL2RenderingContext,
 ) -> @core.JsValue = "(gl) => gl.__log.slice()"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn grid_get(spec : Json, key : String) -> Json? {
   match spec {
     Object(map) => map.get(key)
@@ -136,7 +136,7 @@ fn grid_get(spec : Json, key : String) -> Json? {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn grid_number(j : Json) -> Double {
   match j {
     Number(n, ..) => n
@@ -145,7 +145,7 @@ fn grid_number(j : Json) -> Double {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn grid_int(spec : Json, key : String, default : Int32) -> Int32 {
   match grid_get(spec, key) {
     Some(j) => grid_number(j).to_int()
@@ -154,13 +154,13 @@ fn grid_int(spec : Json, key : String, default : Int32) -> Int32 {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn grid_bool(spec : Json, key : String) -> Bool {
   grid_get(spec, key) is Some(True)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn grid_string(j : Json) -> String {
   match j {
     String(s) => s
@@ -169,7 +169,7 @@ fn grid_string(j : Json) -> String {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn grid_entries(spec : Json, key : String) -> Array[(String, Json)] {
   match grid_get(spec, key) {
     Some(Object(map)) => map.iter().collect()
@@ -178,7 +178,7 @@ fn grid_entries(spec : Json, key : String) -> Array[(String, Json)] {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 struct GridSetup {
   gl : @webgl.WebGL2RenderingContext
   renderer : @webgl.WebGLRenderer
@@ -187,7 +187,7 @@ struct GridSetup {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn grid_setup(
   gl : @webgl.WebGL2RenderingContext,
   logarithmic~ : Bool = false,
@@ -217,7 +217,7 @@ fn grid_setup(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn grid_texture(spec : Json) -> @core.Texture {
   let t = if grid_bool(spec, "video") {
     @core.VideoTexture::new(@core.JsValue::object())
@@ -237,7 +237,7 @@ fn grid_texture(spec : Json) -> @core.Texture {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn grid_env_texture(kind : String) -> @core.Texture {
   if kind == "pmrem" {
     let t = @core.Texture::new()
@@ -263,7 +263,7 @@ fn grid_env_texture(kind : String) -> @core.Texture {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn grid_geometry(spec : Json) -> @core.BufferGeometry {
   let g = @core.BufferGeometry::new()
   let names = match grid_get(spec, "attributes") {
@@ -298,7 +298,7 @@ fn grid_geometry(spec : Json) -> @core.BufferGeometry {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn grid_object(
   kind : String,
   g : @core.BufferGeometry,
@@ -339,7 +339,7 @@ fn grid_object(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn grid_lights_state(
   extensions : @webgl.WebGLExtensions,
   spec : Json?,
@@ -371,7 +371,7 @@ fn grid_lights_state(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn grid_material(type_ : String) -> @core.Material {
   match type_ {
     "MeshBasicMaterial" => @core.MeshBasicMaterial::new()
@@ -397,7 +397,7 @@ fn grid_material(type_ : String) -> @core.Material {
 
 ///|
 /// `material[ k ] = v` for the scalar properties the grid sets.
-#cfg(target = "js")
+#cfg(target="js")
 fn grid_set(material : @core.Material, k : String, v : Json) -> Unit {
   let b = v is True
   match k {
@@ -433,7 +433,7 @@ fn grid_set(material : @core.Material, k : String, v : Json) -> Unit {
 
 ///|
 /// `material[ k ] = texture`.
-#cfg(target = "js")
+#cfg(target="js")
 fn grid_set_map(
   material : @core.Material,
   k : String,
@@ -473,43 +473,43 @@ fn grid_set_map(
 
 ///|
 /// A registered `LightProbeGrid` stand-in: only `texture` is read.
-#cfg(target = "js")
+#cfg(target="js")
 struct GridProbe {
   texture : @core.Texture?
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @webgl.LightProbeGridSource for GridProbe with fn texture(self) {
   self.texture
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @webgl.LightProbeGridSource for GridProbe with fn bounding_box(_) {
   @math.Box3::new()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @webgl.LightProbeGridSource for GridProbe with fn resolution(_) {
   @math.Vector3::new(1.0, 1.0, 1.0)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @webgl.LightProbeGridSource for GridProbe with fn priority(_) {
   0.0
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn grid_or_false(v : String?) -> String {
   v.unwrap_or("false")
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn grid_opt_int(v : Int32?, none : String) -> String {
   match v {
     Some(n) => n.to_string()
@@ -519,7 +519,7 @@ fn grid_opt_int(v : Int32?, none : String) -> String {
 
 ///|
 /// The keys of a plain object in JS order (array indices first), as `Object.keys`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn grid_js_key_order(
   keys : FixedArray[String],
 ) -> FixedArray[String] =
@@ -527,7 +527,7 @@ extern "js" fn grid_js_key_order(
 
 ///|
 /// `digest( p )` of programs_grid.mjs.
-#cfg(target = "js")
+#cfg(target="js")
 fn grid_digest(p : @webgl.WebGLProgramParameters, stage_base : Int32) -> String {
   let entries : Array[(String, String)] = [
     ("shaderID", p.shader_id.unwrap_or("undefined")),
@@ -714,7 +714,7 @@ fn grid_digest(p : @webgl.WebGLProgramParameters, stage_base : Int32) -> String 
 
 ///|
 /// `normalizeKey( key, p )` of programs_grid.mjs.
-#cfg(target = "js")
+#cfg(target="js")
 fn grid_normalize_key(
   key : String,
   p : @webgl.WebGLProgramParameters,
@@ -730,11 +730,11 @@ fn grid_normalize_key(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn grid_js_number(s : String) -> Double = "(s) => Number(s)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff programs_grid" {
   let gl = mock_gl(
     options="{\"extensions\":[\"EXT_color_buffer_float\",\"WEBGL_multi_draw\",\"KHR_parallel_shader_compile\",\"EXT_clip_control\",\"WEBGL_clip_cull_distance\"],\"canvas\":{\"width\":64,\"height\":32}}",
@@ -994,7 +994,7 @@ test "diff programs_grid" {
 
 ///|
 /// `compile( R, material )` of programs_errors.mjs.
-#cfg(target = "js")
+#cfg(target="js")
 fn errors_compile(r : GridSetup, material : @core.Material) -> Unit {
   let g = r.gl
   let object = @core.Mesh::new(
@@ -1033,7 +1033,7 @@ fn errors_compile(r : GridSetup, material : @core.Material) -> Unit {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff programs_errors" {
   let source = Array::makei(20, fn(i) { "line \{i + 1}" }).join("\n")
   let canvas = "\"canvas\":{\"width\":64,\"height\":32}"

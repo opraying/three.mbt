@@ -3,48 +3,48 @@
 // audio_diff harness when AUDIO_DIFF=1 and returns the log for ordinary assertions.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_diff_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.AUDIO_DIFF === '1'"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_create_mock(
   module_ : @core.JsValue,
   options : String,
 ) -> @audio.AudioContext = "(m, o) => m.createMockAudio(JSON.parse(o))"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_set_time(ctx : @audio.AudioContext, t : Double) -> Unit = "(c, t) => c.__setTime(t)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_set_now(ctx : @audio.AudioContext, ms : Double) -> Unit = "(c, t) => c.__setNow(t)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_buffer(
   ctx : @audio.AudioContext,
   duration : Double,
 ) -> @audio.AudioBuffer = "(c, d) => c.__buffer(d)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_media_element(ctx : @audio.AudioContext) -> @core.JsValue = "(c) => c.__mediaElement()"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_media_stream(ctx : @audio.AudioContext) -> @core.JsValue = "(c) => c.__mediaStream()"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_end(
   ctx : @audio.AudioContext,
   node : @audio.AudioNode,
 ) -> Unit = "(c, n) => c.__end(n)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_note(
   ctx : @audio.AudioContext,
   label : String,
@@ -52,42 +52,42 @@ extern "js" fn ffi_note(
 ) -> Unit = "(c, l, v) => c.__note(l, v)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_install_window(
   ctx : @audio.AudioContext,
   kind : String,
 ) -> Unit = "(c, k) => c.__installWindow(k)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_capture_console(ctx : @audio.AudioContext) -> Unit = "(c) => c.__captureConsole()"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_finish(ctx : @audio.AudioContext) -> FixedArray[String] = "(c) => c.__finish().slice()"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_json(log : FixedArray[String]) -> String = "(l) => JSON.stringify(l)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_create_filter(ctx : @audio.AudioContext) -> @audio.AudioNode = "(c) => c.createBiquadFilter()"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_create_oscillator(
   ctx : @audio.AudioContext,
 ) -> @audio.AudioNode = "(c) => c.createOscillator()"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_same(a : @core.JsValue, b : @core.JsValue) -> Bool = "(a, b) => a === b"
 
 ///|
 /// A fresh recording mock, installed as the shared context, with `performance.now()` at 0
 /// and three.js warnings recorded in the log. `options` is the JSON of the mock's options.
-#cfg(target = "js")
+#cfg(target="js")
 fn mock_audio(options~ : String = "{}") -> @audio.AudioContext {
   let ctx = ffi_create_mock(ffi_mock_audio_module(), options)
   @audio.AudioContext::set_context(ctx)
@@ -97,7 +97,7 @@ fn mock_audio(options~ : String = "{}") -> @audio.AudioContext {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn note(
   ctx : @audio.AudioContext,
   label : String,
@@ -107,26 +107,26 @@ fn note(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn note_num(ctx : @audio.AudioContext, label : String, value : Double) -> Unit {
   ffi_note(ctx, label, @core.JsValue::of(value))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn note_bool(ctx : @audio.AudioContext, label : String, value : Bool) -> Unit {
   ffi_note(ctx, label, @core.JsValue::of(value))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn note_str(ctx : @audio.AudioContext, label : String, value : String) -> Unit {
   ffi_note(ctx, label, @core.JsValue::of(value))
 }
 
 ///|
 /// Notes the playback state upstream keeps on an `Audio`.
-#cfg(target = "js")
+#cfg(target="js")
 fn note_state(
   ctx : @audio.AudioContext,
   label : String,
@@ -140,7 +140,7 @@ fn note_state(
 
 ///|
 /// Ends the scenario: restores the patched globals and returns the log.
-#cfg(target = "js")
+#cfg(target="js")
 fn emit_log(name : String, ctx : @audio.AudioContext) -> Array[String] {
   let log = ffi_finish(ctx)
   if ffi_diff_enabled() {
@@ -151,7 +151,7 @@ fn emit_log(name : String, ctx : @audio.AudioContext) -> Array[String] {
 
 ///|
 /// Ends a unit test that is not a differential scenario: restores the globals, returns the log.
-#cfg(target = "js")
+#cfg(target="js")
 fn finish_log(ctx : @audio.AudioContext) -> Array[String] {
   Array::from_fixed_array(ffi_finish(ctx))
 }

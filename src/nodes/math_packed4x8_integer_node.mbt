@@ -66,7 +66,7 @@ pub impl NodeClass for Packed4x8IntegerNode with fn generate_node_type(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn packed4x8_integer_node_native() -> Bool =
   #|() => typeof navigator !== 'undefined' && navigator.gpu !== undefined &&
   #|  navigator.gpu.wgslLanguageFeatures !== undefined &&

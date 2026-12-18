@@ -5,25 +5,18 @@
 let _material_id : Ref[Int32] = Ref(0)
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn material_infinity() -> Double = "() => Infinity"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn material_infinity() -> Double {
   1.0 / 0.0
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn material_function_to_string(f : JsValue) -> String = "(f) => f.toString()"
-
-#cfg(target = "native")
-fn material_function_to_string(_f : JsValue) -> String {
-  // JS `Function.prototype.toString` has no native equivalent:
-  // function-valued material hooks cannot be source-generated
-  // on the native target (documented degradation).
-  ""
-}
 
 ///|
 /// A value passed to `Material::set_values`. `Number` also holds hex colors and constants.
@@ -1802,16 +1795,15 @@ pub fn Material::dispose(self : Material) -> Unit {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn material_callback_string(cb : (ShaderObject, JsValue) -> Unit) -> String {
   material_function_to_string(JsValue::of(cb))
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn material_callback_string(_cb : (ShaderObject, JsValue) -> Unit) -> String {
-  // No Function.prototype.toString on native (see
-  // material_function_to_string); report an arrow-function
+  // No Function.prototype.toString on native; report an arrow-function
   // placeholder so cache keys still distinguish callbacks.
   "() => {}"
 }

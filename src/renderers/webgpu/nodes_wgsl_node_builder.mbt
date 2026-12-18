@@ -183,7 +183,7 @@ let _wgsl_reserved_keywords : Map[String, Bool] = Map::from_array(
 ///|
 /// `diagnostics`: `diagnostic( off, derivative_uniformity );` except in Firefox and Deno
 /// (decided at module load from `navigator.userAgent`).
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgsl_diagnostics_js() -> String =
   #|() => {
   #|  let diagnostics = '';
@@ -1303,7 +1303,7 @@ fn WGSLNodeBuilder::_include(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn _wgsl_diagnostics_js() -> String {
   "diagnostic( off, derivative_uniformity );\n"
 }

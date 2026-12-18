@@ -16,12 +16,12 @@ pub struct WebGLEnvironments {
 
 ///|
 /// `image && image.height > 0` for a DOM image.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn webgl_environments_dom_has_height(image : @core.JsValue) -> Bool = "(i) => !!(i && i.height > 0)"
 
 ///|
 /// `image[ i ] !== undefined` for a DOM value.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn webgl_environments_dom_has_index(
   image : @core.JsValue,
   i : Int32,

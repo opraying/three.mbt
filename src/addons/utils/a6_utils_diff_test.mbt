@@ -5,7 +5,7 @@
 
 ///|
 /// The harness helpers of common.js (diff/addons/utils_env), embedded verbatim.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn a6_common() -> @core.JsValue =
   #|() =>
   #|// Shared by both sides (embedded verbatim in the MoonBit tests as an extern).
@@ -35,19 +35,19 @@ extern "js" fn a6_common() -> @core.JsValue =
   #|})()
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let a6u_common : @core.JsValue = a6_common()
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn a6u_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.A6_DIFF === '1'"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn a6u_canon(c : @core.JsValue, value : @core.JsValue) -> String = "(c, v) => c.canon(v)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn a6u_data_raw_fixed(
   c : @core.JsValue,
   seed : Int32,
@@ -58,7 +58,7 @@ extern "js" fn a6u_data_raw_fixed(
 ) -> FixedArray[Double] = "(c, s, n, k, o, f) => c.data(s, n, k, o, f)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6u_data_raw(
   c : @core.JsValue,
   seed : Int32,
@@ -71,11 +71,11 @@ fn a6u_data_raw(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn a6u_rng_raw(c : @core.JsValue, seed : Int32) -> () -> Double = "(c, s) => c.rng(s)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6u_data(
   seed : Int32,
   n : Int32,
@@ -87,7 +87,7 @@ fn a6u_data(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6u_emit(name : String, value : @core.JsValue) -> Unit {
   let s = a6u_canon(a6u_common, value)
   if a6u_enabled() {
@@ -96,19 +96,19 @@ fn a6u_emit(name : String, value : @core.JsValue) -> Unit {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn[T] a6u_rows(rows : Array[Array[T]]) -> @core.JsValue {
   @core.JsValue::from_array(rows.map(row => @core.JsValue::from_array(row)))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn[T] a6u_js(value : T) -> @core.JsValue {
   @core.JsValue::of(value)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6u_xyz(vs : Array[@math.Vector3]) -> Array[Double] {
   let out = []
   for v in vs {
@@ -120,13 +120,13 @@ fn a6u_xyz(vs : Array[@math.Vector3]) -> Array[Double] {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6u_array(a : @core.TypedArray) -> Array[Double] {
   a.to_array()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "a6 utils: ColorUtils and GeometryUtils" {
   let r = []
   let mut k = 0.0
@@ -191,7 +191,7 @@ test "a6 utils: ColorUtils and GeometryUtils" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "a6 utils: SortUtils" {
   let r = []
   for n in [0, 1, 2, 5, 32, 33, 64, 100, 257, 1000, 5000] {
@@ -254,7 +254,7 @@ test "a6 utils: SortUtils" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6u_instanced(count : Int32, seed : Int32) -> @core.Object3D {
   let r = a6u_rng_raw(a6u_common, seed)
   let im = @core.InstancedMesh::new(
@@ -286,13 +286,13 @@ fn a6u_instanced(count : Int32, seed : Int32) -> @core.Object3D {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6u_geometry(o : @core.Object3D) -> @core.BufferGeometry {
   o.get_geometry().unwrap()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6u_material(o : @core.Object3D) -> @core.Material {
   match o.get_material() {
     Some(Single(m)) => m
@@ -301,7 +301,7 @@ fn a6u_material(o : @core.Object3D) -> @core.Material {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "a6 utils: SceneUtils" {
   // createMeshesFromInstancedMesh
   let im = a6u_instanced(4, 11)

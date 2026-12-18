@@ -1,11 +1,12 @@
 // Upstream src/core/Uniform.js.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uniform_clone_other(value : JsValue) -> JsValue =
   #|(v) => ( v === null || v === undefined || v.clone === undefined ) ? v : v.clone()
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn uniform_clone_other(value : JsValue) -> JsValue {
   // JS: `v.clone ? v.clone() : v`. Native objects carry an
   // optional "clone" JsonFnV returning the clone as Json.

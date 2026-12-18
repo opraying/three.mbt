@@ -1,23 +1,21 @@
 // Tests parse tiny RGBE files (flat and run-length encoded) against upstream's values.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn hdr_test_buffer(bytes : Array[Int32]) -> @core.JsValue {
   @core.JsValue::of(@core.TypedArray::uint8(bytes).buffer())
 }
 
 ///|
-#cfg(target = "js")
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn hdr_test_try(f : () -> Unit) -> String = "(f) => { try { f(); return 'ok'; } catch (e) { return e.name + ': ' + e.message; } }"
 
 ///|
-#cfg(target = "js")
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn hdr_test_get(o : @core.JsValue, k : String) -> @core.JsValue = "(o, k) => o[k]"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let hdr_test_flat : Array[Int32] = [
   35, 63, 82, 65, 68, 73, 65, 78, 67, 69, 10, 70, 79, 82, 77, 65, 84, 61, 51, 50,
   45, 98, 105, 116, 95, 114, 108, 101, 95, 114, 103, 98, 101, 10, 71, 65, 77, 77,
@@ -29,7 +27,7 @@ let hdr_test_flat : Array[Int32] = [
 ]
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let hdr_test_rle : Array[Int32] = [
   35, 63, 82, 71, 66, 69, 10, 70, 79, 82, 77, 65, 84, 61, 51, 50, 45, 98, 105, 116,
   95, 114, 108, 101, 95, 114, 103, 98, 101, 10, 10, 45, 89, 32, 49, 32, 43, 88, 32,
@@ -38,7 +36,7 @@ let hdr_test_rle : Array[Int32] = [
 ]
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "HDRLoader parses flat RGBE as upstream" {
   let half = HDRLoader::new().parse(hdr_test_buffer(hdr_test_flat))
   assert_eq(half.width, Some(8))
@@ -80,7 +78,7 @@ test "HDRLoader parses flat RGBE as upstream" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "HDRLoader decodes run-length scanlines as upstream" {
   let float = HDRLoader::new()
     .set_data_type(@core.FloatType)
@@ -96,7 +94,7 @@ test "HDRLoader decodes run-length scanlines as upstream" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "HDRLoader throws upstream's errors" {
   assert_eq(
     hdr_test_try(() => ignore(HDRLoader::new().parse(hdr_test_buffer([])))),

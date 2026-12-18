@@ -405,17 +405,17 @@ pub fn SkyMesh::new() -> @core.Object3D {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _sky_mesh_box_store : Array[SkyMesh] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for SkyMesh with fn js_box(self : SkyMesh) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_sky_mesh_box_store, self, "SkyMesh")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsUnbox for SkyMesh with fn js_unbox(v : @core.JsValue) -> SkyMesh {
   @core.jsbox_unwrap_value(_sky_mesh_box_store, v)
 }

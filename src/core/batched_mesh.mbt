@@ -111,7 +111,7 @@ let _batched_mesh_mesh : Object3D = Mesh::new()
 let _batched_mesh_intersects : Array[Intersection] = []
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn batched_mesh_copy_within(
   array : TypedArray,
   target : Int32,
@@ -122,7 +122,7 @@ extern "js" fn batched_mesh_copy_within(
 ///|
 /// Native `TypedArray.prototype.copyWithin`: snapshot the source
 /// range first (overlap-safe, like the JS builtin).
-#cfg(target = "native")
+#cfg(target="native")
 fn batched_mesh_copy_within(
   array : TypedArray,
   target : Int32,
@@ -133,7 +133,11 @@ fn batched_mesh_copy_within(
   let rel = fn(index : Int32) -> Int32 {
     if index < 0 {
       let r = len + index
-      if r < 0 { 0 } else { r }
+      if r < 0 {
+        0
+      } else {
+        r
+      }
     } else if index > len {
       len
     } else {

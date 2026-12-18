@@ -3,11 +3,12 @@
 
 ///|
 /// Marker for `StorageBufferAttribute`; `new` returns a core `BufferAttribute`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type StorageBufferAttribute
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct StorageBufferAttribute {
   handle : @core.JsValue
 }

@@ -75,7 +75,7 @@ pub impl @core.MaterialExtension for NodeMaterialInstance with fn custom_program
 /// `copyProperties( target, source )`: every own property except `uuid`, `version` and
 /// the listeners (and the identity fields here: `id`, `type`, the class). Node
 /// properties are not copied: they read through to the node material.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn node_material_instance_copy_properties(
   target : @core.Material,
   source : @core.Material,
@@ -90,7 +90,7 @@ extern "js" fn node_material_instance_copy_properties(
 ///|
 /// `cloneUserData( userData )`: copies the first level, cloning values such as colors
 /// and sharing textures.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn node_material_instance_clone_user_data(
   user_data : @core.JsValue,
 ) -> @core.JsValue =
@@ -137,17 +137,15 @@ pub fn NodeMaterialInstance::of(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _node_material_instance_box_store : Array[NodeMaterialInstance] = []
 
 ///|
-#cfg(target = "native")
-impl @core.JsBox for NodeMaterialInstance with fn js_box(self : NodeMaterialInstance) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_node_material_instance_box_store, self, "NodeMaterialInstance")
-}
-
-///|
-#cfg(target = "native")
-impl @core.JsUnbox for NodeMaterialInstance with fn js_unbox(v : @core.JsValue) -> NodeMaterialInstance {
-  @core.jsbox_unwrap_value(_node_material_instance_box_store, v)
+#cfg(target="native")
+impl @core.JsBox for NodeMaterialInstance with fn js_box(
+  self : NodeMaterialInstance,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _node_material_instance_box_store, self, "NodeMaterialInstance",
+  )
 }

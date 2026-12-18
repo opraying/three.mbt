@@ -1,5 +1,5 @@
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn html_mock_element() -> @core.JsValue =
   #|() => {
   #|  const parent = { painted: 0, requestPaint() { this.painted ++; } };
@@ -7,11 +7,12 @@ extern "js" fn html_mock_element() -> @core.JsValue =
   #|}
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn html_mock_paint(element : @core.JsValue) -> Unit =
   #|(element) => { element.parentNode.onpaint(); }
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn html_mock_element() -> @core.JsValue {
   let parent : Map[String, @core.JsValue] = Map([])
   parent["painted"] = @core.JsValue::NumV(0.0)
@@ -20,7 +21,8 @@ fn html_mock_element() -> @core.JsValue {
   @core.JsValue::ObjV(element)
 }
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn html_mock_paint(element : @core.JsValue) -> Unit {
   match element.get("parentNode") {
     @core.JsValue::ObjV(pm) =>

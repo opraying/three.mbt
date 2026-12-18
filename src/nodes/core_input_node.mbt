@@ -266,11 +266,11 @@ fn input_node_js_string(value : String?) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn input_node_js_is_array(value : @core.JsValue) -> Bool = "(v) => Array.isArray(v)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn input_node_js_type_of(value : @core.JsValue) -> String = "(v) => v === null ? 'null' : typeof v"
 
 ///|

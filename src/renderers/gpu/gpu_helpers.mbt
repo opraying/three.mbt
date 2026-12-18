@@ -26,11 +26,11 @@ pub impl GPUBufferSource for @core.JsValue with fn to_buffer_source(self) {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn gpu_object() -> @core.JsValue = "() => ({})"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn gpu_set(
   o : @core.JsValue,
   key : String,
@@ -38,27 +38,27 @@ extern "js" fn gpu_set(
 ) -> Unit = "(o, k, v) => { o[k] = v; }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn gpu_u32(v : Int32) -> @core.JsValue = "(v) => v >>> 0"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn gpu_array_new() -> @core.JsValue = "() => []"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn gpu_array_push(a : @core.JsValue, v : @core.JsValue) -> Unit = "(a, v) => { a.push(v); }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn gpu_array_length(a : @core.JsValue) -> Int32 = "(a) => a.length"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn gpu_array_get(a : @core.JsValue, i : Int32) -> @core.JsValue = "(a, i) => a[i]"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn[T] gpu_array_map(
   array : Array[T],
   f : (T) -> @core.JsValue,
@@ -71,13 +71,13 @@ fn[T] gpu_array_map(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn[T] gpu_array_of(array : Array[T]) -> @core.JsValue {
   gpu_array_map(array, fn(x) { @core.JsValue::of(x) })
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn[T] gpu_array_from(a : @core.JsValue) -> Array[T] {
   Array::makei(gpu_array_length(a), fn(i) { gpu_array_get(a, i).cast() })
 }
@@ -93,7 +93,7 @@ fn[T] gpu_optional(v : T?, f : (T) -> @core.JsValue) -> @core.JsValue {
 
 ///|
 /// `null` and `undefined` are `None`.
-#cfg(target = "js")
+#cfg(target="js")
 fn[T] gpu_option(v : @core.JsValue) -> T? {
   if v.is_null() || v.is_undefined() {
     None
@@ -103,7 +103,7 @@ fn[T] gpu_option(v : @core.JsValue) -> T? {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_promise_then(
   p : @core.JsValue,
   ok : (@core.JsValue) -> Unit,
@@ -111,7 +111,7 @@ extern "js" fn ffi_promise_then(
 ) -> Unit = "(p, ok, err) => { p.then((v) => { ok(v); }, err); }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn gpu_then(
   p : @core.JsValue,
   ok : (@core.JsValue) -> Unit,
@@ -145,7 +145,7 @@ pub fn[T] same_handle(a : T?, b : T?) -> Bool {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_navigator_gpu() -> @core.JsValue =
   #|() => (typeof navigator !== 'undefined' && navigator.gpu !== undefined) ? navigator.gpu : null
 
@@ -156,7 +156,7 @@ pub fn gpu() -> GPU? {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_get_webgpu_context(canvas : @core.JsValue) -> @core.JsValue = "(c) => c.getContext('webgpu')"
 
 ///|
@@ -167,38 +167,38 @@ pub fn get_webgpu_context(canvas : @core.JsValue) -> GPUCanvasContext? {
 
 ///|
 /// `value instanceof GPURenderBundleEncoder`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn is_render_bundle_encoder(value : @core.JsValue) -> Bool =
   #|(v) => typeof GPURenderBundleEncoder !== 'undefined' && v instanceof GPURenderBundleEncoder
 
 ///|
 /// `pass.setBlendConstant !== undefined` (render passes have it, bundle encoders do not).
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn has_set_blend_constant(pass : @core.JsValue) -> Bool = "(p) => p.setBlendConstant !== undefined"
 
 ///|
 /// `GPUTextureUsage.TRANSIENT_ATTACHMENT !== undefined`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn has_texture_usage_transient_attachment() -> Bool =
   #|() => typeof GPUTextureUsage !== 'undefined' && GPUTextureUsage.TRANSIENT_ATTACHMENT !== undefined
 
 ///|
 /// `typeof queue.copyElementImageToTexture === 'function'` (HTML-in-canvas).
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUQueue::has_copy_element_image_to_texture(
   self : GPUQueue,
 ) -> Bool = "(q) => typeof q.copyElementImageToTexture === 'function'"
 
 ///|
 /// `queue.copyElementImageToTexture.length`: 2 for the dictionary form.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUQueue::copy_element_image_to_texture_length(
   self : GPUQueue,
 ) -> Int32 = "(q) => q.copyElementImageToTexture.length"
 
 ///|
 /// `queue.copyElementImageToTexture( source, destination )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUQueue::copy_element_image_to_texture(
   self : GPUQueue,
   source : @core.JsValue,
@@ -207,7 +207,7 @@ pub extern "js" fn GPUQueue::copy_element_image_to_texture(
 
 ///|
 /// `queue.copyElementImageToTexture( image, width, height, destination )`, the older form.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUQueue::copy_element_image_to_texture_sized(
   self : GPUQueue,
   image : @core.JsValue,
@@ -218,12 +218,12 @@ pub extern "js" fn GPUQueue::copy_element_image_to_texture_sized(
 
 ///|
 /// `error.constructor.name` (`GPUValidationError`, `GPUOutOfMemoryError`, ...).
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUError::type_name(self : GPUError) -> String =
   #|(e) => e && e.constructor ? e.constructor.name : 'GPUError'
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_error_message(err : @core.JsValue) -> @core.JsValue =
   #|(e) => (e && e.message) ? e.message : undefined
 
@@ -235,7 +235,7 @@ pub fn error_message(err : @core.JsValue) -> String? {
 
 ///|
 /// `new BigUint64Array( buffer )[ index ] === BigInt( 0 )`, for occlusion query results.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn big_uint64_is_zero(
   buffer : @core.ArrayBuffer,
   index : Int32,
@@ -243,7 +243,7 @@ pub extern "js" fn big_uint64_is_zero(
 
 ///|
 /// `Number( times[ end ] - times[ start ] )` over `new BigUint64Array( buffer )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn big_uint64_difference(
   buffer : @core.ArrayBuffer,
   start : Int32,
@@ -252,17 +252,17 @@ pub extern "js" fn big_uint64_difference(
 
 ///|
 /// `JSON.stringify( value )`, as upstream hashes bind group layout entries.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn json_stringify(value : @core.JsValue) -> String = "(v) => JSON.stringify(v)"
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn gpu_object() -> @core.JsValue {
   @core.JsValue::ObjV(Map([]))
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn gpu_set(o : @core.JsValue, key : String, value : @core.JsValue) -> Unit {
   match o {
     @core.JsValue::ObjV(m) => m[key] = value
@@ -271,19 +271,19 @@ fn gpu_set(o : @core.JsValue, key : String, value : @core.JsValue) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn gpu_u32(v : Int32) -> @core.JsValue {
-  @core.JsValue::NumV(v.to_uint().to_double())
+  @core.JsValue::NumV(v.reinterpret_as_uint().to_double())
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn gpu_array_new() -> @core.JsValue {
   @core.JsValue::ArrV([])
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn gpu_array_push(a : @core.JsValue, v : @core.JsValue) -> Unit {
   match a {
     @core.JsValue::ArrV(items) => items.push(v)
@@ -292,7 +292,7 @@ fn gpu_array_push(a : @core.JsValue, v : @core.JsValue) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn gpu_array_length(a : @core.JsValue) -> Int32 {
   match a {
     @core.JsValue::ArrV(items) => items.length()
@@ -301,7 +301,7 @@ fn gpu_array_length(a : @core.JsValue) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn gpu_array_get(a : @core.JsValue, i : Int32) -> @core.JsValue {
   match a {
     @core.JsValue::ArrV(items) => items[i]
@@ -310,7 +310,7 @@ fn gpu_array_get(a : @core.JsValue, i : Int32) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn[T] gpu_array_map(
   array : Array[T],
   f : (T) -> @core.JsValue,
@@ -323,19 +323,19 @@ fn[T] gpu_array_map(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn[T : @core.JsBox] gpu_array_of(array : Array[T]) -> @core.JsValue {
   gpu_array_map(array, fn(x) { @core.JsValue::of(x) })
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn[T : @core.JsUnbox] gpu_array_from(a : @core.JsValue) -> Array[T] {
   Array::makei(gpu_array_length(a), fn(i) { gpu_array_get(a, i).cast() })
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn[T : @core.JsUnbox] gpu_option(v : @core.JsValue) -> T? {
   if v.is_null() || v.is_undefined() {
     None
@@ -345,7 +345,7 @@ fn[T : @core.JsUnbox] gpu_option(v : @core.JsValue) -> T? {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn gpu_then(
   p : @core.JsValue,
   ok : (@core.JsValue) -> Unit,

@@ -48,7 +48,7 @@ impl @nodes.BackendClass for WebGLBackendUnset with fn class_name(_) {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _web_gl_backend_supports_invalidate_framebuffer() -> Bool = "() => typeof navigator === 'undefined' ? false : /OculusBrowser/g.test( navigator.userAgent )"
 
 ///|
@@ -168,15 +168,15 @@ pub fn WebGLBackend::get_drawing_buffer_size(
 // JS helpers for the plain-object records.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_truthy(v : @core.JsValue) -> Bool = "(v) => v ? true : false"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_index(o : @core.JsValue, i : Int32) -> @core.JsValue = "(o, i) => o[i]"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_set_index(
   o : @core.JsValue,
   i : Int32,
@@ -184,27 +184,27 @@ extern "js" fn _wgl_set_index(
 ) -> Unit = "(o, i, v) => { o[i] = v; }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_new_array(n : Int32) -> @core.JsValue = "(n) => new Array( n )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_length(a : @core.JsValue) -> Int32 = "(a) => a.length"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_new_weak_set() -> @core.JsValue = "() => new WeakSet()"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_weak_set_add(s : @core.JsValue, v : @core.JsValue) -> Unit = "(s, v) => { s.add( v ); }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_weak_set_has(s : @core.JsValue, v : @core.JsValue) -> Bool = "(s, v) => s.has( v )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_add_event_listener(
   target : @core.JsValue,
   type_ : String,
@@ -212,7 +212,7 @@ extern "js" fn _wgl_add_event_listener(
 ) -> Unit = "(t, n, l) => t.addEventListener( n, l, false )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_remove_event_listener(
   target : @core.JsValue,
   type_ : String,
@@ -221,7 +221,7 @@ extern "js" fn _wgl_remove_event_listener(
 
 ///|
 /// `onContextLost`: prevents the default and reports the loss to the renderer.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_context_lost_listener(
   on_lost : (@core.JsValue) -> Unit,
 ) -> @core.JsValue =
@@ -237,13 +237,13 @@ extern "js" fn _wgl_context_lost_listener(
   #|}
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_request_animation_frame(f : () -> Unit) -> Unit = "(f) => requestAnimationFrame( () => f() )"
 
 ///|
 /// A `Promise` that settles when `check()` is true (polled every frame), after
 /// `complete()`: upstream's parallel-compile `checkStatus` loop.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_status_promise(
   check : () -> Bool,
   complete : () -> Unit,
@@ -262,14 +262,14 @@ extern "js" fn _wgl_status_promise(
 
 ///|
 /// `getContext( 'webgl2', contextAttributes )` of a canvas.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_get_context(
   canvas : @core.JsValue,
   attributes : @core.JsValue,
 ) -> @webgl.WebGL2RenderingContext = "(c, a) => c.getContext( 'webgl2', a )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn[T] _wgl_handle(value : @core.JsValue) -> T? {
   if value.is_null() || value.is_undefined() {
     None
@@ -279,7 +279,7 @@ fn[T] _wgl_handle(value : @core.JsValue) -> T? {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn[T] _wgl_js(value : T?) -> @core.JsValue {
   match value {
     Some(v) => @core.JsValue::of(v)
@@ -289,7 +289,7 @@ fn[T] _wgl_js(value : T?) -> @core.JsValue {
 
 ///|
 /// `gl.uniform1i( location, x )` with a nullable location.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_uniform1i(
   gl : @webgl.WebGL2RenderingContext,
   location : @core.JsValue,
@@ -298,7 +298,7 @@ extern "js" fn _wgl_uniform1i(
 
 ///|
 /// `gl.uniform1ui( location, x )` with a nullable location.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_uniform1ui(
   gl : @webgl.WebGL2RenderingContext,
   location : @core.JsValue,
@@ -1027,7 +1027,7 @@ pub impl @nodes.BackendClass for WebGLBackend with fn begin_compute(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_warn_once(message : String) -> Unit = "(m) => {}"
 
 ///|
@@ -1252,12 +1252,12 @@ fn WebGLBackend::_draw(
 
 ///|
 /// A count as JS passes it to GL (`Infinity` wraps to 0, as `ToInt32` does).
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_double_to_int(v : Double) -> Int32 = "(v) => v | 0"
 
 ///|
 /// `Math.floor( v )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_floor(v : Double) -> Double = "(v) => Math.floor( v )"
 
 ///|
@@ -1758,7 +1758,7 @@ pub impl @nodes.BackendClass for WebGLBackend with fn destroy_pipeline(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_handle_source(
   source : String,
   error_line : Int32,
@@ -1777,15 +1777,15 @@ extern "js" fn _wgl_handle_source(
 
 ///|
 /// `/ERROR: 0:(\d+)/.exec( errors )`: the line, or -1.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_error_line(errors : String) -> Int32 = "(e) => { const m = /ERROR: 0:([0-9]+)/.exec( e ); return m ? parseInt( m[ 1 ] ) : -1; }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_trim(s : String) -> String = "(s) => s.trim()"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_js_string(v : @core.JsValue) -> String = "(v) => String( v )"
 
 ///|
@@ -1824,7 +1824,7 @@ fn WebGLBackend::_get_shader_errors(
 
 ///|
 /// `renderer.debug.onShaderError( gl, programGPU, glVertexShader, glFragmentShader )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_call_on_shader_error(
   f : @core.JsValue,
   gl : @webgl.WebGL2RenderingContext,
@@ -1834,7 +1834,7 @@ extern "js" fn _wgl_call_on_shader_error(
 ) -> Unit = "(f, gl, p, v, fs) => f( gl, p, v, fs )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_is_function(f : @core.JsValue) -> Bool = "(f) => typeof f === 'function'"
 
 ///|
@@ -2113,7 +2113,7 @@ pub impl @nodes.BackendClass for WebGLBackend with fn update_bindings(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_is_typed_array(v : @core.JsValue) -> Bool = "(v) => ArrayBuffer.isView( v ) && ! ( v instanceof DataView )"
 
 ///|
@@ -2268,7 +2268,7 @@ pub impl @nodes.BackendClass for WebGLBackend with fn destroy_uniform_buffer(
 
 ///|
 /// `gl.deleteBuffer( buffer )` with a nullable buffer.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_delete_buffer(
   gl : @webgl.WebGL2RenderingContext,
   buffer : @core.JsValue,
@@ -2482,7 +2482,7 @@ fn WebGLBackend::_bind_uniforms(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgl_record_int(record : @core.JsValue, key : String) -> Int32 = "(r, k) => r[ k ]"
 
 ///|
@@ -2543,7 +2543,7 @@ pub impl @nodes.BackendClass for WebGLBackend with fn state_unbind_texture(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn[T : @core.JsUnbox] _wgl_handle(value : @core.JsValue) -> T? {
   if value.is_null() || value.is_undefined() {
     None
@@ -2553,7 +2553,7 @@ fn[T : @core.JsUnbox] _wgl_handle(value : @core.JsValue) -> T? {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn[T : @core.JsBox] _wgl_js(value : T?) -> @core.JsValue {
   match value {
     Some(v) => @core.JsValue::of(v)

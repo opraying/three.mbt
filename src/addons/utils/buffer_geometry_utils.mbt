@@ -3,58 +3,59 @@
 
 ///|
 /// The `BufferGeometryUtils` module namespace.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type BufferGeometryUtils
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct BufferGeometryUtils {
   handle : @core.JsValue
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn bgu_math_max(a : Double, b : Double) -> Double = "Math.max"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn bgu_math_min(a : Double, b : Double) -> Double = "Math.min"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn bgu_math_trunc(x : Double) -> Double = "Math.trunc"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn bgu_math_log10(x : Double) -> Double = "Math.log10"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn bgu_math_pow(x : Double, y : Double) -> Double = "Math.pow"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn bgu_math_cos(x : Double) -> Double = "Math.cos"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn bgu_math_sqrt(x : Double) -> Double = "Math.sqrt"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn bgu_math_imul(a : Double, b : Double) -> Int32 = "Math.imul"
 
 ///|
 /// `String( x )`, as a template literal prints a number.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn bgu_number_string(x : Double) -> String = "(x) => String(x)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn bgu_nan() -> Double = "() => NaN"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn bgu_infinity() -> Double = "() => Infinity"
 
 ///|
@@ -159,11 +160,11 @@ fn bgu_set(
 
 ///|
 /// `! MikkTSpace || ! MikkTSpace.isReady`, negated.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn bgu_mikktspace_is_ready(mikktspace : @core.JsValue) -> Bool = "(m) => !!(m && m.isReady)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn bgu_mikktspace_generate_tangents(
   mikktspace : @core.JsValue,
   position : @core.TypedArray,

@@ -876,7 +876,7 @@ pub fn ShadowNode::update_shadow_base(node : Node, frame : NodeFrame) -> Unit {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn shadow_node_js_and(a : Double, b : Double) -> Double = "(a, b) => a & b"
 
 ///|

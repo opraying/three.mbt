@@ -335,17 +335,17 @@ let _sky_fragment_shader : String =
   #|		}
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _sky_box_store : Array[Sky] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for Sky with fn js_box(self : Sky) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_sky_box_store, self, "Sky")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsUnbox for Sky with fn js_unbox(v : @core.JsValue) -> Sky {
   @core.jsbox_unwrap_value(_sky_box_store, v)
 }

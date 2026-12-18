@@ -167,11 +167,11 @@ test "an event source above core" {
 /// Native identity boxing for the test stand-ins above
 /// (`JsValue::of(self)` in default `payload()` impls round-trips
 /// through a per-type identity store).
-#cfg(target = "native")
+#cfg(target="native")
 let _test_helper_store : Array[TestHelper] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for TestHelper with fn js_box(self : TestHelper) -> @core.JsValue {
   for i in 0..<_test_helper_store.length() {
     if physical_equal(_test_helper_store[i], self) {
@@ -187,10 +187,8 @@ impl @core.JsBox for TestHelper with fn js_box(self : TestHelper) -> @core.JsVal
 }
 
 ///|
-#cfg(target = "native")
-impl @core.JsUnbox for TestHelper with fn js_unbox(
-  v : @core.JsValue,
-) -> TestHelper {
+#cfg(target="native")
+impl @core.JsUnbox for TestHelper with fn js_unbox(v : @core.JsValue) -> TestHelper {
   match v {
     @core.JsValue::ObjV(m) =>
       match m.get("$tb") {
@@ -202,11 +200,11 @@ impl @core.JsUnbox for TestHelper with fn js_unbox(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _test_clip_store : Array[TestClip] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for TestClip with fn js_box(self : TestClip) -> @core.JsValue {
   for i in 0..<_test_clip_store.length() {
     if physical_equal(_test_clip_store[i], self) {
@@ -222,7 +220,7 @@ impl @core.JsBox for TestClip with fn js_box(self : TestClip) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsUnbox for TestClip with fn js_unbox(v : @core.JsValue) -> TestClip {
   match v {
     @core.JsValue::ObjV(m) =>
@@ -235,14 +233,12 @@ impl @core.JsUnbox for TestClip with fn js_unbox(v : @core.JsValue) -> TestClip 
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _test_controls_store : Array[TestControls] = []
 
 ///|
-#cfg(target = "native")
-impl @core.JsBox for TestControls with fn js_box(
-  self : TestControls,
-) -> @core.JsValue {
+#cfg(target="native")
+impl @core.JsBox for TestControls with fn js_box(self : TestControls) -> @core.JsValue {
   for i in 0..<_test_controls_store.length() {
     if physical_equal(_test_controls_store[i], self) {
       let m : Map[String, @core.JsValue] = Map([])
@@ -252,15 +248,15 @@ impl @core.JsBox for TestControls with fn js_box(
   }
   _test_controls_store.push(self)
   let m : Map[String, @core.JsValue] = Map([])
-  m["$tb"] = @core.JsValue::NumV((_test_controls_store.length() - 1).to_double())
+  m["$tb"] = @core.JsValue::NumV(
+    (_test_controls_store.length() - 1).to_double(),
+  )
   @core.JsValue::ObjV(m)
 }
 
 ///|
-#cfg(target = "native")
-impl @core.JsUnbox for TestControls with fn js_unbox(
-  v : @core.JsValue,
-) -> TestControls {
+#cfg(target="native")
+impl @core.JsUnbox for TestControls with fn js_unbox(v : @core.JsValue) -> TestControls {
   match v {
     @core.JsValue::ObjV(m) =>
       match m.get("$tb") {

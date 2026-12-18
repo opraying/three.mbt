@@ -8,7 +8,7 @@
 // GPU
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_request_adapter(
   o : GPU,
   options : @core.JsValue,
@@ -40,11 +40,11 @@ pub fn GPU::request_adapter(
 
 ///|
 /// `gpu.getPreferredCanvasFormat()`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPU::get_preferred_canvas_format(self : GPU) -> String = "(o) => o.getPreferredCanvasFormat()"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_wgsl_language_features(o : GPU) -> @core.JsValue = "(o) => o.wgslLanguageFeatures"
 
 ///|
@@ -57,7 +57,7 @@ pub fn GPU::wgsl_language_features(self : GPU) -> WGSLLanguageFeatures? {
 
 ///|
 /// `wGSLLanguageFeatures.has( name )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn WGSLLanguageFeatures::has(
   self : WGSLLanguageFeatures,
   name : String,
@@ -66,7 +66,7 @@ pub extern "js" fn WGSLLanguageFeatures::has(
 // GPUAdapter
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_adapter_request_device(
   o : GPUAdapter,
   descriptor : @core.JsValue,
@@ -101,50 +101,50 @@ pub fn GPUAdapter::request_device(
 
 ///|
 /// `adapter.features`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUAdapter::features(
   self : GPUAdapter,
 ) -> GPUSupportedFeatures = "(o) => o.features"
 
 ///|
 /// `adapter.limits`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUAdapter::limits(self : GPUAdapter) -> GPUSupportedLimits = "(o) => o.limits"
 
 ///|
 /// `adapter.info`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUAdapter::info(self : GPUAdapter) -> GPUAdapterInfo = "(o) => o.info"
 
 // GPUAdapterInfo
 
 ///|
 /// `adapterInfo.vendor`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUAdapterInfo::vendor(self : GPUAdapterInfo) -> String = "(o) => o.vendor"
 
 ///|
 /// `adapterInfo.architecture`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUAdapterInfo::architecture(
   self : GPUAdapterInfo,
 ) -> String = "(o) => o.architecture"
 
 ///|
 /// `adapterInfo.device`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUAdapterInfo::device(self : GPUAdapterInfo) -> String = "(o) => o.device"
 
 ///|
 /// `adapterInfo.description`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUAdapterInfo::description(self : GPUAdapterInfo) -> String = "(o) => o.description"
 
 // GPUSupportedFeatures
 
 ///|
 /// `supportedFeatures.has( name )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedFeatures::has(
   self : GPUSupportedFeatures,
   name : String,
@@ -154,217 +154,217 @@ pub extern "js" fn GPUSupportedFeatures::has(
 
 ///|
 /// `supportedLimits.maxTextureDimension1D`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_texture_dimension1d(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxTextureDimension1D"
 
 ///|
 /// `supportedLimits.maxTextureDimension2D`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_texture_dimension2d(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxTextureDimension2D"
 
 ///|
 /// `supportedLimits.maxTextureDimension3D`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_texture_dimension3d(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxTextureDimension3D"
 
 ///|
 /// `supportedLimits.maxTextureArrayLayers`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_texture_array_layers(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxTextureArrayLayers"
 
 ///|
 /// `supportedLimits.maxBindGroups`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_bind_groups(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxBindGroups"
 
 ///|
 /// `supportedLimits.maxBindGroupsPlusVertexBuffers`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_bind_groups_plus_vertex_buffers(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxBindGroupsPlusVertexBuffers"
 
 ///|
 /// `supportedLimits.maxBindingsPerBindGroup`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_bindings_per_bind_group(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxBindingsPerBindGroup"
 
 ///|
 /// `supportedLimits.maxDynamicUniformBuffersPerPipelineLayout`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_dynamic_uniform_buffers_per_pipeline_layout(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxDynamicUniformBuffersPerPipelineLayout"
 
 ///|
 /// `supportedLimits.maxDynamicStorageBuffersPerPipelineLayout`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_dynamic_storage_buffers_per_pipeline_layout(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxDynamicStorageBuffersPerPipelineLayout"
 
 ///|
 /// `supportedLimits.maxSampledTexturesPerShaderStage`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_sampled_textures_per_shader_stage(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxSampledTexturesPerShaderStage"
 
 ///|
 /// `supportedLimits.maxSamplersPerShaderStage`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_samplers_per_shader_stage(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxSamplersPerShaderStage"
 
 ///|
 /// `supportedLimits.maxStorageBuffersPerShaderStage`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_storage_buffers_per_shader_stage(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxStorageBuffersPerShaderStage"
 
 ///|
 /// `supportedLimits.maxStorageTexturesPerShaderStage`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_storage_textures_per_shader_stage(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxStorageTexturesPerShaderStage"
 
 ///|
 /// `supportedLimits.maxUniformBuffersPerShaderStage`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_uniform_buffers_per_shader_stage(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxUniformBuffersPerShaderStage"
 
 ///|
 /// `supportedLimits.maxUniformBufferBindingSize`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_uniform_buffer_binding_size(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxUniformBufferBindingSize"
 
 ///|
 /// `supportedLimits.maxStorageBufferBindingSize`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_storage_buffer_binding_size(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxStorageBufferBindingSize"
 
 ///|
 /// `supportedLimits.minUniformBufferOffsetAlignment`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::min_uniform_buffer_offset_alignment(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.minUniformBufferOffsetAlignment"
 
 ///|
 /// `supportedLimits.minStorageBufferOffsetAlignment`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::min_storage_buffer_offset_alignment(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.minStorageBufferOffsetAlignment"
 
 ///|
 /// `supportedLimits.maxVertexBuffers`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_vertex_buffers(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxVertexBuffers"
 
 ///|
 /// `supportedLimits.maxBufferSize`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_buffer_size(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxBufferSize"
 
 ///|
 /// `supportedLimits.maxVertexAttributes`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_vertex_attributes(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxVertexAttributes"
 
 ///|
 /// `supportedLimits.maxVertexBufferArrayStride`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_vertex_buffer_array_stride(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxVertexBufferArrayStride"
 
 ///|
 /// `supportedLimits.maxInterStageShaderVariables`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_inter_stage_shader_variables(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxInterStageShaderVariables"
 
 ///|
 /// `supportedLimits.maxColorAttachments`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_color_attachments(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxColorAttachments"
 
 ///|
 /// `supportedLimits.maxColorAttachmentBytesPerSample`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_color_attachment_bytes_per_sample(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxColorAttachmentBytesPerSample"
 
 ///|
 /// `supportedLimits.maxComputeWorkgroupStorageSize`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_compute_workgroup_storage_size(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxComputeWorkgroupStorageSize"
 
 ///|
 /// `supportedLimits.maxComputeInvocationsPerWorkgroup`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_compute_invocations_per_workgroup(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxComputeInvocationsPerWorkgroup"
 
 ///|
 /// `supportedLimits.maxComputeWorkgroupSizeX`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_compute_workgroup_size_x(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxComputeWorkgroupSizeX"
 
 ///|
 /// `supportedLimits.maxComputeWorkgroupSizeY`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_compute_workgroup_size_y(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxComputeWorkgroupSizeY"
 
 ///|
 /// `supportedLimits.maxComputeWorkgroupSizeZ`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_compute_workgroup_size_z(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxComputeWorkgroupSizeZ"
 
 ///|
 /// `supportedLimits.maxComputeWorkgroupsPerDimension`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUSupportedLimits::max_compute_workgroups_per_dimension(
   self : GPUSupportedLimits,
 ) -> Double = "(o) => o.maxComputeWorkgroupsPerDimension"
@@ -373,11 +373,11 @@ pub extern "js" fn GPUSupportedLimits::max_compute_workgroups_per_dimension(
 
 ///|
 /// `device.destroy()`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUDevice::destroy(self : GPUDevice) -> Unit = "(o) => o.destroy()"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_device_create_buffer(
   o : GPUDevice,
   descriptor : @core.JsValue,
@@ -393,7 +393,7 @@ pub fn GPUDevice::create_buffer(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_device_create_texture(
   o : GPUDevice,
   descriptor : @core.JsValue,
@@ -409,7 +409,7 @@ pub fn GPUDevice::create_texture(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_device_create_sampler(
   o : GPUDevice,
   descriptor : @core.JsValue,
@@ -428,7 +428,7 @@ pub fn GPUDevice::create_sampler(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_device_import_external_texture(
   o : GPUDevice,
   descriptor : @core.JsValue,
@@ -444,7 +444,7 @@ pub fn GPUDevice::import_external_texture(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_device_create_bind_group_layout(
   o : GPUDevice,
   descriptor : @core.JsValue,
@@ -460,7 +460,7 @@ pub fn GPUDevice::create_bind_group_layout(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_device_create_pipeline_layout(
   o : GPUDevice,
   descriptor : @core.JsValue,
@@ -476,7 +476,7 @@ pub fn GPUDevice::create_pipeline_layout(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_device_create_bind_group(
   o : GPUDevice,
   descriptor : @core.JsValue,
@@ -492,7 +492,7 @@ pub fn GPUDevice::create_bind_group(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_device_create_shader_module(
   o : GPUDevice,
   descriptor : @core.JsValue,
@@ -508,7 +508,7 @@ pub fn GPUDevice::create_shader_module(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_device_create_compute_pipeline(
   o : GPUDevice,
   descriptor : @core.JsValue,
@@ -524,7 +524,7 @@ pub fn GPUDevice::create_compute_pipeline(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_device_create_render_pipeline(
   o : GPUDevice,
   descriptor : @core.JsValue,
@@ -540,7 +540,7 @@ pub fn GPUDevice::create_render_pipeline(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_device_create_compute_pipeline_async(
   o : GPUDevice,
   descriptor : @core.JsValue,
@@ -571,7 +571,7 @@ pub fn GPUDevice::create_compute_pipeline_async(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_device_create_render_pipeline_async(
   o : GPUDevice,
   descriptor : @core.JsValue,
@@ -602,7 +602,7 @@ pub fn GPUDevice::create_render_pipeline_async(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_device_create_command_encoder(
   o : GPUDevice,
   descriptor : @core.JsValue,
@@ -621,7 +621,7 @@ pub fn GPUDevice::create_command_encoder(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_device_create_render_bundle_encoder(
   o : GPUDevice,
   descriptor : @core.JsValue,
@@ -637,7 +637,7 @@ pub fn GPUDevice::create_render_bundle_encoder(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_device_create_query_set(
   o : GPUDevice,
   descriptor : @core.JsValue,
@@ -654,14 +654,14 @@ pub fn GPUDevice::create_query_set(
 
 ///|
 /// `device.pushErrorScope( filter )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUDevice::push_error_scope(
   self : GPUDevice,
   filter : String,
 ) -> Unit = "(o, a0) => o.pushErrorScope(a0)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_device_pop_error_scope(o : GPUDevice) -> @core.JsValue = "(o) => o.popErrorScope()"
 
 ///|
@@ -686,23 +686,23 @@ pub fn GPUDevice::pop_error_scope(
 
 ///|
 /// `device.features`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUDevice::features(
   self : GPUDevice,
 ) -> GPUSupportedFeatures = "(o) => o.features"
 
 ///|
 /// `device.limits`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUDevice::limits(self : GPUDevice) -> GPUSupportedLimits = "(o) => o.limits"
 
 ///|
 /// `device.queue`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUDevice::queue(self : GPUDevice) -> GPUQueue = "(o) => o.queue"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_device_lost(o : GPUDevice) -> @core.JsValue = "(o) => o.lost"
 
 ///|
@@ -723,7 +723,7 @@ pub fn GPUDevice::lost(
 
 ///|
 /// `device.onuncapturederror` = handler.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUDevice::set_onuncapturederror(
   self : GPUDevice,
   handler : (GPUUncapturedErrorEvent) -> Unit,
@@ -731,12 +731,12 @@ pub extern "js" fn GPUDevice::set_onuncapturederror(
 
 ///|
 /// `device.label`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUDevice::label(self : GPUDevice) -> String = "(o) => o.label"
 
 ///|
 /// `device.label` = value.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUDevice::set_label(
   self : GPUDevice,
   value : String,
@@ -745,7 +745,7 @@ pub extern "js" fn GPUDevice::set_label(
 // GPUQueue
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_queue_submit(
   o : GPUQueue,
   command_buffers : @core.JsValue,
@@ -761,7 +761,7 @@ pub fn GPUQueue::submit(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_queue_on_submitted_work_done(
   o : GPUQueue,
 ) -> @core.JsValue = "(o) => o.onSubmittedWorkDone()"
@@ -785,7 +785,7 @@ pub fn GPUQueue::on_submitted_work_done(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_queue_write_buffer(
   o : GPUQueue,
   buffer : GPUBuffer,
@@ -816,7 +816,7 @@ pub fn[D0 : GPUBufferSource] GPUQueue::write_buffer(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_queue_write_texture(
   o : GPUQueue,
   destination : @core.JsValue,
@@ -844,7 +844,7 @@ pub fn[D0 : GPUBufferSource] GPUQueue::write_texture(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_queue_copy_external_image_to_texture(
   o : GPUQueue,
   source : @core.JsValue,
@@ -871,7 +871,7 @@ pub fn GPUQueue::copy_external_image_to_texture(
 // GPUBuffer
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_buffer_map_async(
   o : GPUBuffer,
   mode : Int32,
@@ -913,7 +913,7 @@ pub fn GPUBuffer::map_async(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_buffer_get_mapped_range(
   o : GPUBuffer,
   offset : @core.JsValue,
@@ -936,37 +936,37 @@ pub fn GPUBuffer::get_mapped_range(
 
 ///|
 /// `buffer.unmap()`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUBuffer::unmap(self : GPUBuffer) -> Unit = "(o) => o.unmap()"
 
 ///|
 /// `buffer.destroy()`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUBuffer::destroy(self : GPUBuffer) -> Unit = "(o) => o.destroy()"
 
 ///|
 /// `buffer.size`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUBuffer::size(self : GPUBuffer) -> Int32 = "(o) => o.size"
 
 ///|
 /// `buffer.usage`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUBuffer::usage(self : GPUBuffer) -> Int32 = "(o) => o.usage"
 
 ///|
 /// `buffer.mapState`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUBuffer::map_state(self : GPUBuffer) -> String = "(o) => o.mapState"
 
 ///|
 /// `buffer.label`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUBuffer::label(self : GPUBuffer) -> String = "(o) => o.label"
 
 ///|
 /// `buffer.label` = value.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUBuffer::set_label(
   self : GPUBuffer,
   value : String,
@@ -975,7 +975,7 @@ pub extern "js" fn GPUBuffer::set_label(
 // GPUTexture
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_texture_create_view(
   o : GPUTexture,
   descriptor : @core.JsValue,
@@ -995,7 +995,7 @@ pub fn GPUTexture::create_view(
 
 ///|
 /// `texture.createView( descriptor )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUTexture::create_view_js(
   self : GPUTexture,
   descriptor : @core.JsValue,
@@ -1003,53 +1003,53 @@ pub extern "js" fn GPUTexture::create_view_js(
 
 ///|
 /// `texture.destroy()`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUTexture::destroy(self : GPUTexture) -> Unit = "(o) => o.destroy()"
 
 ///|
 /// `texture.width`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUTexture::width(self : GPUTexture) -> Int32 = "(o) => o.width"
 
 ///|
 /// `texture.height`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUTexture::height(self : GPUTexture) -> Int32 = "(o) => o.height"
 
 ///|
 /// `texture.depthOrArrayLayers`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUTexture::depth_or_array_layers(
   self : GPUTexture,
 ) -> Int32 = "(o) => o.depthOrArrayLayers"
 
 ///|
 /// `texture.mipLevelCount`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUTexture::mip_level_count(self : GPUTexture) -> Int32 = "(o) => o.mipLevelCount"
 
 ///|
 /// `texture.sampleCount`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUTexture::sample_count(self : GPUTexture) -> Int32 = "(o) => o.sampleCount"
 
 ///|
 /// `texture.dimension`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUTexture::dimension(self : GPUTexture) -> String = "(o) => o.dimension"
 
 ///|
 /// `texture.format`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUTexture::format(self : GPUTexture) -> String = "(o) => o.format"
 
 ///|
 /// `texture.usage`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUTexture::usage(self : GPUTexture) -> Int32 = "(o) => o.usage"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_texture_texture_binding_view_dimension(
   o : GPUTexture,
 ) -> @core.JsValue = "(o) => o.textureBindingViewDimension"
@@ -1062,12 +1062,12 @@ pub fn GPUTexture::texture_binding_view_dimension(self : GPUTexture) -> String? 
 
 ///|
 /// `texture.label`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUTexture::label(self : GPUTexture) -> String = "(o) => o.label"
 
 ///|
 /// `texture.label` = value.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUTexture::set_label(
   self : GPUTexture,
   value : String,
@@ -1076,7 +1076,7 @@ pub extern "js" fn GPUTexture::set_label(
 // GPUShaderModule
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_shader_module_get_compilation_info(
   o : GPUShaderModule,
 ) -> @core.JsValue = "(o) => o.getCompilationInfo()"
@@ -1106,7 +1106,7 @@ pub fn GPUShaderModule::get_compilation_info(
 // GPUCompilationInfo
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_compilation_info_messages(
   o : GPUCompilationInfo,
 ) -> @core.JsValue = "(o) => o.messages"
@@ -1123,42 +1123,42 @@ pub fn GPUCompilationInfo::messages(
 
 ///|
 /// `compilationMessage.message`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUCompilationMessage::message(
   self : GPUCompilationMessage,
 ) -> String = "(o) => o.message"
 
 ///|
 /// `compilationMessage.type`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUCompilationMessage::type_(
   self : GPUCompilationMessage,
 ) -> String = "(o) => o.type"
 
 ///|
 /// `compilationMessage.lineNum`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUCompilationMessage::line_num(
   self : GPUCompilationMessage,
 ) -> Int32 = "(o) => o.lineNum"
 
 ///|
 /// `compilationMessage.linePos`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUCompilationMessage::line_pos(
   self : GPUCompilationMessage,
 ) -> Int32 = "(o) => o.linePos"
 
 ///|
 /// `compilationMessage.offset`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUCompilationMessage::offset(
   self : GPUCompilationMessage,
 ) -> Int32 = "(o) => o.offset"
 
 ///|
 /// `compilationMessage.length`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUCompilationMessage::length(
   self : GPUCompilationMessage,
 ) -> Int32 = "(o) => o.length"
@@ -1167,7 +1167,7 @@ pub extern "js" fn GPUCompilationMessage::length(
 
 ///|
 /// `renderPipeline.getBindGroupLayout( index )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPURenderPipeline::get_bind_group_layout(
   self : GPURenderPipeline,
   index : Int32,
@@ -1177,7 +1177,7 @@ pub extern "js" fn GPURenderPipeline::get_bind_group_layout(
 
 ///|
 /// `computePipeline.getBindGroupLayout( index )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUComputePipeline::get_bind_group_layout(
   self : GPUComputePipeline,
   index : Int32,
@@ -1186,7 +1186,7 @@ pub extern "js" fn GPUComputePipeline::get_bind_group_layout(
 // GPUCommandEncoder
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_command_encoder_begin_render_pass(
   o : GPUCommandEncoder,
   descriptor : @core.JsValue,
@@ -1202,7 +1202,7 @@ pub fn GPUCommandEncoder::begin_render_pass(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_command_encoder_begin_compute_pass(
   o : GPUCommandEncoder,
   descriptor : @core.JsValue,
@@ -1222,7 +1222,7 @@ pub fn GPUCommandEncoder::begin_compute_pass(
 
 ///|
 /// `commandEncoder.copyBufferToBuffer( source, source_offset, destination, destination_offset, size )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUCommandEncoder::copy_buffer_to_buffer(
   self : GPUCommandEncoder,
   source : GPUBuffer,
@@ -1233,7 +1233,7 @@ pub extern "js" fn GPUCommandEncoder::copy_buffer_to_buffer(
 ) -> Unit = "(o, a0, a1, a2, a3, a4) => o.copyBufferToBuffer(a0, a1, a2, a3, a4)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_command_encoder_copy_buffer_to_texture(
   o : GPUCommandEncoder,
   source : @core.JsValue,
@@ -1258,7 +1258,7 @@ pub fn GPUCommandEncoder::copy_buffer_to_texture(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_command_encoder_copy_texture_to_buffer(
   o : GPUCommandEncoder,
   source : @core.JsValue,
@@ -1283,7 +1283,7 @@ pub fn GPUCommandEncoder::copy_texture_to_buffer(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_command_encoder_copy_texture_to_texture(
   o : GPUCommandEncoder,
   source : @core.JsValue,
@@ -1308,7 +1308,7 @@ pub fn GPUCommandEncoder::copy_texture_to_texture(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_command_encoder_clear_buffer(
   o : GPUCommandEncoder,
   buffer : GPUBuffer,
@@ -1334,7 +1334,7 @@ pub fn GPUCommandEncoder::clear_buffer(
 
 ///|
 /// `commandEncoder.resolveQuerySet( query_set, first_query, query_count, destination, destination_offset )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUCommandEncoder::resolve_query_set(
   self : GPUCommandEncoder,
   query_set : GPUQuerySet,
@@ -1345,7 +1345,7 @@ pub extern "js" fn GPUCommandEncoder::resolve_query_set(
 ) -> Unit = "(o, a0, a1, a2, a3, a4) => o.resolveQuerySet(a0, a1, a2, a3, a4)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_command_encoder_finish(
   o : GPUCommandEncoder,
   descriptor : @core.JsValue,
@@ -1367,7 +1367,7 @@ pub fn GPUCommandEncoder::finish(
 
 ///|
 /// `renderPassEncoder.setViewport( x, y, width, height, min_depth, max_depth )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPURenderPassEncoder::set_viewport(
   self : GPURenderPassEncoder,
   x : Double,
@@ -1380,7 +1380,7 @@ pub extern "js" fn GPURenderPassEncoder::set_viewport(
 
 ///|
 /// `renderPassEncoder.setScissorRect( x, y, width, height )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPURenderPassEncoder::set_scissor_rect(
   self : GPURenderPassEncoder,
   x : Int32,
@@ -1390,7 +1390,7 @@ pub extern "js" fn GPURenderPassEncoder::set_scissor_rect(
 ) -> Unit = "(o, a0, a1, a2, a3) => o.setScissorRect(a0, a1, a2, a3)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_render_pass_encoder_set_blend_constant(
   o : GPURenderPassEncoder,
   color : @core.JsValue,
@@ -1406,7 +1406,7 @@ pub fn GPURenderPassEncoder::set_blend_constant(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_render_pass_encoder_set_stencil_reference(
   o : GPURenderPassEncoder,
   reference : @core.JsValue,
@@ -1423,7 +1423,7 @@ pub fn GPURenderPassEncoder::set_stencil_reference(
 
 ///|
 /// `renderPassEncoder.beginOcclusionQuery( query_index )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPURenderPassEncoder::begin_occlusion_query(
   self : GPURenderPassEncoder,
   query_index : Int32,
@@ -1431,13 +1431,13 @@ pub extern "js" fn GPURenderPassEncoder::begin_occlusion_query(
 
 ///|
 /// `renderPassEncoder.endOcclusionQuery()`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPURenderPassEncoder::end_occlusion_query(
   self : GPURenderPassEncoder,
 ) -> Unit = "(o) => o.endOcclusionQuery()"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_render_pass_encoder_execute_bundles(
   o : GPURenderPassEncoder,
   bundles : @core.JsValue,
@@ -1454,14 +1454,14 @@ pub fn GPURenderPassEncoder::execute_bundles(
 
 ///|
 /// `renderPassEncoder.end()`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPURenderPassEncoder::end(
   self : GPURenderPassEncoder,
 ) -> Unit = "(o) => o.end()"
 
 ///|
 /// `renderPassEncoder.setPipeline( pipeline )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPURenderPassEncoder::set_pipeline(
   self : GPURenderPassEncoder,
   pipeline : GPURenderPipeline,
@@ -1469,7 +1469,7 @@ pub extern "js" fn GPURenderPassEncoder::set_pipeline(
 
 ///|
 /// `renderPassEncoder.setBindGroup( index, bind_group )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPURenderPassEncoder::set_bind_group(
   self : GPURenderPassEncoder,
   index : Int32,
@@ -1477,7 +1477,7 @@ pub extern "js" fn GPURenderPassEncoder::set_bind_group(
 ) -> Unit = "(o, a0, a1) => o.setBindGroup(a0, a1)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_render_pass_encoder_set_index_buffer(
   o : GPURenderPassEncoder,
   buffer : GPUBuffer,
@@ -1505,7 +1505,7 @@ pub fn GPURenderPassEncoder::set_index_buffer(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_render_pass_encoder_set_vertex_buffer(
   o : GPURenderPassEncoder,
   slot : Int32,
@@ -1533,7 +1533,7 @@ pub fn GPURenderPassEncoder::set_vertex_buffer(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_render_pass_encoder_draw(
   o : GPURenderPassEncoder,
   vertex_count : Int32,
@@ -1561,7 +1561,7 @@ pub fn GPURenderPassEncoder::draw(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_render_pass_encoder_draw_indexed(
   o : GPURenderPassEncoder,
   index_count : Int32,
@@ -1593,7 +1593,7 @@ pub fn GPURenderPassEncoder::draw_indexed(
 
 ///|
 /// `renderPassEncoder.drawIndirect( indirect_buffer, indirect_offset )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPURenderPassEncoder::draw_indirect(
   self : GPURenderPassEncoder,
   indirect_buffer : GPUBuffer,
@@ -1602,7 +1602,7 @@ pub extern "js" fn GPURenderPassEncoder::draw_indirect(
 
 ///|
 /// `renderPassEncoder.drawIndexedIndirect( indirect_buffer, indirect_offset )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPURenderPassEncoder::draw_indexed_indirect(
   self : GPURenderPassEncoder,
   indirect_buffer : GPUBuffer,
@@ -1613,7 +1613,7 @@ pub extern "js" fn GPURenderPassEncoder::draw_indexed_indirect(
 
 ///|
 /// `computePassEncoder.setPipeline( pipeline )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUComputePassEncoder::set_pipeline(
   self : GPUComputePassEncoder,
   pipeline : GPUComputePipeline,
@@ -1621,7 +1621,7 @@ pub extern "js" fn GPUComputePassEncoder::set_pipeline(
 
 ///|
 /// `computePassEncoder.setBindGroup( index, bind_group )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUComputePassEncoder::set_bind_group(
   self : GPUComputePassEncoder,
   index : Int32,
@@ -1629,7 +1629,7 @@ pub extern "js" fn GPUComputePassEncoder::set_bind_group(
 ) -> Unit = "(o, a0, a1) => o.setBindGroup(a0, a1)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_compute_pass_encoder_dispatch_workgroups(
   o : GPUComputePassEncoder,
   workgroup_count_x : Int32,
@@ -1655,7 +1655,7 @@ pub fn GPUComputePassEncoder::dispatch_workgroups(
 
 ///|
 /// `computePassEncoder.dispatchWorkgroupsIndirect( indirect_buffer, indirect_offset )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUComputePassEncoder::dispatch_workgroups_indirect(
   self : GPUComputePassEncoder,
   indirect_buffer : GPUBuffer,
@@ -1664,7 +1664,7 @@ pub extern "js" fn GPUComputePassEncoder::dispatch_workgroups_indirect(
 
 ///|
 /// `computePassEncoder.end()`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUComputePassEncoder::end(
   self : GPUComputePassEncoder,
 ) -> Unit = "(o) => o.end()"
@@ -1673,7 +1673,7 @@ pub extern "js" fn GPUComputePassEncoder::end(
 
 ///|
 /// `renderBundleEncoder.setPipeline( pipeline )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPURenderBundleEncoder::set_pipeline(
   self : GPURenderBundleEncoder,
   pipeline : GPURenderPipeline,
@@ -1681,7 +1681,7 @@ pub extern "js" fn GPURenderBundleEncoder::set_pipeline(
 
 ///|
 /// `renderBundleEncoder.setBindGroup( index, bind_group )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPURenderBundleEncoder::set_bind_group(
   self : GPURenderBundleEncoder,
   index : Int32,
@@ -1689,7 +1689,7 @@ pub extern "js" fn GPURenderBundleEncoder::set_bind_group(
 ) -> Unit = "(o, a0, a1) => o.setBindGroup(a0, a1)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_render_bundle_encoder_set_index_buffer(
   o : GPURenderBundleEncoder,
   buffer : GPUBuffer,
@@ -1717,7 +1717,7 @@ pub fn GPURenderBundleEncoder::set_index_buffer(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_render_bundle_encoder_set_vertex_buffer(
   o : GPURenderBundleEncoder,
   slot : Int32,
@@ -1745,7 +1745,7 @@ pub fn GPURenderBundleEncoder::set_vertex_buffer(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_render_bundle_encoder_draw(
   o : GPURenderBundleEncoder,
   vertex_count : Int32,
@@ -1773,7 +1773,7 @@ pub fn GPURenderBundleEncoder::draw(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_render_bundle_encoder_draw_indexed(
   o : GPURenderBundleEncoder,
   index_count : Int32,
@@ -1805,7 +1805,7 @@ pub fn GPURenderBundleEncoder::draw_indexed(
 
 ///|
 /// `renderBundleEncoder.drawIndirect( indirect_buffer, indirect_offset )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPURenderBundleEncoder::draw_indirect(
   self : GPURenderBundleEncoder,
   indirect_buffer : GPUBuffer,
@@ -1814,7 +1814,7 @@ pub extern "js" fn GPURenderBundleEncoder::draw_indirect(
 
 ///|
 /// `renderBundleEncoder.drawIndexedIndirect( indirect_buffer, indirect_offset )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPURenderBundleEncoder::draw_indexed_indirect(
   self : GPURenderBundleEncoder,
   indirect_buffer : GPUBuffer,
@@ -1822,7 +1822,7 @@ pub extern "js" fn GPURenderBundleEncoder::draw_indexed_indirect(
 ) -> Unit = "(o, a0, a1) => o.drawIndexedIndirect(a0, a1)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_render_bundle_encoder_finish(
   o : GPURenderBundleEncoder,
   descriptor : @core.JsValue,
@@ -1844,23 +1844,23 @@ pub fn GPURenderBundleEncoder::finish(
 
 ///|
 /// `querySet.destroy()`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUQuerySet::destroy(self : GPUQuerySet) -> Unit = "(o) => o.destroy()"
 
 ///|
 /// `querySet.type`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUQuerySet::type_(self : GPUQuerySet) -> String = "(o) => o.type"
 
 ///|
 /// `querySet.count`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUQuerySet::count(self : GPUQuerySet) -> Int32 = "(o) => o.count"
 
 // GPUCanvasContext
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_gpu_canvas_context_configure(
   o : GPUCanvasContext,
   configuration : @core.JsValue,
@@ -1877,21 +1877,21 @@ pub fn GPUCanvasContext::configure(
 
 ///|
 /// `canvasContext.unconfigure()`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUCanvasContext::unconfigure(
   self : GPUCanvasContext,
 ) -> Unit = "(o) => o.unconfigure()"
 
 ///|
 /// `canvasContext.getCurrentTexture()`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUCanvasContext::get_current_texture(
   self : GPUCanvasContext,
 ) -> GPUTexture = "(o) => o.getCurrentTexture()"
 
 ///|
 /// `canvasContext.canvas`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUCanvasContext::canvas(
   self : GPUCanvasContext,
 ) -> @core.JsValue = "(o) => o.canvas"
@@ -1900,14 +1900,14 @@ pub extern "js" fn GPUCanvasContext::canvas(
 
 ///|
 /// `deviceLostInfo.reason`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUDeviceLostInfo::reason(
   self : GPUDeviceLostInfo,
 ) -> String = "(o) => o.reason"
 
 ///|
 /// `deviceLostInfo.message`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUDeviceLostInfo::message(
   self : GPUDeviceLostInfo,
 ) -> String = "(o) => o.message"
@@ -1916,14 +1916,14 @@ pub extern "js" fn GPUDeviceLostInfo::message(
 
 ///|
 /// `error.message`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUError::message(self : GPUError) -> String = "(o) => o.message"
 
 // GPUUncapturedErrorEvent
 
 ///|
 /// `uncapturedErrorEvent.error`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn GPUUncapturedErrorEvent::error(
   self : GPUUncapturedErrorEvent,
 ) -> GPUError = "(o) => o.error"

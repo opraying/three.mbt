@@ -1,6 +1,6 @@
 ///|
 /// Node has `fetch` but no `ProgressEvent`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn file_loader_test_define_progress_event() -> Unit =
   #|() => { if (typeof ProgressEvent === 'undefined') globalThis.ProgressEvent = class { constructor(type, init) { Object.assign(this, init); this.type = type; } }; }
 
@@ -78,5 +78,7 @@ async test "BufferGeometryLoader and MaterialLoader loadAsync" {
 }
 
 ///|
-#cfg(target = "native")
-fn file_loader_test_define_progress_event() -> Unit {}
+#cfg(target="native")
+fn file_loader_test_define_progress_event() -> Unit {
+
+}

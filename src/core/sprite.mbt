@@ -41,19 +41,11 @@ let _sprite_uv_b : @math.Vector2 = @math.Vector2::new(0.0, 0.0)
 let _sprite_uv_c : @math.Vector2 = @math.Vector2::new(0.0, 0.0)
 
 ///|
-#cfg(target = "js")
-extern "js" fn sprite_cos(x : Double) -> Double = "Math.cos"
-
-#cfg(target = "native")
 fn sprite_cos(x : Double) -> Double {
   @libm.cos(x)
 }
 
 ///|
-#cfg(target = "js")
-extern "js" fn sprite_sin(x : Double) -> Double = "Math.sin"
-
-#cfg(target = "native")
 fn sprite_sin(x : Double) -> Double {
   @libm.sin(x)
 }

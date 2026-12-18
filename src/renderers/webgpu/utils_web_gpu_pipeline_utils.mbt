@@ -15,7 +15,7 @@ let _web_gpu_pipeline_utils_render_pipeline_descriptor : @gpu.GPURenderPipelineD
 
 ///|
 /// `new Promise( ( resolve ) => executor( resolve ) )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn wgpu_new_promise(
   executor : (() -> Unit) -> Unit,
 ) -> @core.JsValue = "(f) => new Promise( ( resolve ) => { f( () => resolve() ); } )"

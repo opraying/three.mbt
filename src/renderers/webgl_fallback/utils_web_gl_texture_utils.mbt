@@ -76,7 +76,7 @@ fn WebGLTextureUtils::_init(self : WebGLTextureUtils) -> Unit {
 // --- JS record helpers ---------------------------------------------------------------
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _tu_record5(
   texture_gpu : @core.JsValue,
   gl_texture_type : @core.JsValue,
@@ -86,7 +86,7 @@ extern "js" fn _tu_record5(
 ) -> @core.JsValue = "(a, b, c, d, e) => ({ textureGPU: a, glTextureType: b, glFormat: c, glType: d, glInternalFormat: e })"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _tu_record2(
   texture_gpu : @core.JsValue,
   gl_texture_type : @core.JsValue,
@@ -94,12 +94,12 @@ extern "js" fn _tu_record2(
 
 ///|
 /// `delete record[ key ]`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _tu_delete_key(record : @core.JsValue, key : String) -> Unit = "(o, k) => { delete o[ k ]; }"
 
 ///|
 /// `record[ key ]` with a numeric key (`framebuffers[ renderContext.getCacheKey() ]`).
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _tu_get_number_key(
   record : @core.JsValue,
   key : Double,
@@ -107,26 +107,26 @@ extern "js" fn _tu_get_number_key(
 
 ///|
 /// The keys of `for ( const key in record )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _tu_keys(record : @core.JsValue) -> FixedArray[String] = "(o) => { const r = []; for ( const k in o ) r.push( k ); return r; }"
 
 ///|
 /// JS truthiness.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _tu_truthy(value : @core.JsValue) -> Bool = "(v) => v ? true : false"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _tu_length(value : @core.JsValue) -> Int32 = "(v) => v.length"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _tu_index(value : @core.JsValue, i : Int32) -> @core.JsValue = "(v, i) => v[ i ]"
 
 ///|
 /// `getImage( source )` for a DOM value: the source when it is an image, canvas, bitmap
 /// or offscreen canvas, else `source.data`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _tu_dom_image(source : @core.JsValue) -> @core.JsValue =
   #|( source ) => {
   #|  if ( ( typeof HTMLImageElement !== 'undefined' && source instanceof HTMLImageElement ) ||
@@ -140,7 +140,7 @@ extern "js" fn _tu_dom_image(source : @core.JsValue) -> @core.JsValue =
 
 ///|
 /// `new ( globalThis[ name ] )( length )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _tu_new_typed_array(
   name : String,
   length : Double,
@@ -148,12 +148,12 @@ extern "js" fn _tu_new_typed_array(
 
 ///|
 /// `globalThis[ name ].BYTES_PER_ELEMENT`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _tu_bytes_per_element(name : String) -> Double = "(n) => globalThis[ n ].BYTES_PER_ELEMENT"
 
 ///|
 /// A GL handle (or `undefined`/`null`) from a record as a nullable handle.
-#cfg(target = "js")
+#cfg(target="js")
 fn[T] _tu_handle(value : @core.JsValue) -> T? {
   if value.is_undefined() || value.is_null() {
     None
@@ -249,17 +249,17 @@ fn _tu_image_mipmaps(image : @core.TextureImage) -> Array[@core.DataImage] {
 
 ///|
 /// `Math.floor( x )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _tu_floor(x : Double) -> Double = "(x) => Math.floor( x )"
 
 ///|
 /// `Math.pow( x, y )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _tu_pow(x : Double, y : Double) -> Double = "(x, y) => Math.pow( x, y )"
 
 ///|
 /// `Math.ceil( x )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _tu_ceil(x : Double) -> Double = "(x) => Math.ceil( x )"
 
 ///|
@@ -2210,7 +2210,7 @@ pub fn WebGLTextureUtils::dispose(self : WebGLTextureUtils) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn[T : @core.JsUnbox] _tu_handle(value : @core.JsValue) -> T? {
   if value.is_undefined() || value.is_null() {
     None

@@ -6,18 +6,17 @@
 ///|
 /// `A6_EXTRA_UNIFORMS` of a6_common.cjs: the add-on shaders' uniforms, added to every
 /// program spec so their uploads are logged.
-#cfg(target = "js")
+#cfg(target="js")
 let a6_extra_uniforms : String = "[{\"name\":\"textureMatrix\",\"type\":35676},{\"name\":\"tDiffuse\",\"type\":35678},{\"name\":\"color\",\"type\":35665},{\"name\":\"sunPosition\",\"type\":35665},{\"name\":\"rayleigh\",\"type\":5126},{\"name\":\"turbidity\",\"type\":5126},{\"name\":\"mieCoefficient\",\"type\":5126},{\"name\":\"mieDirectionalG\",\"type\":5126},{\"name\":\"cloudScale\",\"type\":5126},{\"name\":\"cloudSpeed\",\"type\":5126},{\"name\":\"cloudCoverage\",\"type\":5126},{\"name\":\"cloudDensity\",\"type\":5126},{\"name\":\"cloudElevation\",\"type\":5126},{\"name\":\"showSunDisc\",\"type\":5126},{\"name\":\"time\",\"type\":5126},{\"name\":\"mirrorSampler\",\"type\":35678},{\"name\":\"alpha\",\"type\":5126},{\"name\":\"distortionScale\",\"type\":5126},{\"name\":\"normalSampler\",\"type\":35678},{\"name\":\"sunColor\",\"type\":35665},{\"name\":\"sunDirection\",\"type\":35665},{\"name\":\"eye\",\"type\":35665},{\"name\":\"waterColor\",\"type\":35665},{\"name\":\"reflectivity\",\"type\":5126},{\"name\":\"tReflectionMap\",\"type\":35678},{\"name\":\"tRefractionMap\",\"type\":35678},{\"name\":\"tNormalMap0\",\"type\":35678},{\"name\":\"tNormalMap1\",\"type\":35678},{\"name\":\"tFlowMap\",\"type\":35678},{\"name\":\"config\",\"type\":35666},{\"name\":\"flowDirection\",\"type\":35664},{\"name\":\"screenPosition\",\"type\":35665},{\"name\":\"occlusionMap\",\"type\":35678}]"
 
 ///|
 /// `a6Options( base, extra )`.
-#cfg(target = "js")
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn a6_options(base : String, extra : String) -> String = "(base, extra) => { const o = JSON.parse(base); for (const p of o.programs) p.uniforms = p.uniforms.concat(JSON.parse(extra)); return JSON.stringify(o); }"
 
 ///|
 /// `A6_DROP`.
-#cfg(target = "js")
+#cfg(target="js")
 let a6_drop : Array[String] = [
   "pointLights", "spotLights", "hemisphereLights", "directionalShadowMap", "directionalShadowMatrix",
   "directionalLightShadows",
@@ -26,35 +25,34 @@ let a6_drop : Array[String] = [
 ///|
 /// `a6StubNow()`: a deterministic `performance.now` (1000, +16 per call); returns the
 /// restore function.
-#cfg(target = "js")
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn a6_stub_now() -> () -> Unit = "() => { const saved = performance.now; let t = 1000; performance.now = () => (t += 16); return () => { performance.now = saved; }; }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let a6_pi : Double = 3.141592653589793
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6_j(value : @core.JsValue) -> @core.JsValue {
   value
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn[T] a6_v(value : T) -> @core.JsValue {
   @core.JsValue::of(value)
 }
 
 ///|
 /// A JS array of the values.
-#cfg(target = "js")
+#cfg(target="js")
 fn a6_arr(values : Array[@core.JsValue]) -> @core.JsValue {
   @core.JsValue::from_array(values)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6_note(
   gl : @webgl.WebGL2RenderingContext,
   label : String,
@@ -64,13 +62,13 @@ fn a6_note(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6_elements(m : @math.Matrix4) -> @core.JsValue {
   @core.JsValue::from_array(m.elements)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6_keys(uniforms : Map[String, @core.Uniform]?) -> @core.JsValue {
   let keys : Array[String] = []
   if uniforms is Some(u) {
@@ -83,7 +81,7 @@ fn a6_keys(uniforms : Map[String, @core.Uniform]?) -> @core.JsValue {
 
 ///|
 /// `sum( a, n )` of a6_misc_objects.mjs.
-#cfg(target = "js")
+#cfg(target="js")
 fn a6_sum(a : @core.TypedArray, n : Int32) -> Double {
   let mut s = 0.0
   for i in 0..<n {
@@ -93,7 +91,7 @@ fn a6_sum(a : @core.TypedArray, n : Int32) -> Double {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6_gl(
   drop~ : Array[String] = a6_drop,
   extra~ : String = a6_extra_uniforms,
@@ -103,7 +101,7 @@ fn a6_gl(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6_material(object : @core.Object3D) -> @core.Material {
   match object.kind {
     Mesh({ material: Single(m), .. }) => m
@@ -112,7 +110,7 @@ fn a6_material(object : @core.Object3D) -> @core.Material {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6_geometry(object : @core.Object3D) -> @core.BufferGeometry {
   match object.kind {
     Mesh(m) => m.geometry
@@ -121,7 +119,7 @@ fn a6_geometry(object : @core.Object3D) -> @core.BufferGeometry {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6_standard(hex : Int32) -> @core.Material {
   let m = @core.MeshStandardMaterial::new()
   m.color.unwrap().set_hex(hex) |> ignore
@@ -129,7 +127,7 @@ fn a6_standard(hex : Int32) -> @core.Material {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6_uniform_value(
   material : @core.Material,
   name : String,
@@ -138,7 +136,7 @@ fn a6_uniform_value(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6_far(camera : @core.Object3D) -> Double {
   match objects_camera_far(camera) {
     Some(far) => far
@@ -147,7 +145,7 @@ fn a6_far(camera : @core.Object3D) -> Double {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff a6_reflector" {
   let gl = a6_gl()
   let canvas = renderer_mock_canvas(gl, 64, 32)
@@ -270,7 +268,7 @@ test "diff a6_reflector" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff a6_refractor" {
   let gl = a6_gl()
   let canvas = renderer_mock_canvas(gl, 64, 32)
@@ -334,7 +332,7 @@ test "diff a6_refractor" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff a6_sky_water" {
   let gl = a6_gl()
   let canvas = renderer_mock_canvas(gl, 64, 32)
@@ -424,7 +422,7 @@ test "diff a6_sky_water" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6_data_texture(seed : Int32, offset : Int32) -> @core.Texture {
   let data = @core.TypedArray::uint8(2 * 2 * 4)
   for i in 0..<data.length() {
@@ -436,7 +434,7 @@ fn a6_data_texture(seed : Int32, offset : Int32) -> @core.Texture {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a6_config(material : @core.Material) -> @core.JsValue {
   match a6_uniform_value(material, "config") {
     Vector4(v) => @core.JsValue::from_array(v.to_array())
@@ -445,7 +443,7 @@ fn a6_config(material : @core.Material) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff a6_water2" {
   let restore = a6_stub_now()
   let gl = a6_gl()
@@ -516,7 +514,7 @@ test "diff a6_water2" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff a6_lensflare" {
   let extra = a6_options(
     "{\"programs\":[{\"uniforms\":" + a6_extra_uniforms + "}]}",
@@ -604,12 +602,11 @@ test "diff a6_lensflare" {
 
 ///|
 /// The uniforms of the first program of an options JSON, as a JSON array string.
-#cfg(target = "js")
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn a6_json_programs_uniforms(options : String) -> String = "(o) => JSON.stringify(JSON.parse(o).programs[0].uniforms)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff a6_misc_objects" {
   let gl = a6_gl(base="{\"contextAttributes\":{\"stencil\":true}}")
   let canvas = renderer_mock_canvas(gl, 64, 32)
@@ -739,4 +736,3 @@ test "diff a6_misc_objects" {
   ignore(a6_j)
   emit_log("a6_misc_objects", gl) |> ignore
 }
-

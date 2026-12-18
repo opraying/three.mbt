@@ -1,7 +1,7 @@
 // renderers/common/Info.js
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn info_math_round(x : Double) -> Double = "Math.round"
 
 ///|

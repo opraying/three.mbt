@@ -3,7 +3,7 @@
 // from 'nodes/TSL.js'`, then `n._getChildren()`, `n.type`, ...).
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn c_children(n : @nodes.Node) -> Array[String] {
   n
   ._get_children()
@@ -18,13 +18,13 @@ fn c_children(n : @nodes.Node) -> Array[String] {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn c_const(x : Double) -> @nodes.Node {
   @nodes.ConstNode::new(Number(x))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "InputNode, ConstNode and UniformNode construction" {
   let c = c_const(1.0)
   assert_eq(c.type_(), "ConstNode")
@@ -62,7 +62,7 @@ test "InputNode, ConstNode and UniformNode construction" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "UniformGroupNode and the predefined groups" {
   let o = @nodes.object_group
   assert_eq(o.name, Some("object"))
@@ -83,7 +83,7 @@ test "UniformGroupNode and the predefined groups" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "PropertyNode, ParameterNode and AttributeNode" {
   let p = @nodes.property("vec3", name="P")
   assert_eq(c_children(p), [])
@@ -106,7 +106,7 @@ test "PropertyNode, ParameterNode and AttributeNode" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "VarNode, VaryingNode and SubBuildNode" {
   let v = c_const(1.0).to_var(name="a")
   assert_eq(v.type_(), "VarNode")
@@ -130,7 +130,7 @@ test "VarNode, VaryingNode and SubBuildNode" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "ContextNode and OverrideContextNode" {
   let value = @nodes.node_context([
     ("a", Node(c_const(2.0))),
@@ -171,7 +171,7 @@ test "ContextNode and OverrideContextNode" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "Isolate, Bypass, Assign, Array and Index nodes" {
   let i = @nodes.isolate(c_const(1.0))
   assert_eq(c_children(i), ["node:ConstNode"])
@@ -198,7 +198,7 @@ test "Isolate, Bypass, Assign, Array and Index nodes" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "OutputStruct, MRT, Struct and StructType nodes" {
   let os = @nodes.output_struct([c_const(1.0), c_const(2.0)])
   assert_eq(c_children(os), ["members[0]:ConstNode", "members[1]:ConstNode"])
@@ -239,7 +239,7 @@ test "OutputStruct, MRT, Struct and StructType nodes" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "InspectorNode and TempNode" {
   let n = c_const(1.0).to_inspector(name="nm")
   assert_eq(n.type_(), "ConstNode")
@@ -252,7 +252,7 @@ test "InspectorNode and TempNode" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "BlendMode and Color4" {
   let b = @nodes.BlendMode::new()
   assert_eq(

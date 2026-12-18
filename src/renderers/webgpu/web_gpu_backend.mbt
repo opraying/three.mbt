@@ -7,20 +7,20 @@
 // synchronous promises of the mock GPU.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn wgpu_js_string(v : @core.JsValue) -> String = "(v) => String( v )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn wgpu_number_string(v : Double) -> String = "(v) => String( v )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn wgpu_truthy(v : @core.JsValue) -> Bool = "(v) => !!v"
 
 ///|
 /// `await p`: `ok` runs on a later microtask with the value, `err` on rejection.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn wgpu_await(
   p : @core.JsValue,
   ok : (@core.JsValue) -> Unit,
@@ -29,7 +29,7 @@ extern "js" fn wgpu_await(
 
 ///|
 /// `array.join()`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn wgpu_join_js(a : @core.JsValue) -> String = "(a) => a.join()"
 
 ///|
@@ -38,42 +38,42 @@ fn wgpu_join(a : Array[@core.JsValue]) -> String {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn wgpu_new_weak_set() -> @core.JsValue = "() => new WeakSet()"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn wgpu_weak_set_add(
   set : @core.JsValue,
   v : @core.JsValue,
 ) -> Unit = "(s, v) => { s.add( v ); }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn wgpu_weak_set_has(
   set : @core.JsValue,
   v : @core.JsValue,
 ) -> Bool = "(s, v) => s.has( v )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn wgpu_compatibility_texture_compare() -> Bool = "() => typeof navigator === 'undefined' ? true : /Android/.test( navigator.userAgent ) === false"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn wgpu_set_data_engine(
   dom_element : @core.JsValue,
   value : String,
 ) -> Unit = "(d, v) => { if ( 'setAttribute' in d ) d.setAttribute( 'data-engine', v ); }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn wgpu_device_loss_info(
   info : @gpu.GPUDeviceLostInfo,
 ) -> @core.JsValue = "(info) => ( { api: 'WebGPU', message: info.message || 'Unknown reason', reason: info.reason || null, originalEvent: info } )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn wgpu_uncaptured_error_info(
   event : @gpu.GPUUncapturedErrorEvent,
 ) -> @core.JsValue =
@@ -85,12 +85,12 @@ extern "js" fn wgpu_uncaptured_error_info(
   #|}
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn wgpu_error_string(e : @core.JsValue) -> String = "(e) => ( e && e.message !== undefined ) ? String( e.message ) : String( e )"
 
 ///|
 /// `o[ key ]`, `None` for `undefined` and `null`.
-#cfg(target = "js")
+#cfg(target="js")
 fn[T] wgpu_opt(o : @core.JsValue, key : String) -> T? {
   let v = o.get(key)
   if v.is_undefined() || v.is_null() {
@@ -102,7 +102,7 @@ fn[T] wgpu_opt(o : @core.JsValue, key : String) -> T? {
 
 ///|
 /// `o[ key ] = value`, `None` as `undefined`.
-#cfg(target = "js")
+#cfg(target="js")
 fn[T] wgpu_set_opt(o : @core.JsValue, key : String, value : T?) -> Unit {
   match value {
     Some(v) => o.set(key, @core.JsValue::of(v))
@@ -884,11 +884,11 @@ fn WebGPUBackend::_get_external_msaa_textures(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn wgpu_array_length(a : @core.JsValue) -> Int32 = "(a) => a.length"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn wgpu_array_get(a : @core.JsValue, i : Int32) -> @core.JsValue = "(a, i) => a[i]"
 
 ///|
@@ -2177,7 +2177,7 @@ pub impl @nodes.BackendClass for WebGPUBackend with fn clear(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn[T : @core.JsUnbox] wgpu_opt(o : @core.JsValue, key : String) -> T? {
   let v = o.get(key)
   if v.is_undefined() || v.is_null() {
@@ -2188,7 +2188,7 @@ fn[T : @core.JsUnbox] wgpu_opt(o : @core.JsValue, key : String) -> T? {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn[T : @core.JsBox] wgpu_set_opt(
   o : @core.JsValue,
   key : String,
@@ -2201,7 +2201,7 @@ fn[T : @core.JsBox] wgpu_set_opt(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn wgpu_truthy(v : @core.JsValue) -> Bool {
   match v {
     @core.JsValue::Undefined | @core.JsValue::Null => false
@@ -2213,13 +2213,13 @@ fn wgpu_truthy(v : @core.JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn wgpu_compatibility_texture_compare() -> Bool {
   true
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn wgpu_number_string(v : Double) -> String {
   if v != v {
     return "NaN"
@@ -2238,7 +2238,7 @@ fn wgpu_number_string(v : Double) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn wgpu_js_string(v : @core.JsValue) -> String {
   match v {
     @core.JsValue::Null | @core.JsValue::Undefined => ""
@@ -2253,7 +2253,7 @@ fn wgpu_js_string(v : @core.JsValue) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn wgpu_join_js(a : @core.JsValue) -> String {
   match a {
     @core.JsValue::ArrV(items) =>
@@ -2263,7 +2263,7 @@ fn wgpu_join_js(a : @core.JsValue) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn wgpu_new_weak_set() -> @core.JsValue {
   let obj : Map[String, @core.JsValue] = Map([])
   obj["__entries"] = @core.JsValue::ArrV([])
@@ -2271,7 +2271,7 @@ fn wgpu_new_weak_set() -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn wgpu_weak_set_add(set : @core.JsValue, v : @core.JsValue) -> Unit {
   match set.get("__entries") {
     @core.JsValue::ArrV(items) => {
@@ -2287,17 +2287,16 @@ fn wgpu_weak_set_add(set : @core.JsValue, v : @core.JsValue) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn wgpu_weak_set_has(set : @core.JsValue, v : @core.JsValue) -> Bool {
   match set.get("__entries") {
-    @core.JsValue::ArrV(items) =>
-      items.any(item => item.strict_equal(v))
+    @core.JsValue::ArrV(items) => items.any(item => item.strict_equal(v))
     _ => false
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn wgpu_set_data_engine(dom_element : @core.JsValue, value : String) -> Unit {
   match dom_element {
     @core.JsValue::ObjV(m) => m["data-engine"] = @core.JsValue::StrV(value)
@@ -2306,7 +2305,7 @@ fn wgpu_set_data_engine(dom_element : @core.JsValue, value : String) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn wgpu_await(
   p : @core.JsValue,
   ok : (@core.JsValue) -> Unit,
@@ -2316,7 +2315,7 @@ fn wgpu_await(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn wgpu_uncaptured_error_info(
   event : @gpu.GPUUncapturedErrorEvent,
 ) -> @core.JsValue {
@@ -2325,33 +2324,36 @@ fn wgpu_uncaptured_error_info(
   obj["api"] = @core.JsValue::StrV("WebGPU")
   obj["type"] = @core.JsValue::StrV(gpu_error.type_name())
   let message = gpu_error.message()
-  obj["message"] =
-    @core.JsValue::StrV(
-      if message == "" { "Unknown uncaptured GPU error" } else { message },
-    )
+  obj["message"] = @core.JsValue::StrV(
+    if message == "" {
+      "Unknown uncaptured GPU error"
+    } else {
+      message
+    },
+  )
   obj["originalEvent"] = @core.JsValue::of(event)
   @core.JsValue::ObjV(obj)
 }
 
 ///|
-#cfg(target = "native")
-fn wgpu_device_loss_info(
-  info : @gpu.GPUDeviceLostInfo,
-) -> @core.JsValue {
+#cfg(target="native")
+fn wgpu_device_loss_info(info : @gpu.GPUDeviceLostInfo) -> @core.JsValue {
   let obj : Map[String, @core.JsValue] = Map([])
   obj["api"] = @core.JsValue::StrV("WebGPU")
   let message = info.message()
-  obj["message"] =
-    @core.JsValue::StrV(
-      if message == "" { "Unknown reason" } else { message },
-    )
-  let reason = info.reason()
-  obj["reason"] =
-    if reason == "" {
-      @core.JsValue::Null
+  obj["message"] = @core.JsValue::StrV(
+    if message == "" {
+      "Unknown reason"
     } else {
-      @core.JsValue::StrV(reason)
-    }
+      message
+    },
+  )
+  let reason = info.reason()
+  obj["reason"] = if reason == "" {
+    @core.JsValue::Null
+  } else {
+    @core.JsValue::StrV(reason)
+  }
   obj["originalEvent"] = @core.JsValue::of(info)
   @core.JsValue::ObjV(obj)
 }

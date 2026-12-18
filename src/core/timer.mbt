@@ -1,13 +1,14 @@
 // Upstream src/core/Timer.js.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn timer_add_visibility_listener(
   document : JsValue,
   handler : JsValue,
 ) -> Unit = "(d, h) => d.addEventListener( 'visibilitychange', h, false )"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn timer_add_visibility_listener(document : JsValue, handler : JsValue) -> Unit {
   // Native stand-in: handlers accumulate on the document object's
   // `handlers` array (fired by the host/test via test helpers).
@@ -22,14 +23,18 @@ fn timer_add_visibility_listener(document : JsValue, handler : JsValue) -> Unit 
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn timer_remove_visibility_listener(
   document : JsValue,
   handler : JsValue,
 ) -> Unit = "(d, h) => d.removeEventListener( 'visibilitychange', h )"
 
-#cfg(target = "native")
-fn timer_remove_visibility_listener(document : JsValue, handler : JsValue) -> Unit {
+///|
+#cfg(target="native")
+fn timer_remove_visibility_listener(
+  document : JsValue,
+  handler : JsValue,
+) -> Unit {
   match document {
     ObjV(m) =>
       match m.get("handlers") {
@@ -49,10 +54,11 @@ fn timer_remove_visibility_listener(document : JsValue, handler : JsValue) -> Un
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn timer_document_hidden(document : JsValue) -> JsValue = "(d) => d.hidden"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn timer_document_hidden(document : JsValue) -> JsValue {
   match document {
     ObjV(m) =>
@@ -158,13 +164,13 @@ pub fn Timer::update(self : Timer, timestamp? : Double) -> Timer {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn timer_handler_value(handler : () -> Unit) -> JsValue {
   JsValue::of(handler)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn timer_handler_value(handler : () -> Unit) -> JsValue {
   UnitFnV(handler)
 }

@@ -154,17 +154,19 @@ pub fn QuadMesh::render(self : QuadMesh, renderer : Renderer) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _quad_mesh_extension_box_store : Array[QuadMeshExtension] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for QuadMeshExtension with fn js_box(self : QuadMeshExtension) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_quad_mesh_extension_box_store, self, "QuadMeshExtension")
+  @core.jsbox_wrap_tagged(
+    _quad_mesh_extension_box_store, self, "QuadMeshExtension",
+  )
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsUnbox for QuadMeshExtension with fn js_unbox(v : @core.JsValue) -> QuadMeshExtension {
   @core.jsbox_unwrap_value(_quad_mesh_extension_box_store, v)
 }

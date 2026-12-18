@@ -9535,8 +9535,6 @@ pub impl @core.JsBox for RotateNode
 pub impl @core.JsUnbox for RotateNode
 pub impl NodeClass for RotateNode
 
-type RxToken
-
 pub(all) struct SSSLightingModel {
   physical : PhysicalLightingModel
   use_sss : Bool

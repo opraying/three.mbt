@@ -41,40 +41,40 @@ fn _webgl_geometry_attribute_key(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _webgl_vao_js_string(value : @core.JsValue) -> String = "(v) => String( v )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _webgl_vao_active_buffer_index(record : @core.JsValue) -> String = "(r) => String( r.activeBufferIndex || 0 )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _webgl_vao_add_key(record : @core.JsValue, key : String) -> Unit = "(r, k) => { if ( r.vaoKeys === undefined ) r.vaoKeys = new Set(); r.vaoKeys.add( k ); }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _webgl_vao_delete_key(
   record : @core.JsValue,
   key : String,
 ) -> Unit = "(r, k) => { r.vaoKeys.delete( k ); }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _webgl_vao_keys(record : @core.JsValue) -> FixedArray[String] = "(r) => Array.from( r.vaoKeys )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _webgl_vao_array(
   values : FixedArray[@core.JsValue],
 ) -> @core.JsValue = "(a) => a"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _webgl_vao_array_length(array : @core.JsValue) -> Int32 = "(a) => a.length"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _webgl_vao_array_get(
   array : @core.JsValue,
   i : Int32,

@@ -1,7 +1,7 @@
 // examples/jsm/tsl/display/LensflareNode.js
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn lensflare_node_math_round(x : Double) -> Double = "Math.round"
 
 ///|

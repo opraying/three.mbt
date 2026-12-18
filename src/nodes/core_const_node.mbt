@@ -100,9 +100,9 @@ fn const_node_is_num(type_ : String?) -> Bool {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn const_node_trunc(x : Double) -> Double = "Math.trunc"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn const_node_js_is_true(value : @core.JsValue) -> Bool = "(v) => v === true"

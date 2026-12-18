@@ -200,17 +200,17 @@ pub extend SkeletonHelper with @core.Object3DExtension::{
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _skeleton_helper_box_store : Array[SkeletonHelper] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for SkeletonHelper with fn js_box(self : SkeletonHelper) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_skeleton_helper_box_store, self, "SkeletonHelper")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsUnbox for SkeletonHelper with fn js_unbox(v : @core.JsValue) -> SkeletonHelper {
   @core.jsbox_unwrap_value(_skeleton_helper_box_store, v)
 }

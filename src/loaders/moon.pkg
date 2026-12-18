@@ -3,11 +3,11 @@ import {
   "opraying/three/audio",
   "opraying/three/core",
   "opraying/three/extras",
-  "opraying/three/addons/libs" @libs,
+  "opraying/three/addons/libs",
   "opraying/three/geometries",
   "opraying/three/math",
   "moonbitlang/core/async/js_async",
-  "moonbitlang/core/json" @json,
+  "moonbitlang/core/json",
 }
 
 import {
@@ -15,12 +15,14 @@ import {
   "moonbitlang/core/json",
 } for "test"
 
-warnings = "-unannotated_ffi"
+// js_async is only referenced by #cfg(target = "js") code
+
+warnings = "-unannotated_ffi-unused_package"
 
 options(
   "allow-experimental-packages": [
     "moonbitlang/core/async",
     "moonbitlang/core/async/js_async",
   ],
-  "native-stub" : [ "fetch_file.c" ],
+  "native-stub": [ "fetch_file.c" ],
 )

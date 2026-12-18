@@ -7,7 +7,7 @@
 ///|
 /// renderer_common's options without the absent lights' uniforms, plus group 3's and
 /// the sun light's (`SUN_DROP`, `SUN_UNIFORMS` of shadow_sunlight.mjs).
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn sun_mock_options(
   common : @core.JsValue,
   g3_extra : String,
@@ -28,78 +28,78 @@ extern "js" fn sun_mock_options(
   #|}
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn sun_math_min(a : Double, b : Double) -> Double = "Math.min"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn sun_math_max(a : Double, b : Double) -> Double = "Math.max"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn sun_math_max3(a : Double, b : Double, c : Double) -> Double = "Math.max"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn sun_math_ceil(x : Double) -> Double = "Math.ceil"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn sun_math_pow(x : Double, y : Double) -> Double = "Math.pow"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn sun_math_round(x : Double) -> Double = "Math.round"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn sun_math_abs(x : Double) -> Double = "Math.abs"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn sun_math_sqrt(x : Double) -> Double = "Math.sqrt"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let sun_light_orientation_matrix : @math.Matrix4 = @math.Matrix4::new()
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let sun_view_to_light_matrix : @math.Matrix4 = @math.Matrix4::new()
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let sun_light_direction : @math.Vector3 = @math.Vector3::new(0, 0, 0)
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let sun_up : @math.Vector3 = @math.Vector3::new(0, 0, 0)
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let sun_center : @math.Vector3 = @math.Vector3::new(0, 0, 0)
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let sun_near_corners : Array[@math.Vector3] = Array::makei(4, _ => {
   @math.Vector3::new(0, 0, 0)
 })
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let sun_far_corners : Array[@math.Vector3] = Array::makei(4, _ => {
   @math.Vector3::new(0, 0, 0)
 })
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let sun_cascade_corners : Array[@math.Vector3] = Array::makei(8, _ => {
   @math.Vector3::new(0, 0, 0)
 })
 
 ///|
 /// `SunLightShadow`'s own state; the `LightShadow` part is the light's core shadow.
-#cfg(target = "js")
+#cfg(target="js")
 struct SunShadow {
   cameras : Array[@core.Object3D]
   matrices : Array[@math.Matrix4]
@@ -109,31 +109,31 @@ struct SunShadow {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @webgl.SunLightShadowSource for SunShadow with fn get_matrix(self, j) {
   self.matrices[j]
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @webgl.SunLightShadowSource for SunShadow with fn cascade_data(self, j) {
   Vector4(self.cascade_data[j])
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @webgl.SunLightShadowSource for SunShadow with fn get_camera(self, _, j) {
   self.cameras[j]
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @webgl.SunLightShadowSource for SunShadow with fn get_frustum(self, _, j) {
   self.frustums[j]
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn sun_camera_near(camera : @core.Object3D) -> Double {
   match camera.as_camera().kind {
     PerspectiveCamera(c) => c.near
@@ -143,7 +143,7 @@ fn sun_camera_near(camera : @core.Object3D) -> Double {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn sun_camera_far(camera : @core.Object3D) -> Double {
   match camera.as_camera().kind {
     PerspectiveCamera(c) => c.far
@@ -154,7 +154,7 @@ fn sun_camera_far(camera : @core.Object3D) -> Double {
 
 ///|
 /// `SunLightShadow.updateMatrices( light, viewCamera )`.
-#cfg(target = "js")
+#cfg(target="js")
 impl @webgl.SunLightShadowSource for SunShadow with fn update_matrices(
   self,
   shadow,
@@ -361,30 +361,30 @@ impl @webgl.SunLightShadowSource for SunShadow with fn update_matrices(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 struct SunExtension {}
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @core.Object3DExtension for SunExtension with fn type_name(_) {
   "SunLight"
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @core.Object3DExtension for SunExtension with fn construct(_) {
   @core.Light::new()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @core.Object3DExtension for SunExtension with fn has_flag(_, flag) {
   flag == "isSunLight"
 }
 
 ///|
 /// `new SunLight( color, intensity )`, returning the light and its addon shadow.
-#cfg(target = "js")
+#cfg(target="js")
 fn sun_light_new(
   color : Int32,
   intensity : Double,
@@ -428,13 +428,13 @@ fn sun_light_new(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn sun_v4(v : @math.Vector4) -> @core.JsValue {
   xj_nums([v.x, v.y, v.z, v.w])
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff shadow_sunlight" {
   let gl = mock_gl(options=sun_mock_options(renderer_common, g3_extra_uniforms))
   let renderer = @webgl.WebGLRenderer::new(

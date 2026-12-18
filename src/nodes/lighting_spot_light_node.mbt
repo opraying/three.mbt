@@ -2,7 +2,7 @@
 // lights, dispatches through `SpotLightNodeClass`.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn spot_light_node_cos(x : Double) -> Double = "Math.cos"
 
 ///|

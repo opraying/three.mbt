@@ -15,7 +15,7 @@ let _webgl_attribute_utils_id : Ref[Int32] = Ref(0)
 let _webgl_dual_attribute_data_class : @core.JsValue = _webgl_dual_attribute_data_define()
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _webgl_dual_attribute_data_define() -> @core.JsValue =
   #|() => class DualAttributeData {
   #|  constructor( attributeData, dualBuffer ) {
@@ -36,7 +36,7 @@ extern "js" fn _webgl_dual_attribute_data_define() -> @core.JsValue =
   #|}
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _webgl_dual_attribute_data_new(
   class_ : @core.JsValue,
   attribute_data : @core.JsValue,
@@ -58,25 +58,26 @@ pub fn DualAttributeData::new(
 
 ///|
 /// `dualAttributeData.switchBuffers()`.
-#cfg(target = "js")
+#cfg(target="js")
 pub extern "js" fn DualAttributeData::switch_buffers(
   data : @core.JsValue,
 ) -> Unit = "(d) => { d.switchBuffers(); }"
 
 ///|
 /// Upstream's `DualAttributeData` class (records are JS instances of it).
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type DualAttributeData
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct DualAttributeData {
   handle : @core.JsValue
 }
 
 ///|
 /// The attribute data record of `createAttribute`, in upstream's key order.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _webgl_attribute_data(
   buffer_gpu : @core.JsValue,
   buffer_type : Int32,
@@ -95,7 +96,7 @@ extern "js" fn _webgl_attribute_data(
 ///|
 /// The GL type of an attribute array (`createAttribute`'s `instanceof` chain); -1 for an
 /// unsupported array.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _webgl_attribute_gl_type(
   array : @core.JsValue,
   is_float16 : Bool,
@@ -114,20 +115,20 @@ extern "js" fn _webgl_attribute_gl_type(
   #|}
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _webgl_js_string(value : @core.JsValue) -> String = "(v) => String( v )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _webgl_new_uint8_array(byte_length : Int32) -> @core.JsValue = "(n) => new Uint8Array( new ArrayBuffer( n ) )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _webgl_array_buffer_of(view : @core.JsValue) -> @core.JsValue = "(v) => v.buffer"
 
 ///|
 /// `record[ key ]` as a GL handle (`None` for `null`/`undefined`).
-#cfg(target = "js")
+#cfg(target="js")
 fn[T] _webgl_record_handle(record : @core.JsValue, key : String) -> T? {
   let v = record.get(key)
   if v.is_undefined() || v.is_null() {
@@ -276,7 +277,7 @@ pub fn WebGLAttributeUtils::update_attribute(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _webgl_record_buffers(
   record : @core.JsValue,
 ) -> FixedArray[@webgl.GLBuffer] = "(r) => r.buffers"
@@ -401,7 +402,7 @@ fn WebGLAttributeUtils::_create_buffer(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn[T : @core.JsUnbox] _webgl_record_handle(
   record : @core.JsValue,
   key : String,
@@ -415,13 +416,13 @@ fn[T : @core.JsUnbox] _webgl_record_handle(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn _webgl_dual_attribute_data_define() -> @core.JsValue {
   @core.JsValue::object()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn _webgl_dual_attribute_data_new(
   _class_ : @core.JsValue,
   attribute_data : @core.JsValue,
@@ -445,14 +446,11 @@ fn _webgl_dual_attribute_data_new(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn DualAttributeData::switch_buffers(data : @core.JsValue) -> Unit {
   let current = match data.get("activeBufferIndex") {
     @core.JsValue::NumV(v) => v.to_int()
     _ => 0
   }
-  data.set(
-    "activeBufferIndex",
-    @core.JsValue::NumV((current ^ 1).to_double()),
-  )
+  data.set("activeBufferIndex", @core.JsValue::NumV((current ^ 1).to_double()))
 }

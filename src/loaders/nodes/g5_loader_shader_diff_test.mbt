@@ -5,17 +5,17 @@
 // (and emit, with SHADER_DIFF=1) under `--target native`.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g5_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.SHADER_DIFF === '1'"
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn g5_enabled() -> Bool {
   @env.get_env_var("SHADER_DIFF") == Some("1")
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g5_json3(
   code : String,
   result : String,
@@ -23,11 +23,11 @@ extern "js" fn g5_json3(
 ) -> String = "(code, result, vars) => JSON.stringify({ code, result, vars })"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g5_json_code_result(code : String, result : String) -> String = "(code, result) => JSON.stringify({ code, result })"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g5_normalize(text : String) -> String =
   #|(s) => {
   #|  const ids = new Map();
@@ -39,7 +39,7 @@ extern "js" fn g5_normalize(text : String) -> String =
   #|}
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn g5_json_escape(s : String) -> String {
   let b = StringBuilder()
   let digits : Array[Char] = [
@@ -72,7 +72,7 @@ fn g5_json_escape(s : String) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn g5_json3(code : String, result : String, vars : String) -> String {
   "{\"code\":\"" +
   g5_json_escape(code) +
@@ -84,7 +84,7 @@ fn g5_json3(code : String, result : String, vars : String) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn g5_json_code_result(code : String, result : String) -> String {
   "{\"code\":\"" +
   g5_json_escape(code) +
@@ -94,14 +94,14 @@ fn g5_json_code_result(code : String, result : String) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn g5_is_hex(c : Char) -> Bool {
   let n = c.to_int()
   (48 <= n && n <= 57) || (97 <= n && n <= 102) || (65 <= n && n <= 70)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn g5_starts_with(cs : Array[Char], i : Int32, pat : Array[Char]) -> Bool {
   let mut ok = i + pat.length() <= cs.length()
   let mut k = 0
@@ -115,7 +115,7 @@ fn g5_starts_with(cs : Array[Char], i : Int32, pat : Array[Char]) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn g5_uuid_end(cs : Array[Char], i : Int32) -> Int32 {
   let lens : Array[Int32] = [8, 4, 4, 4, 12]
   let mut pos = i
@@ -148,7 +148,7 @@ fn g5_uuid_end(cs : Array[Char], i : Int32) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn g5_normalize(text : String) -> String {
   let cs : Array[Char] = text.iter().collect()
   let version_pat : Array[Char] = "\"version\":".iter().collect()

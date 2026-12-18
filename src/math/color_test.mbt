@@ -31,11 +31,12 @@ fn color_test_enable_management() -> Unit {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn color_test_to_fixed3(x : Double) -> String =
   #|(x) => x.toFixed(3)
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn color_test_to_fixed3(x : Double) -> String {
   if x != x {
     return "NaN"

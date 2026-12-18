@@ -27,11 +27,11 @@ let _camera_utils_quat : @math.Quaternion = @math.Quaternion::new(
 ) // temporary quaternion
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn camera_utils_js_atan(x : Double) -> Double = "Math.atan"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn camera_utils_js_min(a : Double, b : Double) -> Double = "Math.min"
 
 ///|

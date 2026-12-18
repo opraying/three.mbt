@@ -2,7 +2,7 @@
 // recording mock context backs a real AudioListener.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "Audio: Extending" {
   let ctx = mock_audio()
   let object = @audio.Audio::new(@audio.AudioListener::new())
@@ -15,7 +15,7 @@ test "Audio: Extending" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "Audio: Instancing" {
   let ctx = mock_audio()
   let object = @audio.Audio::new(@audio.AudioListener::new())
@@ -27,7 +27,7 @@ test "Audio: Instancing" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "Audio: type" {
   let ctx = mock_audio()
   let object = @audio.Audio::new(@audio.AudioListener::new())
@@ -36,7 +36,7 @@ test "Audio: type" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "Audio: playback round trip" {
   let ctx = mock_audio()
   let sound = @audio.Audio::new(@audio.AudioListener::new())
@@ -57,7 +57,7 @@ test "Audio: playback round trip" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "Audio: toJSON keeps type" {
   let ctx = mock_audio()
   let sound = @audio.Audio::new(@audio.AudioListener::new())

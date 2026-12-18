@@ -14,7 +14,7 @@ pub(all) struct WGSLNodeFunction {
 /// `[ type, [ [ type, name ] ], name, inputsCode, blockCode, outputType ]`, or `null`
 /// when the source is not a WGSL function. An input type upstream maps to `undefined`
 /// is the string `'undefined'`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgsl_node_function_parse(source : String) -> @core.JsValue =
   #|( source ) => {
   #|  const declarationRegexp = /^[fn]*\s*([a-z_0-9]+)?\s*\(([\s\S]*?)\)\s*[\-\>]*\s*([a-z_0-9]+(?:<[\s\S]+?>)?)/i;
@@ -74,18 +74,18 @@ extern "js" fn _wgsl_node_function_parse(source : String) -> @core.JsValue =
   #|}
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgsl_node_function_get(
   value : @core.JsValue,
   i : Int32,
 ) -> @core.JsValue = "(a, i) => a[ i ]"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgsl_node_function_length(value : @core.JsValue) -> Int32 = "(a) => a.length"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _wgsl_node_function_trim(s : String) -> String = "(s) => s.trim()"
 
 ///|
@@ -140,20 +140,22 @@ fn WGSLNodeFunction::get_code(f : @nodes.NodeFunction, name : String) -> String 
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn _wgsl_node_function_parse(source : String) -> @core.JsValue {
   _wgsl_parse_impl(source)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn _wgsl_is_word_char(c : Char) -> Bool {
-  (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
-    (c >= '0' && c <= '9') || c == '_'
+  (c >= 'a' && c <= 'z') ||
+  (c >= 'A' && c <= 'Z') ||
+  (c >= '0' && c <= '9') ||
+  c == '_'
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn _wgsl_parse_type_lib(type_name : String) -> String? {
   match type_name {
     "f32" => Some("float")
@@ -180,27 +182,38 @@ fn _wgsl_parse_type_lib(type_name : String) -> String? {
     "texture_1d" | "texture_2d" | "texture_2d_array" => Some("texture")
     "texture_multisampled_2d" | "texture_cube" | "texture_cube_array" =>
       Some("cubeTexture")
-    "texture_depth_2d" | "texture_depth_2d_array" |
-      "texture_depth_multisampled_2d" | "texture_depth_cube" |
-      "texture_depth_cube_array" => Some("depthTexture")
+    "texture_depth_2d"
+    | "texture_depth_2d_array"
+    | "texture_depth_multisampled_2d"
+    | "texture_depth_cube"
+    | "texture_depth_cube_array" => Some("depthTexture")
     "texture_3d" => Some("texture3D")
-    "texture_storage_1d" | "texture_storage_2d" | "texture_storage_2d_array" |
-      "texture_storage_3d" => Some("storageTexture")
+    "texture_storage_1d"
+    | "texture_storage_2d"
+    | "texture_storage_2d_array"
+    | "texture_storage_3d" => Some("storageTexture")
     _ => None
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn _wgsl_parse_impl(source : String) -> @core.JsValue {
   let cs : Array[Char] = source.iter().collect()
   let mut i = 0
   // Strip leading whitespace and comments.
-  var stripping = true
+  let mut stripping = true
   while stripping {
     stripping = false
-    while i < cs.length() && (cs[i] == ' ' || cs[i] == '\t' ||
-      cs[i] == '\n' || cs[i] == '\r' || cs[i] == '\x0c' || cs[i] == '\x0b') {
+    while i < cs.length() &&
+          (
+            cs[i] == ' ' ||
+            cs[i] == '\t' ||
+            cs[i] == '\n' ||
+            cs[i] == '\r' ||
+            cs[i] == '\u{0C}' ||
+            cs[i] == '\u{0B}'
+          ) {
       i += 1
       stripping = true
     }
@@ -222,8 +235,8 @@ fn _wgsl_parse_impl(source : String) -> @core.JsValue {
   while i < cs.length() && (cs[i] == 'f' || cs[i] == 'n') {
     i += 1
   }
-  while i < cs.length() && (cs[i] == ' ' || cs[i] == '\t' || cs[i] == '\n' ||
-    cs[i] == '\r') {
+  while i < cs.length() &&
+        (cs[i] == ' ' || cs[i] == '\t' || cs[i] == '\n' || cs[i] == '\r') {
     i += 1
   }
   let word_at : (Int32) -> (String, Int32) = start => {
@@ -237,8 +250,8 @@ fn _wgsl_parse_impl(source : String) -> @core.JsValue {
   }
   let (name, after_name) = word_at(i)
   i = after_name
-  while i < cs.length() && (cs[i] == ' ' || cs[i] == '\t' || cs[i] == '\n' ||
-    cs[i] == '\r') {
+  while i < cs.length() &&
+        (cs[i] == ' ' || cs[i] == '\t' || cs[i] == '\n' || cs[i] == '\r') {
     i += 1
   }
   if i >= cs.length() || cs[i] != '(' {
@@ -261,8 +274,15 @@ fn _wgsl_parse_impl(source : String) -> @core.JsValue {
   }
   i += 1
   // [\-\>]* then output type
-  while i < cs.length() && (cs[i] == ' ' || cs[i] == '\t' || cs[i] == '\n' ||
-    cs[i] == '\r' || cs[i] == '-' || cs[i] == '>') {
+  while i < cs.length() &&
+        (
+          cs[i] == ' ' ||
+          cs[i] == '\t' ||
+          cs[i] == '\n' ||
+          cs[i] == '\r' ||
+          cs[i] == '-' ||
+          cs[i] == '>'
+        ) {
     i += 1
   }
   let (output_type, after_type) = word_at(i)
@@ -303,16 +323,16 @@ fn _wgsl_parse_impl(source : String) -> @core.JsValue {
     }
     let input_name = name_sb.to_string()
     let mut k = j
-    while k < ics.length() && (ics[k] == ' ' || ics[k] == '\t' || ics[k] == '\n' ||
-      ics[k] == '\r') {
+    while k < ics.length() &&
+          (ics[k] == ' ' || ics[k] == '\t' || ics[k] == '\n' || ics[k] == '\r') {
       k += 1
     }
     if k >= ics.length() || ics[k] != ':' {
       continue
     }
     k += 1
-    while k < ics.length() && (ics[k] == ' ' || ics[k] == '\t' || ics[k] == '\n' ||
-      ics[k] == '\r') {
+    while k < ics.length() &&
+          (ics[k] == ' ' || ics[k] == '\t' || ics[k] == '\n' || ics[k] == '\r') {
       k += 1
     }
     let type_sb = StringBuilder()
@@ -365,7 +385,8 @@ fn _wgsl_parse_impl(source : String) -> @core.JsValue {
     }
     inputs.push(
       @core.JsValue::ArrV([
-        @core.JsValue::StrV(resolved), @core.JsValue::StrV(input_name),
+        @core.JsValue::StrV(resolved),
+        @core.JsValue::StrV(input_name),
       ]),
     )
     j = k
@@ -393,7 +414,7 @@ fn _wgsl_parse_impl(source : String) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn _wgsl_node_function_get(value : @core.JsValue, i : Int32) -> @core.JsValue {
   match value {
     @core.JsValue::ArrV(items) =>
@@ -407,7 +428,7 @@ fn _wgsl_node_function_get(value : @core.JsValue, i : Int32) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn _wgsl_node_function_length(value : @core.JsValue) -> Int32 {
   match value {
     @core.JsValue::ArrV(items) => items.length()
@@ -416,7 +437,7 @@ fn _wgsl_node_function_length(value : @core.JsValue) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn _wgsl_node_function_trim(s : String) -> String {
-  s.trim().to_string()
+  s.trim().to_owned()
 }

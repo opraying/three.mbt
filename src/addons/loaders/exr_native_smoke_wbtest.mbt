@@ -6,32 +6,31 @@
 // (generated with python `struct`, half floats via `<e`).
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn exr_native_buffer(bytes : Array[Int32]) -> @core.JsValue {
   @core.JsValue::of(@core.TypedArray::uint8(bytes).buffer())
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let exr_native_tiny : Array[Int32] = [
   118, 47, 49, 1, 2, 0, 0, 0, 99, 104, 97, 110, 110, 101, 108, 115, 0, 99, 104, 108,
-  105, 115, 116, 0, 55, 0, 0, 0, 66, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0,
-  0, 0, 1, 0, 0, 0, 71, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
-  1, 0, 0, 0, 82, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0,
-  0, 0, 0, 99, 111, 109, 112, 114, 101, 115, 115, 105, 111, 110, 0, 99, 111, 109, 112, 114,
-  101, 115, 115, 105, 111, 110, 0, 1, 0, 0, 0, 0, 100, 97, 116, 97, 87, 105, 110, 100,
-  111, 119, 0, 98, 111, 120, 50, 105, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-  0, 1, 0, 0, 0, 0, 0, 0, 0, 100, 105, 115, 112, 108, 97, 121, 87, 105, 110, 100,
-  111, 119, 0, 98, 111, 120, 50, 105, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-  0, 1, 0, 0, 0, 0, 0, 0, 0, 108, 105, 110, 101, 79, 114, 100, 101, 114, 0, 108,
-  105, 110, 101, 79, 114, 100, 101, 114, 0, 1, 0, 0, 0, 0, 112, 105, 120, 101, 108, 65,
-  115, 112, 101, 99, 116, 0, 102, 108, 111, 97, 116, 0, 4, 0, 0, 0, 0, 0, 128, 63,
-  0, 249, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 52, 0,
-  0, 0, 56, 0, 188, 0, 60, 0, 64,
+  105, 115, 116, 0, 55, 0, 0, 0, 66, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0,
+  0, 0, 71, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 82, 0, 1, 0, 0, 0,
+  0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 99, 111, 109, 112, 114, 101, 115, 115, 105,
+  111, 110, 0, 99, 111, 109, 112, 114, 101, 115, 115, 105, 111, 110, 0, 1, 0, 0,
+  0, 0, 100, 97, 116, 97, 87, 105, 110, 100, 111, 119, 0, 98, 111, 120, 50, 105,
+  0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 100, 105, 115,
+  112, 108, 97, 121, 87, 105, 110, 100, 111, 119, 0, 98, 111, 120, 50, 105, 0, 16,
+  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 108, 105, 110, 101, 79,
+  114, 100, 101, 114, 0, 108, 105, 110, 101, 79, 114, 100, 101, 114, 0, 1, 0, 0,
+  0, 0, 112, 105, 120, 101, 108, 65, 115, 112, 101, 99, 116, 0, 102, 108, 111, 97,
+  116, 0, 4, 0, 0, 0, 0, 0, 128, 63, 0, 249, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12,
+  0, 0, 0, 0, 52, 0, 0, 0, 56, 0, 188, 0, 60, 0, 64,
 ]
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native EXRLoader parses uncompressed EXR as half floats" {
   let half = EXRLoader::new().parse(exr_native_buffer(exr_native_tiny))
   assert_eq(half.width, Some(2))
@@ -51,7 +50,7 @@ test "native EXRLoader parses uncompressed EXR as half floats" {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native EXRLoader converts half floats to float RG" {
   let rg = EXRLoader::new()
     .set_data_type(@core.FloatType)
@@ -71,7 +70,7 @@ test "native EXRLoader converts half floats to float RG" {
 // `exr_loader_wbtest.mbt`). This test instead exercises the DataView twins
 // the NONE path does not reach: writes aliasing the underlying buffer,
 // float32/int64 reads, and big-endian access.
-#cfg(target = "native")
+#cfg(target="native")
 test "native ExrDataView twins round-trip over the shared buffer" {
   let backing = @core.TypedArray::uint8(16)
   let view = ExrDataView::of_buffer(backing.buffer())

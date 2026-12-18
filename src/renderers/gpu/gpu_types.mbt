@@ -7,117 +7,120 @@
 
 ///|
 /// `navigator.gpu`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPU
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPU {
   context : @gpu.GpuContext
 }
 
 ///|
 /// `navigator.gpu.wgslLanguageFeatures`.
-#cfg(target = "js")
 #external
 pub type WGSLLanguageFeatures
 
-#cfg(target = "native")
-pub struct WGSLLanguageFeatures {
-  handle : @core.JsValue
-}
-
 ///|
 /// `GPUAdapter`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUAdapter
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUAdapter {
   context : @gpu.GpuContext
 }
 
 ///|
 /// `GPUAdapterInfo`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUAdapterInfo
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUAdapterInfo {
   info : @gpu.AdapterInfo
 }
 
 ///|
 /// `adapter.features` / `device.features`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUSupportedFeatures
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUSupportedFeatures {
   names : Array[String]
 }
 
 ///|
 /// `adapter.limits` / `device.limits`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUSupportedLimits
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUSupportedLimits {
   limits : @gpu.GpuLimits
 }
 
 ///|
 /// `GPUDevice`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUDevice
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUDevice {
   device : @gpu.GpuDevice
 }
 
 ///|
 /// `device.queue`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUQueue
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUQueue {
   device : @gpu.GpuDevice
 }
 
 ///|
 /// `GPUBuffer`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUBuffer
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUBuffer {
   buffer : @gpu.GpuBuffer
 }
 
 ///|
 /// `GPUTexture`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUTexture
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub enum GPUTextureInner {
   Tex(@gpu.GpuTexture)
   CanvasView(@gpu.GpuTextureView)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub struct GPUTexture {
   inner : GPUTextureInner
   canvas_width : Int32
@@ -127,242 +130,250 @@ pub struct GPUTexture {
 
 ///|
 /// `GPUTextureView`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUTextureView
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUTextureView {
   view : @gpu.GpuTextureView
 }
 
 ///|
 /// `GPUSampler`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUSampler
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUSampler {
   sampler : @gpu.GpuSampler
 }
 
 ///|
 /// `GPUExternalTexture`, from `importExternalTexture`.
-#cfg(target = "js")
 #external
 pub type GPUExternalTexture
 
-#cfg(target = "native")
-pub struct GPUExternalTexture {
-  handle : @core.JsValue
-}
-
 ///|
 /// `GPUBindGroupLayout`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUBindGroupLayout
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUBindGroupLayout {
   layout : @gpu.GpuBindGroupLayout
 }
 
 ///|
 /// `GPUBindGroup`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUBindGroup
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUBindGroup {
   group : @gpu.GpuBindGroup
 }
 
 ///|
 /// `GPUPipelineLayout`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUPipelineLayout
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUPipelineLayout {
   layout : @gpu.GpuPipelineLayout
 }
 
 ///|
 /// `GPUShaderModule`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUShaderModule
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUShaderModule {
   module_ : @gpu.GpuShaderModule
 }
 
 ///|
 /// `GPUCompilationInfo`, from `getCompilationInfo`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUCompilationInfo
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUCompilationInfo {
   handle : @core.JsValue
 }
 
 ///|
 /// An entry of `GPUCompilationInfo.messages`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUCompilationMessage
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUCompilationMessage {
   handle : @core.JsValue
 }
 
 ///|
 /// `GPURenderPipeline`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPURenderPipeline
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPURenderPipeline {
   pipeline : @gpu.GpuRenderPipeline
 }
 
 ///|
 /// `GPUComputePipeline`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUComputePipeline
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUComputePipeline {
   pipeline : @gpu.GpuComputePipeline
 }
 
 ///|
 /// `GPUCommandEncoder`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUCommandEncoder
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUCommandEncoder {
   encoder : @gpu.GpuCommandEncoder
 }
 
 ///|
 /// `GPURenderPassEncoder`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPURenderPassEncoder
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPURenderPassEncoder {
   pass : @gpu.GpuRenderPass
 }
 
 ///|
 /// `GPUComputePassEncoder`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUComputePassEncoder
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUComputePassEncoder {
   pass : @gpu.GpuComputePass
 }
 
 ///|
 /// `GPURenderBundleEncoder`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPURenderBundleEncoder
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPURenderBundleEncoder {
   encoder : @gpu.GpuRenderBundleEncoder
 }
 
 ///|
 /// `GPURenderBundle`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPURenderBundle
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPURenderBundle {
   bundle : @gpu.GpuRenderBundle
 }
 
 ///|
 /// `GPUCommandBuffer`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUCommandBuffer
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUCommandBuffer {
   buffer : @gpu.GpuCommandBuffer
 }
 
 ///|
 /// `GPUQuerySet`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUQuerySet
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUQuerySet {
   set : @gpu.GpuQuerySet
 }
 
 ///|
 /// The `webgpu` context of a canvas.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUCanvasContext
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUCanvasContext {
   context : @gpu.GpuCanvasContext
 }
 
 ///|
 /// What `device.lost` resolves with.
-#cfg(target = "js")
 #external
 pub type GPUDeviceLostInfo
 
-#cfg(target = "native")
-pub struct GPUDeviceLostInfo {
-  handle : @core.JsValue
-}
-
 ///|
 /// `GPUError` (validation, out-of-memory or internal).
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUError
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUError {
   handle : @core.JsValue
 }
 
 ///|
 /// The event `device.onuncapturederror` receives.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type GPUUncapturedErrorEvent
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct GPUUncapturedErrorEvent {
   handle : @core.JsValue
 }
@@ -380,7 +391,7 @@ pub(all) enum GPUBindingResource {
 
 ///|
 /// The JS value passed to WebGPU.
-#cfg(target = "js")
+#cfg(target="js")
 pub fn GPUBindingResource::to_js(self : GPUBindingResource) -> @core.JsValue {
   match self {
     Sampler(v) => @core.JsValue::of(v)
@@ -413,522 +424,592 @@ pub fn GPUPipelineLayoutOrAuto::to_js(
 // Native/JS identity boxing for the GPU handle types.
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPU_box_store : Array[GPU] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsBox for GPU with fn js_box(self : GPU) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_gPU_box_store, self, "GPU")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPU with fn js_unbox(v : @core.JsValue) -> GPU {
   @core.jsbox_unwrap_value(_gPU_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsBox for GPU with fn js_box(self : GPU) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPU with fn js_unbox(v : @core.JsValue) -> GPU {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _wGSLLanguageFeatures_box_store : Array[WGSLLanguageFeatures] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for WGSLLanguageFeatures with fn js_box(self : WGSLLanguageFeatures) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_wGSLLanguageFeatures_box_store, self, "WGSLLanguageFeatures")
+#cfg(target="native")
+pub impl @core.JsBox for WGSLLanguageFeatures with fn js_box(
+  self : WGSLLanguageFeatures,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _wGSLLanguageFeatures_box_store, self, "WGSLLanguageFeatures",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for WGSLLanguageFeatures with fn js_unbox(v : @core.JsValue) -> WGSLLanguageFeatures {
+#cfg(target="native")
+pub impl @core.JsUnbox for WGSLLanguageFeatures with fn js_unbox(
+  v : @core.JsValue,
+) -> WGSLLanguageFeatures {
   @core.jsbox_unwrap_value(_wGSLLanguageFeatures_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for WGSLLanguageFeatures with fn js_box(self : WGSLLanguageFeatures) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for WGSLLanguageFeatures with fn js_box(
+  self : WGSLLanguageFeatures,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for WGSLLanguageFeatures with fn js_unbox(v : @core.JsValue) -> WGSLLanguageFeatures {
+#cfg(target="js")
+pub impl @core.JsUnbox for WGSLLanguageFeatures with fn js_unbox(
+  v : @core.JsValue,
+) -> WGSLLanguageFeatures {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUAdapter_box_store : Array[GPUAdapter] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsBox for GPUAdapter with fn js_box(self : GPUAdapter) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_gPUAdapter_box_store, self, "GPUAdapter")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUAdapter with fn js_unbox(v : @core.JsValue) -> GPUAdapter {
   @core.jsbox_unwrap_value(_gPUAdapter_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsBox for GPUAdapter with fn js_box(self : GPUAdapter) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUAdapter with fn js_unbox(v : @core.JsValue) -> GPUAdapter {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUAdapterInfo_box_store : Array[GPUAdapterInfo] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsBox for GPUAdapterInfo with fn js_box(self : GPUAdapterInfo) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_gPUAdapterInfo_box_store, self, "GPUAdapterInfo")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUAdapterInfo with fn js_unbox(v : @core.JsValue) -> GPUAdapterInfo {
   @core.jsbox_unwrap_value(_gPUAdapterInfo_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsBox for GPUAdapterInfo with fn js_box(self : GPUAdapterInfo) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUAdapterInfo with fn js_unbox(v : @core.JsValue) -> GPUAdapterInfo {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUSupportedFeatures_box_store : Array[GPUSupportedFeatures] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUSupportedFeatures with fn js_box(self : GPUSupportedFeatures) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUSupportedFeatures_box_store, self, "GPUSupportedFeatures")
+#cfg(target="native")
+pub impl @core.JsBox for GPUSupportedFeatures with fn js_box(
+  self : GPUSupportedFeatures,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUSupportedFeatures_box_store, self, "GPUSupportedFeatures",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUSupportedFeatures with fn js_unbox(v : @core.JsValue) -> GPUSupportedFeatures {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUSupportedFeatures with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUSupportedFeatures {
   @core.jsbox_unwrap_value(_gPUSupportedFeatures_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUSupportedFeatures with fn js_box(self : GPUSupportedFeatures) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUSupportedFeatures with fn js_box(
+  self : GPUSupportedFeatures,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUSupportedFeatures with fn js_unbox(v : @core.JsValue) -> GPUSupportedFeatures {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUSupportedFeatures with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUSupportedFeatures {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUSupportedLimits_box_store : Array[GPUSupportedLimits] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUSupportedLimits with fn js_box(self : GPUSupportedLimits) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUSupportedLimits_box_store, self, "GPUSupportedLimits")
+#cfg(target="native")
+pub impl @core.JsBox for GPUSupportedLimits with fn js_box(
+  self : GPUSupportedLimits,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUSupportedLimits_box_store, self, "GPUSupportedLimits",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUSupportedLimits with fn js_unbox(v : @core.JsValue) -> GPUSupportedLimits {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUSupportedLimits with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUSupportedLimits {
   @core.jsbox_unwrap_value(_gPUSupportedLimits_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUSupportedLimits with fn js_box(self : GPUSupportedLimits) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUSupportedLimits with fn js_box(
+  self : GPUSupportedLimits,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUSupportedLimits with fn js_unbox(v : @core.JsValue) -> GPUSupportedLimits {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUSupportedLimits with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUSupportedLimits {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUDevice_box_store : Array[GPUDevice] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsBox for GPUDevice with fn js_box(self : GPUDevice) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_gPUDevice_box_store, self, "GPUDevice")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUDevice with fn js_unbox(v : @core.JsValue) -> GPUDevice {
   @core.jsbox_unwrap_value(_gPUDevice_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsBox for GPUDevice with fn js_box(self : GPUDevice) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUDevice with fn js_unbox(v : @core.JsValue) -> GPUDevice {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUQueue_box_store : Array[GPUQueue] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsBox for GPUQueue with fn js_box(self : GPUQueue) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_gPUQueue_box_store, self, "GPUQueue")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUQueue with fn js_unbox(v : @core.JsValue) -> GPUQueue {
   @core.jsbox_unwrap_value(_gPUQueue_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsBox for GPUQueue with fn js_box(self : GPUQueue) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUQueue with fn js_unbox(v : @core.JsValue) -> GPUQueue {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUBuffer_box_store : Array[GPUBuffer] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsBox for GPUBuffer with fn js_box(self : GPUBuffer) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_gPUBuffer_box_store, self, "GPUBuffer")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUBuffer with fn js_unbox(v : @core.JsValue) -> GPUBuffer {
   @core.jsbox_unwrap_value(_gPUBuffer_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsBox for GPUBuffer with fn js_box(self : GPUBuffer) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUBuffer with fn js_unbox(v : @core.JsValue) -> GPUBuffer {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUTexture_box_store : Array[GPUTexture] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsBox for GPUTexture with fn js_box(self : GPUTexture) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_gPUTexture_box_store, self, "GPUTexture")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUTexture with fn js_unbox(v : @core.JsValue) -> GPUTexture {
   @core.jsbox_unwrap_value(_gPUTexture_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsBox for GPUTexture with fn js_box(self : GPUTexture) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUTexture with fn js_unbox(v : @core.JsValue) -> GPUTexture {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUTextureView_box_store : Array[GPUTextureView] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsBox for GPUTextureView with fn js_box(self : GPUTextureView) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_gPUTextureView_box_store, self, "GPUTextureView")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUTextureView with fn js_unbox(v : @core.JsValue) -> GPUTextureView {
   @core.jsbox_unwrap_value(_gPUTextureView_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsBox for GPUTextureView with fn js_box(self : GPUTextureView) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUTextureView with fn js_unbox(v : @core.JsValue) -> GPUTextureView {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUSampler_box_store : Array[GPUSampler] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsBox for GPUSampler with fn js_box(self : GPUSampler) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_gPUSampler_box_store, self, "GPUSampler")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUSampler with fn js_unbox(v : @core.JsValue) -> GPUSampler {
   @core.jsbox_unwrap_value(_gPUSampler_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsBox for GPUSampler with fn js_box(self : GPUSampler) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUSampler with fn js_unbox(v : @core.JsValue) -> GPUSampler {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUExternalTexture_box_store : Array[GPUExternalTexture] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUExternalTexture with fn js_box(self : GPUExternalTexture) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUExternalTexture_box_store, self, "GPUExternalTexture")
+#cfg(target="native")
+pub impl @core.JsBox for GPUExternalTexture with fn js_box(
+  self : GPUExternalTexture,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUExternalTexture_box_store, self, "GPUExternalTexture",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUExternalTexture with fn js_unbox(v : @core.JsValue) -> GPUExternalTexture {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUExternalTexture with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUExternalTexture {
   @core.jsbox_unwrap_value(_gPUExternalTexture_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUExternalTexture with fn js_box(self : GPUExternalTexture) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUExternalTexture with fn js_box(
+  self : GPUExternalTexture,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUExternalTexture with fn js_unbox(v : @core.JsValue) -> GPUExternalTexture {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUExternalTexture with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUExternalTexture {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUBindGroupLayout_box_store : Array[GPUBindGroupLayout] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUBindGroupLayout with fn js_box(self : GPUBindGroupLayout) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUBindGroupLayout_box_store, self, "GPUBindGroupLayout")
+#cfg(target="native")
+pub impl @core.JsBox for GPUBindGroupLayout with fn js_box(
+  self : GPUBindGroupLayout,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUBindGroupLayout_box_store, self, "GPUBindGroupLayout",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUBindGroupLayout with fn js_unbox(v : @core.JsValue) -> GPUBindGroupLayout {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUBindGroupLayout with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUBindGroupLayout {
   @core.jsbox_unwrap_value(_gPUBindGroupLayout_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUBindGroupLayout with fn js_box(self : GPUBindGroupLayout) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUBindGroupLayout with fn js_box(
+  self : GPUBindGroupLayout,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUBindGroupLayout with fn js_unbox(v : @core.JsValue) -> GPUBindGroupLayout {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUBindGroupLayout with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUBindGroupLayout {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUBindGroup_box_store : Array[GPUBindGroup] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsBox for GPUBindGroup with fn js_box(self : GPUBindGroup) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_gPUBindGroup_box_store, self, "GPUBindGroup")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUBindGroup with fn js_unbox(v : @core.JsValue) -> GPUBindGroup {
   @core.jsbox_unwrap_value(_gPUBindGroup_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsBox for GPUBindGroup with fn js_box(self : GPUBindGroup) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUBindGroup with fn js_unbox(v : @core.JsValue) -> GPUBindGroup {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUPipelineLayout_box_store : Array[GPUPipelineLayout] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUPipelineLayout with fn js_box(self : GPUPipelineLayout) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUPipelineLayout_box_store, self, "GPUPipelineLayout")
+#cfg(target="native")
+pub impl @core.JsBox for GPUPipelineLayout with fn js_box(
+  self : GPUPipelineLayout,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUPipelineLayout_box_store, self, "GPUPipelineLayout",
+  )
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUPipelineLayout with fn js_unbox(v : @core.JsValue) -> GPUPipelineLayout {
   @core.jsbox_unwrap_value(_gPUPipelineLayout_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUPipelineLayout with fn js_box(self : GPUPipelineLayout) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUPipelineLayout with fn js_box(
+  self : GPUPipelineLayout,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUPipelineLayout with fn js_unbox(v : @core.JsValue) -> GPUPipelineLayout {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUShaderModule_box_store : Array[GPUShaderModule] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsBox for GPUShaderModule with fn js_box(self : GPUShaderModule) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_gPUShaderModule_box_store, self, "GPUShaderModule")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUShaderModule with fn js_unbox(v : @core.JsValue) -> GPUShaderModule {
   @core.jsbox_unwrap_value(_gPUShaderModule_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsBox for GPUShaderModule with fn js_box(self : GPUShaderModule) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUShaderModule with fn js_unbox(v : @core.JsValue) -> GPUShaderModule {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUCompilationInfo_box_store : Array[GPUCompilationInfo] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUCompilationInfo with fn js_box(self : GPUCompilationInfo) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUCompilationInfo_box_store, self, "GPUCompilationInfo")
+#cfg(target="native")
+pub impl @core.JsBox for GPUCompilationInfo with fn js_box(
+  self : GPUCompilationInfo,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUCompilationInfo_box_store, self, "GPUCompilationInfo",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUCompilationInfo with fn js_unbox(v : @core.JsValue) -> GPUCompilationInfo {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUCompilationInfo with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUCompilationInfo {
   @core.jsbox_unwrap_value(_gPUCompilationInfo_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUCompilationInfo with fn js_box(self : GPUCompilationInfo) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUCompilationInfo with fn js_box(
+  self : GPUCompilationInfo,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUCompilationInfo with fn js_unbox(v : @core.JsValue) -> GPUCompilationInfo {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUCompilationInfo with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUCompilationInfo {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUCompilationMessage_box_store : Array[GPUCompilationMessage] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUCompilationMessage with fn js_box(self : GPUCompilationMessage) -> @core.JsValue {
+#cfg(target="native")
+pub impl @core.JsBox for GPUCompilationMessage with fn js_box(
+  self : GPUCompilationMessage,
+) -> @core.JsValue {
   self.handle
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUCompilationMessage with fn js_unbox(v : @core.JsValue) -> GPUCompilationMessage {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUCompilationMessage with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUCompilationMessage {
   match v {
     @core.JsValue::ObjV(m) =>
       match m.get("$tb") {
@@ -940,378 +1021,458 @@ pub impl @core.JsUnbox for GPUCompilationMessage with fn js_unbox(v : @core.JsVa
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUCompilationMessage with fn js_box(self : GPUCompilationMessage) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUCompilationMessage with fn js_box(
+  self : GPUCompilationMessage,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUCompilationMessage with fn js_unbox(v : @core.JsValue) -> GPUCompilationMessage {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUCompilationMessage with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUCompilationMessage {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPURenderPipeline_box_store : Array[GPURenderPipeline] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPURenderPipeline with fn js_box(self : GPURenderPipeline) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPURenderPipeline_box_store, self, "GPURenderPipeline")
+#cfg(target="native")
+pub impl @core.JsBox for GPURenderPipeline with fn js_box(
+  self : GPURenderPipeline,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPURenderPipeline_box_store, self, "GPURenderPipeline",
+  )
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPURenderPipeline with fn js_unbox(v : @core.JsValue) -> GPURenderPipeline {
   @core.jsbox_unwrap_value(_gPURenderPipeline_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPURenderPipeline with fn js_box(self : GPURenderPipeline) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPURenderPipeline with fn js_box(
+  self : GPURenderPipeline,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPURenderPipeline with fn js_unbox(v : @core.JsValue) -> GPURenderPipeline {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUComputePipeline_box_store : Array[GPUComputePipeline] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUComputePipeline with fn js_box(self : GPUComputePipeline) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUComputePipeline_box_store, self, "GPUComputePipeline")
+#cfg(target="native")
+pub impl @core.JsBox for GPUComputePipeline with fn js_box(
+  self : GPUComputePipeline,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUComputePipeline_box_store, self, "GPUComputePipeline",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUComputePipeline with fn js_unbox(v : @core.JsValue) -> GPUComputePipeline {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUComputePipeline with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUComputePipeline {
   @core.jsbox_unwrap_value(_gPUComputePipeline_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUComputePipeline with fn js_box(self : GPUComputePipeline) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUComputePipeline with fn js_box(
+  self : GPUComputePipeline,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUComputePipeline with fn js_unbox(v : @core.JsValue) -> GPUComputePipeline {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUComputePipeline with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUComputePipeline {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUCommandEncoder_box_store : Array[GPUCommandEncoder] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUCommandEncoder with fn js_box(self : GPUCommandEncoder) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUCommandEncoder_box_store, self, "GPUCommandEncoder")
+#cfg(target="native")
+pub impl @core.JsBox for GPUCommandEncoder with fn js_box(
+  self : GPUCommandEncoder,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUCommandEncoder_box_store, self, "GPUCommandEncoder",
+  )
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUCommandEncoder with fn js_unbox(v : @core.JsValue) -> GPUCommandEncoder {
   @core.jsbox_unwrap_value(_gPUCommandEncoder_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUCommandEncoder with fn js_box(self : GPUCommandEncoder) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUCommandEncoder with fn js_box(
+  self : GPUCommandEncoder,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUCommandEncoder with fn js_unbox(v : @core.JsValue) -> GPUCommandEncoder {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPURenderPassEncoder_box_store : Array[GPURenderPassEncoder] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPURenderPassEncoder with fn js_box(self : GPURenderPassEncoder) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPURenderPassEncoder_box_store, self, "GPURenderPassEncoder")
+#cfg(target="native")
+pub impl @core.JsBox for GPURenderPassEncoder with fn js_box(
+  self : GPURenderPassEncoder,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPURenderPassEncoder_box_store, self, "GPURenderPassEncoder",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPURenderPassEncoder with fn js_unbox(v : @core.JsValue) -> GPURenderPassEncoder {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPURenderPassEncoder with fn js_unbox(
+  v : @core.JsValue,
+) -> GPURenderPassEncoder {
   @core.jsbox_unwrap_value(_gPURenderPassEncoder_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPURenderPassEncoder with fn js_box(self : GPURenderPassEncoder) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPURenderPassEncoder with fn js_box(
+  self : GPURenderPassEncoder,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPURenderPassEncoder with fn js_unbox(v : @core.JsValue) -> GPURenderPassEncoder {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPURenderPassEncoder with fn js_unbox(
+  v : @core.JsValue,
+) -> GPURenderPassEncoder {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUComputePassEncoder_box_store : Array[GPUComputePassEncoder] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUComputePassEncoder with fn js_box(self : GPUComputePassEncoder) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUComputePassEncoder_box_store, self, "GPUComputePassEncoder")
+#cfg(target="native")
+pub impl @core.JsBox for GPUComputePassEncoder with fn js_box(
+  self : GPUComputePassEncoder,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUComputePassEncoder_box_store, self, "GPUComputePassEncoder",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUComputePassEncoder with fn js_unbox(v : @core.JsValue) -> GPUComputePassEncoder {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUComputePassEncoder with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUComputePassEncoder {
   @core.jsbox_unwrap_value(_gPUComputePassEncoder_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUComputePassEncoder with fn js_box(self : GPUComputePassEncoder) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUComputePassEncoder with fn js_box(
+  self : GPUComputePassEncoder,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUComputePassEncoder with fn js_unbox(v : @core.JsValue) -> GPUComputePassEncoder {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUComputePassEncoder with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUComputePassEncoder {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPURenderBundleEncoder_box_store : Array[GPURenderBundleEncoder] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPURenderBundleEncoder with fn js_box(self : GPURenderBundleEncoder) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPURenderBundleEncoder_box_store, self, "GPURenderBundleEncoder")
+#cfg(target="native")
+pub impl @core.JsBox for GPURenderBundleEncoder with fn js_box(
+  self : GPURenderBundleEncoder,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPURenderBundleEncoder_box_store, self, "GPURenderBundleEncoder",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPURenderBundleEncoder with fn js_unbox(v : @core.JsValue) -> GPURenderBundleEncoder {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPURenderBundleEncoder with fn js_unbox(
+  v : @core.JsValue,
+) -> GPURenderBundleEncoder {
   @core.jsbox_unwrap_value(_gPURenderBundleEncoder_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPURenderBundleEncoder with fn js_box(self : GPURenderBundleEncoder) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPURenderBundleEncoder with fn js_box(
+  self : GPURenderBundleEncoder,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPURenderBundleEncoder with fn js_unbox(v : @core.JsValue) -> GPURenderBundleEncoder {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPURenderBundleEncoder with fn js_unbox(
+  v : @core.JsValue,
+) -> GPURenderBundleEncoder {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPURenderBundle_box_store : Array[GPURenderBundle] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsBox for GPURenderBundle with fn js_box(self : GPURenderBundle) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_gPURenderBundle_box_store, self, "GPURenderBundle")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPURenderBundle with fn js_unbox(v : @core.JsValue) -> GPURenderBundle {
   @core.jsbox_unwrap_value(_gPURenderBundle_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsBox for GPURenderBundle with fn js_box(self : GPURenderBundle) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPURenderBundle with fn js_unbox(v : @core.JsValue) -> GPURenderBundle {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUCommandBuffer_box_store : Array[GPUCommandBuffer] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUCommandBuffer with fn js_box(self : GPUCommandBuffer) -> @core.JsValue {
+#cfg(target="native")
+pub impl @core.JsBox for GPUCommandBuffer with fn js_box(
+  self : GPUCommandBuffer,
+) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_gPUCommandBuffer_box_store, self, "GPUCommandBuffer")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUCommandBuffer with fn js_unbox(v : @core.JsValue) -> GPUCommandBuffer {
   @core.jsbox_unwrap_value(_gPUCommandBuffer_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUCommandBuffer with fn js_box(self : GPUCommandBuffer) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUCommandBuffer with fn js_box(
+  self : GPUCommandBuffer,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUCommandBuffer with fn js_unbox(v : @core.JsValue) -> GPUCommandBuffer {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUQuerySet_box_store : Array[GPUQuerySet] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsBox for GPUQuerySet with fn js_box(self : GPUQuerySet) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_gPUQuerySet_box_store, self, "GPUQuerySet")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUQuerySet with fn js_unbox(v : @core.JsValue) -> GPUQuerySet {
   @core.jsbox_unwrap_value(_gPUQuerySet_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsBox for GPUQuerySet with fn js_box(self : GPUQuerySet) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUQuerySet with fn js_unbox(v : @core.JsValue) -> GPUQuerySet {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUCanvasContext_box_store : Array[GPUCanvasContext] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUCanvasContext with fn js_box(self : GPUCanvasContext) -> @core.JsValue {
+#cfg(target="native")
+pub impl @core.JsBox for GPUCanvasContext with fn js_box(
+  self : GPUCanvasContext,
+) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_gPUCanvasContext_box_store, self, "GPUCanvasContext")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUCanvasContext with fn js_unbox(v : @core.JsValue) -> GPUCanvasContext {
   @core.jsbox_unwrap_value(_gPUCanvasContext_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUCanvasContext with fn js_box(self : GPUCanvasContext) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUCanvasContext with fn js_box(
+  self : GPUCanvasContext,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUCanvasContext with fn js_unbox(v : @core.JsValue) -> GPUCanvasContext {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUDeviceLostInfo_box_store : Array[GPUDeviceLostInfo] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUDeviceLostInfo with fn js_box(self : GPUDeviceLostInfo) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUDeviceLostInfo_box_store, self, "GPUDeviceLostInfo")
+#cfg(target="native")
+pub impl @core.JsBox for GPUDeviceLostInfo with fn js_box(
+  self : GPUDeviceLostInfo,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUDeviceLostInfo_box_store, self, "GPUDeviceLostInfo",
+  )
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUDeviceLostInfo with fn js_unbox(v : @core.JsValue) -> GPUDeviceLostInfo {
   @core.jsbox_unwrap_value(_gPUDeviceLostInfo_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUDeviceLostInfo with fn js_box(self : GPUDeviceLostInfo) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUDeviceLostInfo with fn js_box(
+  self : GPUDeviceLostInfo,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUDeviceLostInfo with fn js_unbox(v : @core.JsValue) -> GPUDeviceLostInfo {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUError_box_store : Array[GPUError] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsBox for GPUError with fn js_box(self : GPUError) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_gPUError_box_store, self, "GPUError")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUError with fn js_unbox(v : @core.JsValue) -> GPUError {
   @core.jsbox_unwrap_value(_gPUError_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsBox for GPUError with fn js_box(self : GPUError) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUError with fn js_unbox(v : @core.JsValue) -> GPUError {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUUncapturedErrorEvent_box_store : Array[GPUUncapturedErrorEvent] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUUncapturedErrorEvent with fn js_box(self : GPUUncapturedErrorEvent) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUUncapturedErrorEvent_box_store, self, "GPUUncapturedErrorEvent")
+#cfg(target="native")
+pub impl @core.JsBox for GPUUncapturedErrorEvent with fn js_box(
+  self : GPUUncapturedErrorEvent,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUUncapturedErrorEvent_box_store, self, "GPUUncapturedErrorEvent",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUUncapturedErrorEvent with fn js_unbox(v : @core.JsValue) -> GPUUncapturedErrorEvent {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUUncapturedErrorEvent with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUUncapturedErrorEvent {
   @core.jsbox_unwrap_value(_gPUUncapturedErrorEvent_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUUncapturedErrorEvent with fn js_box(self : GPUUncapturedErrorEvent) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUUncapturedErrorEvent with fn js_box(
+  self : GPUUncapturedErrorEvent,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUUncapturedErrorEvent with fn js_unbox(v : @core.JsValue) -> GPUUncapturedErrorEvent {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUUncapturedErrorEvent with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUUncapturedErrorEvent {
   v.cast()
 }
 
@@ -1319,1513 +1480,2007 @@ pub impl @core.JsUnbox for GPUUncapturedErrorEvent with fn js_unbox(v : @core.Js
 // the WebGPU backend).
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPURequestAdapterOptions_desc_box_store : Array[GPURequestAdapterOptions] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPURequestAdapterOptions with fn js_box(self : GPURequestAdapterOptions) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPURequestAdapterOptions_desc_box_store, self, "GPURequestAdapterOptions")
+#cfg(target="native")
+pub impl @core.JsBox for GPURequestAdapterOptions with fn js_box(
+  self : GPURequestAdapterOptions,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPURequestAdapterOptions_desc_box_store, self, "GPURequestAdapterOptions",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPURequestAdapterOptions with fn js_unbox(v : @core.JsValue) -> GPURequestAdapterOptions {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPURequestAdapterOptions with fn js_unbox(
+  v : @core.JsValue,
+) -> GPURequestAdapterOptions {
   @core.jsbox_unwrap_value(_gPURequestAdapterOptions_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPURequestAdapterOptions with fn js_box(self : GPURequestAdapterOptions) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPURequestAdapterOptions with fn js_box(
+  self : GPURequestAdapterOptions,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPURequestAdapterOptions with fn js_unbox(v : @core.JsValue) -> GPURequestAdapterOptions {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPURequestAdapterOptions with fn js_unbox(
+  v : @core.JsValue,
+) -> GPURequestAdapterOptions {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUDeviceDescriptor_desc_box_store : Array[GPUDeviceDescriptor] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUDeviceDescriptor with fn js_box(self : GPUDeviceDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUDeviceDescriptor_desc_box_store, self, "GPUDeviceDescriptor")
+#cfg(target="native")
+pub impl @core.JsBox for GPUDeviceDescriptor with fn js_box(
+  self : GPUDeviceDescriptor,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUDeviceDescriptor_desc_box_store, self, "GPUDeviceDescriptor",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUDeviceDescriptor with fn js_unbox(v : @core.JsValue) -> GPUDeviceDescriptor {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUDeviceDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUDeviceDescriptor {
   @core.jsbox_unwrap_value(_gPUDeviceDescriptor_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUDeviceDescriptor with fn js_box(self : GPUDeviceDescriptor) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUDeviceDescriptor with fn js_box(
+  self : GPUDeviceDescriptor,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUDeviceDescriptor with fn js_unbox(v : @core.JsValue) -> GPUDeviceDescriptor {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUDeviceDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUDeviceDescriptor {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUCanvasConfiguration_desc_box_store : Array[GPUCanvasConfiguration] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUCanvasConfiguration with fn js_box(self : GPUCanvasConfiguration) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUCanvasConfiguration_desc_box_store, self, "GPUCanvasConfiguration")
+#cfg(target="native")
+pub impl @core.JsBox for GPUCanvasConfiguration with fn js_box(
+  self : GPUCanvasConfiguration,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUCanvasConfiguration_desc_box_store, self, "GPUCanvasConfiguration",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUCanvasConfiguration with fn js_unbox(v : @core.JsValue) -> GPUCanvasConfiguration {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUCanvasConfiguration with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUCanvasConfiguration {
   @core.jsbox_unwrap_value(_gPUCanvasConfiguration_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUCanvasConfiguration with fn js_box(self : GPUCanvasConfiguration) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUCanvasConfiguration with fn js_box(
+  self : GPUCanvasConfiguration,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUCanvasConfiguration with fn js_unbox(v : @core.JsValue) -> GPUCanvasConfiguration {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUCanvasConfiguration with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUCanvasConfiguration {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUCanvasToneMapping_desc_box_store : Array[GPUCanvasToneMapping] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUCanvasToneMapping with fn js_box(self : GPUCanvasToneMapping) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUCanvasToneMapping_desc_box_store, self, "GPUCanvasToneMapping")
+#cfg(target="native")
+pub impl @core.JsBox for GPUCanvasToneMapping with fn js_box(
+  self : GPUCanvasToneMapping,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUCanvasToneMapping_desc_box_store, self, "GPUCanvasToneMapping",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUCanvasToneMapping with fn js_unbox(v : @core.JsValue) -> GPUCanvasToneMapping {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUCanvasToneMapping with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUCanvasToneMapping {
   @core.jsbox_unwrap_value(_gPUCanvasToneMapping_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUCanvasToneMapping with fn js_box(self : GPUCanvasToneMapping) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUCanvasToneMapping with fn js_box(
+  self : GPUCanvasToneMapping,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUCanvasToneMapping with fn js_unbox(v : @core.JsValue) -> GPUCanvasToneMapping {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUCanvasToneMapping with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUCanvasToneMapping {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUBufferDescriptor_desc_box_store : Array[GPUBufferDescriptor] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUBufferDescriptor with fn js_box(self : GPUBufferDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUBufferDescriptor_desc_box_store, self, "GPUBufferDescriptor")
+#cfg(target="native")
+pub impl @core.JsBox for GPUBufferDescriptor with fn js_box(
+  self : GPUBufferDescriptor,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUBufferDescriptor_desc_box_store, self, "GPUBufferDescriptor",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUBufferDescriptor with fn js_unbox(v : @core.JsValue) -> GPUBufferDescriptor {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUBufferDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUBufferDescriptor {
   @core.jsbox_unwrap_value(_gPUBufferDescriptor_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUBufferDescriptor with fn js_box(self : GPUBufferDescriptor) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUBufferDescriptor with fn js_box(
+  self : GPUBufferDescriptor,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUBufferDescriptor with fn js_unbox(v : @core.JsValue) -> GPUBufferDescriptor {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUBufferDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUBufferDescriptor {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUExtent3D_desc_box_store : Array[GPUExtent3D] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsBox for GPUExtent3D with fn js_box(self : GPUExtent3D) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_gPUExtent3D_desc_box_store, self, "GPUExtent3D")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUExtent3D with fn js_unbox(v : @core.JsValue) -> GPUExtent3D {
   @core.jsbox_unwrap_value(_gPUExtent3D_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsBox for GPUExtent3D with fn js_box(self : GPUExtent3D) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUExtent3D with fn js_unbox(v : @core.JsValue) -> GPUExtent3D {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUOrigin3D_desc_box_store : Array[GPUOrigin3D] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsBox for GPUOrigin3D with fn js_box(self : GPUOrigin3D) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_gPUOrigin3D_desc_box_store, self, "GPUOrigin3D")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUOrigin3D with fn js_unbox(v : @core.JsValue) -> GPUOrigin3D {
   @core.jsbox_unwrap_value(_gPUOrigin3D_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsBox for GPUOrigin3D with fn js_box(self : GPUOrigin3D) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUOrigin3D with fn js_unbox(v : @core.JsValue) -> GPUOrigin3D {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUOrigin2D_desc_box_store : Array[GPUOrigin2D] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsBox for GPUOrigin2D with fn js_box(self : GPUOrigin2D) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_gPUOrigin2D_desc_box_store, self, "GPUOrigin2D")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUOrigin2D with fn js_unbox(v : @core.JsValue) -> GPUOrigin2D {
   @core.jsbox_unwrap_value(_gPUOrigin2D_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsBox for GPUOrigin2D with fn js_box(self : GPUOrigin2D) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUOrigin2D with fn js_unbox(v : @core.JsValue) -> GPUOrigin2D {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUColor_desc_box_store : Array[GPUColor] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsBox for GPUColor with fn js_box(self : GPUColor) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_gPUColor_desc_box_store, self, "GPUColor")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUColor with fn js_unbox(v : @core.JsValue) -> GPUColor {
   @core.jsbox_unwrap_value(_gPUColor_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsBox for GPUColor with fn js_box(self : GPUColor) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUColor with fn js_unbox(v : @core.JsValue) -> GPUColor {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUTextureDescriptor_desc_box_store : Array[GPUTextureDescriptor] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUTextureDescriptor with fn js_box(self : GPUTextureDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUTextureDescriptor_desc_box_store, self, "GPUTextureDescriptor")
+#cfg(target="native")
+pub impl @core.JsBox for GPUTextureDescriptor with fn js_box(
+  self : GPUTextureDescriptor,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUTextureDescriptor_desc_box_store, self, "GPUTextureDescriptor",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUTextureDescriptor with fn js_unbox(v : @core.JsValue) -> GPUTextureDescriptor {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUTextureDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUTextureDescriptor {
   @core.jsbox_unwrap_value(_gPUTextureDescriptor_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUTextureDescriptor with fn js_box(self : GPUTextureDescriptor) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUTextureDescriptor with fn js_box(
+  self : GPUTextureDescriptor,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUTextureDescriptor with fn js_unbox(v : @core.JsValue) -> GPUTextureDescriptor {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUTextureDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUTextureDescriptor {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUTextureViewDescriptor_desc_box_store : Array[GPUTextureViewDescriptor] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUTextureViewDescriptor with fn js_box(self : GPUTextureViewDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUTextureViewDescriptor_desc_box_store, self, "GPUTextureViewDescriptor")
+#cfg(target="native")
+pub impl @core.JsBox for GPUTextureViewDescriptor with fn js_box(
+  self : GPUTextureViewDescriptor,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUTextureViewDescriptor_desc_box_store, self, "GPUTextureViewDescriptor",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUTextureViewDescriptor with fn js_unbox(v : @core.JsValue) -> GPUTextureViewDescriptor {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUTextureViewDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUTextureViewDescriptor {
   @core.jsbox_unwrap_value(_gPUTextureViewDescriptor_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUTextureViewDescriptor with fn js_box(self : GPUTextureViewDescriptor) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUTextureViewDescriptor with fn js_box(
+  self : GPUTextureViewDescriptor,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUTextureViewDescriptor with fn js_unbox(v : @core.JsValue) -> GPUTextureViewDescriptor {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUTextureViewDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUTextureViewDescriptor {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUSamplerDescriptor_desc_box_store : Array[GPUSamplerDescriptor] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUSamplerDescriptor with fn js_box(self : GPUSamplerDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUSamplerDescriptor_desc_box_store, self, "GPUSamplerDescriptor")
+#cfg(target="native")
+pub impl @core.JsBox for GPUSamplerDescriptor with fn js_box(
+  self : GPUSamplerDescriptor,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUSamplerDescriptor_desc_box_store, self, "GPUSamplerDescriptor",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUSamplerDescriptor with fn js_unbox(v : @core.JsValue) -> GPUSamplerDescriptor {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUSamplerDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUSamplerDescriptor {
   @core.jsbox_unwrap_value(_gPUSamplerDescriptor_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUSamplerDescriptor with fn js_box(self : GPUSamplerDescriptor) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUSamplerDescriptor with fn js_box(
+  self : GPUSamplerDescriptor,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUSamplerDescriptor with fn js_unbox(v : @core.JsValue) -> GPUSamplerDescriptor {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUSamplerDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUSamplerDescriptor {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
-let _gPUExternalTextureDescriptor_desc_box_store : Array[GPUExternalTextureDescriptor] = []
+#cfg(target="native")
+let _gPUExternalTextureDescriptor_desc_box_store : Array[
+  GPUExternalTextureDescriptor,
+] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUExternalTextureDescriptor with fn js_box(self : GPUExternalTextureDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUExternalTextureDescriptor_desc_box_store, self, "GPUExternalTextureDescriptor")
+#cfg(target="native")
+pub impl @core.JsBox for GPUExternalTextureDescriptor with fn js_box(
+  self : GPUExternalTextureDescriptor,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUExternalTextureDescriptor_desc_box_store, self, "GPUExternalTextureDescriptor",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUExternalTextureDescriptor with fn js_unbox(v : @core.JsValue) -> GPUExternalTextureDescriptor {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUExternalTextureDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUExternalTextureDescriptor {
   @core.jsbox_unwrap_value(_gPUExternalTextureDescriptor_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUExternalTextureDescriptor with fn js_box(self : GPUExternalTextureDescriptor) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUExternalTextureDescriptor with fn js_box(
+  self : GPUExternalTextureDescriptor,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUExternalTextureDescriptor with fn js_unbox(v : @core.JsValue) -> GPUExternalTextureDescriptor {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUExternalTextureDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUExternalTextureDescriptor {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
-let _gPUBindGroupLayoutDescriptor_desc_box_store : Array[GPUBindGroupLayoutDescriptor] = []
+#cfg(target="native")
+let _gPUBindGroupLayoutDescriptor_desc_box_store : Array[
+  GPUBindGroupLayoutDescriptor,
+] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUBindGroupLayoutDescriptor with fn js_box(self : GPUBindGroupLayoutDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUBindGroupLayoutDescriptor_desc_box_store, self, "GPUBindGroupLayoutDescriptor")
+#cfg(target="native")
+pub impl @core.JsBox for GPUBindGroupLayoutDescriptor with fn js_box(
+  self : GPUBindGroupLayoutDescriptor,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUBindGroupLayoutDescriptor_desc_box_store, self, "GPUBindGroupLayoutDescriptor",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUBindGroupLayoutDescriptor with fn js_unbox(v : @core.JsValue) -> GPUBindGroupLayoutDescriptor {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUBindGroupLayoutDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUBindGroupLayoutDescriptor {
   @core.jsbox_unwrap_value(_gPUBindGroupLayoutDescriptor_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUBindGroupLayoutDescriptor with fn js_box(self : GPUBindGroupLayoutDescriptor) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUBindGroupLayoutDescriptor with fn js_box(
+  self : GPUBindGroupLayoutDescriptor,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUBindGroupLayoutDescriptor with fn js_unbox(v : @core.JsValue) -> GPUBindGroupLayoutDescriptor {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUBindGroupLayoutDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUBindGroupLayoutDescriptor {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUBindGroupLayoutEntry_desc_box_store : Array[GPUBindGroupLayoutEntry] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUBindGroupLayoutEntry with fn js_box(self : GPUBindGroupLayoutEntry) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUBindGroupLayoutEntry_desc_box_store, self, "GPUBindGroupLayoutEntry")
+#cfg(target="native")
+pub impl @core.JsBox for GPUBindGroupLayoutEntry with fn js_box(
+  self : GPUBindGroupLayoutEntry,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUBindGroupLayoutEntry_desc_box_store, self, "GPUBindGroupLayoutEntry",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUBindGroupLayoutEntry with fn js_unbox(v : @core.JsValue) -> GPUBindGroupLayoutEntry {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUBindGroupLayoutEntry with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUBindGroupLayoutEntry {
   @core.jsbox_unwrap_value(_gPUBindGroupLayoutEntry_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUBindGroupLayoutEntry with fn js_box(self : GPUBindGroupLayoutEntry) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUBindGroupLayoutEntry with fn js_box(
+  self : GPUBindGroupLayoutEntry,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUBindGroupLayoutEntry with fn js_unbox(v : @core.JsValue) -> GPUBindGroupLayoutEntry {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUBindGroupLayoutEntry with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUBindGroupLayoutEntry {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUBufferBindingLayout_desc_box_store : Array[GPUBufferBindingLayout] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUBufferBindingLayout with fn js_box(self : GPUBufferBindingLayout) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUBufferBindingLayout_desc_box_store, self, "GPUBufferBindingLayout")
+#cfg(target="native")
+pub impl @core.JsBox for GPUBufferBindingLayout with fn js_box(
+  self : GPUBufferBindingLayout,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUBufferBindingLayout_desc_box_store, self, "GPUBufferBindingLayout",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUBufferBindingLayout with fn js_unbox(v : @core.JsValue) -> GPUBufferBindingLayout {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUBufferBindingLayout with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUBufferBindingLayout {
   @core.jsbox_unwrap_value(_gPUBufferBindingLayout_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUBufferBindingLayout with fn js_box(self : GPUBufferBindingLayout) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUBufferBindingLayout with fn js_box(
+  self : GPUBufferBindingLayout,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUBufferBindingLayout with fn js_unbox(v : @core.JsValue) -> GPUBufferBindingLayout {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUBufferBindingLayout with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUBufferBindingLayout {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
-let _gPUStorageTextureBindingLayout_desc_box_store : Array[GPUStorageTextureBindingLayout] = []
+#cfg(target="native")
+let _gPUStorageTextureBindingLayout_desc_box_store : Array[
+  GPUStorageTextureBindingLayout,
+] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUStorageTextureBindingLayout with fn js_box(self : GPUStorageTextureBindingLayout) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUStorageTextureBindingLayout_desc_box_store, self, "GPUStorageTextureBindingLayout")
+#cfg(target="native")
+pub impl @core.JsBox for GPUStorageTextureBindingLayout with fn js_box(
+  self : GPUStorageTextureBindingLayout,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUStorageTextureBindingLayout_desc_box_store, self, "GPUStorageTextureBindingLayout",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUStorageTextureBindingLayout with fn js_unbox(v : @core.JsValue) -> GPUStorageTextureBindingLayout {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUStorageTextureBindingLayout with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUStorageTextureBindingLayout {
   @core.jsbox_unwrap_value(_gPUStorageTextureBindingLayout_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUStorageTextureBindingLayout with fn js_box(self : GPUStorageTextureBindingLayout) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUStorageTextureBindingLayout with fn js_box(
+  self : GPUStorageTextureBindingLayout,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUStorageTextureBindingLayout with fn js_unbox(v : @core.JsValue) -> GPUStorageTextureBindingLayout {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUStorageTextureBindingLayout with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUStorageTextureBindingLayout {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUTextureBindingLayout_desc_box_store : Array[GPUTextureBindingLayout] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUTextureBindingLayout with fn js_box(self : GPUTextureBindingLayout) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUTextureBindingLayout_desc_box_store, self, "GPUTextureBindingLayout")
+#cfg(target="native")
+pub impl @core.JsBox for GPUTextureBindingLayout with fn js_box(
+  self : GPUTextureBindingLayout,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUTextureBindingLayout_desc_box_store, self, "GPUTextureBindingLayout",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUTextureBindingLayout with fn js_unbox(v : @core.JsValue) -> GPUTextureBindingLayout {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUTextureBindingLayout with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUTextureBindingLayout {
   @core.jsbox_unwrap_value(_gPUTextureBindingLayout_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUTextureBindingLayout with fn js_box(self : GPUTextureBindingLayout) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUTextureBindingLayout with fn js_box(
+  self : GPUTextureBindingLayout,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUTextureBindingLayout with fn js_unbox(v : @core.JsValue) -> GPUTextureBindingLayout {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUTextureBindingLayout with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUTextureBindingLayout {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUSamplerBindingLayout_desc_box_store : Array[GPUSamplerBindingLayout] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUSamplerBindingLayout with fn js_box(self : GPUSamplerBindingLayout) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUSamplerBindingLayout_desc_box_store, self, "GPUSamplerBindingLayout")
+#cfg(target="native")
+pub impl @core.JsBox for GPUSamplerBindingLayout with fn js_box(
+  self : GPUSamplerBindingLayout,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUSamplerBindingLayout_desc_box_store, self, "GPUSamplerBindingLayout",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUSamplerBindingLayout with fn js_unbox(v : @core.JsValue) -> GPUSamplerBindingLayout {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUSamplerBindingLayout with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUSamplerBindingLayout {
   @core.jsbox_unwrap_value(_gPUSamplerBindingLayout_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUSamplerBindingLayout with fn js_box(self : GPUSamplerBindingLayout) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUSamplerBindingLayout with fn js_box(
+  self : GPUSamplerBindingLayout,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUSamplerBindingLayout with fn js_unbox(v : @core.JsValue) -> GPUSamplerBindingLayout {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUSamplerBindingLayout with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUSamplerBindingLayout {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
-let _gPUExternalTextureBindingLayout_desc_box_store : Array[GPUExternalTextureBindingLayout] = []
+#cfg(target="native")
+let _gPUExternalTextureBindingLayout_desc_box_store : Array[
+  GPUExternalTextureBindingLayout,
+] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUExternalTextureBindingLayout with fn js_box(self : GPUExternalTextureBindingLayout) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUExternalTextureBindingLayout_desc_box_store, self, "GPUExternalTextureBindingLayout")
+#cfg(target="native")
+pub impl @core.JsBox for GPUExternalTextureBindingLayout with fn js_box(
+  self : GPUExternalTextureBindingLayout,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUExternalTextureBindingLayout_desc_box_store, self, "GPUExternalTextureBindingLayout",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUExternalTextureBindingLayout with fn js_unbox(v : @core.JsValue) -> GPUExternalTextureBindingLayout {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUExternalTextureBindingLayout with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUExternalTextureBindingLayout {
   @core.jsbox_unwrap_value(_gPUExternalTextureBindingLayout_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUExternalTextureBindingLayout with fn js_box(self : GPUExternalTextureBindingLayout) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUExternalTextureBindingLayout with fn js_box(
+  self : GPUExternalTextureBindingLayout,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUExternalTextureBindingLayout with fn js_unbox(v : @core.JsValue) -> GPUExternalTextureBindingLayout {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUExternalTextureBindingLayout with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUExternalTextureBindingLayout {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUBindGroupDescriptor_desc_box_store : Array[GPUBindGroupDescriptor] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUBindGroupDescriptor with fn js_box(self : GPUBindGroupDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUBindGroupDescriptor_desc_box_store, self, "GPUBindGroupDescriptor")
+#cfg(target="native")
+pub impl @core.JsBox for GPUBindGroupDescriptor with fn js_box(
+  self : GPUBindGroupDescriptor,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUBindGroupDescriptor_desc_box_store, self, "GPUBindGroupDescriptor",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUBindGroupDescriptor with fn js_unbox(v : @core.JsValue) -> GPUBindGroupDescriptor {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUBindGroupDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUBindGroupDescriptor {
   @core.jsbox_unwrap_value(_gPUBindGroupDescriptor_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUBindGroupDescriptor with fn js_box(self : GPUBindGroupDescriptor) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUBindGroupDescriptor with fn js_box(
+  self : GPUBindGroupDescriptor,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUBindGroupDescriptor with fn js_unbox(v : @core.JsValue) -> GPUBindGroupDescriptor {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUBindGroupDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUBindGroupDescriptor {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUBindGroupEntry_desc_box_store : Array[GPUBindGroupEntry] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUBindGroupEntry with fn js_box(self : GPUBindGroupEntry) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUBindGroupEntry_desc_box_store, self, "GPUBindGroupEntry")
+#cfg(target="native")
+pub impl @core.JsBox for GPUBindGroupEntry with fn js_box(
+  self : GPUBindGroupEntry,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUBindGroupEntry_desc_box_store, self, "GPUBindGroupEntry",
+  )
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUBindGroupEntry with fn js_unbox(v : @core.JsValue) -> GPUBindGroupEntry {
   @core.jsbox_unwrap_value(_gPUBindGroupEntry_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUBindGroupEntry with fn js_box(self : GPUBindGroupEntry) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUBindGroupEntry with fn js_box(
+  self : GPUBindGroupEntry,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUBindGroupEntry with fn js_unbox(v : @core.JsValue) -> GPUBindGroupEntry {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUBufferBinding_desc_box_store : Array[GPUBufferBinding] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUBufferBinding with fn js_box(self : GPUBufferBinding) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUBufferBinding_desc_box_store, self, "GPUBufferBinding")
+#cfg(target="native")
+pub impl @core.JsBox for GPUBufferBinding with fn js_box(
+  self : GPUBufferBinding,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUBufferBinding_desc_box_store, self, "GPUBufferBinding",
+  )
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUBufferBinding with fn js_unbox(v : @core.JsValue) -> GPUBufferBinding {
   @core.jsbox_unwrap_value(_gPUBufferBinding_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUBufferBinding with fn js_box(self : GPUBufferBinding) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUBufferBinding with fn js_box(
+  self : GPUBufferBinding,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUBufferBinding with fn js_unbox(v : @core.JsValue) -> GPUBufferBinding {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
-let _gPUPipelineLayoutDescriptor_desc_box_store : Array[GPUPipelineLayoutDescriptor] = []
+#cfg(target="native")
+let _gPUPipelineLayoutDescriptor_desc_box_store : Array[
+  GPUPipelineLayoutDescriptor,
+] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUPipelineLayoutDescriptor with fn js_box(self : GPUPipelineLayoutDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUPipelineLayoutDescriptor_desc_box_store, self, "GPUPipelineLayoutDescriptor")
+#cfg(target="native")
+pub impl @core.JsBox for GPUPipelineLayoutDescriptor with fn js_box(
+  self : GPUPipelineLayoutDescriptor,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUPipelineLayoutDescriptor_desc_box_store, self, "GPUPipelineLayoutDescriptor",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUPipelineLayoutDescriptor with fn js_unbox(v : @core.JsValue) -> GPUPipelineLayoutDescriptor {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUPipelineLayoutDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUPipelineLayoutDescriptor {
   @core.jsbox_unwrap_value(_gPUPipelineLayoutDescriptor_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUPipelineLayoutDescriptor with fn js_box(self : GPUPipelineLayoutDescriptor) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUPipelineLayoutDescriptor with fn js_box(
+  self : GPUPipelineLayoutDescriptor,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUPipelineLayoutDescriptor with fn js_unbox(v : @core.JsValue) -> GPUPipelineLayoutDescriptor {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUPipelineLayoutDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUPipelineLayoutDescriptor {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUShaderModuleDescriptor_desc_box_store : Array[GPUShaderModuleDescriptor] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUShaderModuleDescriptor with fn js_box(self : GPUShaderModuleDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUShaderModuleDescriptor_desc_box_store, self, "GPUShaderModuleDescriptor")
+#cfg(target="native")
+pub impl @core.JsBox for GPUShaderModuleDescriptor with fn js_box(
+  self : GPUShaderModuleDescriptor,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUShaderModuleDescriptor_desc_box_store, self, "GPUShaderModuleDescriptor",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUShaderModuleDescriptor with fn js_unbox(v : @core.JsValue) -> GPUShaderModuleDescriptor {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUShaderModuleDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUShaderModuleDescriptor {
   @core.jsbox_unwrap_value(_gPUShaderModuleDescriptor_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUShaderModuleDescriptor with fn js_box(self : GPUShaderModuleDescriptor) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUShaderModuleDescriptor with fn js_box(
+  self : GPUShaderModuleDescriptor,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUShaderModuleDescriptor with fn js_unbox(v : @core.JsValue) -> GPUShaderModuleDescriptor {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUShaderModuleDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUShaderModuleDescriptor {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUProgrammableStage_desc_box_store : Array[GPUProgrammableStage] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUProgrammableStage with fn js_box(self : GPUProgrammableStage) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUProgrammableStage_desc_box_store, self, "GPUProgrammableStage")
+#cfg(target="native")
+pub impl @core.JsBox for GPUProgrammableStage with fn js_box(
+  self : GPUProgrammableStage,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUProgrammableStage_desc_box_store, self, "GPUProgrammableStage",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUProgrammableStage with fn js_unbox(v : @core.JsValue) -> GPUProgrammableStage {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUProgrammableStage with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUProgrammableStage {
   @core.jsbox_unwrap_value(_gPUProgrammableStage_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUProgrammableStage with fn js_box(self : GPUProgrammableStage) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUProgrammableStage with fn js_box(
+  self : GPUProgrammableStage,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUProgrammableStage with fn js_unbox(v : @core.JsValue) -> GPUProgrammableStage {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUProgrammableStage with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUProgrammableStage {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUVertexState_desc_box_store : Array[GPUVertexState] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsBox for GPUVertexState with fn js_box(self : GPUVertexState) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUVertexState_desc_box_store, self, "GPUVertexState")
+  @core.jsbox_wrap_tagged(
+    _gPUVertexState_desc_box_store, self, "GPUVertexState",
+  )
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUVertexState with fn js_unbox(v : @core.JsValue) -> GPUVertexState {
   @core.jsbox_unwrap_value(_gPUVertexState_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsBox for GPUVertexState with fn js_box(self : GPUVertexState) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUVertexState with fn js_unbox(v : @core.JsValue) -> GPUVertexState {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUVertexBufferLayout_desc_box_store : Array[GPUVertexBufferLayout] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUVertexBufferLayout with fn js_box(self : GPUVertexBufferLayout) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUVertexBufferLayout_desc_box_store, self, "GPUVertexBufferLayout")
+#cfg(target="native")
+pub impl @core.JsBox for GPUVertexBufferLayout with fn js_box(
+  self : GPUVertexBufferLayout,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUVertexBufferLayout_desc_box_store, self, "GPUVertexBufferLayout",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUVertexBufferLayout with fn js_unbox(v : @core.JsValue) -> GPUVertexBufferLayout {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUVertexBufferLayout with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUVertexBufferLayout {
   @core.jsbox_unwrap_value(_gPUVertexBufferLayout_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUVertexBufferLayout with fn js_box(self : GPUVertexBufferLayout) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUVertexBufferLayout with fn js_box(
+  self : GPUVertexBufferLayout,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUVertexBufferLayout with fn js_unbox(v : @core.JsValue) -> GPUVertexBufferLayout {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUVertexBufferLayout with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUVertexBufferLayout {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUVertexAttribute_desc_box_store : Array[GPUVertexAttribute] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUVertexAttribute with fn js_box(self : GPUVertexAttribute) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUVertexAttribute_desc_box_store, self, "GPUVertexAttribute")
+#cfg(target="native")
+pub impl @core.JsBox for GPUVertexAttribute with fn js_box(
+  self : GPUVertexAttribute,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUVertexAttribute_desc_box_store, self, "GPUVertexAttribute",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUVertexAttribute with fn js_unbox(v : @core.JsValue) -> GPUVertexAttribute {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUVertexAttribute with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUVertexAttribute {
   @core.jsbox_unwrap_value(_gPUVertexAttribute_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUVertexAttribute with fn js_box(self : GPUVertexAttribute) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUVertexAttribute with fn js_box(
+  self : GPUVertexAttribute,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUVertexAttribute with fn js_unbox(v : @core.JsValue) -> GPUVertexAttribute {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUVertexAttribute with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUVertexAttribute {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUFragmentState_desc_box_store : Array[GPUFragmentState] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUFragmentState with fn js_box(self : GPUFragmentState) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUFragmentState_desc_box_store, self, "GPUFragmentState")
+#cfg(target="native")
+pub impl @core.JsBox for GPUFragmentState with fn js_box(
+  self : GPUFragmentState,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUFragmentState_desc_box_store, self, "GPUFragmentState",
+  )
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUFragmentState with fn js_unbox(v : @core.JsValue) -> GPUFragmentState {
   @core.jsbox_unwrap_value(_gPUFragmentState_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUFragmentState with fn js_box(self : GPUFragmentState) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUFragmentState with fn js_box(
+  self : GPUFragmentState,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUFragmentState with fn js_unbox(v : @core.JsValue) -> GPUFragmentState {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUColorTargetState_desc_box_store : Array[GPUColorTargetState] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUColorTargetState with fn js_box(self : GPUColorTargetState) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUColorTargetState_desc_box_store, self, "GPUColorTargetState")
+#cfg(target="native")
+pub impl @core.JsBox for GPUColorTargetState with fn js_box(
+  self : GPUColorTargetState,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUColorTargetState_desc_box_store, self, "GPUColorTargetState",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUColorTargetState with fn js_unbox(v : @core.JsValue) -> GPUColorTargetState {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUColorTargetState with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUColorTargetState {
   @core.jsbox_unwrap_value(_gPUColorTargetState_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUColorTargetState with fn js_box(self : GPUColorTargetState) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUColorTargetState with fn js_box(
+  self : GPUColorTargetState,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUColorTargetState with fn js_unbox(v : @core.JsValue) -> GPUColorTargetState {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUColorTargetState with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUColorTargetState {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUBlendState_desc_box_store : Array[GPUBlendState] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsBox for GPUBlendState with fn js_box(self : GPUBlendState) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_gPUBlendState_desc_box_store, self, "GPUBlendState")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUBlendState with fn js_unbox(v : @core.JsValue) -> GPUBlendState {
   @core.jsbox_unwrap_value(_gPUBlendState_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsBox for GPUBlendState with fn js_box(self : GPUBlendState) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUBlendState with fn js_unbox(v : @core.JsValue) -> GPUBlendState {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUBlendComponent_desc_box_store : Array[GPUBlendComponent] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUBlendComponent with fn js_box(self : GPUBlendComponent) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUBlendComponent_desc_box_store, self, "GPUBlendComponent")
+#cfg(target="native")
+pub impl @core.JsBox for GPUBlendComponent with fn js_box(
+  self : GPUBlendComponent,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUBlendComponent_desc_box_store, self, "GPUBlendComponent",
+  )
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUBlendComponent with fn js_unbox(v : @core.JsValue) -> GPUBlendComponent {
   @core.jsbox_unwrap_value(_gPUBlendComponent_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUBlendComponent with fn js_box(self : GPUBlendComponent) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUBlendComponent with fn js_box(
+  self : GPUBlendComponent,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUBlendComponent with fn js_unbox(v : @core.JsValue) -> GPUBlendComponent {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUPrimitiveState_desc_box_store : Array[GPUPrimitiveState] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUPrimitiveState with fn js_box(self : GPUPrimitiveState) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUPrimitiveState_desc_box_store, self, "GPUPrimitiveState")
+#cfg(target="native")
+pub impl @core.JsBox for GPUPrimitiveState with fn js_box(
+  self : GPUPrimitiveState,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUPrimitiveState_desc_box_store, self, "GPUPrimitiveState",
+  )
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub impl @core.JsUnbox for GPUPrimitiveState with fn js_unbox(v : @core.JsValue) -> GPUPrimitiveState {
   @core.jsbox_unwrap_value(_gPUPrimitiveState_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUPrimitiveState with fn js_box(self : GPUPrimitiveState) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUPrimitiveState with fn js_box(
+  self : GPUPrimitiveState,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 pub impl @core.JsUnbox for GPUPrimitiveState with fn js_unbox(v : @core.JsValue) -> GPUPrimitiveState {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUDepthStencilState_desc_box_store : Array[GPUDepthStencilState] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUDepthStencilState with fn js_box(self : GPUDepthStencilState) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUDepthStencilState_desc_box_store, self, "GPUDepthStencilState")
+#cfg(target="native")
+pub impl @core.JsBox for GPUDepthStencilState with fn js_box(
+  self : GPUDepthStencilState,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUDepthStencilState_desc_box_store, self, "GPUDepthStencilState",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUDepthStencilState with fn js_unbox(v : @core.JsValue) -> GPUDepthStencilState {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUDepthStencilState with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUDepthStencilState {
   @core.jsbox_unwrap_value(_gPUDepthStencilState_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUDepthStencilState with fn js_box(self : GPUDepthStencilState) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUDepthStencilState with fn js_box(
+  self : GPUDepthStencilState,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUDepthStencilState with fn js_unbox(v : @core.JsValue) -> GPUDepthStencilState {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUDepthStencilState with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUDepthStencilState {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUStencilFaceState_desc_box_store : Array[GPUStencilFaceState] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUStencilFaceState with fn js_box(self : GPUStencilFaceState) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUStencilFaceState_desc_box_store, self, "GPUStencilFaceState")
+#cfg(target="native")
+pub impl @core.JsBox for GPUStencilFaceState with fn js_box(
+  self : GPUStencilFaceState,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUStencilFaceState_desc_box_store, self, "GPUStencilFaceState",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUStencilFaceState with fn js_unbox(v : @core.JsValue) -> GPUStencilFaceState {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUStencilFaceState with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUStencilFaceState {
   @core.jsbox_unwrap_value(_gPUStencilFaceState_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUStencilFaceState with fn js_box(self : GPUStencilFaceState) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUStencilFaceState with fn js_box(
+  self : GPUStencilFaceState,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUStencilFaceState with fn js_unbox(v : @core.JsValue) -> GPUStencilFaceState {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUStencilFaceState with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUStencilFaceState {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUMultisampleState_desc_box_store : Array[GPUMultisampleState] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUMultisampleState with fn js_box(self : GPUMultisampleState) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUMultisampleState_desc_box_store, self, "GPUMultisampleState")
+#cfg(target="native")
+pub impl @core.JsBox for GPUMultisampleState with fn js_box(
+  self : GPUMultisampleState,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUMultisampleState_desc_box_store, self, "GPUMultisampleState",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUMultisampleState with fn js_unbox(v : @core.JsValue) -> GPUMultisampleState {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUMultisampleState with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUMultisampleState {
   @core.jsbox_unwrap_value(_gPUMultisampleState_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUMultisampleState with fn js_box(self : GPUMultisampleState) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUMultisampleState with fn js_box(
+  self : GPUMultisampleState,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUMultisampleState with fn js_unbox(v : @core.JsValue) -> GPUMultisampleState {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUMultisampleState with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUMultisampleState {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
-let _gPURenderPipelineDescriptor_desc_box_store : Array[GPURenderPipelineDescriptor] = []
+#cfg(target="native")
+let _gPURenderPipelineDescriptor_desc_box_store : Array[
+  GPURenderPipelineDescriptor,
+] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPURenderPipelineDescriptor with fn js_box(self : GPURenderPipelineDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPURenderPipelineDescriptor_desc_box_store, self, "GPURenderPipelineDescriptor")
+#cfg(target="native")
+pub impl @core.JsBox for GPURenderPipelineDescriptor with fn js_box(
+  self : GPURenderPipelineDescriptor,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPURenderPipelineDescriptor_desc_box_store, self, "GPURenderPipelineDescriptor",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPURenderPipelineDescriptor with fn js_unbox(v : @core.JsValue) -> GPURenderPipelineDescriptor {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPURenderPipelineDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPURenderPipelineDescriptor {
   @core.jsbox_unwrap_value(_gPURenderPipelineDescriptor_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPURenderPipelineDescriptor with fn js_box(self : GPURenderPipelineDescriptor) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPURenderPipelineDescriptor with fn js_box(
+  self : GPURenderPipelineDescriptor,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPURenderPipelineDescriptor with fn js_unbox(v : @core.JsValue) -> GPURenderPipelineDescriptor {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPURenderPipelineDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPURenderPipelineDescriptor {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
-let _gPUComputePipelineDescriptor_desc_box_store : Array[GPUComputePipelineDescriptor] = []
+#cfg(target="native")
+let _gPUComputePipelineDescriptor_desc_box_store : Array[
+  GPUComputePipelineDescriptor,
+] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUComputePipelineDescriptor with fn js_box(self : GPUComputePipelineDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUComputePipelineDescriptor_desc_box_store, self, "GPUComputePipelineDescriptor")
+#cfg(target="native")
+pub impl @core.JsBox for GPUComputePipelineDescriptor with fn js_box(
+  self : GPUComputePipelineDescriptor,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUComputePipelineDescriptor_desc_box_store, self, "GPUComputePipelineDescriptor",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUComputePipelineDescriptor with fn js_unbox(v : @core.JsValue) -> GPUComputePipelineDescriptor {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUComputePipelineDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUComputePipelineDescriptor {
   @core.jsbox_unwrap_value(_gPUComputePipelineDescriptor_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUComputePipelineDescriptor with fn js_box(self : GPUComputePipelineDescriptor) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUComputePipelineDescriptor with fn js_box(
+  self : GPUComputePipelineDescriptor,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUComputePipelineDescriptor with fn js_unbox(v : @core.JsValue) -> GPUComputePipelineDescriptor {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUComputePipelineDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUComputePipelineDescriptor {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
-let _gPUCommandEncoderDescriptor_desc_box_store : Array[GPUCommandEncoderDescriptor] = []
+#cfg(target="native")
+let _gPUCommandEncoderDescriptor_desc_box_store : Array[
+  GPUCommandEncoderDescriptor,
+] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUCommandEncoderDescriptor with fn js_box(self : GPUCommandEncoderDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUCommandEncoderDescriptor_desc_box_store, self, "GPUCommandEncoderDescriptor")
+#cfg(target="native")
+pub impl @core.JsBox for GPUCommandEncoderDescriptor with fn js_box(
+  self : GPUCommandEncoderDescriptor,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUCommandEncoderDescriptor_desc_box_store, self, "GPUCommandEncoderDescriptor",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUCommandEncoderDescriptor with fn js_unbox(v : @core.JsValue) -> GPUCommandEncoderDescriptor {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUCommandEncoderDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUCommandEncoderDescriptor {
   @core.jsbox_unwrap_value(_gPUCommandEncoderDescriptor_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUCommandEncoderDescriptor with fn js_box(self : GPUCommandEncoderDescriptor) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUCommandEncoderDescriptor with fn js_box(
+  self : GPUCommandEncoderDescriptor,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUCommandEncoderDescriptor with fn js_unbox(v : @core.JsValue) -> GPUCommandEncoderDescriptor {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUCommandEncoderDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUCommandEncoderDescriptor {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
-let _gPUCommandBufferDescriptor_desc_box_store : Array[GPUCommandBufferDescriptor] = []
+#cfg(target="native")
+let _gPUCommandBufferDescriptor_desc_box_store : Array[
+  GPUCommandBufferDescriptor,
+] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUCommandBufferDescriptor with fn js_box(self : GPUCommandBufferDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUCommandBufferDescriptor_desc_box_store, self, "GPUCommandBufferDescriptor")
+#cfg(target="native")
+pub impl @core.JsBox for GPUCommandBufferDescriptor with fn js_box(
+  self : GPUCommandBufferDescriptor,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUCommandBufferDescriptor_desc_box_store, self, "GPUCommandBufferDescriptor",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUCommandBufferDescriptor with fn js_unbox(v : @core.JsValue) -> GPUCommandBufferDescriptor {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUCommandBufferDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUCommandBufferDescriptor {
   @core.jsbox_unwrap_value(_gPUCommandBufferDescriptor_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUCommandBufferDescriptor with fn js_box(self : GPUCommandBufferDescriptor) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUCommandBufferDescriptor with fn js_box(
+  self : GPUCommandBufferDescriptor,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUCommandBufferDescriptor with fn js_unbox(v : @core.JsValue) -> GPUCommandBufferDescriptor {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUCommandBufferDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUCommandBufferDescriptor {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPURenderBundleDescriptor_desc_box_store : Array[GPURenderBundleDescriptor] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPURenderBundleDescriptor with fn js_box(self : GPURenderBundleDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPURenderBundleDescriptor_desc_box_store, self, "GPURenderBundleDescriptor")
+#cfg(target="native")
+pub impl @core.JsBox for GPURenderBundleDescriptor with fn js_box(
+  self : GPURenderBundleDescriptor,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPURenderBundleDescriptor_desc_box_store, self, "GPURenderBundleDescriptor",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPURenderBundleDescriptor with fn js_unbox(v : @core.JsValue) -> GPURenderBundleDescriptor {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPURenderBundleDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPURenderBundleDescriptor {
   @core.jsbox_unwrap_value(_gPURenderBundleDescriptor_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPURenderBundleDescriptor with fn js_box(self : GPURenderBundleDescriptor) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPURenderBundleDescriptor with fn js_box(
+  self : GPURenderBundleDescriptor,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPURenderBundleDescriptor with fn js_unbox(v : @core.JsValue) -> GPURenderBundleDescriptor {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPURenderBundleDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPURenderBundleDescriptor {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
-let _gPURenderPassTimestampWrites_desc_box_store : Array[GPURenderPassTimestampWrites] = []
+#cfg(target="native")
+let _gPURenderPassTimestampWrites_desc_box_store : Array[
+  GPURenderPassTimestampWrites,
+] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPURenderPassTimestampWrites with fn js_box(self : GPURenderPassTimestampWrites) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPURenderPassTimestampWrites_desc_box_store, self, "GPURenderPassTimestampWrites")
+#cfg(target="native")
+pub impl @core.JsBox for GPURenderPassTimestampWrites with fn js_box(
+  self : GPURenderPassTimestampWrites,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPURenderPassTimestampWrites_desc_box_store, self, "GPURenderPassTimestampWrites",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPURenderPassTimestampWrites with fn js_unbox(v : @core.JsValue) -> GPURenderPassTimestampWrites {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPURenderPassTimestampWrites with fn js_unbox(
+  v : @core.JsValue,
+) -> GPURenderPassTimestampWrites {
   @core.jsbox_unwrap_value(_gPURenderPassTimestampWrites_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPURenderPassTimestampWrites with fn js_box(self : GPURenderPassTimestampWrites) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPURenderPassTimestampWrites with fn js_box(
+  self : GPURenderPassTimestampWrites,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPURenderPassTimestampWrites with fn js_unbox(v : @core.JsValue) -> GPURenderPassTimestampWrites {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPURenderPassTimestampWrites with fn js_unbox(
+  v : @core.JsValue,
+) -> GPURenderPassTimestampWrites {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUComputePassDescriptor_desc_box_store : Array[GPUComputePassDescriptor] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUComputePassDescriptor with fn js_box(self : GPUComputePassDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUComputePassDescriptor_desc_box_store, self, "GPUComputePassDescriptor")
+#cfg(target="native")
+pub impl @core.JsBox for GPUComputePassDescriptor with fn js_box(
+  self : GPUComputePassDescriptor,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUComputePassDescriptor_desc_box_store, self, "GPUComputePassDescriptor",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUComputePassDescriptor with fn js_unbox(v : @core.JsValue) -> GPUComputePassDescriptor {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUComputePassDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUComputePassDescriptor {
   @core.jsbox_unwrap_value(_gPUComputePassDescriptor_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUComputePassDescriptor with fn js_box(self : GPUComputePassDescriptor) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUComputePassDescriptor with fn js_box(
+  self : GPUComputePassDescriptor,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUComputePassDescriptor with fn js_unbox(v : @core.JsValue) -> GPUComputePassDescriptor {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUComputePassDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUComputePassDescriptor {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPURenderPassDescriptor_desc_box_store : Array[GPURenderPassDescriptor] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPURenderPassDescriptor with fn js_box(self : GPURenderPassDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPURenderPassDescriptor_desc_box_store, self, "GPURenderPassDescriptor")
+#cfg(target="native")
+pub impl @core.JsBox for GPURenderPassDescriptor with fn js_box(
+  self : GPURenderPassDescriptor,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPURenderPassDescriptor_desc_box_store, self, "GPURenderPassDescriptor",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPURenderPassDescriptor with fn js_unbox(v : @core.JsValue) -> GPURenderPassDescriptor {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPURenderPassDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPURenderPassDescriptor {
   @core.jsbox_unwrap_value(_gPURenderPassDescriptor_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPURenderPassDescriptor with fn js_box(self : GPURenderPassDescriptor) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPURenderPassDescriptor with fn js_box(
+  self : GPURenderPassDescriptor,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPURenderPassDescriptor with fn js_unbox(v : @core.JsValue) -> GPURenderPassDescriptor {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPURenderPassDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPURenderPassDescriptor {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
-let _gPURenderPassColorAttachment_desc_box_store : Array[GPURenderPassColorAttachment] = []
+#cfg(target="native")
+let _gPURenderPassColorAttachment_desc_box_store : Array[
+  GPURenderPassColorAttachment,
+] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPURenderPassColorAttachment with fn js_box(self : GPURenderPassColorAttachment) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPURenderPassColorAttachment_desc_box_store, self, "GPURenderPassColorAttachment")
+#cfg(target="native")
+pub impl @core.JsBox for GPURenderPassColorAttachment with fn js_box(
+  self : GPURenderPassColorAttachment,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPURenderPassColorAttachment_desc_box_store, self, "GPURenderPassColorAttachment",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPURenderPassColorAttachment with fn js_unbox(v : @core.JsValue) -> GPURenderPassColorAttachment {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPURenderPassColorAttachment with fn js_unbox(
+  v : @core.JsValue,
+) -> GPURenderPassColorAttachment {
   @core.jsbox_unwrap_value(_gPURenderPassColorAttachment_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPURenderPassColorAttachment with fn js_box(self : GPURenderPassColorAttachment) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPURenderPassColorAttachment with fn js_box(
+  self : GPURenderPassColorAttachment,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPURenderPassColorAttachment with fn js_unbox(v : @core.JsValue) -> GPURenderPassColorAttachment {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPURenderPassColorAttachment with fn js_unbox(
+  v : @core.JsValue,
+) -> GPURenderPassColorAttachment {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
-let _gPURenderPassDepthStencilAttachment_desc_box_store : Array[GPURenderPassDepthStencilAttachment] = []
+#cfg(target="native")
+let _gPURenderPassDepthStencilAttachment_desc_box_store : Array[
+  GPURenderPassDepthStencilAttachment,
+] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPURenderPassDepthStencilAttachment with fn js_box(self : GPURenderPassDepthStencilAttachment) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPURenderPassDepthStencilAttachment_desc_box_store, self, "GPURenderPassDepthStencilAttachment")
+#cfg(target="native")
+pub impl @core.JsBox for GPURenderPassDepthStencilAttachment with fn js_box(
+  self : GPURenderPassDepthStencilAttachment,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPURenderPassDepthStencilAttachment_desc_box_store, self, "GPURenderPassDepthStencilAttachment",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPURenderPassDepthStencilAttachment with fn js_unbox(v : @core.JsValue) -> GPURenderPassDepthStencilAttachment {
-  @core.jsbox_unwrap_value(_gPURenderPassDepthStencilAttachment_desc_box_store, v)
+#cfg(target="native")
+pub impl @core.JsUnbox for GPURenderPassDepthStencilAttachment with fn js_unbox(
+  v : @core.JsValue,
+) -> GPURenderPassDepthStencilAttachment {
+  @core.jsbox_unwrap_value(
+    _gPURenderPassDepthStencilAttachment_desc_box_store, v,
+  )
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPURenderPassDepthStencilAttachment with fn js_box(self : GPURenderPassDepthStencilAttachment) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPURenderPassDepthStencilAttachment with fn js_box(
+  self : GPURenderPassDepthStencilAttachment,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPURenderPassDepthStencilAttachment with fn js_unbox(v : @core.JsValue) -> GPURenderPassDepthStencilAttachment {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPURenderPassDepthStencilAttachment with fn js_unbox(
+  v : @core.JsValue,
+) -> GPURenderPassDepthStencilAttachment {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
-let _gPURenderBundleEncoderDescriptor_desc_box_store : Array[GPURenderBundleEncoderDescriptor] = []
+#cfg(target="native")
+let _gPURenderBundleEncoderDescriptor_desc_box_store : Array[
+  GPURenderBundleEncoderDescriptor,
+] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPURenderBundleEncoderDescriptor with fn js_box(self : GPURenderBundleEncoderDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPURenderBundleEncoderDescriptor_desc_box_store, self, "GPURenderBundleEncoderDescriptor")
+#cfg(target="native")
+pub impl @core.JsBox for GPURenderBundleEncoderDescriptor with fn js_box(
+  self : GPURenderBundleEncoderDescriptor,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPURenderBundleEncoderDescriptor_desc_box_store, self, "GPURenderBundleEncoderDescriptor",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPURenderBundleEncoderDescriptor with fn js_unbox(v : @core.JsValue) -> GPURenderBundleEncoderDescriptor {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPURenderBundleEncoderDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPURenderBundleEncoderDescriptor {
   @core.jsbox_unwrap_value(_gPURenderBundleEncoderDescriptor_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPURenderBundleEncoderDescriptor with fn js_box(self : GPURenderBundleEncoderDescriptor) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPURenderBundleEncoderDescriptor with fn js_box(
+  self : GPURenderBundleEncoderDescriptor,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPURenderBundleEncoderDescriptor with fn js_unbox(v : @core.JsValue) -> GPURenderBundleEncoderDescriptor {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPURenderBundleEncoderDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPURenderBundleEncoderDescriptor {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUQuerySetDescriptor_desc_box_store : Array[GPUQuerySetDescriptor] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUQuerySetDescriptor with fn js_box(self : GPUQuerySetDescriptor) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUQuerySetDescriptor_desc_box_store, self, "GPUQuerySetDescriptor")
+#cfg(target="native")
+pub impl @core.JsBox for GPUQuerySetDescriptor with fn js_box(
+  self : GPUQuerySetDescriptor,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUQuerySetDescriptor_desc_box_store, self, "GPUQuerySetDescriptor",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUQuerySetDescriptor with fn js_unbox(v : @core.JsValue) -> GPUQuerySetDescriptor {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUQuerySetDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUQuerySetDescriptor {
   @core.jsbox_unwrap_value(_gPUQuerySetDescriptor_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUQuerySetDescriptor with fn js_box(self : GPUQuerySetDescriptor) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUQuerySetDescriptor with fn js_box(
+  self : GPUQuerySetDescriptor,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUQuerySetDescriptor with fn js_unbox(v : @core.JsValue) -> GPUQuerySetDescriptor {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUQuerySetDescriptor with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUQuerySetDescriptor {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUTexelCopyBufferLayout_desc_box_store : Array[GPUTexelCopyBufferLayout] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUTexelCopyBufferLayout with fn js_box(self : GPUTexelCopyBufferLayout) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUTexelCopyBufferLayout_desc_box_store, self, "GPUTexelCopyBufferLayout")
+#cfg(target="native")
+pub impl @core.JsBox for GPUTexelCopyBufferLayout with fn js_box(
+  self : GPUTexelCopyBufferLayout,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUTexelCopyBufferLayout_desc_box_store, self, "GPUTexelCopyBufferLayout",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUTexelCopyBufferLayout with fn js_unbox(v : @core.JsValue) -> GPUTexelCopyBufferLayout {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUTexelCopyBufferLayout with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUTexelCopyBufferLayout {
   @core.jsbox_unwrap_value(_gPUTexelCopyBufferLayout_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUTexelCopyBufferLayout with fn js_box(self : GPUTexelCopyBufferLayout) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUTexelCopyBufferLayout with fn js_box(
+  self : GPUTexelCopyBufferLayout,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUTexelCopyBufferLayout with fn js_unbox(v : @core.JsValue) -> GPUTexelCopyBufferLayout {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUTexelCopyBufferLayout with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUTexelCopyBufferLayout {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUTexelCopyBufferInfo_desc_box_store : Array[GPUTexelCopyBufferInfo] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUTexelCopyBufferInfo with fn js_box(self : GPUTexelCopyBufferInfo) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUTexelCopyBufferInfo_desc_box_store, self, "GPUTexelCopyBufferInfo")
+#cfg(target="native")
+pub impl @core.JsBox for GPUTexelCopyBufferInfo with fn js_box(
+  self : GPUTexelCopyBufferInfo,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUTexelCopyBufferInfo_desc_box_store, self, "GPUTexelCopyBufferInfo",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUTexelCopyBufferInfo with fn js_unbox(v : @core.JsValue) -> GPUTexelCopyBufferInfo {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUTexelCopyBufferInfo with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUTexelCopyBufferInfo {
   @core.jsbox_unwrap_value(_gPUTexelCopyBufferInfo_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUTexelCopyBufferInfo with fn js_box(self : GPUTexelCopyBufferInfo) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUTexelCopyBufferInfo with fn js_box(
+  self : GPUTexelCopyBufferInfo,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUTexelCopyBufferInfo with fn js_unbox(v : @core.JsValue) -> GPUTexelCopyBufferInfo {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUTexelCopyBufferInfo with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUTexelCopyBufferInfo {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _gPUTexelCopyTextureInfo_desc_box_store : Array[GPUTexelCopyTextureInfo] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUTexelCopyTextureInfo with fn js_box(self : GPUTexelCopyTextureInfo) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUTexelCopyTextureInfo_desc_box_store, self, "GPUTexelCopyTextureInfo")
+#cfg(target="native")
+pub impl @core.JsBox for GPUTexelCopyTextureInfo with fn js_box(
+  self : GPUTexelCopyTextureInfo,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUTexelCopyTextureInfo_desc_box_store, self, "GPUTexelCopyTextureInfo",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUTexelCopyTextureInfo with fn js_unbox(v : @core.JsValue) -> GPUTexelCopyTextureInfo {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUTexelCopyTextureInfo with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUTexelCopyTextureInfo {
   @core.jsbox_unwrap_value(_gPUTexelCopyTextureInfo_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUTexelCopyTextureInfo with fn js_box(self : GPUTexelCopyTextureInfo) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUTexelCopyTextureInfo with fn js_box(
+  self : GPUTexelCopyTextureInfo,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUTexelCopyTextureInfo with fn js_unbox(v : @core.JsValue) -> GPUTexelCopyTextureInfo {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUTexelCopyTextureInfo with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUTexelCopyTextureInfo {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
-let _gPUCopyExternalImageSourceInfo_desc_box_store : Array[GPUCopyExternalImageSourceInfo] = []
+#cfg(target="native")
+let _gPUCopyExternalImageSourceInfo_desc_box_store : Array[
+  GPUCopyExternalImageSourceInfo,
+] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUCopyExternalImageSourceInfo with fn js_box(self : GPUCopyExternalImageSourceInfo) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUCopyExternalImageSourceInfo_desc_box_store, self, "GPUCopyExternalImageSourceInfo")
+#cfg(target="native")
+pub impl @core.JsBox for GPUCopyExternalImageSourceInfo with fn js_box(
+  self : GPUCopyExternalImageSourceInfo,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUCopyExternalImageSourceInfo_desc_box_store, self, "GPUCopyExternalImageSourceInfo",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUCopyExternalImageSourceInfo with fn js_unbox(v : @core.JsValue) -> GPUCopyExternalImageSourceInfo {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUCopyExternalImageSourceInfo with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUCopyExternalImageSourceInfo {
   @core.jsbox_unwrap_value(_gPUCopyExternalImageSourceInfo_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUCopyExternalImageSourceInfo with fn js_box(self : GPUCopyExternalImageSourceInfo) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUCopyExternalImageSourceInfo with fn js_box(
+  self : GPUCopyExternalImageSourceInfo,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUCopyExternalImageSourceInfo with fn js_unbox(v : @core.JsValue) -> GPUCopyExternalImageSourceInfo {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUCopyExternalImageSourceInfo with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUCopyExternalImageSourceInfo {
   v.cast()
 }
 
 ///|
-#cfg(target = "native")
-let _gPUCopyExternalImageDestInfo_desc_box_store : Array[GPUCopyExternalImageDestInfo] = []
+#cfg(target="native")
+let _gPUCopyExternalImageDestInfo_desc_box_store : Array[
+  GPUCopyExternalImageDestInfo,
+] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for GPUCopyExternalImageDestInfo with fn js_box(self : GPUCopyExternalImageDestInfo) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_gPUCopyExternalImageDestInfo_desc_box_store, self, "GPUCopyExternalImageDestInfo")
+#cfg(target="native")
+pub impl @core.JsBox for GPUCopyExternalImageDestInfo with fn js_box(
+  self : GPUCopyExternalImageDestInfo,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _gPUCopyExternalImageDestInfo_desc_box_store, self, "GPUCopyExternalImageDestInfo",
+  )
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for GPUCopyExternalImageDestInfo with fn js_unbox(v : @core.JsValue) -> GPUCopyExternalImageDestInfo {
+#cfg(target="native")
+pub impl @core.JsUnbox for GPUCopyExternalImageDestInfo with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUCopyExternalImageDestInfo {
   @core.jsbox_unwrap_value(_gPUCopyExternalImageDestInfo_desc_box_store, v)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsBox for GPUCopyExternalImageDestInfo with fn js_box(self : GPUCopyExternalImageDestInfo) -> @core.JsValue {
+#cfg(target="js")
+pub impl @core.JsBox for GPUCopyExternalImageDestInfo with fn js_box(
+  self : GPUCopyExternalImageDestInfo,
+) -> @core.JsValue {
   @core.JsValue::of(self)
 }
 
 ///|
-#cfg(target = "js")
-pub impl @core.JsUnbox for GPUCopyExternalImageDestInfo with fn js_unbox(v : @core.JsValue) -> GPUCopyExternalImageDestInfo {
+#cfg(target="js")
+pub impl @core.JsUnbox for GPUCopyExternalImageDestInfo with fn js_unbox(
+  v : @core.JsValue,
+) -> GPUCopyExternalImageDestInfo {
   v.cast()
 }

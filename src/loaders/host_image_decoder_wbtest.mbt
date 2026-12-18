@@ -3,7 +3,7 @@
 /// native decode entry falls back to it for non-PNG data (the
 /// ImageIO-on-macOS path in the embedding app); without one, unknown
 /// formats stay undecodable (sniff-only placeholders upstream).
-#cfg(target = "native")
+#cfg(target="native")
 test "native_decode_rgba falls back to the registered host decoder" {
   let jpeg_magic : Array[Double] = [255.0, 216.0, 255.0, 224.0, 0.0, 16.0]
   // No decoder registered (or a previous test left one): unknown
@@ -26,7 +26,5 @@ test "native_decode_rgba falls back to the registered host decoder" {
     }
     None => assert_true(false)
   }
-  assert_true(
-    native_decode_rgba([0.0, 1.0, 2.0, 3.0]) is None,
-  )
+  assert_true(native_decode_rgba([0.0, 1.0, 2.0, 3.0]) is None)
 }

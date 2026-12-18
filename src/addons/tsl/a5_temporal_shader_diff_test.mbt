@@ -2,47 +2,47 @@
 // tsl/display TRAANode, TAAUNode, TemporalReprojectNode, OITPassNode.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn a5_temporal_nums(a : FixedArray[Double]) -> String = "(a) => Array.from(a).map(String).join(',')"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5_temporal_mat(m : @math.Matrix4) -> String {
   a5_temporal_nums(FixedArray::from_array(m.elements))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5_temporal_beauty() -> @nodes.Node {
   @nodes.texture(a5_tex("beauty"))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5_temporal_depth() -> @nodes.Node {
   @nodes.texture(a5_depth_tex("depth"))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5_temporal_vel() -> @nodes.Node {
   @nodes.texture(a5_tex("velocity"))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5_temporal_normal() -> @nodes.Node {
   @nodes.texture(a5_tex("normal"))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5_temporal_persp() -> @core.Object3D {
   @core.PerspectiveCamera::new(fov=50, aspect=2, near=0.1, far=100)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5_temporal_ortho() -> @core.Object3D {
   @core.OrthographicCamera::new(
     left=-2,
@@ -56,7 +56,7 @@ fn a5_temporal_ortho() -> @core.Object3D {
 
 ///|
 /// A flow build of `node` in a fresh builder (as `flow` does); returns the code.
-#cfg(target = "js")
+#cfg(target="js")
 fn a5_temporal_flow_code(
   node : @nodes.Node,
   renderer : @nodes.Renderer,
@@ -79,6 +79,7 @@ fn a5_temporal_flow_code(
 
 ///|
 /// The context a RenderPipeline gives its output node.
+#cfg(target="js")
 priv struct A5TemporalPipeline {
   state : @nodes.RenderPipelineState
   before : Array[() -> Unit]
@@ -86,7 +87,7 @@ priv struct A5TemporalPipeline {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5_temporal_pipeline_context(
   node : @nodes.Node,
 ) -> (A5TemporalPipeline, @nodes.Node) {
@@ -103,7 +104,7 @@ fn a5_temporal_pipeline_context(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5_temporal_pipeline_node_context(
   p : A5TemporalPipeline,
 ) -> @nodes.NodeContext {
@@ -116,7 +117,7 @@ fn a5_temporal_pipeline_node_context(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5_temporal_is_owner(p : A5TemporalPipeline, node : @nodes.Node) -> Bool {
   match p.state.view_offset_owner {
     Some(o) => physical_equal(o, @core.JsValue::of(node))
@@ -125,7 +126,7 @@ fn a5_temporal_is_owner(p : A5TemporalPipeline, node : @nodes.Node) -> Bool {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5_temporal_velocity_matrix(v : @nodes.Node) -> String {
   match @nodes.VelocityNode::of(v).unwrap().projection_matrix {
     Some(m) => a5_temporal_mat(m)
@@ -134,7 +135,7 @@ fn a5_temporal_velocity_matrix(v : @nodes.Node) -> String {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5_temporal_traa_internals(
   n : @nodes.Node,
 ) -> Array[(String, @core.Material)] {
@@ -142,7 +143,7 @@ fn a5_temporal_traa_internals(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5_temporal_taau_internals(
   n : @nodes.Node,
 ) -> Array[(String, @core.Material)] {
@@ -151,14 +152,14 @@ fn a5_temporal_taau_internals(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5_temporal_tr_internals(n : @nodes.Node) -> Array[(String, @core.Material)] {
   let p = @tsl.TemporalReprojectNode::of(n).unwrap()
   [("resolve", p._resolve_material), ("seed", p._seed_material)]
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5_temporal_oit_mrt(weight : Bool) -> (@nodes.Renderer, Bool) -> String {
   fn(renderer, glsl) {
     let n = @tsl.oit_pass(@core.Scene::new(), a5_temporal_persp())
@@ -198,7 +199,7 @@ fn a5_temporal_oit_mrt(weight : Bool) -> (@nodes.Renderer, Bool) -> String {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "a5 temporal shader scenarios (compared with upstream by run.mjs)" {
   a5_run(
     fn() {

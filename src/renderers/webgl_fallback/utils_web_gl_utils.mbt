@@ -255,7 +255,7 @@ fn _web_gl_utils_astc_block(p : Int32) -> String? {
 
 ///|
 /// `requestAnimationFrame( f )` of the global scope.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _web_gl_utils_request_animation_frame(f : () -> Unit) -> Unit = "(f) => { requestAnimationFrame( () => f() ); }"
 
 ///|

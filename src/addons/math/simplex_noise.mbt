@@ -1,12 +1,12 @@
 // examples/jsm/math/SimplexNoise.js
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn simplex_noise_math_random() -> Double = "Math.random"
 
 ///|
 /// JS `x & 255` (ToInt32 wraps; NaN and the infinities give 0).
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn simplex_noise_and255(x : Double) -> Int32 = "(x) => x & 255"
 
 ///|

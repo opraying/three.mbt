@@ -3,7 +3,7 @@
 // (r187), computed with the same inputs.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "timer uniforms take the frame's time, delta and id on update" {
   let frame = @nodes.NodeFrame::new()
   frame.time = 1.5
@@ -20,7 +20,7 @@ test "timer uniforms take the frame's time, delta and id on update" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "event nodes set their update types and run the callback" {
   let calls = []
   let frame = @nodes.NodeFrame::new()
@@ -53,7 +53,7 @@ test "event nodes set their update types and run the callback" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "render pipeline events add their callback to the context array" {
   let callbacks : Array[() -> Unit] = []
   let ran = []
@@ -78,7 +78,7 @@ test "render pipeline events add their callback to the context array" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "range nodes salt by creation order and seed by object id" {
   let seed_node = @nodes.range(0, 1)
   let range = @nodes.RangeNode::of(seed_node).unwrap()
@@ -89,7 +89,7 @@ test "range nodes salt by creation order and seed by object id" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "max mip level is log2 of the largest image side" {
   let texture = @core.DataTexture::new(width=256, height=64)
   let node = @nodes.max_mip_level(@nodes.uniform(texture))
@@ -99,7 +99,7 @@ test "max mip level is log2 of the largest image side" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "operator, math and packed nodes serialize their method" {
   let op = @nodes.add(@nodes.float(1).to_var(), 2)
   let data = op.to_json()
@@ -112,7 +112,7 @@ test "operator, math and packed nodes serialize their method" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "variadic operators and max nest left to right" {
   let a = @nodes.float(1).to_var()
   let b = @nodes.float(2).to_var()
@@ -128,7 +128,7 @@ test "variadic operators and max nest left to right" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "function call parameters keep their form" {
   let f = @nodes.wgsl_fn("fn f( a : float ) -> float { return a; }")
   let positional = @nodes.FunctionCallNode::of(f.call([@nodes.float(1)])).unwrap()

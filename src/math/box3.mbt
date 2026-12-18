@@ -4,20 +4,22 @@ let _bounds_infinity : Double = 1.0 / 0.0
 
 ///|
 /// JS `Math.max`. `Double::max` differs from it on NaN and signed zero.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _bounds_math_max(a : Double, b : Double) -> Double = "Math.max"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn _bounds_math_max(a : Double, b : Double) -> Double {
   js_max_semantics(a, b)
 }
 
 ///|
 /// JS `Math.min`. `Double::min` differs from it on NaN and signed zero.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn _bounds_math_min(a : Double, b : Double) -> Double = "Math.min"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn _bounds_math_min(a : Double, b : Double) -> Double {
   js_min_semantics(a, b)
 }

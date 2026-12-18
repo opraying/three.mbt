@@ -7,11 +7,11 @@
 // WEBGL_clip_cull_distance), `d` (default, keyword diagnostics).
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g10_shader_diff_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.SHADER_DIFF === '1'"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g10_flow_json(
   code : String,
   result : String,
@@ -23,11 +23,11 @@ extern "js" fn g10_flow_json(
 ) -> String = "(code, result, vars, uniforms, codes, decl, bindings) => JSON.stringify({ code, result, vars, uniforms, codes, decl, bindings })"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g10_shader_json(shader : String, bindings : String) -> String = "(shader, bindings) => JSON.stringify({ shader, bindings })"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g10_compute_json(
   shader : String,
   transforms : String,
@@ -36,7 +36,7 @@ extern "js" fn g10_compute_json(
 
 ///|
 /// `bindingsOf( builder )`.
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_bindings(b : @nodes.NodeBuilder) -> String {
   b
   .get_bindings()
@@ -52,61 +52,61 @@ fn g10_bindings(b : @nodes.NodeBuilder) -> String {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_fv(v : Double) -> @nodes.Node {
   @nodes.float(v).to_var()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_iv(v : Int32) -> @nodes.Node {
   @nodes.int(v).to_var()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_uv(v : Int32) -> @nodes.Node {
   @nodes.uint(v).to_var()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_v2() -> @nodes.Node {
   @nodes.vec2_of([1, 2]).to_var()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_v3() -> @nodes.Node {
   @nodes.vec3_of([1, 2, 3]).to_var()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_v4() -> @nodes.Node {
   @nodes.vec4_of([1, 2, 3, 4]).to_var()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_m2() -> @nodes.Node {
   @nodes.mat2_of([1, 2, 3, 4]).to_var()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_m3() -> @nodes.Node {
   @nodes.mat3_of([1, 0, 0, 0, 1, 0, 0, 0, 1]).to_var()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_m4() -> @nodes.Node {
   @nodes.mat4_of([]).to_var()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_tex() -> @core.Texture {
   let t = @core.Texture::new()
   t.name = "tex"
@@ -114,7 +114,7 @@ fn g10_tex() -> @core.Texture {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_float_tex(nearest : Bool) -> @core.Texture {
   let t = g10_tex()
   t.type_ = @core.FloatType
@@ -126,7 +126,7 @@ fn g10_float_tex(nearest : Bool) -> @core.Texture {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_attribute(n : Int32, item_size : Int32) -> @core.GeometryAttribute {
   Buffer(
     @core.BufferAttribute::new(
@@ -137,7 +137,7 @@ fn g10_attribute(n : Int32, item_size : Int32) -> @core.GeometryAttribute {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let g10_geometry : @core.BufferGeometry = {
   let g = @core.BufferGeometry::new()
   g.set_attribute("position", g10_attribute(24, 3)) |> ignore
@@ -147,26 +147,26 @@ let g10_geometry : @core.BufferGeometry = {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_float_buffer(n : Int32, item_size : Int32) -> @core.BufferAttribute {
   @nodes.StorageBufferAttribute::new(n, item_size)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_uint_buffer(n : Int32) -> @core.BufferAttribute {
   @nodes.StorageBufferAttribute::new(n, 1, type_class=Uint32Array)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_setup(f : () -> @nodes.Node) -> @core.JsValue {
   @core.JsValue::of(@nodes.ContextSetup::{ f, })
 }
 
 ///|
 /// `materialContext( builder )` of upstream_g8.mjs.
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_material_context(b : @nodes.NodeBuilder) -> Unit {
   b.context.set(
     "setupPositionView",
@@ -195,6 +195,7 @@ fn g10_material_context(b : @nodes.NodeBuilder) -> Unit {
 }
 
 ///|
+#cfg(target="js")
 priv enum G10Kind {
   Flow(() -> @nodes.Node)
   Compute(() -> @nodes.Node)
@@ -202,6 +203,7 @@ priv enum G10Kind {
 }
 
 ///|
+#cfg(target="js")
 priv struct G10Scenario {
   name : String
   kind : G10Kind
@@ -213,6 +215,7 @@ priv struct G10Scenario {
 }
 
 ///|
+#cfg(target="js")
 priv struct G10Opts {
   stage : String
   renderer : String
@@ -222,7 +225,7 @@ priv struct G10Opts {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let g10_default : G10Opts = {
   stage: "fragment",
   renderer: "a",
@@ -232,19 +235,19 @@ let g10_default : G10Opts = {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_stage(stage : String) -> G10Opts {
   { ..g10_default, stage, }
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_fn(body : () -> @nodes.Node) -> @nodes.Node {
   @nodes.fn_(fn(_, _) { Some(body()) }).call([])
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_fn_unit(body : () -> Unit) -> @nodes.Node {
   @nodes.fn_(fn(_, _) {
     body()
@@ -253,7 +256,7 @@ fn g10_fn_unit(body : () -> Unit) -> @nodes.Node {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_scenarios() -> Array[G10Scenario] {
   let scenarios : Array[G10Scenario] = []
   let flow = fn(name : String, make : () -> @nodes.Node, opts : G10Opts) {
@@ -1404,7 +1407,7 @@ fn g10_scenarios() -> Array[G10Scenario] {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_default_scenario(name : String) -> G10Scenario {
   {
     name: "g10_" + name,
@@ -1421,6 +1424,7 @@ fn g10_default_scenario(name : String) -> G10Scenario {
 // G10 only.
 
 ///|
+#cfg(target="js")
 priv enum G10ExtraKind {
   ExtraFlow(() -> @nodes.Node)
   ExtraCompute(() -> @nodes.Node)
@@ -1429,6 +1433,7 @@ priv enum G10ExtraKind {
 }
 
 ///|
+#cfg(target="js")
 priv struct G10Extra {
   name : String
   kind : G10ExtraKind
@@ -1445,7 +1450,7 @@ priv struct G10Extra {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let g10_extra_default : G10Extra = {
   name: "",
   kind: ExtraFlow(fn() { @nodes.float(0) }),
@@ -1462,7 +1467,7 @@ let g10_extra_default : G10Extra = {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_int_geometry() -> @core.BufferGeometry {
   let g = @core.BufferGeometry::new()
   g.set_attribute("position", g10_attribute(24, 3)) |> ignore
@@ -1487,13 +1492,13 @@ fn g10_int_geometry() -> @core.BufferGeometry {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_batched(material : @core.Material) -> @core.Object3D {
   @core.BatchedMesh::new(4, 64, max_index_count=64, material=Single(material))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_mvp() -> @nodes.Node {
   @nodes.camera_projection_matrix
   .mul(@nodes.model_view_matrix)
@@ -1501,7 +1506,7 @@ fn g10_mvp() -> @nodes.Node {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_extras() -> Array[G10Extra] {
   let s : Array[G10Extra] = []
   let d = g10_extra_default
@@ -1920,13 +1925,13 @@ fn g10_extras() -> Array[G10Extra] {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_wattr(n : Int32, item_size : Int32) -> @core.GeometryAttribute {
   g10_attribute(n, item_size)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_wgeometry(
   n : Int32,
   attributes : Array[(String, Int32)],
@@ -1939,7 +1944,7 @@ fn g10_wgeometry(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_point() -> @core.Object3D {
   @core.PointLight::new(
     color=@math.Color::from_hex(0xff0000),
@@ -1950,7 +1955,7 @@ fn g10_point() -> @core.Object3D {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_directional() -> @core.Object3D {
   @core.DirectionalLight::new(
     color=@math.Color::from_hex(0x00ff00),
@@ -1959,7 +1964,7 @@ fn g10_directional() -> @core.Object3D {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_set(
   make : () -> @core.Material,
   f : (@core.Material) -> Unit,
@@ -1973,7 +1978,7 @@ fn g10_set(
 
 ///|
 /// The whole-material scenarios (`g10_mat_*`).
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_wholes(s : Array[G10Extra]) -> Unit {
   let wgeometry = g10_wgeometry(24, [
     ("position", 3),
@@ -2203,7 +2208,7 @@ fn g10_wholes(s : Array[G10Extra]) -> Unit {
 
 ///|
 /// The scenarios upstream throws on (WGSL-only nodes); upstream_g10.mjs skips them too.
-#cfg(target = "js")
+#cfg(target="js")
 let g10_skipped : Array[String] = [
   "g10_wgsl_fn_comment", "g10_invocation_local_index", "g10_storage_texture_load",
   "g10_storage_texture_store", "g10_storage_texture_rw_fragment", "g10_storage_texture_formats",
@@ -2213,7 +2218,7 @@ let g10_skipped : Array[String] = [
 
 ///|
 /// The extensions of a stage, `name:behavior` joined by `,`.
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_extensions_of(b : @nodes.NodeBuilder, stage : String) -> String {
   let g = @webgl_fallback.GLSLNodeBuilder::of(b).unwrap()
   match g.extensions.get(stage) {
@@ -2229,7 +2234,7 @@ fn g10_extensions_of(b : @nodes.NodeBuilder, stage : String) -> String {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_run_flow(
   make : () -> @nodes.Node,
   stage : String,
@@ -2300,7 +2305,7 @@ fn g10_run_flow(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_run_compute(
   make : () -> @nodes.Node,
   renderer : @nodes.Renderer,
@@ -2316,7 +2321,7 @@ fn g10_run_compute(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_run_material(
   object : @core.Object3D,
   vertex : () -> @nodes.Node,
@@ -2365,7 +2370,7 @@ fn g10_run_material(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g10_run_whole(
   scenario : G10Extra,
   make : () -> @core.Material,
@@ -2417,7 +2422,7 @@ fn g10_run_whole(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g10 GLSL shader scenarios run (compared with upstream by run.mjs)" {
   let renderers = {
     "a": g10_shader_renderer(g10_default_extensions),
@@ -2495,5 +2500,5 @@ test "g10 GLSL shader scenarios run (compared with upstream by run.mjs)" {
 
 ///|
 /// `G10_ONLY=<name>` runs one scenario (debugging aid).
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g10_only() -> String = "() => (typeof process !== 'undefined' && process.env.G10_ONLY) || ''"

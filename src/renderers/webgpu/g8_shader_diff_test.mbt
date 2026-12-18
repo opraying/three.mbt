@@ -6,11 +6,11 @@
 // compatibility mode).
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g8_shader_diff_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.SHADER_DIFF === '1'"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g8_flow_json(
   code : String,
   result : String,
@@ -22,13 +22,13 @@ extern "js" fn g8_flow_json(
 ) -> String = "(code, result, vars, uniforms, codes, decl, bindings) => JSON.stringify({ code, result, vars, uniforms, codes, decl, bindings })"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g8_shader_json(shader : String, bindings : String) -> String = "(shader, bindings) => JSON.stringify({ shader, bindings })"
 
 ///|
 /// `bindingsOf( builder )` of upstream_g8.mjs: each bind group's bindings with their
 /// visibility.
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_bindings(b : @nodes.NodeBuilder) -> String {
   b
   .get_bindings()
@@ -44,61 +44,61 @@ fn g8_bindings(b : @nodes.NodeBuilder) -> String {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_fv(v : Double) -> @nodes.Node {
   @nodes.float(v).to_var()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_iv(v : Int32) -> @nodes.Node {
   @nodes.int(v).to_var()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_uv(v : Int32) -> @nodes.Node {
   @nodes.uint(v).to_var()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_v2() -> @nodes.Node {
   @nodes.vec2_of([1, 2]).to_var()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_v3() -> @nodes.Node {
   @nodes.vec3_of([1, 2, 3]).to_var()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_v4() -> @nodes.Node {
   @nodes.vec4_of([1, 2, 3, 4]).to_var()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_m2() -> @nodes.Node {
   @nodes.mat2_of([1, 2, 3, 4]).to_var()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_m3() -> @nodes.Node {
   @nodes.mat3_of([1, 0, 0, 0, 1, 0, 0, 0, 1]).to_var()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_m4() -> @nodes.Node {
   @nodes.mat4_of([]).to_var()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_tex() -> @core.Texture {
   let t = @core.Texture::new()
   t.name = "tex"
@@ -106,7 +106,7 @@ fn g8_tex() -> @core.Texture {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_float_tex(nearest : Bool) -> @core.Texture {
   let t = g8_tex()
   t.type_ = @core.FloatType
@@ -118,7 +118,7 @@ fn g8_float_tex(nearest : Bool) -> @core.Texture {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_attribute(n : Int32, item_size : Int32) -> @core.GeometryAttribute {
   Buffer(
     @core.BufferAttribute::new(
@@ -129,7 +129,7 @@ fn g8_attribute(n : Int32, item_size : Int32) -> @core.GeometryAttribute {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let g8_geometry : @core.BufferGeometry = {
   let g = @core.BufferGeometry::new()
   g.set_attribute("position", g8_attribute(24, 3)) |> ignore
@@ -139,26 +139,26 @@ let g8_geometry : @core.BufferGeometry = {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_float_buffer(n : Int32, item_size : Int32) -> @core.BufferAttribute {
   @nodes.StorageBufferAttribute::new(n, item_size)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_uint_buffer(n : Int32) -> @core.BufferAttribute {
   @nodes.StorageBufferAttribute::new(n, 1, type_class=Uint32Array)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_setup(f : () -> @nodes.Node) -> @core.JsValue {
   @core.JsValue::of(@nodes.ContextSetup::{ f, })
 }
 
 ///|
 /// `materialContext( builder )` of upstream_g8.mjs.
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_material_context(b : @nodes.NodeBuilder) -> Unit {
   b.context.set(
     "setupPositionView",
@@ -187,6 +187,7 @@ fn g8_material_context(b : @nodes.NodeBuilder) -> Unit {
 }
 
 ///|
+#cfg(target="js")
 priv enum G8Kind {
   Flow(() -> @nodes.Node)
   Compute(() -> @nodes.Node)
@@ -194,6 +195,7 @@ priv enum G8Kind {
 }
 
 ///|
+#cfg(target="js")
 priv struct G8Scenario {
   name : String
   kind : G8Kind
@@ -205,6 +207,7 @@ priv struct G8Scenario {
 }
 
 ///|
+#cfg(target="js")
 priv struct G8Opts {
   stage : String
   renderer : String
@@ -214,7 +217,7 @@ priv struct G8Opts {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let g8_default : G8Opts = {
   stage: "fragment",
   renderer: "a",
@@ -224,19 +227,19 @@ let g8_default : G8Opts = {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_stage(stage : String) -> G8Opts {
   { ..g8_default, stage, }
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_fn(body : () -> @nodes.Node) -> @nodes.Node {
   @nodes.fn_(fn(_, _) { Some(body()) }).call([])
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_fn_unit(body : () -> Unit) -> @nodes.Node {
   @nodes.fn_(fn(_, _) {
     body()
@@ -245,7 +248,7 @@ fn g8_fn_unit(body : () -> Unit) -> @nodes.Node {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_scenarios() -> Array[G8Scenario] {
   let scenarios : Array[G8Scenario] = []
   let flow = fn(name : String, make : () -> @nodes.Node, opts : G8Opts) {
@@ -1388,7 +1391,7 @@ fn g8_scenarios() -> Array[G8Scenario] {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_default_scenario(name : String) -> G8Scenario {
   {
     name: "g8_" + name,
@@ -1404,34 +1407,35 @@ fn g8_default_scenario(name : String) -> G8Scenario {
 ///|
 /// The backend of the test renderers: an initialized WebGPUBackend as upstream_g8.mjs
 /// fakes it (`hasFeature` reads the stand-in device features).
+#cfg(target="js")
 priv struct G8Backend {}
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.BackendClass for G8Backend with fn class_name(_) {
   "WebGPUBackend"
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.BackendClass for G8Backend with fn has_flag(_, flag) {
   flag == "isWebGPUBackend"
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.BackendClass for G8Backend with fn coordinate_system(_, _) {
   @core.WebGPUCoordinateSystem
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.BackendClass for G8Backend with fn has_compatibility(_, _, name) {
   name == @core.Compatibility_TEXTURE_COMPARE
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.BackendClass for G8Backend with fn has_feature(_, backend, name) {
   @webgpu.wgsl_backend_state(backend).features.contains(
     @webgpu.wgsl_gpu_feature_name(name),
@@ -1440,7 +1444,7 @@ impl @nodes.BackendClass for G8Backend with fn has_feature(_, backend, name) {
 
 ///|
 /// The renderers of upstream_g8.mjs.
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_renderer(
   features : Array[String],
   compatibility_mode : Bool,
@@ -1458,7 +1462,7 @@ fn g8_renderer(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g8_run(scenario : G8Scenario, renderer : @nodes.Renderer) -> String {
   match scenario.kind {
     Flow(make) => {
@@ -1571,7 +1575,7 @@ fn g8_run(scenario : G8Scenario, renderer : @nodes.Renderer) -> String {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g8 shader scenarios run (compared with upstream by run.mjs)" {
   let renderers = {
     "a": g8_renderer([], false),
@@ -1594,17 +1598,11 @@ test "g8 shader scenarios run (compared with upstream by run.mjs)" {
 
 ///|
 /// `G8_ONLY=<name>` runs one scenario (debugging aid).
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g8_only() -> String = "() => (typeof process !== 'undefined' && process.env.G8_ONLY) || ''"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @core.JsBox for G8Backend with fn js_box(self : G8Backend) -> @core.JsValue {
   @core.JsValue::of(self)
-}
-
-///|
-#cfg(target = "js")
-impl @core.JsUnbox for G8Backend with fn js_unbox(v : @core.JsValue) -> G8Backend {
-  v.cast()
 }

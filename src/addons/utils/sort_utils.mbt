@@ -31,12 +31,12 @@ let _sort_utils_bins : Array[Array[Int32]] = Array::makei(
 
 ///|
 /// `x >>> s`: `ToUint32( x )` shifted right, as a JS number.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn sort_utils_ushr(x : Double, s : Int32) -> Double = "(x, s) => x >>> s"
 
 ///|
 /// `x >>> s & BIN_MAX`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn sort_utils_digit(x : Double, s : Int32) -> Int32 = "(x, s) => (x >>> s) & 255"
 
 ///|

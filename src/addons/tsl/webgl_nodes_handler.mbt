@@ -56,19 +56,19 @@ fn webgl_nodes_handler_uniforms_list(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn webgl_nodes_handler_js_string(x : Double) -> String = "(x) => String( x )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn webgl_nodes_handler_queue_microtask(f : () -> Unit) -> Unit = "(f) => queueMicrotask( f )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn webgl_nodes_handler_is_typed_array(x : @core.JsValue) -> Bool = "(x) => ArrayBuffer.isView( x )"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn webgl_nodes_handler_stub_canvas() -> @core.JsValue = "() => ( { style: {}, width: 300, height: 150, addEventListener() {}, removeEventListener() {}, getContext() { return null; } } )"
 
 // ---------------------------------------------------------------------------

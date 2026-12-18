@@ -3,5 +3,9 @@ import {
   "opraying/three/math",
   "opraying/three/loaders",
   "opraying/webgpu/WebGPU" @gpu,
-  "moonbitlang/core/json" @json,
+  "moonbitlang/core/json",
 }
+
+// some imports are only referenced by target-gated code
+
+warnings = "-unused_package"

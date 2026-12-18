@@ -3,13 +3,13 @@
 // their internal materials.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5p_scene_tex() -> @nodes.Node {
   @nodes.texture(a5_tex("scene"))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5p_bloom_internals(node : @nodes.Node) -> Array[(String, @core.Material)] {
   let b = @tsl.BloomNode::of(node).unwrap()
   let out = [("highPass", b._high_pass_filter_material.unwrap())]
@@ -34,7 +34,7 @@ fn a5p_bloom_internals(node : @nodes.Node) -> Array[(String, @core.Material)] {
 ///|
 /// Installs a stub `Image` (an unloaded `HTMLImageElement`) when the runtime has none,
 /// as passes.mjs does upstream.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn a5p_install_image_stub() -> Unit =
   #|() => {
   #|  if ( typeof globalThis.Image === 'undefined' ) {
@@ -43,7 +43,7 @@ extern "js" fn a5p_install_image_stub() -> Unit =
   #|}
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5p_smaa_internals(node : @nodes.Node) -> Array[(String, @core.Material)] {
   let n = @tsl.SMAANode::of(node).unwrap()
   [
@@ -54,14 +54,14 @@ fn a5p_smaa_internals(node : @nodes.Node) -> Array[(String, @core.Material)] {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5p_fsr1_internals(node : @nodes.Node) -> Array[(String, @core.Material)] {
   let n = @tsl.FSR1Node::of(node).unwrap()
   [("easu", n._easu_material.unwrap()), ("rcas", n._rcas_material.unwrap())]
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5p_outline_internals(node : @nodes.Node) -> Array[(String, @core.Material)] {
   let n = @tsl.OutlineNode::of(node).unwrap()
   [
@@ -78,14 +78,14 @@ fn a5p_outline_internals(node : @nodes.Node) -> Array[(String, @core.Material)] 
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5p_ssao_internals(node : @nodes.Node) -> Array[(String, @core.Material)] {
   let n = @tsl.SSAONode::of(node).unwrap()
   [("ao", n._ao_material), ("blur", n._blur_material)]
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5p_ssao() -> @nodes.Node {
   @tsl.ssao(
     @nodes.texture(a5_depth_tex("depth")),
@@ -95,17 +95,17 @@ fn a5p_ssao() -> @nodes.Node {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn a5p_str(x : Double) -> String = "(x) => String(x)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5p_rt(rt : @core.RenderTarget) -> String {
   "\{rt.width}x\{rt.height}"
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn a5p_v2(node : @nodes.Node) -> String {
   match @nodes.InputNode::get_value(node) {
     Vector2(v) => a5p_str(v.x) + "," + a5p_str(v.y)
@@ -116,7 +116,7 @@ fn a5p_v2(node : @nodes.Node) -> String {
 ///|
 /// `setSize( 301, 157 )` of each node (after its setup): render target sizes and the
 /// size uniforms.
-#cfg(target = "js")
+#cfg(target="js")
 fn a5p_set_sizes(renderer : @nodes.Renderer, glsl : Bool) -> String {
   let mesh = @core.Mesh::new(
     geometry=a5_geometry(),
@@ -208,7 +208,7 @@ fn a5p_set_sizes(renderer : @nodes.Renderer, glsl : Bool) -> String {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "a5 passes shader scenarios (compared with upstream by run.mjs)" {
   a5_run(
     fn() {

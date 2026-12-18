@@ -14,4 +14,6 @@ import {
   "opraying/three/renderers/webgl_fallback",
 } for "test"
 
-warnings = "-79"
+// test imports are only referenced by #cfg(target = "js") tests
+
+warnings = "-79-unused_package"

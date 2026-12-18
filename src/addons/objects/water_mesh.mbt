@@ -174,17 +174,17 @@ pub fn WaterMesh::new(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _water_mesh_box_store : Array[WaterMesh] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for WaterMesh with fn js_box(self : WaterMesh) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_water_mesh_box_store, self, "WaterMesh")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsUnbox for WaterMesh with fn js_unbox(v : @core.JsValue) -> WaterMesh {
   @core.jsbox_unwrap_value(_water_mesh_box_store, v)
 }

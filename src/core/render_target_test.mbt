@@ -177,21 +177,11 @@ test "RenderTarget extension" {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _xr_render_target_store : Array[XRRenderTarget] = []
 
 ///|
-#cfg(target = "native")
-impl @core.JsBox for XRRenderTarget with fn js_box(
-  self : XRRenderTarget,
-) -> @core.JsValue {
+#cfg(target="native")
+impl @core.JsBox for XRRenderTarget with fn js_box(self : XRRenderTarget) -> @core.JsValue {
   @core.jsbox_wrap_value(_xr_render_target_store, self)
-}
-
-///|
-#cfg(target = "native")
-impl @core.JsUnbox for XRRenderTarget with fn js_unbox(
-  v : @core.JsValue,
-) -> XRRenderTarget {
-  @core.jsbox_unwrap_value(_xr_render_target_store, v)
 }

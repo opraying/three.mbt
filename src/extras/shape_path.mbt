@@ -169,11 +169,12 @@ fn shape_path_get_interior_point(
 
 ///|
 /// `( userData.style && userData.style.fillRule ) || 'nonzero'`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn shape_path_fill_rule(user_data : @core.JsValue) -> String =
   #|(userData) => String( ( userData.style && userData.style.fillRule ) || 'nonzero' )
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn shape_path_fill_rule(user_data : @core.JsValue) -> String {
   let style = user_data.get("style")
   let rule = match style {

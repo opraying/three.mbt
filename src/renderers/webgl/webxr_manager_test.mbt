@@ -5,7 +5,7 @@
 // harness/mock_xr.cjs, embedded below verbatim (`node harness/mock_xr.cjs --print-moonbit`).
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_xr_mock_module() -> @core.JsValue =
   #|() =>
   #|(function () {
@@ -238,11 +238,11 @@ extern "js" fn ffi_xr_mock_module() -> @core.JsValue =
   #|})()
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let xr_mock_module : @core.JsValue = ffi_xr_mock_module()
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_xr_create(
   module_ : @core.JsValue,
   gl : @webgl.WebGL2RenderingContext,
@@ -250,19 +250,19 @@ extern "js" fn ffi_xr_create(
 ) -> @core.JsValue = "(m, gl, o) => m.createMockXR(gl, JSON.parse(o))"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn xr_mock_install(xr : @core.JsValue) -> Unit = "(x) => x.install()"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn xr_mock_uninstall(xr : @core.JsValue) -> Unit = "(x) => x.uninstall()"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn xr_mock_tick(xr : @core.JsValue, time : Double) -> Unit = "(x, t) => x.tick(t)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn xr_mock_fire(
   xr : @core.JsValue,
   type_ : String,
@@ -270,7 +270,7 @@ extern "js" fn xr_mock_fire(
 ) -> Unit = "(x, t, n) => x.fire(t, n)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn xr_mock_change(
   xr : @core.JsValue,
   added : FixedArray[Int32],
@@ -278,15 +278,15 @@ extern "js" fn xr_mock_change(
 ) -> Unit = "(x, a, r) => x.changeInputSources(Array.from(a), Array.from(r))"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn xr_mock_end(xr : @core.JsValue) -> Unit = "(x) => x.end()"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn xr_mock_camera(xr : @core.JsValue, i : Int32) -> @webgl.XRCamera = "(x, i) => x.cameras[i]"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn xr_norm(
   xr : @core.JsValue,
   value : @core.JsValue,
@@ -295,56 +295,56 @@ extern "js" fn xr_norm(
 ///|
 /// renderer_common's mock options plus the depth sensing material's uniforms
 /// (harness/xr_util.mjs `XR_UNIFORMS`).
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_xr_gl_options(
   common : @core.JsValue,
   extra : String,
 ) -> String = "(c, e) => { const o = JSON.parse(c.mockOptions(JSON.parse(e))); const u = [{ name: 'depthColor', type: 0x8DC1 }, { name: 'depthWidth', type: 0x1406 }, { name: 'depthHeight', type: 0x1406 }]; o.programs = o.programs.map((p) => ({ attributes: p.attributes, uniforms: p.uniforms.concat(u) })); return JSON.stringify(o); }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn xj(value : Double) -> @core.JsValue {
   @core.JsValue::of(value)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn xj_int(value : Int32) -> @core.JsValue {
   @core.JsValue::of(value)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn xj_bool(value : Bool) -> @core.JsValue {
   @core.JsValue::of(value)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn xj_str(value : String) -> @core.JsValue {
   @core.JsValue::of(value)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn xj_list(values : Array[@core.JsValue]) -> @core.JsValue {
   @core.JsValue::of(FixedArray::from_array(values[:]))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn xj_nums(values : Array[Double]) -> @core.JsValue {
   @core.JsValue::of(FixedArray::from_array(values[:]))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn xj_v3(v : @math.Vector3) -> Array[@core.JsValue] {
   [xj(v.x), xj(v.y), xj(v.z)]
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn xj_opt_num(value : Double?) -> @core.JsValue {
   match value {
     Some(v) => xj(v)
@@ -353,7 +353,7 @@ fn xj_opt_num(value : Double?) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn xj_opt_str(value : String?) -> @core.JsValue {
   match value {
     Some(v) => xj_str(v)
@@ -362,7 +362,7 @@ fn xj_opt_str(value : String?) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn[T] xj_opt(value : T?) -> @core.JsValue {
   match value {
     Some(v) => @core.JsValue::of(v)
@@ -372,7 +372,7 @@ fn[T] xj_opt(value : T?) -> @core.JsValue {
 
 ///|
 /// One xr_* scenario's settings, as in its harness/scenarios/xr_*.mjs.
-#cfg(target = "js")
+#cfg(target="js")
 struct XRScenario {
   name : String
   gl : String
@@ -386,7 +386,7 @@ struct XRScenario {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let xr_events : Array[String] = [
   "connected", "disconnected", "move", "select", "selectstart", "selectend", "squeeze",
   "squeezestart", "squeezeend", "pinchstart", "pinchend", "gripUpdated",
@@ -394,7 +394,7 @@ let xr_events : Array[String] = [
 
 ///|
 /// `runXR` of harness/xr_util.mjs, step for step; `on_done` runs after the log is out.
-#cfg(target = "js")
+#cfg(target="js")
 fn xr_run(config : XRScenario, on_done : () -> Unit) -> Unit {
   let gl = mock_gl(options=ffi_xr_gl_options(renderer_common, config.gl))
   let xr = ffi_xr_create(xr_mock_module, gl, config.xr)
@@ -697,28 +697,28 @@ fn xr_run(config : XRScenario, on_done : () -> Unit) -> Unit {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn xr_mock_session(xr : @core.JsValue) -> @webgl.XRSession = "(x) => x.session"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn xr_mock_custom_space(
   xr : @core.JsValue,
 ) -> @webgl.XRReferenceSpace = "(x) => x.customSpace"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn mock_log_push(
   gl : @webgl.WebGL2RenderingContext,
   line : String,
 ) -> Unit = "(gl, l) => { gl.__log.push(l); }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_number_string(value : Double) -> String = "(v) => String(v)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let xr_scenarios : Array[XRScenario] = [
   {
     name: "xr_layers",
@@ -773,7 +773,7 @@ let xr_scenarios : Array[XRScenario] = [
 ]
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn xr_run_from(index : Int32) -> Unit {
   if index < xr_scenarios.length() {
     xr_run(xr_scenarios[index], () => xr_run_from(index + 1))
@@ -781,7 +781,7 @@ fn xr_run_from(index : Int32) -> Unit {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff xr_layers xr_webgl_layer xr_no_binding xr_additive xr_alpha_blend" {
   // The scenarios are async (setSession awaits) and install the mock's XR globals, so
   // they run one after another, after the synchronous tests.
@@ -789,7 +789,7 @@ test "diff xr_layers xr_webgl_layer xr_no_binding xr_additive xr_alpha_blend" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "WebXRManager without a session keeps the stand-in's values" {
   let gl = mock_gl(options=renderer_mock_options("{}"))
   let renderer = @webgl.WebGLRenderer::new(

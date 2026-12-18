@@ -87,17 +87,19 @@ pub extend PointLightHelper with @core.Object3DExtension::{
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _point_light_helper_box_store : Array[PointLightHelper] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for PointLightHelper with fn js_box(self : PointLightHelper) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_point_light_helper_box_store, self, "PointLightHelper")
+  @core.jsbox_wrap_tagged(
+    _point_light_helper_box_store, self, "PointLightHelper",
+  )
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsUnbox for PointLightHelper with fn js_unbox(v : @core.JsValue) -> PointLightHelper {
   @core.jsbox_unwrap_value(_point_light_helper_box_store, v)
 }

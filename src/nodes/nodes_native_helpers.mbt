@@ -3,7 +3,7 @@
 // promise glue). Bodies mirror the JS externs they replace.
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn nkey_equal(a : @core.JsValue, b : @core.JsValue) -> Bool {
   if a.strict_equal(b) {
     return true
@@ -41,32 +41,28 @@ fn nkey_equal(a : @core.JsValue, b : @core.JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn material_node_cos(x : Double) -> Double {
   @cmath.cos(x)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn material_node_sin(x : Double) -> Double {
   @cmath.sin(x)
 }
 
 ///|
-#cfg(target = "native")
-fn reference_js_get(
-  object : @core.JsValue,
-  key : String,
-) -> @core.JsValue {
+#cfg(target="native")
+fn reference_js_get(object : @core.JsValue, key : String) -> @core.JsValue {
   match object {
-    @core.JsValue::Null | @core.JsValue::Undefined =>
-      @core.JsValue::Undefined
+    @core.JsValue::Null | @core.JsValue::Undefined => @core.JsValue::Undefined
     _ => object.get(key)
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn reference_js_type_of(value : @core.JsValue) -> String {
   match value {
     @core.JsValue::Null => "null"
@@ -81,13 +77,15 @@ fn reference_js_type_of(value : @core.JsValue) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn reference_snake_case(key : String) -> String {
   let sb = StringBuilder()
   for c in key {
     if c >= 'A' && c <= 'Z' {
       sb.write_char('_')
-      sb.write_char(Int::unsafe_to_char(c.to_int() - 'A'.to_int() + 'a'.to_int()))
+      sb.write_char(
+        Int32::unsafe_to_char(c.to_int() - 'A'.to_int() + 'a'.to_int()),
+      )
     } else {
       sb.write_char(c)
     }
@@ -96,13 +94,13 @@ fn reference_snake_case(key : String) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn _texture_node_is_image_bitmap(_image : @core.JsValue) -> Bool {
   false
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn backend_new_weak_map() -> @core.JsValue {
   let obj : Map[String, @core.JsValue] = Map([])
   obj["__entries"] = @core.JsValue::ArrV([])
@@ -110,7 +108,7 @@ fn backend_new_weak_map() -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn nweak_entries(map : @core.JsValue) -> Array[@core.JsValue] {
   match map.get("__entries") {
     @core.JsValue::ArrV(items) => items
@@ -119,7 +117,7 @@ fn nweak_entries(map : @core.JsValue) -> Array[@core.JsValue] {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn backend_weak_map_get(
   map : @core.JsValue,
   key : @core.JsValue,
@@ -137,7 +135,7 @@ fn backend_weak_map_get(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn backend_weak_map_set(
   map : @core.JsValue,
   key : @core.JsValue,
@@ -158,34 +156,31 @@ fn backend_weak_map_set(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn backend_nan() -> Double {
-  (0.0 / 0.0)
+  0.0 / 0.0
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn chain_map_weak_map_new() -> ChainMapWeakMap {
   { handle: backend_new_weak_map(), }
 }
 
 ///|
-#cfg(target = "native")
-fn chain_map_get(
-  map : ChainMapWeakMap,
-  key : @core.JsValue,
-) -> @core.JsValue {
+#cfg(target="native")
+fn chain_map_get(map : ChainMapWeakMap, key : @core.JsValue) -> @core.JsValue {
   backend_weak_map_get(map.handle, key)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn chain_map_has(map : ChainMapWeakMap, key : @core.JsValue) -> Bool {
   !backend_weak_map_get(map.handle, key).is_undefined()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn chain_map_set(
   map : ChainMapWeakMap,
   key : @core.JsValue,
@@ -195,7 +190,7 @@ fn chain_map_set(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn chain_map_delete(map : ChainMapWeakMap, key : @core.JsValue) -> Bool {
   let entries = nweak_entries(map.handle)
   let mut i = 0
@@ -214,49 +209,57 @@ fn chain_map_delete(map : ChainMapWeakMap, key : @core.JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn pmrem_math_log2(x : Double) -> Double {
   @cmath.log2(x)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn pmrem_math_pow(x : Double, y : Double) -> Double {
   @cmath.pow(x, y)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn pmrem_math_min(x : Double, y : Double) -> Double {
   if x != x || y != y {
-    return (0.0 / 0.0)
+    return 0.0 / 0.0
   }
-  if x < y { x } else { y }
+  if x < y {
+    x
+  } else {
+    y
+  }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn pmrem_math_max(x : Double, y : Double) -> Double {
   if x != x || y != y {
-    return (0.0 / 0.0)
+    return 0.0 / 0.0
   }
-  if x > y { x } else { y }
+  if x > y {
+    x
+  } else {
+    y
+  }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn pmrem_math_sqrt(x : Double) -> Double {
   x.sqrt()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn info_math_round(x : Double) -> Double {
   (x + 0.5).floor()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn render_object_js_compare(a : String, b : String) -> Int32 {
   let ac : Array[Char] = a.iter().collect()
   let bc : Array[Char] = b.iter().collect()
@@ -277,7 +280,7 @@ fn render_object_js_compare(a : String, b : String) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn njs_number_string(x : Double) -> String {
   if x != x {
     return "NaN"
@@ -296,43 +299,43 @@ fn njs_number_string(x : Double) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn render_object_js_string(x : Double) -> String {
   njs_number_string(x)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn renderer_performance_now() -> Double {
   @core.performance_now()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn renderer_shr(value : Double, shift : Int32) -> Double {
   (value.to_int() >> (shift & 31)).to_double()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn renderer_shr_int(value : Int32, shift : Int32) -> Int32 {
   value >> (shift & 31)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn renderer_math_max(a : Double, b : Double) -> Double {
   pmrem_math_max(a, b)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn renderer_compile_yield(on_done : () -> Unit) -> Unit {
   on_done()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn renderer_promise_all_fixed(
   promises : FixedArray[@core.JsValue],
   on_done : () -> Unit,
@@ -344,11 +347,8 @@ fn renderer_promise_all_fixed(
 }
 
 ///|
-#cfg(target = "native")
-fn renderer_progress_event(
-  loaded : Int32,
-  total : Int32,
-) -> @core.JsValue {
+#cfg(target="native")
+fn renderer_progress_event(loaded : Int32, total : Int32) -> @core.JsValue {
   let obj : Map[String, @core.JsValue] = Map([])
   obj["type"] = @core.JsValue::StrV("progress")
   obj["loaded"] = @core.JsValue::NumV(loaded.to_double())
@@ -358,7 +358,7 @@ fn renderer_progress_event(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn renderer_undefined() -> XRManager {
   let camera_l = xr_manager_eye_camera()
   let camera_r = xr_manager_eye_camera()
@@ -387,10 +387,10 @@ fn renderer_undefined() -> XRManager {
     _current_pixel_ratio: None,
     _current_size: @math.Vector2::new(0.0, 0.0),
     _current_camera_settings: None,
-    _on_session_event: fn(_) {},
-    _on_session_end: fn(_) {},
-    _on_input_sources_change: fn(_) {},
-    _on_animation_frame: fn(_, _) {},
+    _on_session_event: fn(_) {  },
+    _on_session_end: fn(_) {  },
+    _on_input_sources_change: fn(_) {  },
+    _on_animation_frame: fn(_, _) {  },
     _reference_space: None,
     _reference_space_type: "local-floor",
     _custom_reference_space: None,
@@ -409,23 +409,14 @@ fn renderer_undefined() -> XRManager {
 }
 
 ///|
-#cfg(target = "native")
-fn renderer_js_try(
-  f : () -> Unit,
-  on_throw : (String) -> Bool,
-) -> Unit {
-  try {
-    f()
-  } catch {
-    e =>
-      if !on_throw("error") {
-        abort("three renderer_js_try: thrown error")
-      }
-  }
+#cfg(target="native")
+fn renderer_js_try(f : () -> Unit, _on_throw : (String) -> Bool) -> Unit {
+  // Native callbacks cannot raise, so `on_throw` is never reached.
+  f()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn renderer_device_lost_message(info : @core.JsValue) -> String {
   let api = match info.get("api") {
     @core.JsValue::StrV(s) => s
@@ -435,8 +426,10 @@ fn renderer_device_lost_message(info : @core.JsValue) -> String {
     @core.JsValue::StrV(s) => s
     _ => ""
   }
-  let mut text =
-    "THREE.WebGPURenderer: " + api + " Device Lost:\n\nMessage: " + message
+  let mut text = "THREE.WebGPURenderer: " +
+    api +
+    " Device Lost:\n\nMessage: " +
+    message
   match info.get("reason") {
     @core.JsValue::StrV(reason) if reason != "" =>
       text = text + "\nReason: " + reason
@@ -446,7 +439,7 @@ fn renderer_device_lost_message(info : @core.JsValue) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn renderer_error_message(info : @core.JsValue) -> String {
   let api = match info.get("api") {
     @core.JsValue::StrV(s) => s
@@ -466,7 +459,7 @@ fn renderer_error_message(info : @core.JsValue) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn renderer_js_length(array : @core.JsValue) -> Int32 {
   match array {
     @core.JsValue::ArrV(items) => items.length()
@@ -477,7 +470,7 @@ fn renderer_js_length(array : @core.JsValue) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn renderer_js_index(array : @core.JsValue, i : Int32) -> @core.JsValue {
   match array {
     @core.JsValue::ArrV(items) => items[i]
@@ -487,7 +480,7 @@ fn renderer_js_index(array : @core.JsValue, i : Int32) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn renderer_js_push(array : @core.JsValue, value : @core.JsValue) -> Unit {
   match array {
     @core.JsValue::ArrV(items) => items.push(value)
@@ -496,7 +489,7 @@ fn renderer_js_push(array : @core.JsValue, value : @core.JsValue) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn renderer_stub_canvas() -> @core.JsValue {
   let obj : Map[String, @core.JsValue] = Map([])
   obj["style"] = @core.JsValue::ObjV(Map([]))
@@ -506,7 +499,7 @@ fn renderer_stub_canvas() -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_array_clear(array : @core.JsValue) -> Unit {
   match array {
     @core.JsValue::ArrV(items) =>
@@ -518,16 +511,13 @@ fn js_array_clear(array : @core.JsValue) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
-fn textures_js_get(
-  object : @core.JsValue,
-  key : String,
-) -> @core.JsValue {
+#cfg(target="native")
+fn textures_js_get(object : @core.JsValue, key : String) -> @core.JsValue {
   object.get(key)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn textures_js_or_one(object : @core.JsValue, key : String) -> Int32 {
   match object.get(key) {
     @core.JsValue::NumV(v) if v != 0.0 => v.to_int()
@@ -536,19 +526,19 @@ fn textures_js_or_one(object : @core.JsValue, key : String) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn textures_is_video_element(_image : @core.JsValue) -> Bool {
   false
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn textures_is_video_frame(_image : @core.JsValue) -> Bool {
   false
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn textures_has_key(object : @core.JsValue, key : String) -> Bool {
   match object {
     @core.JsValue::ObjV(m) => m.contains(key)
@@ -557,7 +547,7 @@ fn textures_has_key(object : @core.JsValue, key : String) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn textures_canvas_prepare(
   canvas : @core.JsValue,
   image : @core.JsValue,
@@ -578,7 +568,7 @@ fn textures_canvas_prepare(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn textures_canvas_on_paint(
   canvas : @core.JsValue,
   f : (@core.JsValue) -> Unit,
@@ -591,17 +581,16 @@ fn textures_canvas_on_paint(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn textures_includes(array : @core.JsValue, value : @core.JsValue) -> Bool {
   match array {
-    @core.JsValue::ArrV(items) =>
-      items.any(item => item.strict_equal(value))
+    @core.JsValue::ArrV(items) => items.any(item => item.strict_equal(value))
     _ => false
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn njs_truthy(value : @core.JsValue) -> Bool {
   match value {
     @core.JsValue::Undefined | @core.JsValue::Null => false
@@ -613,28 +602,25 @@ fn njs_truthy(value : @core.JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn textures_js_truthy(value : @core.JsValue) -> Bool {
   njs_truthy(value)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn textures_math_log2(x : Double) -> Double {
   @cmath.log2(x)
 }
 
 ///|
-#cfg(target = "native")
-fn uniforms_group_strict_equal(
-  a : @core.JsValue,
-  b : @core.JsValue,
-) -> Bool {
+#cfg(target="native")
+fn uniforms_group_strict_equal(a : @core.JsValue, b : @core.JsValue) -> Bool {
   a.strict_equal(b)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn uniforms_group_set_value(
   array : @core.TypedArray,
   index : Int32,
@@ -646,18 +632,23 @@ fn uniforms_group_set_value(
     @core.JsValue::BoolV(false) => array.set(index, 0.0)
     @core.JsValue::StrV(s) => array.set(index, node_utils_js_number(s))
     @core.JsValue::Undefined | @core.JsValue::Null => array.set(index, 0.0)
-    _ => abort("three uniforms_group_set_value: non-numeric (" + value.kind_name() + ")")
+    _ =>
+      abort(
+        "three uniforms_group_set_value: non-numeric (" +
+        value.kind_name() +
+        ")",
+      )
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn node_frame_performance_now() -> Double {
   @core.performance_now()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_xor(a : Double, b : Double) -> Double {
   let ai = ((a.trunc().to_int64() & 0xFFFFFFFFL).to_int() : Int32)
   let bi = ((b.trunc().to_int64() & 0xFFFFFFFFL).to_int() : Int32)
@@ -665,7 +656,7 @@ fn js_xor(a : Double, b : Double) -> Double {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_and(a : Double, b : Double) -> Double {
   let ai = ((a.trunc().to_int64() & 0xFFFFFFFFL).to_int() : Int32)
   let bi = ((b.trunc().to_int64() & 0xFFFFFFFFL).to_int() : Int32)
@@ -673,35 +664,34 @@ fn js_and(a : Double, b : Double) -> Double {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_ushr(a : Double, b : Int32) -> Double {
   let au = a.trunc().to_int64() & 0xFFFFFFFFL
   (au >> (b & 31)).to_double()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_imul(a : Double, b : Double) -> Double {
   let r = a.to_int64() * b.to_int64()
-  let truncated =
-    ((r & 0xFFFFFFFFL).to_int() : Int32)
+  let truncated = ((r & 0xFFFFFFFFL).to_int() : Int32)
   truncated.to_double()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_truthy(value : @core.JsValue) -> Bool {
   njs_truthy(value)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn const_node_trunc(x : Double) -> Double {
   x.trunc()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn const_node_js_is_true(value : @core.JsValue) -> Bool {
   match value {
     @core.JsValue::BoolV(true) => true
@@ -710,7 +700,7 @@ fn const_node_js_is_true(value : @core.JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn input_node_js_is_array(value : @core.JsValue) -> Bool {
   match value {
     @core.JsValue::ArrV(_) => true
@@ -719,7 +709,7 @@ fn input_node_js_is_array(value : @core.JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn input_node_js_type_of(value : @core.JsValue) -> String {
   match value {
     @core.JsValue::Null => "null"
@@ -728,13 +718,13 @@ fn input_node_js_type_of(value : @core.JsValue) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_new_array() -> @core.JsValue {
   @core.JsValue::ArrV([])
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_set_index(
   array : @core.JsValue,
   index : Int32,
@@ -753,7 +743,7 @@ fn js_set_index(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_is_string(value : @core.JsValue) -> Bool {
   match value {
     @core.JsValue::StrV(_) => true
@@ -762,7 +752,7 @@ fn js_is_string(value : @core.JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_delete(object : @core.JsValue, key : String) -> Unit {
   match object {
     @core.JsValue::ObjV(m) => ignore(m.remove(key))
@@ -771,17 +761,17 @@ fn js_delete(object : @core.JsValue, key : String) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_length(array : @core.JsValue) -> Int32 {
   renderer_js_length(array)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_extract_from_cache(cache : @core.JsValue) -> @core.JsValue {
   let values : Array[@core.JsValue] = []
   match cache {
-    @core.JsValue::ObjV(m) => {
+    @core.JsValue::ObjV(m) =>
       for _, data in m {
         match data {
           @core.JsValue::ObjV(dm) => ignore(dm.remove("metadata"))
@@ -789,14 +779,13 @@ fn js_extract_from_cache(cache : @core.JsValue) -> @core.JsValue {
         }
         values.push(data)
       }
-    }
     _ => ()
   }
   @core.JsValue::ArrV(values)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn nvalue_number_string(value : @core.JsValue) -> String {
   match value {
     @core.JsValue::NumV(n) => njs_number_string(n)
@@ -806,7 +795,7 @@ fn nvalue_number_string(value : @core.JsValue) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn _node_builder_to_float(value : @core.JsValue) -> String {
   let text = nvalue_number_string(value)
   if text.contains("e") {
@@ -832,7 +821,7 @@ fn _node_builder_to_float(value : @core.JsValue) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn _node_builder_trunc_string(value : @core.JsValue) -> String {
   match value {
     @core.JsValue::NumV(n) => n.trunc().to_int64().to_string()
@@ -841,30 +830,29 @@ fn _node_builder_trunc_string(value : @core.JsValue) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn _node_builder_uint_string(value : @core.JsValue) -> String {
   match value {
-    @core.JsValue::NumV(n) if n >= 0.0 =>
-      n.trunc().to_int64().to_string() + "u"
+    @core.JsValue::NumV(n) if n >= 0.0 => n.trunc().to_int64().to_string() + "u"
     _ => "0u"
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn _node_builder_truthy(value : @core.JsValue) -> Bool {
   njs_truthy(value)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn _node_builder_trunc(value : @core.JsValue) -> Double {
   match value {
     @core.JsValue::NumV(n) => n.trunc()
     @core.JsValue::BoolV(true) => 1.0
     @core.JsValue::BoolV(false) => 0.0
     @core.JsValue::StrV(s) => {
-      let text = s.trim().to_string()
+      let text = s.trim().to_owned()
       let mut value = 0.0
       let mut sign = 1.0
       let cs : Array[Char] = text.iter().collect()
@@ -889,19 +877,23 @@ fn _node_builder_trunc(value : @core.JsValue) -> Double {
           idx += 1
         }
       }
-      if any_digit { (sign * value).trunc() } else { 0.0 / 0.0 }
+      if any_digit {
+        (sign * value).trunc()
+      } else {
+        0.0 / 0.0
+      }
     }
     _ => 0.0 / 0.0
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn _node_builder_regex_test(source : String, value : String) -> Bool {
   let tokens = rx_parse(source)
   let text : Array[Char] = value.iter().collect()
   let mut result = false
-  for start in 0..=text.length() {
+  for start in 0..<=text.length() {
     if rx_go(tokens, 0, text, start) {
       result = true
       break
@@ -911,7 +903,8 @@ fn _node_builder_regex_test(source : String, value : String) -> Bool {
 }
 
 ///|
-enum RxToken {
+#cfg(target="native")
+priv enum RxToken {
   RxLit(Char)
   RxDigit
   RxClass(Array[(Char, Char)])
@@ -921,14 +914,11 @@ enum RxToken {
 }
 
 ///|
+#cfg(target="native")
 fn rx_parse(source : String) -> Array[RxToken] {
   let pat : Array[Char] = source.iter().collect()
   let alts = rx_split_alts(pat, 0, pat.length()).map(seg => {
-    let (seq, _) = rx_parse_seq(
-      rx_slice(pat, seg.0, seg.1),
-      0,
-      true,
-    )
+    let (seq, _) = rx_parse_seq(rx_slice(pat, seg.0, seg.1), 0, true)
     seq
   })
   match alts {
@@ -938,6 +928,7 @@ fn rx_parse(source : String) -> Array[RxToken] {
 }
 
 ///|
+#cfg(target="native")
 fn rx_split_alts(
   pat : Array[Char],
   start : Int32,
@@ -964,6 +955,7 @@ fn rx_split_alts(
 }
 
 ///|
+#cfg(target="native")
 fn rx_parse_seq(
   pat : Array[Char],
   start : Int32,
@@ -988,11 +980,7 @@ fn rx_parse_seq(
         }
         let inner_end = j - 1
         let alts = rx_split_alts(pat, i + 1, inner_end).map(seg => {
-          let (seq, _) = rx_parse_seq(
-            rx_slice(pat, seg.0, seg.1),
-            0,
-            true,
-          )
+          let (seq, _) = rx_parse_seq(rx_slice(pat, seg.0, seg.1), 0, true)
           seq
         })
         tokens.push(RxToken::RxGroup(alts))
@@ -1050,11 +1038,8 @@ fn rx_parse_seq(
 }
 
 ///|
-fn rx_slice(
-  pat : Array[Char],
-  start : Int32,
-  end : Int32,
-) -> Array[Char] {
+#cfg(target="native")
+fn rx_slice(pat : Array[Char], start : Int32, end : Int32) -> Array[Char] {
   let out : Array[Char] = []
   let mut i = start
   while i < end && i < pat.length() {
@@ -1065,6 +1050,7 @@ fn rx_slice(
 }
 
 ///|
+#cfg(target="native")
 fn rx_go(
   tokens : Array[RxToken],
   index : Int32,
@@ -1075,6 +1061,7 @@ fn rx_go(
 }
 
 ///|
+#cfg(target="native")
 fn rx_ends(
   tokens : Array[RxToken],
   index : Int32,
@@ -1164,12 +1151,16 @@ fn rx_ends(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn _node_builder_vec_num(type_ : String) -> Int32 {
   let cs : Array[Char] = type_.iter().collect()
   for i in 0..<cs.length() {
-    if cs[i] == 'v' && i + 3 < cs.length() && cs[i + 1] == 'e' &&
-      cs[i + 2] == 'c' && cs[i + 3] >= '2' && cs[i + 3] <= '4' {
+    if cs[i] == 'v' &&
+      i + 3 < cs.length() &&
+      cs[i + 1] == 'e' &&
+      cs[i + 2] == 'c' &&
+      cs[i + 3] >= '2' &&
+      cs[i + 3] <= '4' {
       return cs[i + 3].to_int() - '0'.to_int()
     }
   }
@@ -1177,14 +1168,16 @@ fn _node_builder_vec_num(type_ : String) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn _node_builder_component_type_of(type_ : String) -> String {
   let cs : Array[Char] = type_.iter().collect()
   let mut found = -1
   for i in 0..<cs.length() {
-    if (cs[i] == 'v' || cs[i] == 'm') && i + 3 < cs.length() &&
-      (cs[i] == 'v' && cs[i + 1] == 'e' || cs[i] == 'm' && cs[i + 1] == 'a') &&
-      cs[i + 3] >= '2' && cs[i + 3] <= '4' {
+    if (cs[i] == 'v' || cs[i] == 'm') &&
+      i + 3 < cs.length() &&
+      ((cs[i] == 'v' && cs[i + 1] == 'e') || (cs[i] == 'm' && cs[i + 1] == 'a')) &&
+      cs[i + 3] >= '2' &&
+      cs[i + 3] <= '4' {
       found = i
       break
     }
@@ -1202,12 +1195,8 @@ fn _node_builder_component_type_of(type_ : String) -> String {
 }
 
 ///|
-#cfg(target = "native")
-fn _node_builder_replace(
-  s : String,
-  a : String,
-  b : String,
-) -> String {
+#cfg(target="native")
+fn _node_builder_replace(s : String, a : String, b : String) -> String {
   if a == "" {
     return b + s
   }
@@ -1241,20 +1230,20 @@ fn _node_builder_replace(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn _node_builder_ends_with_semicolon(code : String) -> Bool {
   let trimmed = code.trim_end()
-  trimmed.ends_with(";")
+  trimmed.has_suffix(";")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn njoin_js_plus(a : @core.JsValue, b : @core.JsValue) -> @core.JsValue {
   match (a, b) {
     (@core.JsValue::NumV(x), @core.JsValue::NumV(y)) =>
       @core.JsValue::NumV(x + y)
     _ => {
-      let text_of : (@core.JsValue) -> String = v =>
+      let text_of : (@core.JsValue) -> String = v => {
         match v {
           @core.JsValue::Null => "null"
           @core.JsValue::Undefined => "undefined"
@@ -1264,13 +1253,14 @@ fn njoin_js_plus(a : @core.JsValue, b : @core.JsValue) -> @core.JsValue {
           @core.JsValue::StrV(s) => s
           _ => "[object Object]"
         }
+      }
       @core.JsValue::StrV(text_of(a) + text_of(b))
     }
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn _node_builder_js_concat3(
   a : @core.JsValue,
   b : @core.JsValue,
@@ -1284,13 +1274,13 @@ fn _node_builder_js_concat3(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn _node_builder_yield_to_main(callback : () -> Unit) -> Unit {
   callback()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn node_library_assign_fields_fixed(
   target : @core.Material,
   source : @core.Material,
@@ -1316,25 +1306,26 @@ fn node_library_assign_fields_fixed(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn node_utils_regex_test(pattern : String, value : String) -> Bool {
   _node_builder_regex_test(pattern, value)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn node_utils_js_truthy(value : @core.JsValue) -> Bool {
   njs_truthy(value)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn node_utils_js_value_type(value : @core.JsValue) -> @core.JsValue {
-  let flag : (String) -> Bool = key =>
+  let flag : (String) -> Bool = key => {
     match value.get(key) {
       @core.JsValue::BoolV(true) => true
       _ => false
     }
+  }
   if value.is_null() || value.is_undefined() {
     return @core.JsValue::Null
   }
@@ -1348,7 +1339,7 @@ fn node_utils_js_value_type(value : @core.JsValue) -> @core.JsValue {
     @core.JsValue::JsonFnV(_) => @core.JsValue::StrV("shader")
     @core.JsValue::UnitFnV(_) => @core.JsValue::StrV("shader")
     @core.JsValue::TaV(_) => @core.JsValue::StrV("ArrayBuffer")
-    @core.JsValue::ObjV(_) => {
+    @core.JsValue::ObjV(_) =>
       if flag("isVector2") {
         @core.JsValue::StrV("vec2")
       } else if flag("isVector3") {
@@ -1366,13 +1357,12 @@ fn node_utils_js_value_type(value : @core.JsValue) -> @core.JsValue {
       } else {
         @core.JsValue::Null
       }
-    }
     _ => @core.JsValue::Null
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn node_utils_js_is_plain_object(value : @core.JsValue) -> Bool {
   match value {
     @core.JsValue::ObjV(_) => true
@@ -1381,7 +1371,7 @@ fn node_utils_js_is_plain_object(value : @core.JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn node_utils_js_nullish(value : @core.JsValue) -> Bool {
   match value {
     @core.JsValue::Undefined | @core.JsValue::Null => true
@@ -1390,7 +1380,7 @@ fn node_utils_js_nullish(value : @core.JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn node_utils_js_number(value : String) -> Double {
   let cs : Array[Char] = value.iter().collect()
   let mut i = 0
@@ -1446,19 +1436,19 @@ fn node_utils_js_number(value : String) -> Double {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn node_utils_hex(value : Double) -> Int32 {
   value.floor().to_int()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn node_utils_nan() -> Double {
   0.0 / 0.0
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn nbase64_encode(bytes : Bytes) -> String {
   let alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
   let chars : Array[Char] = alphabet.iter().collect()
@@ -1486,10 +1476,10 @@ fn nbase64_encode(bytes : Bytes) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn nbase64_decode(text : String) -> Bytes {
   let chars : Array[Char] = text.iter().collect()
-  let value_of : (Char) -> Int32 = c =>
+  let value_of : (Char) -> Int32 = c => {
     if c >= 'A' && c <= 'Z' {
       c.to_int() - 'A'.to_int()
     } else if c >= 'a' && c <= 'z' {
@@ -1503,6 +1493,7 @@ fn nbase64_decode(text : String) -> Bytes {
     } else {
       -1
     }
+  }
   let out : Array[Byte] = []
   let mut i = 0
   while i + 3 < chars.length() {
@@ -1526,13 +1517,13 @@ fn nbase64_decode(text : String) -> Bytes {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn node_utils_array_buffer_to_base64(buffer : @core.JsValue) -> String {
   let bytes = match buffer {
     @core.JsValue::TaV(ta) => {
       let out : Array[Byte] = []
       match ta.kind() {
-        @math.Float32Array => {
+        @math.Float32Array =>
           for v in ta.to_array() {
             let bits = Float::from_double(v).reinterpret_as_uint()
             out.push((bits & 0xFFU).to_byte())
@@ -1540,28 +1531,24 @@ fn node_utils_array_buffer_to_base64(buffer : @core.JsValue) -> String {
             out.push(((bits >> 16) & 0xFFU).to_byte())
             out.push(((bits >> 24) & 0xFFU).to_byte())
           }
-        }
-        @math.Uint32Array | @math.Int32Array => {
+        @math.Uint32Array | @math.Int32Array =>
           for v in ta.to_array() {
-            let bits = v.to_int().to_uint()
+            let bits = v.to_int().reinterpret_as_uint()
             out.push((bits & 0xFFU).to_byte())
             out.push(((bits >> 8) & 0xFFU).to_byte())
             out.push(((bits >> 16) & 0xFFU).to_byte())
             out.push(((bits >> 24) & 0xFFU).to_byte())
           }
-        }
-        @math.Uint16Array | @math.Int16Array => {
+        @math.Uint16Array | @math.Int16Array =>
           for i in 0..<ta.len {
-            let bits = ta.get_int(i).to_uint()
+            let bits = ta.get_int(i).reinterpret_as_uint()
             out.push((bits & 0xFFU).to_byte())
             out.push(((bits >> 8) & 0xFFU).to_byte())
           }
-        }
-        _ => {
+        _ =>
           for i in 0..<ta.len {
             out.push(ta.get_int(i).to_byte())
           }
-        }
       }
       Bytes::from_array(out)
     }
@@ -1570,34 +1557,36 @@ fn node_utils_array_buffer_to_base64(buffer : @core.JsValue) -> String {
       for item in items {
         match item {
           @core.JsValue::NumV(v) => out.push(v.to_int().to_byte())
-          _ => abort("three node_utils_array_buffer_to_base64: non-numeric element")
+          _ =>
+            abort(
+              "three node_utils_array_buffer_to_base64: non-numeric element",
+            )
         }
       }
       Bytes::from_array(out)
     }
-    _ => abort("three node_utils_array_buffer_to_base64: unsupported buffer value")
+    _ =>
+      abort("three node_utils_array_buffer_to_base64: unsupported buffer value")
   }
   nbase64_encode(bytes)
 }
 
 ///|
-#cfg(target = "native")
-fn node_utils_base64_to_array_buffer(
-  base64 : String,
-) -> @core.ArrayBuffer {
+#cfg(target="native")
+fn node_utils_base64_to_array_buffer(base64 : String) -> @core.ArrayBuffer {
   let bytes = nbase64_decode(base64)
   let values = bytes.iter().map(b => b.to_double()).collect()
   @core.TypedArray::uint8(values).buffer()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn node_material_js_string(x : Double) -> String {
   njs_number_string(x)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn node_material_json_parse(text : String) -> @core.JsValue {
   let ok = Ref(true)
   let parsed = @json.parse(text) catch {
@@ -1614,22 +1603,21 @@ fn node_material_json_parse(text : String) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn node_material_js_keys(value : @core.JsValue) -> FixedArray[String] {
   let keys : Array[String] = []
   match value {
-    @core.JsValue::ObjV(m) => {
+    @core.JsValue::ObjV(m) =>
       for k, _ in m {
         keys.push(k)
       }
-    }
     _ => ()
   }
   FixedArray::from_array(keys)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn node_material_js_type_of(value : @core.JsValue) -> String {
   match value {
     @core.JsValue::Null => "null"
@@ -1645,7 +1633,7 @@ fn node_material_js_type_of(value : @core.JsValue) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn node_material_instance_copy_properties(
   target : @core.Material,
   source : @core.Material,
@@ -1666,7 +1654,7 @@ fn node_material_instance_copy_properties(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn node_material_instance_clone_user_data(
   user_data : @core.JsValue,
 ) -> @core.JsValue {
@@ -1683,7 +1671,7 @@ fn node_material_instance_clone_user_data(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn tsl_core_js_is_primitive(value : @core.JsValue) -> Bool {
   match value {
     @core.JsValue::Null => false
@@ -1696,7 +1684,7 @@ fn tsl_core_js_is_primitive(value : @core.JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn utils_debug_node_untab(code : String) -> String {
   let sb = StringBuilder()
   let mut at_line_start = true
@@ -1712,13 +1700,13 @@ fn utils_debug_node_untab(code : String) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn loop_node_js_number(value : String) -> Double {
   node_utils_js_number(value)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn loop_node_strip_update(code : String) -> String {
   let sb = StringBuilder()
   for c in code {
@@ -1730,7 +1718,7 @@ fn loop_node_strip_update(code : String) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn utils_max_mip_level(
   images : @core.JsValue,
   image : @core.JsValue,
@@ -1759,7 +1747,7 @@ fn utils_max_mip_level(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn reflector_math_sign(x : Double) -> Double {
   if x != x {
     return 0.0 / 0.0
@@ -1774,25 +1762,25 @@ fn reflector_math_sign(x : Double) -> Double {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn reflector_math_round(x : Double) -> Double {
   (x + 0.5).floor()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rtt_node_math_floor(x : Double) -> Double {
   x.floor()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn packed4x8_integer_node_native() -> Bool {
   false
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn shadow_node_js_and(a : Double, b : Double) -> Double {
   let ai = ((a.trunc().to_int64() & 0xFFFFFFFFL).to_int() : Int32)
   let bi = ((b.trunc().to_int64() & 0xFFFFFFFFL).to_int() : Int32)

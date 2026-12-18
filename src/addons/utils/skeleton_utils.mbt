@@ -3,29 +3,30 @@
 
 ///|
 /// The `SkeletonUtils` module namespace.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type SkeletonUtils
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct SkeletonUtils {
   handle : @core.JsValue
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn sku_math_round(x : Double) -> Double = "Math.round"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn sku_math_min(a : Double, b : Double) -> Double = "Math.min"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn sku_math_max(a : Double, b : Double) -> Double = "Math.max"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn sku_neg_infinity() -> Double = "() => -Infinity"
 
 ///|

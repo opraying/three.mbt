@@ -10,33 +10,36 @@
 
 ///|
 /// Marker for `WebGLRenderTarget::new`; values are core `RenderTarget`s.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type WebGLRenderTarget
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct WebGLRenderTarget {
   handle : @core.JsValue
 }
 
 ///|
 /// Marker for `WebGL3DRenderTarget::new`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type WebGL3DRenderTarget
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct WebGL3DRenderTarget {
   handle : @core.JsValue
 }
 
 ///|
 /// Marker for `WebGLArrayRenderTarget::new`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type WebGLArrayRenderTarget
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct WebGLArrayRenderTarget {
   handle : @core.JsValue
 }
@@ -44,11 +47,12 @@ pub struct WebGLArrayRenderTarget {
 ///|
 /// Marker for `WebGLCubeRenderTarget::new` and its methods, which take the core
 /// `RenderTarget` as `self`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type WebGLCubeRenderTarget
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct WebGLCubeRenderTarget {
   handle : @core.JsValue
 }
@@ -563,17 +567,25 @@ pub fn WebGLCubeRenderTarget::clear(
 }
 
 ///|
-#cfg(target = "native")
-let _web_g_l_render_target_extension_box_store : Array[WebGLRenderTargetExtension] = []
+#cfg(target="native")
+let _web_g_l_render_target_extension_box_store : Array[
+  WebGLRenderTargetExtension,
+] = []
 
 ///|
-#cfg(target = "native")
-impl @core.JsBox for WebGLRenderTargetExtension with fn js_box(self : WebGLRenderTargetExtension) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_web_g_l_render_target_extension_box_store, self, "WebGLRenderTargetExtension")
+#cfg(target="native")
+impl @core.JsBox for WebGLRenderTargetExtension with fn js_box(
+  self : WebGLRenderTargetExtension,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _web_g_l_render_target_extension_box_store, self, "WebGLRenderTargetExtension",
+  )
 }
 
 ///|
-#cfg(target = "native")
-impl @core.JsUnbox for WebGLRenderTargetExtension with fn js_unbox(v : @core.JsValue) -> WebGLRenderTargetExtension {
+#cfg(target="native")
+impl @core.JsUnbox for WebGLRenderTargetExtension with fn js_unbox(
+  v : @core.JsValue,
+) -> WebGLRenderTargetExtension {
   @core.jsbox_unwrap_value(_web_g_l_render_target_extension_box_store, v)
 }

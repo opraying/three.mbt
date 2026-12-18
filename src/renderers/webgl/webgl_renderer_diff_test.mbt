@@ -4,7 +4,7 @@
 // embedded below verbatim (`node renderer_common.cjs --print-moonbit`).
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_renderer_common() -> @core.JsValue =
   #|() =>
   #|(function () {
@@ -81,11 +81,11 @@ extern "js" fn ffi_renderer_common() -> @core.JsValue =
   #|})()
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let renderer_common : @core.JsValue = ffi_renderer_common()
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_renderer_mock_options(
   common : @core.JsValue,
   extra : String,
@@ -95,13 +95,13 @@ extern "js" fn ffi_renderer_mock_options(
 ///|
 /// The mock options of the renderer scenarios: one program spec per link, a 64x32 canvas.
 /// `drop` lists uniform name prefixes to leave out of the spec.
-#cfg(target = "js")
+#cfg(target="js")
 fn renderer_mock_options(extra : String, drop~ : Array[String] = []) -> String {
   ffi_renderer_mock_options(renderer_common, extra, Json(drop).stringify())
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_renderer_mock_canvas(
   common : @core.JsValue,
   gl : @webgl.WebGL2RenderingContext,
@@ -110,7 +110,7 @@ extern "js" fn ffi_renderer_mock_canvas(
 ) -> @webgl.HTMLCanvasElement = "(c, gl, w, h) => c.createMockCanvas(gl, w, h)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn renderer_mock_canvas(
   gl : @webgl.WebGL2RenderingContext,
   width : Int32,
@@ -121,14 +121,14 @@ fn renderer_mock_canvas(
 
 ///|
 /// `canvas.__dispatch( type )`: fires the canvas listeners.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn renderer_canvas_dispatch(
   canvas : @webgl.HTMLCanvasElement,
   type_ : String,
 ) -> Unit = "(c, t) => c.__dispatch(t)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn renderer_canvas_listener_count(
   canvas : @webgl.HTMLCanvasElement,
   type_ : String,
@@ -136,7 +136,7 @@ extern "js" fn renderer_canvas_listener_count(
 
 ///|
 /// `gl[ key ]`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn renderer_gl_property(
   gl : @webgl.WebGL2RenderingContext,
   key : String,
@@ -144,7 +144,7 @@ extern "js" fn renderer_gl_property(
 
 ///|
 /// `new WebGLRenderer( { canvas, context: gl, ... } )`.
-#cfg(target = "js")
+#cfg(target="js")
 fn renderer_new(
   gl : @webgl.WebGL2RenderingContext,
   canvas : @webgl.HTMLCanvasElement,
@@ -162,7 +162,7 @@ fn renderer_new(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn note_json(
   gl : @webgl.WebGL2RenderingContext,
   label : String,
@@ -172,19 +172,19 @@ fn note_json(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn v2_json(v : @math.Vector2) -> Json {
   Json([v.x, v.y])
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn v4_json(v : @math.Vector4) -> Json {
   Json([v.x, v.y, v.z, v.w])
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff renderer_basics" {
   let gl = mock_gl(options=renderer_mock_options("{}"))
   let canvas = renderer_mock_canvas(gl, 64, 32)
@@ -368,13 +368,13 @@ test "diff renderer_basics" {
 
 ///|
 /// `material.color.set( hex )`, as `new XMaterial( { color: hex } )` does.
-#cfg(target = "js")
+#cfg(target="js")
 fn renderer_set_color(material : @core.Material, hex : Int32) -> Unit {
   ignore(material.color.unwrap().set_hex(hex))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn renderer_basic(hex? : Int32) -> @core.Material {
   let material = @core.MeshBasicMaterial::new()
   if hex is Some(hex) {
@@ -384,13 +384,13 @@ fn renderer_basic(hex? : Int32) -> @core.Material {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn renderer_is(value : @core.JsValue, renderer : @webgl.WebGLRenderer) -> Bool {
   value.strict_equal(@core.JsValue::of(renderer))
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff renderer_frame_unlit" {
   let gl = mock_gl(options=renderer_mock_options("{}"))
   let canvas = renderer_mock_canvas(gl, 64, 32)
@@ -632,14 +632,14 @@ test "diff renderer_frame_unlit" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn renderer_material(material : @core.Material, hex : Int32) -> @core.Material {
   renderer_set_color(material, hex)
   material
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn renderer_mesh(
   geometry : @core.BufferGeometry,
   material : @core.Material,
@@ -648,7 +648,7 @@ fn renderer_mesh(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff renderer_frame_lit" {
   let gl = mock_gl(options=renderer_mock_options("{}"))
   let canvas = renderer_mock_canvas(gl, 64, 32)
@@ -884,25 +884,25 @@ test "diff renderer_frame_lit" {
 
 ///|
 /// `Math.PI`.
-#cfg(target = "js")
+#cfg(target="js")
 let renderer_pi : Double = 3.141592653589793
 
 ///|
 /// `globalThis.self = value` (`undefined` deletes it): the renderer reads `self` for its
 /// animation frames at construction.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn renderer_set_global_self(value : @core.JsValue) -> Unit = "(v) => { if (v === undefined) delete globalThis.self; else globalThis.self = v; }"
 
 ///|
 /// Uniforms the RTT scene's shaders would not declare (it has one directional light only).
-#cfg(target = "js")
+#cfg(target="js")
 let renderer_rtt_drop : Array[String] = [
   "pointLights", "spotLights", "hemisphereLights", "directionalShadowMap", "directionalShadowMatrix",
   "directionalLightShadows",
 ]
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn renderer_filled_data_texture(
   width : Int32,
   height : Int32,
@@ -916,7 +916,7 @@ fn renderer_filled_data_texture(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff renderer_frame_rtt" {
   // a real context answers the UNPACK_* queries copyTextureToTexture saves and restores
   let gl = mock_gl(
@@ -1072,7 +1072,7 @@ test "diff renderer_frame_rtt" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff renderer_frame_extra" {
   let gl = mock_gl(options=renderer_mock_options("{}", drop=renderer_rtt_drop))
   let canvas = renderer_mock_canvas(gl, 64, 32)
@@ -1237,7 +1237,7 @@ test "diff renderer_frame_extra" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "diff renderer_async" {
   let gl = mock_gl(
     options=renderer_mock_options(

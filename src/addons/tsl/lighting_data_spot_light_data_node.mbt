@@ -11,7 +11,7 @@ let _spot_light_data_node_target_position : @math.Vector3 = @math.Vector3::new(
 )
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn spot_light_data_node_math_cos(x : Double) -> Double = "Math.cos"
 
 ///|

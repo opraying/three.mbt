@@ -4,7 +4,7 @@
 // harness/shader_diff/upstream_g5_wgsl.mjs; run.mjs compares `shader` and `bindings`.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5w_geometry_of(
   n : Int32,
   attributes : Array[(String, Int32)],
@@ -17,7 +17,7 @@ fn g5w_geometry_of(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let g5w_geometry : @core.BufferGeometry = g5w_geometry_of(24, [
   ("position", 3),
   ("normal", 3),
@@ -26,14 +26,14 @@ let g5w_geometry : @core.BufferGeometry = g5w_geometry_of(24, [
 ])
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let g5w_line_geometry : @core.BufferGeometry = g5w_geometry_of(4, [
   ("position", 3),
   ("lineDistance", 1),
 ])
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let g5w_line2_geometry : @core.BufferGeometry = g5w_geometry_of(8, [
   ("position", 3),
   ("uv", 2),
@@ -44,7 +44,7 @@ let g5w_line2_geometry : @core.BufferGeometry = g5w_geometry_of(8, [
 ])
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5w_tex(name : String) -> @core.Texture {
   let t = @core.Texture::new()
   t.name = name
@@ -52,7 +52,7 @@ fn g5w_tex(name : String) -> @core.Texture {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5w_point() -> @core.Object3D {
   @core.PointLight::new(
     color=@math.Color::from_hex(0xff0000),
@@ -63,7 +63,7 @@ fn g5w_point() -> @core.Object3D {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5w_directional() -> @core.Object3D {
   @core.DirectionalLight::new(
     color=@math.Color::from_hex(0x00ff00),
@@ -72,6 +72,7 @@ fn g5w_directional() -> @core.Object3D {
 }
 
 ///|
+#cfg(target="js")
 priv struct G5WScenario {
   name : String
   material : () -> @core.Material
@@ -82,7 +83,7 @@ priv struct G5WScenario {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5w_set(
   make : () -> @core.Material,
   f : (@core.Material) -> Unit,
@@ -95,7 +96,7 @@ fn g5w_set(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5w_scenarios() -> Array[G5WScenario] {
   let s : Array[G5WScenario] = []
   let none = fn() -> Array[@core.Object3D] { [] }
@@ -234,7 +235,7 @@ fn g5w_scenarios() -> Array[G5WScenario] {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g5 whole-material WGSL scenarios run (compared with upstream by run.mjs)" {
   for scenario in g5w_scenarios() {
     let material = (scenario.material)()

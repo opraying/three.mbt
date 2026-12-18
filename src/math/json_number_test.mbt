@@ -1,8 +1,9 @@
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn json_number_test_infinity() -> Double = "() => Infinity"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn json_number_test_infinity() -> Double {
   1.0 / 0.0
 }

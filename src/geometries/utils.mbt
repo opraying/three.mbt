@@ -7,41 +7,49 @@ let _geometry_pi : Double = 3.141592653589793
 let _geometry_two_pi : Double = _geometry_pi * 2.0
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_math_max(a : Double, b : Double) -> Double = "Math.max"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_math_max(a : Double, b : Double) -> Double {
   @math.js_max_semantics(a, b)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_math_min(a : Double, b : Double) -> Double = "Math.min"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_math_min(a : Double, b : Double) -> Double {
   @math.js_min_semantics(a, b)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_math_round(x : Double) -> Double = "Math.round"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_math_round(x : Double) -> Double {
   if x != x || x == 1.0 / 0.0 || x == -1.0 / 0.0 {
     return x
   }
   let r = (x + 0.5).floor()
-  if r == 0.0 && x < 0.0 { -0.0 } else { r }
+  if r == 0.0 && x < 0.0 {
+    -0.0
+  } else {
+    r
+  }
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_math_sign(x : Double) -> Double = "Math.sign"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_math_sign(x : Double) -> Double {
   if x != x {
     x
@@ -49,7 +57,7 @@ fn js_math_sign(x : Double) -> Double {
     1.0
   } else if x < 0.0 {
     -1.0
-  } else if (1.0 / x) < 0.0 {
+  } else if 1.0 / x < 0.0 {
     -0.0
   } else {
     0.0
@@ -58,10 +66,11 @@ fn js_math_sign(x : Double) -> Double {
 
 ///|
 /// JS number-to-string conversion, for the string hashes of upstream.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_number_string(x : Double) -> String = "String"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_number_string(x : Double) -> String {
   if x == x && x == x.trunc() && x.abs() < 1.0e21 {
     x.to_int64().to_string()

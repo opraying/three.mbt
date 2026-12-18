@@ -20,14 +20,14 @@
 // the destination buffer grows until the frame fits.
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 #borrow(src)
 extern "C" fn three_zstd_find_decompressed_size(
   src : FixedArray[Byte],
 ) -> Int64 = "mbt_three_zstd_find_decompressed_size"
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 #borrow(dst, src)
 extern "C" fn three_zstd_decompress(
   dst : FixedArray[Byte],
@@ -37,7 +37,7 @@ extern "C" fn three_zstd_decompress(
 ///|
 /// The bytes of a typed array, viewed as `Uint8Array` over its buffer
 /// (as upstream's `B.set( A, C )` with `A.byteLength`).
-#cfg(target = "native")
+#cfg(target="native")
 fn zstd_typed_array_bytes(array : @core.TypedArray) -> FixedArray[Byte] {
   let view = @core.TypedArray::view_by_name(
     "Uint8Array",
@@ -53,7 +53,7 @@ fn zstd_typed_array_bytes(array : @core.TypedArray) -> FixedArray[Byte] {
 /// Whether `init()` has run on this decoder. A foreign/shim handle
 /// (anything but the state object `zstd_new` creates) counts as ready,
 /// as the native decoder needs no instance state.
-#cfg(target = "native")
+#cfg(target="native")
 fn zstd_decoder_initialized(decoder : ZSTDDecoder) -> Bool {
   match decoder.handle {
     @core.JsValue::ObjV(state) =>
@@ -66,7 +66,7 @@ fn zstd_decoder_initialized(decoder : ZSTDDecoder) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn zstd_evaluate_module() -> @core.JsValue {
   let exports : Map[String, @core.JsValue] = Map([])
   // Marker only: native instances ignore the class (see `zstd_new`).
@@ -75,16 +75,16 @@ fn zstd_evaluate_module() -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn zstd_new(cls : @core.JsValue) -> ZSTDDecoder {
   ignore(cls)
   let state : Map[String, @core.JsValue] = Map([])
   state["$zstd_initialized"] = @core.JsValue::BoolV(false)
-  { handle: @core.JsValue::ObjV(state) }
+  { handle: @core.JsValue::ObjV(state), }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn zstd_init(decoder : ZSTDDecoder) -> @core.JsValue {
   match decoder.handle {
     @core.JsValue::ObjV(state) =>
@@ -100,7 +100,7 @@ fn zstd_init(decoder : ZSTDDecoder) -> @core.JsValue {
 /// `zstd_decode` turns `None` into upstream's throw (an abort on
 /// native, as elsewhere in this port); splitting it out keeps the
 /// failure path testable in-process.
-#cfg(target = "native")
+#cfg(target="native")
 fn zstd_try_decompress(
   array : @core.TypedArray,
   uncompressed_size : Double,
@@ -132,8 +132,9 @@ fn zstd_try_decompress(
       may_grow = true
     }
   }
-  let mut dst : FixedArray[Byte] =
-    FixedArray::makei(capacity, fn(_i) { (0U).to_byte() })
+  let mut dst : FixedArray[Byte] = FixedArray::makei(capacity, fn(_i) {
+    0U.to_byte()
+  })
   let mut written = three_zstd_decompress(dst, src)
   while written == -2L && may_grow {
     let next = capacity.to_int64() * 2L
@@ -141,19 +142,20 @@ fn zstd_try_decompress(
       return None
     }
     capacity = if capacity == 0 { 1024 } else { next.to_int() }
-    dst = FixedArray::makei(capacity, fn(_i) { (0U).to_byte() })
+    dst = FixedArray::makei(capacity, fn(_i) { 0U.to_byte() })
     written = three_zstd_decompress(dst, src)
   }
   if written < 0L {
     return None
   }
-  let out : Array[Double] =
-    Array::makei(written.to_int(), i => dst[i].to_uint64().to_double())
+  let out : Array[Double] = Array::makei(written.to_int(), i => {
+    dst[i].to_uint64().to_double()
+  })
   Some(@core.TypedArray::uint8(out))
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn zstd_decode(
   decoder : ZSTDDecoder,
   array : @core.TypedArray,

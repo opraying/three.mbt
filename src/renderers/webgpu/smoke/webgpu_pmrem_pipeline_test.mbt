@@ -4,19 +4,18 @@
 // and a pass+bloom RenderPipeline must render its input (not black).
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn pmrem_test_renderer() -> (@nodes.Renderer, @WebGPUNative.WgpuExecutor) {
-  let exec = try {
-    @WebGPUNative.WgpuExecutor::new()
-  } catch {
+  let exec = @WebGPUNative.WgpuExecutor::new() catch {
     _ => abort("smoke: no native GPU executor available")
   }
   let api_device = @webgpu_api.GpuDevice::new(exec)
-  let canvas_context = try {
-    api_device.get_canvas_context(
-      0, width=64U, height=64U, format?=Some(@webgpu_api.BGRA8Unorm),
-    )
-  } catch {
+  let canvas_context = api_device.get_canvas_context(
+    0,
+    width=64U,
+    height=64U,
+    format=@webgpu_api.BGRA8Unorm,
+  ) catch {
     e => abort("smoke: cannot create a canvas context: " + e.message())
   }
   let canvas = @core.JsValue::object()
@@ -25,12 +24,12 @@ fn pmrem_test_renderer() -> (@nodes.Renderer, @WebGPUNative.WgpuExecutor) {
   canvas.set("style", @core.JsValue::object())
   let device = @gpu.GPUDevice::from_native(api_device)
   let renderer = @webgpu.WebGPURenderer::new(
-    canvas=canvas,
+    canvas~,
     context=@gpu.GPUCanvasContext::from_native(canvas_context),
-    device=device,
+    device~,
   )
   let init_error : Ref[String?] = Ref(Some("pending"))
-  renderer.init(on_done=e => { init_error.val = e })
+  renderer.init(on_done=e => init_error.val = e)
   match init_error.val {
     Some(e) => abort("smoke: renderer init failed: " + e)
     None => ()
@@ -39,7 +38,7 @@ fn pmrem_test_renderer() -> (@nodes.Renderer, @WebGPUNative.WgpuExecutor) {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn pmrem_test_read(
   renderer : @nodes.Renderer,
   target : @core.RenderTarget,
@@ -51,8 +50,13 @@ fn pmrem_test_read(
 ) -> @core.TypedArray {
   let captured : Ref[@core.TypedArray?] = Ref(None)
   renderer.read_render_target_pixels_async(
-    target, x, y, w, h, face_index=face,
-    ta => { captured.val = ta },
+    target,
+    x,
+    y,
+    w,
+    h,
+    face_index=face,
+    ta => captured.val = ta,
   )
   match captured.val {
     Some(ta) => ta
@@ -62,7 +66,7 @@ fn pmrem_test_read(
 
 ///|
 /// Half-float bit pattern (as read back from a HalfFloatType target) to Double.
-#cfg(target = "native")
+#cfg(target="native")
 fn pmrem_test_half(bits : Int32) -> Double {
   let sign = if ((bits >> 15) & 1) == 1 { -1.0 } else { 1.0 }
   let exp = (bits >> 10) & 0x1f
@@ -70,21 +74,29 @@ fn pmrem_test_half(bits : Int32) -> Double {
   if exp == 0 {
     sign * frac.to_double() * 5.960464477539063e-8
   } else if exp == 31 {
-    if frac == 0 { sign * 65504.0 } else { 0.0 }
+    if frac == 0 {
+      sign * 65504.0
+    } else {
+      0.0
+    }
   } else {
     let mut scale = 1.0
     let e = exp - 15
     if e >= 0 {
-      for _ in 0..<e { scale *= 2.0 }
+      for _ in 0..<e {
+        scale *= 2.0
+      }
     } else {
-      for _ in 0..<(-e) { scale /= 2.0 }
+      for _ in 0..<-e {
+        scale /= 2.0
+      }
     }
     sign * (1.0 + frac.to_double() / 1024.0) * scale
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native PMREM RoomEnvironment reflects non-uniformly on a metal sphere" {
   let (renderer, exec) = pmrem_test_renderer()
   defer exec.destroy()
@@ -104,8 +116,12 @@ test "native PMREM RoomEnvironment reflects non-uniformly on a metal sphere" {
     let px = pmrem_test_read(renderer, target, 128, 128, 1, 1, face~)
     let v = pmrem_test_half(px.get(0).to_int())
     assert_true(v > 0.01)
-    if v < face_min { face_min = v }
-    if v > face_max { face_max = v }
+    if v < face_min {
+      face_min = v
+    }
+    if v > face_max {
+      face_max = v
+    }
   }
   assert_true(face_max - face_min > 0.05)
 
@@ -121,13 +137,18 @@ test "native PMREM RoomEnvironment reflects non-uniformly on a metal sphere" {
   }
   let sphere = @core.Mesh::new(
     geometry=@geometries.SphereGeometry::new(
-      radius=1.0, width_segments=32.0, height_segments=16.0,
+      radius=1.0,
+      width_segments=32.0,
+      height_segments=16.0,
     ),
     material=@core.MaterialSlot::Single(chrome),
   )
   ignore(scene.add(sphere))
   let camera = @core.PerspectiveCamera::new(
-    fov=50.0, aspect=1.0, near=0.1, far=100.0,
+    fov=50.0,
+    aspect=1.0,
+    near=0.1,
+    far=100.0,
   )
   camera.position.z = 3.0
   camera.look_at(@math.Vector3::new(0.0, 0.0, 0.0))
@@ -146,8 +167,12 @@ test "native PMREM RoomEnvironment reflects non-uniformly on a metal sphere" {
       let dy = (y - 32).to_double()
       if dx * dx + dy * dy < 400.0 {
         let r = px.get((y * 64 + x) * 4)
-        if r < mn { mn = r }
-        if r > mx { mx = r }
+        if r < mn {
+          mn = r
+        }
+        if r > mx {
+          mx = r
+        }
         sum += r
         n += 1
       }
@@ -167,7 +192,7 @@ test "native PMREM RoomEnvironment reflects non-uniformly on a metal sphere" {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native RenderPipeline pass and bloom output is not black" {
   let (renderer, exec) = pmrem_test_renderer()
   defer exec.destroy()
@@ -188,12 +213,15 @@ test "native RenderPipeline pass and bloom output is not black" {
     None => abort("smoke: material has no color")
   }
   let mesh = @core.Mesh::new(
-    geometry=geometry,
+    geometry~,
     material=@core.MaterialSlot::Single(material),
   )
   ignore(scene.add(mesh))
   let camera = @core.PerspectiveCamera::new(
-    fov=60.0, aspect=1.0, near=0.1, far=100.0,
+    fov=60.0,
+    aspect=1.0,
+    near=0.1,
+    far=100.0,
   )
   camera.position.z = 3.0
   camera.look_at(@math.Vector3::new(0.0, 0.0, 0.0))
@@ -218,7 +246,9 @@ test "native RenderPipeline pass and bloom output is not black" {
   for y in 0..<64 {
     for x in 0..<12 {
       let r = px.get((y * 64 + x) * 4)
-      if r > bleed { bleed = r }
+      if r > bleed {
+        bleed = r
+      }
     }
   }
   assert_true(bleed > 0.0)

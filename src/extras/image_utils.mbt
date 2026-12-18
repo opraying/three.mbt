@@ -16,7 +16,7 @@ pub fn ImageUtils::get_data_url(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn image_utils_srgb_to_linear(
   image : @core.JsValue,
   srgb_to_linear : (Double) -> Double,
@@ -66,7 +66,7 @@ pub fn ImageUtils::srgb_to_linear(image : @core.JsValue) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn image_utils_srgb_to_linear(
   image : @core.JsValue,
   srgb_to_linear : (Double) -> Double,
@@ -78,11 +78,13 @@ fn image_utils_srgb_to_linear(
     @core.JsValue::ObjV(m) =>
       match m.get("data") {
         Some(@core.JsValue::ArrV(data)) => {
-          let converted : Array[@core.JsValue] = data.map(e =>
+          let converted : Array[@core.JsValue] = data.map(e => {
             match e {
               @core.JsValue::NumV(v) =>
                 if v == v.trunc() && v >= 0.0 && v <= 255.0 {
-                  @core.JsValue::NumV((srgb_to_linear(v / 255.0) * 255.0).floor())
+                  @core.JsValue::NumV(
+                    (srgb_to_linear(v / 255.0) * 255.0).floor(),
+                  )
                 } else {
                   // Float32Array storage rounding, as in JS.
                   @core.JsValue::NumV(
@@ -91,7 +93,7 @@ fn image_utils_srgb_to_linear(
                 }
               other => other
             }
-          )
+          })
           let obj : Map[String, @core.JsValue] = Map([])
           obj["data"] = @core.JsValue::ArrV(converted)
           match m.get("width") {

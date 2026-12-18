@@ -3,15 +3,15 @@
 // diff/addons/tsl/a5/camera_utils/upstream.mjs by compare.sh; on its own it checks one case.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn camera_utils_diff_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.CAMERA_UTILS_DIFF === '1'"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn camera_utils_line(values : FixedArray[Double]) -> String = "(v) => JSON.stringify(Array.from(v))"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn camera_utils_case(
   camera : @core.Object3D,
   corners : Array[Double],
@@ -34,7 +34,7 @@ fn camera_utils_case(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn camera_utils_cases() -> Array[String] {
   let lines = []
   let corner_sets = [
@@ -67,7 +67,7 @@ fn camera_utils_cases() -> Array[String] {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "frameCorners matches upstream (CAMERA_UTILS_DIFF=1 prints the cases)" {
   let lines = camera_utils_cases()
   if camera_utils_diff_enabled() {

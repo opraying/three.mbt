@@ -631,7 +631,7 @@ fn node_material_slot_value(node : Node?) -> MaterialPropertyValue {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn node_material_js_string(x : Double) -> String = "(x) => String(x)"
 
 ///|
@@ -1491,17 +1491,17 @@ fn NodeMaterial::to_json_input_nodes(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn node_material_json_parse(text : String) -> @core.JsValue = "(t) => JSON.parse(t)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn node_material_js_keys(
   value : @core.JsValue,
 ) -> FixedArray[String] = "(v) => Object.keys(v)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn node_material_js_type_of(value : @core.JsValue) -> String = "(v) => v === null ? 'null' : Array.isArray(v) ? 'array' : typeof v"
 
 ///|
@@ -2350,17 +2350,17 @@ pub let node_material_optional_fields : Array[String] = [
 ]
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _node_material_box_store : Array[NodeMaterial] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for NodeMaterial with fn js_box(self : NodeMaterial) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_node_material_box_store, self, "NodeMaterial")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsUnbox for NodeMaterial with fn js_unbox(v : @core.JsValue) -> NodeMaterial {
   @core.jsbox_unwrap_value(_node_material_box_store, v)
 }

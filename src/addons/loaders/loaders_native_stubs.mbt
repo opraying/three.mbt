@@ -6,12 +6,11 @@
 /// on native: wraps the bufferView bytes in a blob value and
 /// registers them in the loaders blob registry, so the ImageLoader
 /// path resolves the returned `blob:three-<n>` URL like any other.
-#cfg(target = "native")
+#cfg(target="native")
 fn gltf_create_object_url(buffer : JsValue, mime_type : JsValue) -> String {
   let bytes = gltf_native_buffer_bytes(buffer)
   let blob : Map[String, JsValue] = Map([])
-  blob["__bytes"] =
-    JsValue::ArrV(bytes.map(b => JsValue::NumV(b.to_double())))
+  blob["__bytes"] = JsValue::ArrV(bytes.map(b => JsValue::NumV(b.to_double())))
   blob["type"] = mime_type
   @base_loaders.js_create_object_url(JsValue::ObjV(blob))
 }
@@ -26,7 +25,7 @@ fn gltf_create_object_url(buffer : JsValue, mime_type : JsValue) -> String {
 // those regexps accept (see `hdr_match`); `HdrRegExp.handle` carries
 // the pattern string, and a match is `ArrV([full, group1, ...])` or
 // `Null`, mirroring JS `String.match` results.
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_native_is_space(c : Char) -> Bool {
   c == ' ' ||
   c == '\t' ||
@@ -41,13 +40,13 @@ fn hdr_native_is_space(c : Char) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_native_is_digit(c : Char) -> Bool {
   c >= '0' && c <= '9'
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_native_from_chars(
   cs : Array[Char],
   start : Int32,
@@ -63,13 +62,13 @@ fn hdr_native_from_chars(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_native_match_array(groups : Array[String]) -> @core.JsValue {
   @core.JsValue::ArrV(groups.map(g => @core.JsValue::StrV(g)))
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_native_at_keyword(cs : Array[Char], i : Int32, keyword : String) -> Bool {
   let ks : Array[Char] = keyword.iter().collect()
   if i < 0 || i + ks.length() > cs.length() {
@@ -87,7 +86,7 @@ fn hdr_native_at_keyword(cs : Array[Char], i : Int32, keyword : String) -> Bool 
 
 ///|
 /// `^#\?(\S+)` (no end anchor upstream).
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_native_match_magic(cs : Array[Char]) -> @core.JsValue {
   if cs.length() >= 2 && cs[0] == '#' && cs[1] == '?' {
     let mut j = 2
@@ -106,7 +105,7 @@ fn hdr_native_match_magic(cs : Array[Char]) -> @core.JsValue {
 
 ///|
 /// `^\s*KEYWORD\s*=\s*(\d+(\.\d+)?)\s*$` for GAMMA / EXPOSURE.
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_native_match_keyword_number(
   cs : Array[Char],
   keyword : String,
@@ -166,7 +165,7 @@ fn hdr_native_match_keyword_number(
 
 ///|
 /// `^\s*FORMAT=(\S+)\s*$` (no whitespace allowed around `=` upstream).
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_native_match_format(cs : Array[Char]) -> @core.JsValue {
   let mut i = 0
   while i < cs.length() && hdr_native_is_space(cs[i]) {
@@ -202,7 +201,7 @@ fn hdr_native_match_format(cs : Array[Char]) -> @core.JsValue {
 /// `-Y ... +X ...` orientation, so every other RGBE orientation
 /// (flipped/rotated) fails with "missing image size specifier" as
 /// upstream. Group 1 is the height, group 2 the width.
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_native_match_dimensions(cs : Array[Char]) -> @core.JsValue {
   let mut i = 0
   while i < cs.length() && hdr_native_is_space(cs[i]) {
@@ -264,13 +263,13 @@ fn hdr_native_match_dimensions(cs : Array[Char]) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn HdrRegExp::new(source : String) -> HdrRegExp {
   { handle: @core.JsValue::StrV(source), }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_match(line : String, re : HdrRegExp) -> @core.JsValue {
   let pattern = match re.handle {
     @core.JsValue::StrV(s) => s
@@ -293,7 +292,7 @@ fn hdr_match(line : String, re : HdrRegExp) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_match_group(m : @core.JsValue, i : Int32) -> String {
   match m {
     @core.JsValue::ArrV(a) =>
@@ -310,7 +309,7 @@ fn hdr_match_group(m : @core.JsValue, i : Int32) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_index_of_newline(s : String) -> Int32 {
   let cs : Array[Char] = s.iter().collect()
   let mut i = 0
@@ -324,7 +323,7 @@ fn hdr_index_of_newline(s : String) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_slice(s : String, start : Int32, end : Int32) -> String {
   let cs : Array[Char] = s.iter().collect()
   let len = cs.length()
@@ -348,14 +347,14 @@ fn hdr_slice(s : String, start : Int32, end : Int32) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_string_length(s : String) -> Int32 {
   let cs : Array[Char] = s.iter().collect()
   cs.length()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_char_at0(s : String) -> String {
   let cs : Array[Char] = s.iter().collect()
   if cs.is_empty() {
@@ -367,7 +366,7 @@ fn hdr_char_at0(s : String) -> String {
 
 ///|
 /// JS `parseFloat`: longest valid decimal prefix, `NaN` when none.
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_parse_float(s : String) -> Double {
   let cs : Array[Char] = s.iter().collect()
   let len = cs.length()
@@ -450,7 +449,7 @@ fn hdr_parse_float(s : String) -> Double {
 
 ///|
 /// JS `parseInt(s, 10)`: optional sign then decimal digits prefix.
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_parse_int(s : String) -> Double {
   let cs : Array[Char] = s.iter().collect()
   let len = cs.length()
@@ -482,7 +481,7 @@ fn hdr_parse_int(s : String) -> Double {
 ///|
 /// One byte per char, clamped to the buffer like JS
 /// `buffer.subarray(p, p + n)` (negative indices count from the end).
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_chunk_string(buffer : @core.TypedArray, p : Int32, n : Int32) -> String {
   let byte_length = buffer.byte_length()
   let mut start = if p < 0 { byte_length + p } else { p }
@@ -500,26 +499,26 @@ fn hdr_chunk_string(buffer : @core.TypedArray, p : Int32, n : Int32) -> String {
   let b = StringBuilder()
   let mut i = start
   while i < end {
-    b.write_char(Char::from_int(buffer.get_int(i)))
+    b.write_char(buffer.get_int(i).unsafe_to_char())
     i += 1
   }
   b.to_string()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_throw_error(message : String) -> Unit {
   abort(message)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_math_pow(x : Double, y : Double) -> Double {
   @cmath.pow(x, y)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_math_min(x : Double, y : Double) -> Double {
   if x != x || y != y {
     0.0 / 0.0
@@ -533,7 +532,7 @@ fn hdr_math_min(x : Double, y : Double) -> Double {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_tex_extra(
   header : String,
   gamma : Double,
@@ -547,7 +546,7 @@ fn hdr_tex_extra(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_new_typed_array(name : String, length : Double) -> @core.TypedArray {
   @core.TypedArray::new_by_name(name, length.to_int())
 }
@@ -555,7 +554,7 @@ fn hdr_new_typed_array(name : String, length : Double) -> @core.TypedArray {
 ///|
 /// `new Uint8Array(buffer)`: a native `ArrayBuffer` boxes to
 /// `ArrV` of byte numbers and a typed array to `TaV`.
-#cfg(target = "native")
+#cfg(target="native")
 fn hdr_new_uint8(buffer : @core.JsValue) -> @core.TypedArray {
   match buffer {
     @core.JsValue::TaV(ta) =>
@@ -579,251 +578,234 @@ fn hdr_new_uint8(buffer : @core.JsValue) -> @core.TypedArray {
 }
 
 ///|
-#cfg(target = "native")
-fn hdr_test_try(f : () -> Unit) -> String {
-  try {
-    f()
-    "ok"
-  } catch {
-    e => "Error: " + e.to_string()
-  }
-}
-
-///|
-#cfg(target = "native")
-fn hdr_test_get(o : @core.JsValue, k : String) -> @core.JsValue {
-  o.get(k)
-}
-
-///|
 // The KTX2 loader twins (`ktx2_console_warn` etc., including the
 // task-cache WeakMap) live in `ktx2_native_helpers.mbt`. The
 // Basis-only helper there (`ktx2_create_object_url`) aborts with a
 // Basis-specific message: Basis transcoding stays JS/wasm-only.
 
 ///|
-#cfg(target = "native")
-fn rgbe_console_warn(message : String) -> Unit {
+#cfg(target="native")
+fn rgbe_console_warn(_message : String) -> Unit {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn UhdrDataView::new(
-  buffer : @core.ArrayBuffer,
-  offset : Int32,
-  length : Int32,
+  _buffer : @core.ArrayBuffer,
+  _offset : Int32,
+  _length : Int32,
 ) -> UhdrDataView {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn UhdrDataView::get_uint32(
-  self : UhdrDataView,
-  offset : Int32,
-  little_endian : Bool,
+  _self : UhdrDataView,
+  _offset : Int32,
+  _little_endian : Bool,
 ) -> Double {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn UhdrDataView::get_int32(
-  self : UhdrDataView,
-  offset : Int32,
-  little_endian : Bool,
+  _self : UhdrDataView,
+  _offset : Int32,
+  _little_endian : Bool,
 ) -> Double {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
-fn UhdrDataView::get_uint8(self : UhdrDataView, offset : Int32) -> Int32 {
+#cfg(target="native")
+fn UhdrDataView::get_uint8(_self : UhdrDataView, _offset : Int32) -> Int32 {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn UhdrDataView::get_uint32_default(
-  self : UhdrDataView,
-  offset : Int32,
+  _self : UhdrDataView,
+  _offset : Int32,
 ) -> Double {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
-fn uhdr_text_decode(bytes : @core.TypedArray) -> String {
+#cfg(target="native")
+fn uhdr_text_decode(_bytes : @core.TypedArray) -> String {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn uhdr_uint8_view(
-  buffer : @core.JsValue,
-  offset : Double,
-  length : Double,
+  _buffer : @core.JsValue,
+  _offset : Double,
+  _length : Double,
 ) -> @core.TypedArray {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
-fn uhdr_new_uint8(buffer : @core.JsValue) -> @core.TypedArray {
+#cfg(target="native")
+fn uhdr_new_uint8(_buffer : @core.JsValue) -> @core.TypedArray {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
-fn uhdr_throw_error(message : @core.JsValue) -> Unit {
+#cfg(target="native")
+fn uhdr_throw_error(_message : @core.JsValue) -> Unit {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
-fn uhdr_console_error(error : @core.JsValue) -> Unit {
+#cfg(target="native")
+fn uhdr_console_error(_error : @core.JsValue) -> Unit {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
-fn uhdr_math_pow(x : Double, y : Double) -> Double {
+#cfg(target="native")
+fn uhdr_math_pow(_x : Double, _y : Double) -> Double {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
-fn uhdr_math_log2(x : Double) -> Double {
+#cfg(target="native")
+fn uhdr_math_log2(_x : Double) -> Double {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
-fn uhdr_math_min(x : Double, y : Double) -> Double {
+#cfg(target="native")
+fn uhdr_math_min(_x : Double, _y : Double) -> Double {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
-fn uhdr_math_max(x : Double, y : Double) -> Double {
+#cfg(target="native")
+fn uhdr_math_max(_x : Double, _y : Double) -> Double {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
-fn uhdr_to_int32(value : Double) -> Int32 {
+#cfg(target="native")
+fn uhdr_to_int32(_value : Double) -> Int32 {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
-fn uhdr_parse_xml(text : String) -> @core.JsValue {
+#cfg(target="native")
+fn uhdr_parse_xml(_text : String) -> @core.JsValue {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
-fn uhdr_first_element(doc : @core.JsValue, tag : String) -> @core.JsValue {
+#cfg(target="native")
+fn uhdr_first_element(_doc : @core.JsValue, _tag : String) -> @core.JsValue {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
-fn uhdr_get_attribute(node : @core.JsValue, name : String) -> @core.JsValue {
+#cfg(target="native")
+fn uhdr_get_attribute(_node : @core.JsValue, _name : String) -> @core.JsValue {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
-fn uhdr_parse_float_or(value : @core.JsValue, fallback : Double) -> Double {
+#cfg(target="native")
+fn uhdr_parse_float_or(_value : @core.JsValue, _fallback : Double) -> Double {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
-fn uhdr_parse_float_offset(value : @core.JsValue) -> Double {
+#cfg(target="native")
+fn uhdr_parse_float_offset(_value : @core.JsValue) -> Double {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
-fn uhdr_truthy(value : @core.JsValue) -> Bool {
+#cfg(target="native")
+fn uhdr_truthy(_value : @core.JsValue) -> Bool {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
-fn uhdr_is_string_true(value : @core.JsValue) -> Bool {
+#cfg(target="native")
+fn uhdr_is_string_true(_value : @core.JsValue) -> Bool {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn uhdr_decode_images(
-  a : @core.TypedArray,
-  b : @core.TypedArray,
-  on_images : (@core.JsValue, @core.JsValue) -> Unit,
-  on_catch : (@core.JsValue) -> Unit,
+  _a : @core.TypedArray,
+  _b : @core.TypedArray,
+  _on_images : (@core.JsValue, @core.JsValue) -> Unit,
+  _on_catch : (@core.JsValue) -> Unit,
 ) -> Unit {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
-fn uhdr_number(o : @core.JsValue, key : String) -> Double {
+#cfg(target="native")
+fn uhdr_number(_o : @core.JsValue, _key : String) -> Double {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn uhdr_create_canvas() -> @core.JsValue {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
-fn uhdr_get_context(canvas : @core.JsValue) -> @core.JsValue {
+#cfg(target="native")
+fn uhdr_get_context(_canvas : @core.JsValue) -> @core.JsValue {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
-fn uhdr_set_size(canvas : @core.JsValue, w : Double, h : Double) -> Unit {
+#cfg(target="native")
+fn uhdr_set_size(_canvas : @core.JsValue, _w : Double, _h : Double) -> Unit {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn uhdr_draw_image_scaled(
-  ctx : @core.JsValue,
-  image : @core.JsValue,
-  sw : Double,
-  sh : Double,
-  dw : Double,
-  dh : Double,
+  _ctx : @core.JsValue,
+  _image : @core.JsValue,
+  _sw : Double,
+  _sh : Double,
+  _dw : Double,
+  _dh : Double,
 ) -> Unit {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
-fn uhdr_draw_image(ctx : @core.JsValue, image : @core.JsValue) -> Unit {
+#cfg(target="native")
+fn uhdr_draw_image(_ctx : @core.JsValue, _image : @core.JsValue) -> Unit {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn uhdr_get_image_data(
-  ctx : @core.JsValue,
-  w : Double,
-  h : Double,
+  _ctx : @core.JsValue,
+  _w : Double,
+  _h : Double,
 ) -> @core.TypedArray {
   abort("three: this JS-interop helper has no native twin yet")
 }
 
 ///|
-#cfg(target = "native")
-fn uhdr_try(f : () -> Unit) -> @core.JsValue {
+#cfg(target="native")
+fn uhdr_try(_f : () -> Unit) -> @core.JsValue {
   abort("three: this JS-interop helper has no native twin yet")
 }

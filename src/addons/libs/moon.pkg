@@ -6,5 +6,5 @@ import {
 warnings = "-79"
 
 options(
-  "native-stub" : [ "zstddeclib.c" ],
+  "native-stub": [ "zstddeclib.c" ],
 )

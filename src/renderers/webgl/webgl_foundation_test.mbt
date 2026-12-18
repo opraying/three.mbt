@@ -1,7 +1,7 @@
 // Unit tests for the foundation helpers and the modules without GL calls.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "stable_sort_by keeps equal elements in order" {
   let items = [(3, "a"), (1, "b"), (3, "c"), (2, "d"), (1, "e"), (3, "f")]
   for _ in 0..<4 {
@@ -20,7 +20,7 @@ test "stable_sort_by keeps equal elements in order" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "WeakMap keys by identity" {
   let map : @webgl.WeakMap[@core.Material, Int32] = @webgl.WeakMap::new()
   let a = @core.MeshBasicMaterial::new()
@@ -34,7 +34,7 @@ test "WeakMap keys by identity" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "WebGLProperties records per object" {
   let properties = @webgl.WebGLProperties::new()
   let material = @core.MeshBasicMaterial::new()
@@ -53,7 +53,7 @@ test "WebGLProperties records per object" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "WebGLShaderCache counts stage users" {
   let cache = @webgl.WebGLShaderCache::new()
   let m1 = @core.ShaderMaterial::new()
@@ -82,7 +82,7 @@ test "WebGLShaderCache counts stage users" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "same_handle and js_try" {
   let gl = mock_gl()
   let a = gl.create_buffer()
@@ -95,11 +95,11 @@ test "same_handle and js_try" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn throw_js_error() -> Unit = "() => { throw new Error('boom'); }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "side tables" {
   let u = @core.Uniform::new(Null)
   debug_inspect(@webgl.uniform_needs_update(u), content="None")

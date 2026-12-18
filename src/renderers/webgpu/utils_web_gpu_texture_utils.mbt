@@ -2099,9 +2099,8 @@ fn _web_gpu_texture_utils_has_wrap_r(texture : @core.Texture) -> Bool {
 ///|
 #cfg(target="native")
 fn wgpu_try_js(f : () -> @core.JsValue) -> @core.JsValue {
-  f() catch {
-    _ => @core.JsValue::undefined()
-  }
+  // Native callbacks cannot raise.
+  f()
 }
 
 ///|

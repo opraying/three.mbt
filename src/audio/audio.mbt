@@ -488,17 +488,17 @@ impl @core.Object3DExtension for Audio with fn update_matrix_world(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _audio_box_store : Array[Audio] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for Audio with fn js_box(self : Audio) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_audio_box_store, self, "Audio")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsUnbox for Audio with fn js_unbox(v : @core.JsValue) -> Audio {
   @core.jsbox_unwrap_value(_audio_box_store, v)
 }

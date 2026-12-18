@@ -643,7 +643,7 @@ fn materialx_channel_index(c : String) -> Int32? {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn materialx_separate_channel(s : String) -> String = "(s) => s.replace( /^out/, '' ).toLowerCase()"
 
 ///|

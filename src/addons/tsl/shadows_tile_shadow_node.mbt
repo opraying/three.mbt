@@ -38,11 +38,11 @@ let _tile_shadow_node_look_target : @math.Vector3 = @math.Vector3::new(
 )
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn tile_shadow_node_js_and(a : Double, b : Double) -> Double = "(a, b) => a & b"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn tile_shadow_node_js_or(a : Double, b : Double) -> Double = "(a, b) => a | b"
 
 ///|
@@ -783,17 +783,21 @@ pub fn TileShadowNode::of(node : @nodes.Node) -> TileShadowNode? {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _tile_shadow_node_lw_light_box_store : Array[TileShadowNodeLwLight] = []
 
 ///|
-#cfg(target = "native")
-impl @core.JsBox for TileShadowNodeLwLight with fn js_box(self : TileShadowNodeLwLight) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_tile_shadow_node_lw_light_box_store, self, "TileShadowNodeLwLight")
+#cfg(target="native")
+impl @core.JsBox for TileShadowNodeLwLight with fn js_box(
+  self : TileShadowNodeLwLight,
+) -> @core.JsValue {
+  @core.jsbox_wrap_tagged(
+    _tile_shadow_node_lw_light_box_store, self, "TileShadowNodeLwLight",
+  )
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsUnbox for TileShadowNodeLwLight with fn js_unbox(v : @core.JsValue) -> TileShadowNodeLwLight {
   @core.jsbox_unwrap_value(_tile_shadow_node_lw_light_box_store, v)
 }

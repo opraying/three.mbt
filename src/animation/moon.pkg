@@ -2,5 +2,5 @@ import {
   "opraying/three/core",
   "opraying/three/math",
   "moonbitlang/core/double",
-  "moonbitlang/core/json" @json,
+  "moonbitlang/core/json",
 }

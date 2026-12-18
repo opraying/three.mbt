@@ -136,17 +136,19 @@ priv enum EnvironmentResource {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _debug_environment_box_store : Array[DebugEnvironment] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for DebugEnvironment with fn js_box(self : DebugEnvironment) -> @core.JsValue {
-  @core.jsbox_wrap_tagged(_debug_environment_box_store, self, "DebugEnvironment")
+  @core.jsbox_wrap_tagged(
+    _debug_environment_box_store, self, "DebugEnvironment",
+  )
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsUnbox for DebugEnvironment with fn js_unbox(v : @core.JsValue) -> DebugEnvironment {
   @core.jsbox_unwrap_value(_debug_environment_box_store, v)
 }

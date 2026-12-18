@@ -2,7 +2,7 @@
 // src/nodes/core_module_node_ids.mbt and tools/gen_module_node_ids.mjs).
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "the backend's module-level nodes are created as upstream creates them" {
   let mine = @nodes.module_node_ids_status().filter(fn(s) {
     s.3.has_prefix("src/renderers/webgpu/")

@@ -2037,7 +2037,7 @@ pub fn ArcballControls::rotate(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn arcball_state_json(
   far : Double,
   fov : Double,
@@ -2055,14 +2055,14 @@ extern "js" fn arcball_state_json(
 
 ///|
 /// `{ elements: [ ... ] }`, as `JSON.stringify` writes a `Matrix4`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn arcball_matrix_json(
   elements : FixedArray[Double],
 ) -> @core.JsValue = "(e) => ({ elements: Array.from(e) })"
 
 ///|
 /// `{ x, y, z }`, as `JSON.stringify` writes a `Vector3`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn arcball_vector_json(
   x : Double,
   y : Double,
@@ -2071,7 +2071,7 @@ extern "js" fn arcball_vector_json(
 
 ///|
 /// `JSON.stringify( undefined )`, which `copyState` writes for other cameras.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_undefined_string() -> String = "() => undefined"
 
 ///|
@@ -2579,16 +2579,16 @@ pub fn ArcballControls::update(self : ArcballControls) -> Unit {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_json_parse(text : String) -> @core.JsValue = "(s) => JSON.parse(s)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_loose_not_undefined(value : @core.JsValue) -> Bool = "(v) => v != undefined"
 
 ///|
 /// `array[ index ]` as a number.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_index_num(array : @core.JsValue, index : Int32) -> Double = "(a, i) => a[i]"
 
 ///|

@@ -1,35 +1,36 @@
 // renderers/common/ChainMap.js
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 #external
 priv type ChainMapWeakMap
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 priv struct ChainMapWeakMap {
   handle : @core.JsValue
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn chain_map_weak_map_new() -> ChainMapWeakMap = "() => new WeakMap()"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn chain_map_get(
   map : ChainMapWeakMap,
   key : @core.JsValue,
 ) -> @core.JsValue = "(m, k) => m.get(k)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn chain_map_has(
   map : ChainMapWeakMap,
   key : @core.JsValue,
 ) -> Bool = "(m, k) => m.has(k)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn chain_map_set(
   map : ChainMapWeakMap,
   key : @core.JsValue,
@@ -37,7 +38,7 @@ extern "js" fn chain_map_set(
 ) -> Unit = "(m, k, v) => { m.set(k, v); }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn chain_map_delete(
   map : ChainMapWeakMap,
   key : @core.JsValue,
@@ -77,7 +78,7 @@ fn[V] ChainMap::_get_weak_map(
 
 ///|
 /// `get( keys )`; `None` is `undefined`.
-#cfg(target = "js")
+#cfg(target="js")
 pub fn[V] ChainMap::get(self : ChainMap[V], keys : Array[@core.JsValue]) -> V? {
   let mut map = self._get_weak_map(keys)
   for i in 0..<(keys.length() - 1) {
@@ -97,7 +98,7 @@ pub fn[V] ChainMap::get(self : ChainMap[V], keys : Array[@core.JsValue]) -> V? {
 
 ///|
 /// `set( keys, value )`.
-#cfg(target = "js")
+#cfg(target="js")
 pub fn[V] ChainMap::set(
   self : ChainMap[V],
   keys : Array[@core.JsValue],
@@ -117,7 +118,7 @@ pub fn[V] ChainMap::set(
 
 ///|
 /// `delete( keys )`: whether an entry was removed.
-#cfg(target = "js")
+#cfg(target="js")
 pub fn[V] ChainMap::delete(
   self : ChainMap[V],
   keys : Array[@core.JsValue],
@@ -134,7 +135,7 @@ pub fn[V] ChainMap::delete(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn[V : @core.JsUnbox] ChainMap::get(
   self : ChainMap[V],
   keys : Array[@core.JsValue],
@@ -156,7 +157,7 @@ pub fn[V : @core.JsUnbox] ChainMap::get(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 pub fn[V : @core.JsBox] ChainMap::set(
   self : ChainMap[V],
   keys : Array[@core.JsValue],
@@ -175,8 +176,8 @@ pub fn[V : @core.JsBox] ChainMap::set(
 }
 
 ///|
-#cfg(target = "native")
-pub fn[V : @core.JsUnbox] ChainMap::delete(
+#cfg(target="native")
+pub fn[V] ChainMap::delete(
   self : ChainMap[V],
   keys : Array[@core.JsValue],
 ) -> Bool {

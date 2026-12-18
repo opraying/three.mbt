@@ -53,17 +53,17 @@ pub fn BundleGroup::set_needs_update(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _bundle_group_box_store : Array[BundleGroup] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for BundleGroup with fn js_box(self : BundleGroup) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_bundle_group_box_store, self, "BundleGroup")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsUnbox for BundleGroup with fn js_unbox(v : @core.JsValue) -> BundleGroup {
   @core.jsbox_unwrap_value(_bundle_group_box_store, v)
 }

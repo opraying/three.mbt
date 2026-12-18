@@ -5,7 +5,7 @@
 // through their programmatic APIs (update/rotate/pan/zoom).
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn nnum(v : @core.JsValue) -> Double {
   match v {
     @core.JsValue::NumV(n) => n
@@ -17,7 +17,7 @@ fn nnum(v : @core.JsValue) -> Double {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn nparse_num(s : String) -> Double {
   let cs : Array[Char] = s.iter().collect()
   let mut value = 0.0
@@ -33,11 +33,15 @@ fn nparse_num(s : String) -> Double {
     any = true
     idx += 1
   }
-  if !any { 0.0 / 0.0 } else { sign * value }
+  if !any {
+    0.0 / 0.0
+  } else {
+    sign * value
+  }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn njs_number_string(x : Double) -> String {
   if x != x {
     return "NaN"
@@ -56,13 +60,13 @@ fn njs_number_string(x : Double) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_undefined_string() -> String {
   "undefined"
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_json_parse(text : String) -> @core.JsValue {
   let ok = Ref(true)
   let parsed = @json.parse(text) catch {
@@ -79,7 +83,7 @@ fn js_json_parse(text : String) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_loose_not_undefined(value : @core.JsValue) -> Bool {
   match value {
     @core.JsValue::Undefined | @core.JsValue::Null => false
@@ -88,7 +92,7 @@ fn js_loose_not_undefined(value : @core.JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_index_num(array : @core.JsValue, index : Int32) -> Double {
   match array {
     @core.JsValue::ArrV(items) =>
@@ -103,85 +107,85 @@ fn js_index_num(array : @core.JsValue, index : Int32) -> Double {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_pow(x : Double, y : Double) -> Double {
   @cmath.pow(x, y)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_tan(x : Double) -> Double {
   @cmath.tan(x)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_atan(x : Double) -> Double {
   @cmath.atan2(x, 1.0)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_atan2(y : Double, x : Double) -> Double {
   @cmath.atan2(y, x)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_sin(x : Double) -> Double {
   @cmath.sin(x)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_cos(x : Double) -> Double {
   @cmath.cos(x)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_sqrt(x : Double) -> Double {
   x.sqrt()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_abs(x : Double) -> Double {
   x.abs()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_round(x : Double) -> Double {
   (x + 0.5).floor()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_is_finite(x : Double) -> Bool {
   x == x && x != 1.0 / 0.0 && x != -1.0 / 0.0
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_undefined_number() -> Double {
   0.0 / 0.0
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_number_truthy(x : Double) -> Bool {
   x != 0.0 && x == x
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ev_num(event : @core.JsValue, key : String) -> Double {
   nnum(event.get(key))
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn ev_bool(event : @core.JsValue, key : String) -> Bool {
   match event.get(key) {
     @core.JsValue::BoolV(b) => b
@@ -193,12 +197,8 @@ fn ev_bool(event : @core.JsValue, key : String) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
-fn ev_is(
-  event : @core.JsValue,
-  key : String,
-  value : String,
-) -> Bool {
+#cfg(target="native")
+fn ev_is(event : @core.JsValue, key : String, value : String) -> Bool {
   match event.get(key) {
     @core.JsValue::StrV(s) => s == value
     _ => false
@@ -206,7 +206,7 @@ fn ev_is(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_typeof_string(value : @core.JsValue) -> Bool {
   match value {
     @core.JsValue::StrV(_) => true
@@ -215,7 +215,7 @@ fn js_typeof_string(value : @core.JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn make_pointer_event(
   pointer_id : Double,
   page_x : Double,
@@ -229,7 +229,7 @@ fn make_pointer_event(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn make_wheel_event(
   client_x : Double,
   client_y : Double,
@@ -243,11 +243,11 @@ fn make_wheel_event(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _dom_listeners : Array[(@core.JsValue, String, Listener)] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn dom_add_event_listener_inner(
   target : @core.JsValue,
   type_ : String,
@@ -262,7 +262,7 @@ fn dom_add_event_listener_inner(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn dom_remove_event_listener_inner(
   target : @core.JsValue,
   type_ : String,
@@ -281,7 +281,7 @@ fn dom_remove_event_listener_inner(
 
 ///|
 /// Dispatch a synthetic/host event to listeners registered on `target`.
-#cfg(target = "native")
+#cfg(target="native")
 pub fn dom_dispatch_event(
   target : @core.JsValue,
   type_ : String,
@@ -299,7 +299,7 @@ pub fn dom_dispatch_event(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn dom_add_event_listener(
   target : @core.JsValue,
   type_ : String,
@@ -309,7 +309,7 @@ fn dom_add_event_listener(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn dom_remove_event_listener(
   target : @core.JsValue,
   type_ : String,
@@ -319,7 +319,7 @@ fn dom_remove_event_listener(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn dom_add_event_listener_not_passive(
   target : @core.JsValue,
   type_ : String,
@@ -329,7 +329,7 @@ fn dom_add_event_listener_not_passive(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn dom_add_event_listener_passive_capture(
   target : @core.JsValue,
   type_ : String,
@@ -339,7 +339,7 @@ fn dom_add_event_listener_passive_capture(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn dom_remove_event_listener_capture(
   target : @core.JsValue,
   type_ : String,
@@ -349,7 +349,7 @@ fn dom_remove_event_listener_capture(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn dom_remove_event_listener_passive_capture(
   target : @core.JsValue,
   type_ : String,
@@ -359,17 +359,17 @@ fn dom_remove_event_listener_passive_capture(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn dom_owner_document(element : @core.JsValue) -> @core.JsValue {
   element.get("ownerDocument")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _dom_window_obj : Ref[@core.JsValue?] = Ref(None)
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn dom_window() -> @core.JsValue {
   match _dom_window_obj.val {
     Some(w) => w
@@ -384,11 +384,11 @@ fn dom_window() -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _dom_document_obj : Ref[@core.JsValue?] = Ref(None)
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn dom_document() -> @core.JsValue {
   match _dom_document_obj.val {
     Some(d) => d
@@ -403,7 +403,7 @@ fn dom_document() -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn dom_set_pointer_capture(
   element : @core.JsValue,
   pointer_id : Double,
@@ -412,7 +412,7 @@ fn dom_set_pointer_capture(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn dom_release_pointer_capture(
   element : @core.JsValue,
   _pointer_id : Double,
@@ -421,7 +421,7 @@ fn dom_release_pointer_capture(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn dom_get_bounding_client_rect(element : @core.JsValue) -> @core.JsValue {
   let width = match element.get("width") {
     @core.JsValue::NumV(v) => v
@@ -450,12 +450,8 @@ fn dom_get_bounding_client_rect(element : @core.JsValue) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
-fn dom_set_style(
-  element : @core.JsValue,
-  key : String,
-  value : String,
-) -> Unit {
+#cfg(target="native")
+fn dom_set_style(element : @core.JsValue, key : String, value : String) -> Unit {
   let style = element.get("style")
   match style {
     @core.JsValue::ObjV(_) => style.set(key, @core.JsValue::StrV(value))
@@ -468,13 +464,13 @@ fn dom_set_style(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn dom_focus(element : @core.JsValue) -> Unit {
   element.set("__focused", @core.JsValue::BoolV(true))
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn dom_request_pointer_lock(
   element : @core.JsValue,
   _unadjusted_movement : Bool,
@@ -484,30 +480,30 @@ fn dom_request_pointer_lock(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn dom_exit_pointer_lock(document : @core.JsValue) -> Unit {
   document.set("pointerLockElement", @core.JsValue::Null)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn performance_now() -> Double {
   @core.performance_now()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _raf_callbacks : Array[(Double, (Double) -> Unit)] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _raf_next_id : Ref[Double] = Ref(1.0)
 
 ///|
 /// Native rAF never fires on its own (host-driven rendering); callbacks
 /// are registered and ids returned, but only fire if the host drives
 /// them via `dom_dispatch_animation_frame` (documented divergence).
-#cfg(target = "native")
+#cfg(target="native")
 fn window_request_animation_frame(callback : (Double) -> Unit) -> Double {
   let id = _raf_next_id.val
   _raf_next_id.val = id + 1.0
@@ -516,7 +512,7 @@ fn window_request_animation_frame(callback : (Double) -> Unit) -> Double {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn dom_cancel_animation_frame_entry(id : Double) -> Unit {
   let mut i = 0
   while i < _raf_callbacks.length() {
@@ -529,35 +525,35 @@ fn dom_cancel_animation_frame_entry(id : Double) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn window_cancel_animation_frame(id : Double) -> Unit {
   dom_cancel_animation_frame_entry(id)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn global_cancel_animation_frame(id : Double) -> Unit {
   dom_cancel_animation_frame_entry(id)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _clipboard_text : Ref[String] = Ref("")
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn clipboard_write_text(text : String) -> Unit {
   _clipboard_text.val = text
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn clipboard_read_text(callback : (String) -> Unit) -> Unit {
   callback(_clipboard_text.val)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn orbit_default_keys() -> @core.JsValue {
   let obj : Map[String, @core.JsValue] = Map([])
   obj["LEFT"] = @core.JsValue::StrV("ArrowLeft")
@@ -568,7 +564,7 @@ fn orbit_default_keys() -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn trackball_default_keys() -> @core.JsValue {
   @core.JsValue::ArrV([
     @core.JsValue::StrV("KeyA"),
@@ -578,7 +574,7 @@ fn trackball_default_keys() -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_index(value : @core.JsValue, index : Int32) -> @core.JsValue {
   match value {
     @core.JsValue::ArrV(items) =>
@@ -593,33 +589,29 @@ fn js_index(value : @core.JsValue, index : Int32) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn trackball_pointer_ids(
   first : @core.JsValue,
   second : @core.JsValue,
 ) -> String {
-  njs_number_string(nnum(first.get("pointerId"))) + "," +
-    njs_number_string(nnum(second.get("pointerId")))
+  njs_number_string(nnum(first.get("pointerId"))) +
+  "," +
+  njs_number_string(nnum(second.get("pointerId")))
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn arcball_matrix_json(elements : FixedArray[Double]) -> @core.JsValue {
   let obj : Map[String, @core.JsValue] = Map([])
-  obj["elements"] =
-    @core.JsValue::ArrV(Array::from_fixed_array(elements).map(v =>
-      @core.JsValue::NumV(v)
-    ))
+  obj["elements"] = @core.JsValue::ArrV(
+    Array::from_fixed_array(elements).map(v => @core.JsValue::NumV(v)),
+  )
   @core.JsValue::ObjV(obj)
 }
 
 ///|
-#cfg(target = "native")
-fn arcball_vector_json(
-  x : Double,
-  y : Double,
-  z : Double,
-) -> @core.JsValue {
+#cfg(target="native")
+fn arcball_vector_json(x : Double, y : Double, z : Double) -> @core.JsValue {
   let obj : Map[String, @core.JsValue] = Map([])
   obj["x"] = @core.JsValue::NumV(x)
   obj["y"] = @core.JsValue::NumV(y)
@@ -628,7 +620,7 @@ fn arcball_vector_json(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn arcball_state_json(
   far : Double,
   fov : Double,

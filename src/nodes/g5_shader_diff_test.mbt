@@ -9,11 +9,11 @@
 // `fromMaterial`, JSON round trips and NodeMaterialObserver sequences.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g5_enabled() -> Bool = "() => typeof process !== 'undefined' && process.env.SHADER_DIFF === '1'"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g5_json_fixed(
   code : String,
   result : String,
@@ -24,7 +24,7 @@ extern "js" fn g5_json_fixed(
 ) -> String = "(code, result, vars, uniforms, codes, extra) => JSON.stringify({ code, result, vars, uniforms, codes, extra })"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_json(
   code : String,
   result : String,
@@ -44,19 +44,19 @@ fn g5_json(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g5_json_code(code : String) -> String = "(code) => JSON.stringify({ code })"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g5_json_code_result(code : String, result : String) -> String = "(code, result) => JSON.stringify({ code, result })"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g5_js_string(x : Double) -> String = "(x) => String(x)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_emit(name : String, record : String) -> Unit {
   if g5_enabled() {
     println("@@SHADER \{name} \{record}")
@@ -64,26 +64,26 @@ fn g5_emit(name : String, record : String) -> Unit {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 struct G5Builder {
   clip_distance : Bool
   recorded : Ref[(String, String, Array[String])?]
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G5Builder with fn class_name(_) {
   "G5Builder"
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G5Builder with fn get_ternary(_, _, c, a, b) {
   Some("select( \{b}, \{a}, \{c} )")
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G5Builder with fn generate_texture(
   _,
   _,
@@ -98,7 +98,7 @@ impl @nodes.NodeBuilderClass for G5Builder with fn generate_texture(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G5Builder with fn generate_texture_level(
   _,
   _,
@@ -113,7 +113,7 @@ impl @nodes.NodeBuilderClass for G5Builder with fn generate_texture_level(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G5Builder with fn generate_texture_bias(
   _,
   _,
@@ -129,7 +129,7 @@ impl @nodes.NodeBuilderClass for G5Builder with fn generate_texture_bias(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G5Builder with fn generate_texture_compare(
   _,
   _,
@@ -145,7 +145,7 @@ impl @nodes.NodeBuilderClass for G5Builder with fn generate_texture_compare(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G5Builder with fn generate_texture_load(
   _,
   _,
@@ -160,7 +160,7 @@ impl @nodes.NodeBuilderClass for G5Builder with fn generate_texture_load(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G5Builder with fn generate_texture_size(
   _,
   _,
@@ -172,55 +172,55 @@ impl @nodes.NodeBuilderClass for G5Builder with fn generate_texture_size(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G5Builder with fn get_output_struct_name(_, _) {
   "output"
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G5Builder with fn get_front_facing(_, _) {
   "frontFacing"
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G5Builder with fn get_frag_coord(_, _) {
   "fragCoord"
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G5Builder with fn get_frag_depth(_, _) {
   "fragDepth"
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G5Builder with fn get_instance_index(_, _) {
   "instanceIndex"
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G5Builder with fn get_vertex_index(_, _) {
   "vertexIndex"
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G5Builder with fn get_draw_index(_, _) {
   None
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G5Builder with fn get_clip_distance(_, _) {
   "clipDistances"
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G5Builder with fn enable_hardware_clipping(
   _,
   _,
@@ -230,7 +230,7 @@ impl @nodes.NodeBuilderClass for G5Builder with fn enable_hardware_clipping(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G5Builder with fn is_available(self, _, name) {
   if name == "clipDistance" {
     self.clip_distance
@@ -240,7 +240,7 @@ impl @nodes.NodeBuilderClass for G5Builder with fn is_available(self, _, name) {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G5Builder with fn build_function_code(
   _,
   b,
@@ -265,7 +265,7 @@ impl @nodes.NodeBuilderClass for G5Builder with fn build_function_code(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @nodes.NodeBuilderClass for G5Builder with fn build_code(self, b) {
   let mut code = ""
   let vars = []
@@ -283,7 +283,7 @@ impl @nodes.NodeBuilderClass for G5Builder with fn build_code(self, b) {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_attr(n : Int32, item_size : Int32) -> @core.GeometryAttribute {
   Buffer(
     @core.BufferAttribute::new(
@@ -294,7 +294,7 @@ fn g5_attr(n : Int32, item_size : Int32) -> @core.GeometryAttribute {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_geometry_of(
   n : Int32,
   attributes : Array[(String, Int32)],
@@ -307,7 +307,7 @@ fn g5_geometry_of(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let g5_geometry : @core.BufferGeometry = g5_geometry_of(24, [
   ("position", 3),
   ("normal", 3),
@@ -318,7 +318,7 @@ let g5_geometry : @core.BufferGeometry = g5_geometry_of(24, [
 ])
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_line2_geometry() -> @core.BufferGeometry {
   g5_geometry_of(8, [
     ("position", 3),
@@ -333,13 +333,13 @@ fn g5_line2_geometry() -> @core.BufferGeometry {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_line_geometry() -> @core.BufferGeometry {
   g5_geometry_of(4, [("position", 3), ("color", 3), ("lineDistance", 1)])
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_tex(name : String) -> @core.Texture {
   let t = @core.Texture::new()
   t.name = name
@@ -347,7 +347,7 @@ fn g5_tex(name : String) -> @core.Texture {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_cube(name : String) -> @core.Texture {
   let t = @core.CubeTexture::new()
   t.name = name
@@ -355,7 +355,7 @@ fn g5_cube(name : String) -> @core.Texture {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_skinned_mesh(material : @core.Material) -> @core.Object3D {
   let g = g5_geometry_of(24, [
     ("position", 3),
@@ -377,7 +377,7 @@ fn g5_skinned_mesh(material : @core.Material) -> @core.Object3D {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_morph_mesh(material : @core.Material) -> @core.Object3D {
   let g = g5_geometry_of(24, [
     ("position", 3),
@@ -392,7 +392,7 @@ fn g5_morph_mesh(material : @core.Material) -> @core.Object3D {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_instanced_mesh(material : @core.Material) -> @core.Object3D {
   let mesh = @core.InstancedMesh::new(
     geometry=g5_geometry,
@@ -404,7 +404,7 @@ fn g5_instanced_mesh(material : @core.Material) -> @core.Object3D {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_batched_mesh(material : @core.Material) -> @core.Object3D {
   let mesh = @core.BatchedMesh::new(
     2,
@@ -418,6 +418,7 @@ fn g5_batched_mesh(material : @core.Material) -> @core.Object3D {
 }
 
 ///|
+#cfg(target="js")
 priv struct G5Options {
   lights : (() -> Array[@core.Object3D])?
   fog : Bool
@@ -434,7 +435,7 @@ priv struct G5Options {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_options() -> G5Options {
   {
     lights: None,
@@ -453,6 +454,7 @@ fn g5_options() -> G5Options {
 }
 
 ///|
+#cfg(target="js")
 priv struct G5Scenario {
   name : String
   material : () -> @core.Material
@@ -460,7 +462,7 @@ priv struct G5Scenario {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_set(
   make : () -> @core.Material,
   f : (@core.Material) -> Unit,
@@ -473,13 +475,13 @@ fn g5_set(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_nm(m : @core.Material) -> @nodes.NodeMaterial {
   @nodes.NodeMaterial::of(m).unwrap()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_scenarios() -> Array[G5Scenario] {
   let s : Array[G5Scenario] = []
   let add = fn(
@@ -1019,7 +1021,7 @@ fn g5_scenarios() -> Array[G5Scenario] {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g5 material scenarios run (compared with upstream by run.mjs)" {
   g3_lit_register_light_nodes()
   for scenario in g5_scenarios() {
@@ -1135,7 +1137,7 @@ test "g5 material scenarios run (compared with upstream by run.mjs)" {
 // Cache keys, properties, copy, fromMaterial, JSON round trips
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let g5_classes : Array[String] = [
   "NodeMaterial", "LineBasicNodeMaterial", "LineDashedNodeMaterial", "Line2NodeMaterial",
   "MeshNormalNodeMaterial", "MeshBasicNodeMaterial", "MeshLambertNodeMaterial", "MeshPhongNodeMaterial",
@@ -1145,13 +1147,13 @@ let g5_classes : Array[String] = [
 ]
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_new(class_ : String) -> @core.Material {
   @nodes.node_materials().get(class_).unwrap()()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_bool(b : Bool) -> String {
   if b {
     "true"
@@ -1162,7 +1164,7 @@ fn g5_bool(b : Bool) -> String {
 
 ///|
 /// `show( m[ p ] )` of upstream_g5.mjs.
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_show(m : @core.Material, p : String) -> String {
   match p {
     "type" => m.type_
@@ -1193,7 +1195,7 @@ fn g5_show(m : @core.Material, p : String) -> String {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let g5_props : Array[String] = [
   "type", "lights", "fog", "transparent", "side", "depthTest", "depthWrite", "blending",
   "vertexColors", "alphaToCoverage", "sizeAttenuation", "worldUnits", "dashed", "dashOffset",
@@ -1204,21 +1206,21 @@ let g5_props : Array[String] = [
 ]
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_show_props(m : @core.Material, props : Array[String]) -> String {
   props.map(fn(p) { p + "=" + g5_show(m, p) }).join(",")
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g5_user_data_json(v : @core.JsValue) -> String = "(v) => JSON.stringify(v)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn g5_user_data() -> @core.JsValue = "() => ({ a: 1, b: [ 2 ] })"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g5 key, property and copy records" {
   for c in g5_classes {
     let a = g5_new(c)
@@ -1346,7 +1348,7 @@ test "g5 key, property and copy records" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g5 fromMaterial records" {
   let library = @nodes.NodeLibrary::new()
   for entry in @nodes.standard_node_material_library() {
@@ -1404,6 +1406,7 @@ test "g5 fromMaterial records" {
 // NodeMaterialObserver.needsRefresh sequences
 
 ///|
+#cfg(target="js")
 priv struct G5ObserverEnv {
   renderer : @nodes.Renderer
   material : @core.Material
@@ -1416,7 +1419,7 @@ priv struct G5ObserverEnv {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_scene_of(o : @core.Object3D) -> @core.Scene {
   match o.kind {
     Scene(s) => s
@@ -1425,13 +1428,13 @@ fn g5_scene_of(o : @core.Object3D) -> @core.Scene {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_box() -> @core.BufferGeometry {
   @geometries.BoxGeometry::new()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_observer_run(
   name : String,
   make_material : () -> @core.Material,
@@ -1496,7 +1499,7 @@ fn g5_observer_run(
 
 ///|
 /// `renderObject.getMaterialCacheKey()` of a box mesh with `material`.
-#cfg(target = "js")
+#cfg(target="js")
 fn g5_material_key(material : @core.Material) -> String {
   let renderer = @nodes.Renderer::foundation_stub()
   renderer._bindings = None
@@ -1524,7 +1527,7 @@ fn g5_material_key(material : @core.Material) -> String {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g5 material cache keys" {
   for c in g5_classes {
     if c == "MeshSSSNodeMaterial" {
@@ -1571,7 +1574,7 @@ test "g5 material cache keys" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "g5 observer sequences" {
   let same : ((G5ObserverEnv) -> Unit)? = None
   let step = fn(f : (G5ObserverEnv) -> Unit) -> ((G5ObserverEnv) -> Unit)? {
@@ -1844,13 +1847,7 @@ test "g5 observer sequences" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 impl @core.JsBox for G5Builder with fn js_box(self : G5Builder) -> @core.JsValue {
   @core.JsValue::of(self)
-}
-
-///|
-#cfg(target = "js")
-impl @core.JsUnbox for G5Builder with fn js_unbox(v : @core.JsValue) -> G5Builder {
-  v.cast()
 }

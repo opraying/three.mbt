@@ -33,7 +33,7 @@
 
 ///|
 /// JS truthiness for the values `create_geometry` inspects.
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_truthy(value : JsValue) -> Bool {
   match value {
     JsValue::Undefined | JsValue::Null => false
@@ -45,7 +45,7 @@ fn draco_truthy(value : JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_is_float32_array(array : JsValue) -> Bool {
   match array {
     JsValue::TaV(ta) => ta.type_name() == "Float32Array"
@@ -54,31 +54,31 @@ fn draco_is_float32_array(array : JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_console_warn(message : String) -> Unit {
   eprintln(message)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_console_log(message : String, value : JsValue) -> Unit {
   eprintln(message + " " + gltf_string(value))
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_worker_terminate(worker : DracoJsWorker) -> Unit {
   ignore(worker)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_revoke_object_url(url : String) -> Unit {
   ignore(url)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_task_config(
   attribute_ids : JsValue,
   attribute_types : JsValue,
@@ -96,7 +96,7 @@ fn draco_task_config(
 ///|
 /// The native decoder needs no library download or worker: the init
 /// promise is already resolved.
-#cfg(target = "native")
+#cfg(target="native")
 fn DRACOLoader::init_decoder(self : DRACOLoader) -> @utils.AddonPromise {
   ignore(self)
   @utils.AddonPromise::resolve_undefined()
@@ -106,7 +106,7 @@ fn DRACOLoader::init_decoder(self : DRACOLoader) -> @utils.AddonPromise {
 /// Native `decodeGeometry`: decode in-process and resolve with the same
 /// `{ geometry }` message shape the JS worker posts, so the shared
 /// `create_geometry` conversion applies unchanged.
-#cfg(target = "native")
+#cfg(target="native")
 fn DRACOLoader::decode_geometry(
   self : DRACOLoader,
   buffer : JsValue,
@@ -126,9 +126,9 @@ fn DRACOLoader::decode_geometry(
         Ok(geometry_data) => {
           let message : Map[String, JsValue] = Map([])
           message["geometry"] = geometry_data
-          @utils.AddonPromise::resolve(JsValue::ObjV(message)).then_((m : JsValue) =>
-            self.create_geometry(m.get("geometry"))
-          )
+          @utils.AddonPromise::resolve(JsValue::ObjV(message)).then_((
+            m : JsValue,
+          ) => self.create_geometry(m.get("geometry")))
         }
       }
   }
@@ -139,7 +139,7 @@ fn DRACOLoader::decode_geometry(
 // LEB128 varints, and LSB-first bit segments for tagged symbol coding).
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 priv struct DracoRd {
   data : Array[Int32]
   mut pos : Int32
@@ -149,26 +149,29 @@ priv struct DracoRd {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn DracoRd::remaining(self : DracoRd) -> Int32 {
   self.data.length() - self.pos
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn DracoRd::fail(self : DracoRd, msg : String) -> Unit {
   self.err = msg
 }
 
 ///|
-#cfg(target = "native")
-fn DracoRd::version_at_least(self : DracoRd, major : Int32, minor : Int32) -> Bool {
-  self.ver_major > major ||
-  (self.ver_major == major && self.ver_minor >= minor)
+#cfg(target="native")
+fn DracoRd::version_at_least(
+  self : DracoRd,
+  major : Int32,
+  minor : Int32,
+) -> Bool {
+  self.ver_major > major || (self.ver_major == major && self.ver_minor >= minor)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn DracoRd::read_byte(self : DracoRd) -> Int32? {
   if self.pos < 0 || self.pos >= self.data.length() {
     self.fail("Failed to parse Draco header.")
@@ -180,7 +183,7 @@ fn DracoRd::read_byte(self : DracoRd) -> Int32? {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn DracoRd::read_bytes(self : DracoRd, count : Int32) -> Array[Int32]? {
   if count < 0 || self.pos + count > self.data.length() {
     self.fail("Failed to parse Draco header.")
@@ -197,7 +200,7 @@ fn DracoRd::read_bytes(self : DracoRd, count : Int32) -> Array[Int32]? {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn DracoRd::read_u16(self : DracoRd) -> Int32? {
   match self.read_bytes(2) {
     Some(b) => Some(b[0] | (b[1] << 8))
@@ -206,7 +209,7 @@ fn DracoRd::read_u16(self : DracoRd) -> Int32? {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn DracoRd::read_u32(self : DracoRd) -> Int64? {
   match self.read_bytes(4) {
     Some(b) =>
@@ -221,7 +224,7 @@ fn DracoRd::read_u32(self : DracoRd) -> Int64? {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn DracoRd::read_i32(self : DracoRd) -> Int64? {
   match self.read_u32() {
     Some(v) => Some(draco_sign32(v))
@@ -230,7 +233,7 @@ fn DracoRd::read_i32(self : DracoRd) -> Int64? {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn DracoRd::read_u64(self : DracoRd) -> Int64? {
   match self.read_bytes(8) {
     Some(b) => {
@@ -249,7 +252,7 @@ fn DracoRd::read_u64(self : DracoRd) -> Int64? {
 ///|
 /// LEB128 varint (upstream `DecodeVarintUnsigned`): least significant
 /// 7-bit group first, continuation bit 0x80, at most `max_bytes` bytes.
-#cfg(target = "native")
+#cfg(target="native")
 fn DracoRd::read_varint(self : DracoRd, max_bytes : Int32) -> Int64? {
   let mut result = 0L
   let mut shift = 0
@@ -275,7 +278,7 @@ fn DracoRd::read_varint(self : DracoRd, max_bytes : Int32) -> Int64? {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn DracoRd::read_varint32(self : DracoRd) -> Int64? {
   match self.read_varint(5) {
     Some(v) => Some(v & 4294967295L)
@@ -284,28 +287,32 @@ fn DracoRd::read_varint32(self : DracoRd) -> Int64? {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn DracoRd::read_varint64(self : DracoRd) -> Int64? {
   self.read_varint(10)
 }
 
 ///|
 /// Wrap an unsigned 32-bit pattern into the signed `Int32` range.
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_sign32(v : Int64) -> Int64 {
   let m = v & 4294967295L
-  if m >= 2147483648L { m - 4294967296L } else { m }
+  if m >= 2147483648L {
+    m - 4294967296L
+  } else {
+    m
+  }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_mask32(v : Int64) -> Int64 {
   v & 4294967295L
 }
 
 ///|
 /// Exact power of two as a double (arguments here stay within +-1074).
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_pow2(e : Int32) -> Double {
   let mut value = 1.0
   let mut k = if e < 0 { -e } else { e }
@@ -318,7 +325,7 @@ fn draco_pow2(e : Int32) -> Double {
 
 ///|
 /// Float32 bits (as an unsigned 32-bit pattern in `Int64`) to double.
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_f32_from_bits(bits : Int64) -> Double {
   let sign = if (bits & 2147483648L) != 0L { -1.0 } else { 1.0 }
   let exp = ((bits >> 23) & 255L).to_int()
@@ -338,13 +345,13 @@ fn draco_f32_from_bits(bits : Int64) -> Double {
 
 ///|
 /// Round a double to float32 precision (upstream computes in `float`).
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_f32(x : Double) -> Double {
   Float::from_double(x).to_double()
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn DracoRd::read_f32(self : DracoRd) -> Double? {
   match self.read_u32() {
     Some(bits) => Some(draco_f32_from_bits(bits))
@@ -353,7 +360,7 @@ fn DracoRd::read_f32(self : DracoRd) -> Double? {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn DracoRd::read_f64(self : DracoRd) -> Double? {
   match self.read_bytes(8) {
     Some(b) => {
@@ -376,7 +383,7 @@ fn DracoRd::read_f64(self : DracoRd) -> Double? {
 // `rans_symbol_coding.h`), and the state is renormalised byte by byte.
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 priv struct DracoRans {
   lut : Array[Int32]
   probs : Array[Int64]
@@ -389,9 +396,9 @@ priv struct DracoRans {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_rans_precision_bits(symbols_bit_length : Int32) -> Int32 {
-  let unclamped = (3 * symbols_bit_length) / 2
+  let unclamped = 3 * symbols_bit_length / 2
   if unclamped < 12 {
     12
   } else if unclamped > 20 {
@@ -404,7 +411,7 @@ fn draco_rans_precision_bits(symbols_bit_length : Int32) -> Int32 {
 ///|
 /// Read the probability table (`RAnsSymbolDecoder::Create`). Returns
 /// `None` on malformed input, mirroring upstream's `false`.
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_rans_create(rd : DracoRd, symbols_bit_length : Int32) -> DracoRans? {
   let num_symbols_v = if rd.version_at_least(2, 0) {
     rd.read_varint32()
@@ -504,7 +511,7 @@ fn draco_rans_create(rd : DracoRd, symbols_bit_length : Int32) -> DracoRans? {
 /// `RAnsSymbolDecoder::StartDecoding`: consume the varint byte count,
 /// advance the reader past the rANS segment, and initialise the state
 /// from the segment tail.
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_rans_start(rd : DracoRd, dec : DracoRans) -> Bool {
   let bytes_encoded_v = if rd.version_at_least(2, 0) {
     rd.read_varint64()
@@ -547,9 +554,11 @@ fn draco_rans_start(rd : DracoRd, dec : DracoRans) -> Bool {
       return false
     }
     (
-      (seg[count - 3].to_int64() |
+      (
+        seg[count - 3].to_int64() |
         (seg[count - 2].to_int64() << 8) |
-        (seg[count - 1].to_int64() << 16)) &
+        (seg[count - 1].to_int64() << 16)
+      ) &
       4194303L,
       count - 3,
     )
@@ -559,10 +568,12 @@ fn draco_rans_start(rd : DracoRd, dec : DracoRans) -> Bool {
       return false
     }
     (
-      (seg[count - 4].to_int64() |
+      (
+        seg[count - 4].to_int64() |
         (seg[count - 3].to_int64() << 8) |
         (seg[count - 2].to_int64() << 16) |
-        (seg[count - 1].to_int64() << 24)) &
+        (seg[count - 1].to_int64() << 24)
+      ) &
       1073741823L,
       count - 4,
     )
@@ -579,7 +590,7 @@ fn draco_rans_start(rd : DracoRd, dec : DracoRans) -> Bool {
 
 ///|
 /// One rANS symbol (`RAnsDecoder::rans_read`).
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_rans_read(dec : DracoRans) -> Int64 {
   while dec.state < dec.l_base && dec.buf_off > 0 {
     dec.buf_off -= 1
@@ -596,7 +607,7 @@ fn draco_rans_read(dec : DracoRans) -> Int64 {
 /// LSB-first bit reader over the reader's remaining bytes (upstream
 /// `DecoderBuffer::BitDecoder`); bits past the end read as zero, as
 /// upstream does.
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_get_bits(
   data : Array[Int32],
   seg_start : Int32,
@@ -621,7 +632,7 @@ fn draco_get_bits(
 ///|
 /// `DecodeSymbols` (upstream `symbol_decoding.cc`): scheme byte 0 =
 /// tagged (rANS bit-length tags + direct bits), 1 = raw rANS symbols.
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_decode_symbols(
   rd : DracoRd,
   num_values : Int32,
@@ -716,7 +727,8 @@ fn draco_decode_symbols(
 ///|
 /// Scheme kinds after creation: 0 = none, 1 = wrap delta,
 /// 2 = normal octahedron, 3 = normal octahedron canonicalized.
-#cfg(target = "native")
+#cfg(target="native")
+#warnings("-unused_field")
 priv struct DracoAttrState {
   attr_type : Int32
   data_type : Int32
@@ -741,7 +753,7 @@ priv struct DracoAttrState {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_new_attr_state(
   attr_type : Int32,
   data_type : Int32,
@@ -775,14 +787,18 @@ fn draco_new_attr_state(
 
 ///|
 /// Symbol (sign in LSB) back to signed integer.
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_symbol_to_signed(v : Int64) -> Int64 {
   let mag = v >> 1
-  if (v & 1L) == 1L { -mag - 1L } else { mag }
+  if (v & 1L) == 1L {
+    -mag - 1L
+  } else {
+    mag
+  }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_msb32(v : Int64) -> Int32 {
   let mut x = v & 4294967295L
   let mut msb = -1
@@ -796,7 +812,7 @@ fn draco_msb32(v : Int64) -> Int32 {
 ///|
 /// `OctahedronToolBox::SetQuantizationBits` parameters derived from a
 /// `max_quantized_value` (2^b - 1): returns (bits, center, max_value).
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_octa_params(maxq : Int64) -> (Int32, Int64, Int64)? {
   if (maxq & 1L) == 0L {
     return None
@@ -810,7 +826,7 @@ fn draco_octa_params(maxq : Int64) -> (Int32, Int64, Int64)? {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_clamp_wrap(
   att : DracoAttrState,
   pred : ArrayView[Int64],
@@ -838,7 +854,7 @@ fn draco_clamp_wrap(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_is_in_diamond(s : Int64, t : Int64, center : Int64) -> Bool {
   let a = if s < 0L { -s } else { s }
   let b = if t < 0L { -t } else { t }
@@ -847,17 +863,18 @@ fn draco_is_in_diamond(s : Int64, t : Int64, center : Int64) -> Bool {
 
 ///|
 /// `OctahedronToolBox::InvertDiamond` with upstream's unsigned arithmetic.
-#cfg(target = "native")
-fn draco_invert_diamond(s0 : Int64, t0 : Int64, center : Int64) -> (Int64, Int64) {
+#cfg(target="native")
+fn draco_invert_diamond(
+  s0 : Int64,
+  t0 : Int64,
+  center : Int64,
+) -> (Int64, Int64) {
   let (sign_s, sign_t) = if s0 >= 0L && t0 >= 0L {
     (1L, 1L)
   } else if s0 <= 0L && t0 <= 0L {
     (-1L, -1L)
   } else {
-    (
-      if s0 > 0L { 1L } else { -1L },
-      if t0 > 0L { 1L } else { -1L },
-    )
+    (if s0 > 0L { 1L } else { -1L }, if t0 > 0L { 1L } else { -1L })
   }
   let corner_s = draco_mask32(sign_s * center)
   let corner_t = draco_mask32(sign_t * center)
@@ -878,7 +895,7 @@ fn draco_invert_diamond(s0 : Int64, t0 : Int64, center : Int64) -> (Int64, Int64
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_mod_max(x : Int64, center : Int64, maxq : Int64) -> Int64 {
   if x > center {
     x - maxq
@@ -890,13 +907,13 @@ fn draco_mod_max(x : Int64, center : Int64, maxq : Int64) -> Int64 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_add_unsigned(a : Int64, b : Int64) -> Int64 {
   draco_sign32(draco_mask32(draco_mask32(a) + draco_mask32(b)))
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_octa_rotation_count(x : Int64, y : Int64) -> Int32 {
   if x == 0L {
     if y == 0L {
@@ -907,14 +924,20 @@ fn draco_octa_rotation_count(x : Int64, y : Int64) -> Int32 {
       1
     }
   } else if x > 0L {
-    if y >= 0L { 2 } else { 1 }
+    if y >= 0L {
+      2
+    } else {
+      1
+    }
+  } else if y <= 0L {
+    0
   } else {
-    if y <= 0L { 0 } else { 3 }
+    3
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_octa_rotate(x : Int64, y : Int64, count : Int32) -> (Int64, Int64) {
   match count {
     1 => (y, -x)
@@ -927,7 +950,7 @@ fn draco_octa_rotate(x : Int64, y : Int64, count : Int32) -> (Int64, Int64) {
 ///|
 /// One `ComputeOriginalValue` step of the normal octahedron transforms
 /// (delta prediction over the 2-component octahedral coordinates).
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_octa_compute(
   att : DracoAttrState,
   pred_s : Int64,
@@ -948,7 +971,11 @@ fn draco_octa_compute(
   let (os, ot) = if att.scheme_kind == 3 {
     let bottom_left = (ps == 0L && pt == 0L) || (ps < 0L && pt <= 0L)
     let rot = draco_octa_rotation_count(ps, pt)
-    let (rs, rt) = if bottom_left { (ps, pt) } else { draco_octa_rotate(ps, pt, rot) }
+    let (rs, rt) = if bottom_left {
+      (ps, pt)
+    } else {
+      draco_octa_rotate(ps, pt, rot)
+    }
     let mut o_s = draco_mod_max(draco_add_unsigned(rs, corr_s), center, maxq)
     let mut o_t = draco_mod_max(draco_add_unsigned(rt, corr_t), center, maxq)
     if !bottom_left {
@@ -974,7 +1001,7 @@ fn draco_octa_compute(
 ///|
 /// Convert portable (already fully reconstructed) integer values to the
 /// attribute's stored type: upstream `StoreTypedValues` static casts.
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_store_typed_ints(att : DracoAttrState) -> Array[Int64] {
   let out : Array[Int64] = Array::make(att.portable.length(), 0L)
   let mut i = 0
@@ -995,15 +1022,19 @@ fn draco_store_typed_ints(att : DracoAttrState) -> Array[Int64] {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_sign_extend(v : Int64, bits : Int32) -> Int64 {
   let limit = 1L << (bits - 1)
-  if v >= limit { v - (1L << bits) } else { v }
+  if v >= limit {
+    v - (1L << bits)
+  } else {
+    v
+  }
 }
 
 ///|
 /// `AttributeQuantizationTransform::InverseTransformAttribute`.
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_dequantize(att : DracoAttrState) -> Array[Double] {
   let maxq = ((1 << att.quant_bits) - 1).to_int64()
   let delta = draco_f32(att.quant_range / maxq.to_double())
@@ -1021,7 +1052,7 @@ fn draco_dequantize(att : DracoAttrState) -> Array[Double] {
 
 ///|
 /// `AttributeOctahedronTransform::InverseTransformAttribute`.
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_octa_to_unit(att : DracoAttrState) -> Array[Double] {
   let q = att.octa_bits
   let maxq = (1 << q) - 1
@@ -1066,7 +1097,7 @@ fn draco_octa_to_unit(att : DracoAttrState) -> Array[Double] {
 // Sequential attribute decoding (one attributes-decoder controller).
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_data_type_length(dt : Int32) -> Int32 {
   match dt {
     1 | 2 | 11 => 1
@@ -1079,7 +1110,7 @@ fn draco_data_type_length(dt : Int32) -> Int32 {
 
 ///|
 /// Signed little-endian integer of `nbytes` (1..8) from raw bytes.
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_read_int_bytes(data : Array[Int32], signed : Bool) -> Int64 {
   let mut v = 0L
   let mut i = data.length() - 1
@@ -1091,7 +1122,11 @@ fn draco_read_int_bytes(data : Array[Int32], signed : Bool) -> Int64 {
   if signed && data.length() < 8 {
     let bits = data.length() * 8
     let limit = 1L << (bits - 1)
-    if v >= limit { v - (1L << bits) } else { v }
+    if v >= limit {
+      v - (1L << bits)
+    } else {
+      v
+    }
   } else {
     v
   }
@@ -1099,7 +1134,7 @@ fn draco_read_int_bytes(data : Array[Int32], signed : Bool) -> Int64 {
 
 ///|
 /// Generic sequential decoder: raw stored values in point order.
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_decode_generic_values(
   rd : DracoRd,
   att : DracoAttrState,
@@ -1147,7 +1182,9 @@ fn draco_decode_generic_values(
     }
     att.floats = floats
   } else {
-    let signed = att.data_type == 1 || att.data_type == 3 || att.data_type == 5 ||
+    let signed = att.data_type == 1 ||
+      att.data_type == 3 ||
+      att.data_type == 5 ||
       att.data_type == 7
     let ints : Array[Int64] = Array::make(total, 0L)
     let mut i = 0
@@ -1155,7 +1192,8 @@ fn draco_decode_generic_values(
       let mut c = 0
       while c < att.num_components {
         match rd.read_bytes(draco_data_type_length(att.data_type)) {
-          Some(b) => ints[i * att.num_components + c] = draco_read_int_bytes(b, signed)
+          Some(b) =>
+            ints[i * att.num_components + c] = draco_read_int_bytes(b, signed)
           None => {
             rd.fail("Failed to decode point attributes.")
             return false
@@ -1175,7 +1213,7 @@ fn draco_decode_generic_values(
 /// `SequentialIntegerAttributeDecoder::DecodeValues` +
 /// `DecodeIntegerValues`, with the sequential-path delta fallback).
 /// Returns false (with `rd.err` set) on malformed input.
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_decode_integer_values(
   rd : DracoRd,
   att : DracoAttrState,
@@ -1188,7 +1226,11 @@ fn draco_decode_integer_values(
       return false
     }
   }
-  let scheme_method = if method_byte >= 128 { method_byte - 256 } else { method_byte }
+  let scheme_method = if method_byte >= 128 {
+    method_byte - 256
+  } else {
+    method_byte
+  }
   if scheme_method < -2 || scheme_method >= 7 {
     rd.fail("Failed to decode point attributes.")
     return false
@@ -1216,8 +1258,10 @@ fn draco_decode_integer_values(
         3 => 3
         _ => 0
       }
+    } else if transform == 1 {
+      1
     } else {
-      if transform == 1 { 1 } else { 0 }
+      0
     }
   }
   att.scheme_kind = kind
@@ -1361,7 +1405,13 @@ fn draco_decode_integer_values(
     let out : Array[Int64] = Array::make(num_values, 0L)
     if kind == 1 {
       let pred0 : Array[Int64] = Array::make(value_components, 0L)
-      draco_clamp_wrap(att, pred0[0:value_components], values[0:value_components], 0, out)
+      draco_clamp_wrap(
+        att,
+        pred0[0:value_components],
+        values[0:value_components],
+        0,
+        out,
+      )
       let mut i = value_components
       while i < num_values {
         let pred = out[i - value_components:i]
@@ -1373,7 +1423,13 @@ fn draco_decode_integer_values(
       let mut prev_t = 0L
       let mut i = 0
       while i < num_values {
-        let (s, t) = draco_octa_compute(att, prev_s, prev_t, values[i], values[i + 1])
+        let (s, t) = draco_octa_compute(
+          att,
+          prev_s,
+          prev_t,
+          values[i],
+          values[i + 1],
+        )
         out[i] = s
         out[i + 1] = t
         prev_s = s
@@ -1389,7 +1445,7 @@ fn draco_decode_integer_values(
 
 ///|
 /// Phase C for one attribute: portable -> original format.
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_transform_attribute(att : DracoAttrState) -> Bool {
   match att.decoder_type {
     0 => true
@@ -1416,7 +1472,7 @@ fn draco_transform_attribute(att : DracoAttrState) -> Bool {
 /// Decode one sequential attributes controller: descriptors and decoder
 /// types were already read by the caller into `attrs`; this runs the
 /// portable / transform-data / transform phases in stream order.
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_decode_controller_attrs(
   rd : DracoRd,
   attrs : Array[DracoAttrState],
@@ -1440,7 +1496,7 @@ fn draco_decode_controller_attrs(
       let mut c = 0
       while c < att.num_components {
         match rd.read_f32() {
-  Some(v) => mins[c] = v
+          Some(v) => mins[c] = v
           None => {
             rd.fail("Failed to decode point attributes.")
             return false
@@ -1499,7 +1555,8 @@ fn draco_decode_controller_attrs(
 // for the sequential paths).
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
+#warnings("-unused_field")
 priv struct DracoDecodedAttr {
   attr_type : Int32
   data_type : Int32
@@ -1511,7 +1568,7 @@ priv struct DracoDecodedAttr {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 priv struct DracoDecodedGeometry {
   is_mesh : Bool
   num_points : Int32
@@ -1520,21 +1577,20 @@ priv struct DracoDecodedGeometry {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_skip_name(rd : DracoRd) -> Bool {
   match rd.read_byte() {
-    Some(len) => {
+    Some(len) =>
       match rd.read_bytes(len) {
         Some(_) => true
         None => false
       }
-    }
     None => false
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_skip_metadata_block(rd : DracoRd, depth : Int32) -> Bool {
   if depth > 1000 {
     return false
@@ -1585,7 +1641,7 @@ fn draco_skip_metadata_block(rd : DracoRd, depth : Int32) -> Bool {
 /// Skip the metadata section (`MetadataDecoder::DecodeGeometryMetadata`
 /// with the payload discarded; structure is order-identical, see the
 /// encoder).
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_skip_metadata(rd : DracoRd) -> Bool {
   let num_att = match rd.read_varint32() {
     Some(v) => v
@@ -1606,16 +1662,20 @@ fn draco_skip_metadata(rd : DracoRd) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
-fn draco_decode_geometry(data : Array[Int32]) -> Result[DracoDecodedGeometry, String] {
+#cfg(target="native")
+fn draco_decode_geometry(
+  data : Array[Int32],
+) -> Result[DracoDecodedGeometry, String] {
   let rd : DracoRd = { data, pos: 0, ver_major: 0, ver_minor: 0, err: "", }
   // Header.
   let magic = match rd.read_bytes(5) {
     Some(b) => b
-    None =>
-      return Err("Failed to parse Draco header.")
+    None => return Err("Failed to parse Draco header.")
   }
-  if !(magic[0] == 68 && magic[1] == 82 && magic[2] == 65 && magic[3] == 67 &&
+  if !(magic[0] == 68 &&
+    magic[1] == 82 &&
+    magic[2] == 65 &&
+    magic[3] == 67 &&
     magic[4] == 79) {
     return Err("Not a Draco file.")
   }
@@ -1849,7 +1909,10 @@ fn draco_decode_geometry(data : Array[Int32]) -> Result[DracoDecodedGeometry, St
         Some(b) => b
         None => return Err("Failed to decode point attributes.")
       }
-      if att_type >= 9 || data_type == 0 || data_type >= 12 || num_components == 0 {
+      if att_type >= 9 ||
+        data_type == 0 ||
+        data_type >= 12 ||
+        num_components == 0 {
         return Err("Failed to decode point attributes.")
       }
       let unique_id = if rd.version_at_least(1, 3) {
@@ -1896,7 +1959,11 @@ fn draco_decode_geometry(data : Array[Int32]) -> Result[DracoDecodedGeometry, St
       a2 += 1
     }
     if !draco_decode_controller_attrs(rd, states, num_points) {
-      let msg = if rd.err == "" { "Failed to decode point attributes." } else { rd.err }
+      let msg = if rd.err == "" {
+        "Failed to decode point attributes."
+      } else {
+        rd.err
+      }
       return Err(msg)
     }
     for att in states {
@@ -1920,7 +1987,7 @@ fn draco_decode_geometry(data : Array[Int32]) -> Result[DracoDecodedGeometry, St
 // `decodeAttribute` / `decodeIndex` in the embedded worker body).
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_typed_array_bpe(name : String) -> Int32 {
   match name {
     "Float32Array" | "Int32Array" | "Uint32Array" => 4
@@ -1931,7 +1998,7 @@ fn draco_typed_array_bpe(name : String) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_named_attr_type(name : String) -> Int32 {
   match name {
     "POSITION" => 0
@@ -1944,7 +2011,7 @@ fn draco_named_attr_type(name : String) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_build_one_attribute(
   decoded : DracoDecodedGeometry,
   name : String,
@@ -1992,11 +2059,11 @@ fn draco_build_one_attribute(
   let bpe = draco_typed_array_bpe(type_name)
   let item_size = att.num_components
   let src_stride_bytes = item_size * bpe
-  let dst_stride_bytes = ((src_stride_bytes + 3) / 4) * 4
+  let dst_stride_bytes = (src_stride_bytes + 3) / 4 * 4
   let dst_stride = dst_stride_bytes / bpe
   let interleaved = dst_stride != item_size
-  let total =
-    decoded.num_points * (if interleaved { dst_stride } else { item_size })
+  let total = decoded.num_points *
+    (if interleaved { dst_stride } else { item_size })
   let array = @core.TypedArray::new_by_name(type_name, total)
   let mut p = 0
   while p < decoded.num_points {
@@ -2026,7 +2093,7 @@ fn draco_build_one_attribute(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn draco_build_geometry_value(
   decoded : DracoDecodedGeometry,
   task_config : JsValue,
@@ -2053,14 +2120,10 @@ fn draco_build_geometry_value(
       Some(JsValue::StrV(s)) => s
       _ => "Float32Array"
     }
-    match draco_build_one_attribute(
-      decoded,
-      name,
-      id_value,
-      type_name,
-      use_unique,
-      vcs,
-    ) {
+    match
+      draco_build_one_attribute(
+        decoded, name, id_value, type_name, use_unique, vcs,
+      ) {
       Ok(Some(entry)) => attributes.push(entry)
       Ok(None) => ()
       Err(msg) => return Err(msg)

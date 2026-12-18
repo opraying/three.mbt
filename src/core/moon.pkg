@@ -1,9 +1,9 @@
 import {
-  "opraying/three/math" @math,
+  "opraying/three/math",
   "moonbitlang/core/json",
   "moonbitlang/core/math" @libm,
 }
 
 options(
-  "native-stub" : [ "perf_clock.c" ],
+  "native-stub": [ "perf_clock.c" ],
 )

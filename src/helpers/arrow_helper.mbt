@@ -193,17 +193,17 @@ pub fn ArrowHelper::set_color(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _arrow_helper_box_store : Array[ArrowHelper] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for ArrowHelper with fn js_box(self : ArrowHelper) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_arrow_helper_box_store, self, "ArrowHelper")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsUnbox for ArrowHelper with fn js_unbox(v : @core.JsValue) -> ArrowHelper {
   @core.jsbox_unwrap_value(_arrow_helper_box_store, v)
 }

@@ -135,17 +135,17 @@ fn room_environment_area_light_material(intensity : Double) -> @core.Material {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _room_environment_box_store : Array[RoomEnvironment] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for RoomEnvironment with fn js_box(self : RoomEnvironment) -> @core.JsValue {
   @core.jsbox_wrap_tagged(_room_environment_box_store, self, "RoomEnvironment")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsUnbox for RoomEnvironment with fn js_unbox(v : @core.JsValue) -> RoomEnvironment {
   @core.jsbox_unwrap_value(_room_environment_box_store, v)
 }

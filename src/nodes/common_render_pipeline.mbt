@@ -241,15 +241,13 @@ pub fn RenderPipeline::render_async(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn unit_callbacks_value(callbacks : Array[() -> Unit]) -> @core.JsValue {
   @core.JsValue::of(callbacks)
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn unit_callbacks_value(callbacks : Array[() -> Unit]) -> @core.JsValue {
-  @core.JsValue::ArrV(
-    callbacks.map(f => @core.JsValue::UnitFnV(f)),
-  )
+  @core.JsValue::ArrV(callbacks.map(f => @core.JsValue::UnitFnV(f)))
 }

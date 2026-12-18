@@ -2,7 +2,7 @@
 // the recording mock Web Audio context the tests use. Do not edit by hand.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ffi_mock_audio_module() -> @core.JsValue =
   #|() => {
   #|// A recording mock of the Web Audio API. Every node creation, connect/disconnect, property

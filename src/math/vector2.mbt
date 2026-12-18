@@ -17,32 +17,35 @@ pub(open) trait BufferAttributeLike {
 
 ///|
 /// JS `Math.min`: NaN if either side is NaN, unlike `Double::min`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn vector_math_min(a : Double, b : Double) -> Double =
   #|(a, b) => Math.min(a, b)
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn vector_math_min(a : Double, b : Double) -> Double {
   js_min_semantics(a, b)
 }
 
 ///|
 /// JS `Math.max`: NaN if either side is NaN, unlike `Double::max`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn vector_math_max(a : Double, b : Double) -> Double =
   #|(a, b) => Math.max(a, b)
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn vector_math_max(a : Double, b : Double) -> Double {
   js_max_semantics(a, b)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn vector_math_random() -> Double =
   #|() => Math.random()
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn vector_math_random() -> Double {
   native_random()
 }

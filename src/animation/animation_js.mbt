@@ -4,25 +4,26 @@
 // typed backing storage and use MoonBit's array header (`buf`, `len`).
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 priv struct AnimationTypedArrayView {
   buf : @core.TypedArray
   len : Int32
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn animation_typed_array_view(view : AnimationTypedArrayView) -> Array[Double] = "%identity"
 
 ///|
 /// Views a typed array as an `Array[Double]`, sharing its storage. Only indexing and
 /// `length()` are valid on the result.
-#cfg(target = "js")
+#cfg(target="js")
 fn typed_as_array(array : @core.TypedArray) -> Array[Double] {
   animation_typed_array_view({ buf: array, len: array.length(), })
 }
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn typed_as_array(array : @core.TypedArray) -> Array[Double] {
   // Native arrays cannot alias typed-array storage; the
   // animation paths only read through views and write through
@@ -39,11 +40,12 @@ fn float32_buffer(size : Int32) -> Array[Double] {
 
 ///|
 /// `array.constructor === Float32Array ? array : new Float32Array( array )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_to_float32(init : @core.JsValue) -> @core.TypedArray =
   #|(a) => (a instanceof Float32Array ? a : new Float32Array(a))
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_to_float32(init : @core.JsValue) -> @core.TypedArray {
   @core.TypedArray::new_by_name("Float32Array", init)
 }
@@ -54,24 +56,29 @@ fn[A : @core.TypedArrayInit] to_float32(array : A) -> @core.TypedArray {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_convert_array(
   init : @core.JsValue,
   type_name : String,
 ) -> @core.TypedArray =
   #|(a, n) => (a.constructor === globalThis[n] ? a : new globalThis[n](a))
 
-#cfg(target = "native")
-fn js_convert_array(init : @core.JsValue, type_name : String) -> @core.TypedArray {
+///|
+#cfg(target="native")
+fn js_convert_array(
+  init : @core.JsValue,
+  type_name : String,
+) -> @core.TypedArray {
   @core.TypedArray::new_by_name(type_name, init)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_is_typed_array(value : @core.JsValue) -> Bool =
   #|(v) => ArrayBuffer.isView(v) && !(v instanceof DataView)
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_is_typed_array(value : @core.JsValue) -> Bool {
   match value {
     @core.JsValue::TaV(_) => true
@@ -80,10 +87,11 @@ fn js_is_typed_array(value : @core.JsValue) -> Bool {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_math_sign(x : Double) -> Double = "Math.sign"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_math_sign(x : Double) -> Double {
   if x != x {
     x
@@ -91,7 +99,7 @@ fn js_math_sign(x : Double) -> Double {
     1.0
   } else if x < 0.0 {
     -1.0
-  } else if (1.0 / x) < 0.0 {
+  } else if 1.0 / x < 0.0 {
     -0.0
   } else {
     0.0
@@ -99,85 +107,94 @@ fn js_math_sign(x : Double) -> Double {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_math_max(a : Double, b : Double) -> Double = "Math.max"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_math_max(a : Double, b : Double) -> Double {
   @math.js_max_semantics(a, b)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_math_floor(x : Double) -> Double = "Math.floor"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_math_floor(x : Double) -> Double {
   x.floor()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_math_abs(x : Double) -> Double = "Math.abs"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_math_abs(x : Double) -> Double {
   x.abs()
 }
 
 ///|
 /// `x & 1` on a JS number.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_and1(x : Double) -> Int32 = "(x) => x & 1"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_and1(x : Double) -> Int32 {
   anim_to_int32(x) & 1
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_is_nan(x : Double) -> Bool = "(x) => isNaN(x)"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_is_nan(x : Double) -> Bool {
   x != x
 }
 
 ///|
 /// `Boolean( x )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_truthy(x : Double) -> Bool = "(x) => !!x"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_truthy(x : Double) -> Bool {
   x != 0.0 && x == x
 }
 
 ///|
 /// `String( x )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_number_to_string(x : Double) -> String = "(x) => String(x)"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_number_to_string(x : Double) -> String {
   anim_number_to_string(x)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_json_stringify(value : @core.JsValue) -> String = "(v) => JSON.stringify(v)"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_json_stringify(value : @core.JsValue) -> String {
   value.to_json().stringify()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_json_parse(text : String) -> @core.JsValue = "(s) => JSON.parse(s)"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_json_parse(text : String) -> @core.JsValue {
   let ok = Ref(true)
   let parsed = @json.parse(text) catch {
@@ -195,20 +212,22 @@ fn js_json_parse(text : String) -> @core.JsValue {
 
 ///|
 /// `Number( value )` of a JSON value, as `new Float32Array( [ value ] )` converts it.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_float32_of_js(value : @core.JsValue) -> @core.TypedArray = "(a) => new Float32Array(a)"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_float32_of_js(value : @core.JsValue) -> @core.TypedArray {
   @core.TypedArray::new_by_name("Float32Array", value)
 }
 
 ///|
 /// `Boolean( value )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_value_truthy(value : @core.JsValue) -> Bool = "(v) => !!v"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_value_truthy(value : @core.JsValue) -> Bool {
   match value {
     @core.JsValue::Null | @core.JsValue::Undefined => false
@@ -221,10 +240,11 @@ fn js_value_truthy(value : @core.JsValue) -> Bool {
 
 ///|
 /// `String( value )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_value_to_string(value : @core.JsValue) -> String = "(v) => String(v)"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_value_to_string(value : @core.JsValue) -> String {
   match value {
     @core.JsValue::Null => "null"
@@ -234,12 +254,14 @@ fn js_value_to_string(value : @core.JsValue) -> String {
     @core.JsValue::NumV(n) => anim_number_to_string(n)
     @core.JsValue::StrV(s) => s
     @core.JsValue::ArrV(a) =>
-      a.map(v =>
+      a
+      .map(v => {
         match v {
           @core.JsValue::Null | @core.JsValue::Undefined => ""
           other => js_value_to_string(other)
         }
-      ).join(",")
+      })
+      .join(",")
     @core.JsValue::ObjV(_) => "[object Object]"
     @core.JsValue::TaV(ta) =>
       ta.to_array().map(v => anim_number_to_string(v)).join(",")
@@ -248,20 +270,22 @@ fn js_value_to_string(value : @core.JsValue) -> String {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_last_index_of(s : String, sub : String) -> Int32 = "(s, t) => s.lastIndexOf(t)"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_last_index_of(s : String, sub : String) -> Int32 {
   anim_last_index_of(s, sub)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_substring(s : String, start : Int32, end : Int32) -> String =
   #|(s, a, b) => (b < 0 ? s.substring(a) : s.substring(a, b))
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_substring(s : String, start : Int32, end : Int32) -> String {
   anim_substring(s, start, end)
 }
@@ -342,28 +366,31 @@ let undefined_slot_value : Double = @double.neg_infinity
 // structs cannot grow fields, so such values live in a side `WeakMap`.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_new_weak_map() -> @core.JsValue = "() => new WeakMap()"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 priv struct AnimationExpandos {
   entries : Array[(@core.JsValue, Array[(String, Double)])]
 }
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_new_weak_map() -> AnimationExpandos {
   { entries: [], }
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 let animation_expandos : @core.JsValue = js_new_weak_map()
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 let animation_expandos : AnimationExpandos = js_new_weak_map()
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_expando_get(
   table : @core.JsValue,
   object : @core.JsValue,
@@ -372,7 +399,7 @@ extern "js" fn js_expando_get(
   #|(t, o, k) => { const m = t.get(o); return m === undefined || !(k in m) ? NaN : m[k]; }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_expando_set(
   table : @core.JsValue,
   object : @core.JsValue,
@@ -451,7 +478,7 @@ fn[T] stable_sort(array : Array[T], compare : (T, T) -> Double) -> Unit {
 
 ///|
 /// A number as `JSON.stringify` writes it: NaN and infinities become `null`.
-fn json_number(x : Double) -> Json {
+fn json_number(x : Double) -> @json.Json {
   if x.is_nan() || x.is_inf() {
     Json::null()
   } else {
@@ -460,7 +487,7 @@ fn json_number(x : Double) -> Json {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn anim_to_int32(x : Double) -> Int32 {
   if x != x || x == 1.0 / 0.0 || x == -1.0 / 0.0 {
     return 0
@@ -476,7 +503,7 @@ fn anim_to_int32(x : Double) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn anim_number_to_string(x : Double) -> String {
   if x != x {
     return "NaN"
@@ -495,7 +522,7 @@ fn anim_number_to_string(x : Double) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn anim_last_index_of(s : String, sub : String) -> Int32 {
   let cs : Array[Char] = s.iter().collect()
   let needle : Array[Char] = sub.iter().collect()
@@ -522,15 +549,21 @@ fn anim_last_index_of(s : String, sub : String) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn anim_substring(s : String, start : Int32, end : Int32) -> String {
   let cs : Array[Char] = s.iter().collect()
   let len = cs.length()
   let clamp_idx = fn(v : Int32) -> Int32 {
-    if v < 0 { 0 } else if v > len { len } else { v }
+    if v < 0 {
+      0
+    } else if v > len {
+      len
+    } else {
+      v
+    }
   }
-  var lo = clamp_idx(start)
-  var hi = if end < 0 { len } else { clamp_idx(end) }
+  let mut lo = clamp_idx(start)
+  let mut hi = if end < 0 { len } else { clamp_idx(end) }
   if lo > hi {
     let t = lo
     lo = hi
@@ -544,8 +577,12 @@ fn anim_substring(s : String, start : Int32, end : Int32) -> String {
 }
 
 ///|
-#cfg(target = "native")
-fn js_expando_get(table : AnimationExpandos, object : @core.JsValue, key : String) -> Double {
+#cfg(target="native")
+fn js_expando_get(
+  table : AnimationExpandos,
+  object : @core.JsValue,
+  key : String,
+) -> Double {
   for (obj, props) in table.entries {
     if obj.strict_equal(object) {
       for (k, v) in props {
@@ -560,7 +597,7 @@ fn js_expando_get(table : AnimationExpandos, object : @core.JsValue, key : Strin
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_expando_set(
   table : AnimationExpandos,
   object : @core.JsValue,

@@ -1,33 +1,33 @@
 // renderers/common/Textures.js
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn textures_js_get(
   object : @core.JsValue,
   key : String,
 ) -> @core.JsValue = "(o, k) => o[k]"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn textures_js_or_one(
   object : @core.JsValue,
   key : String,
 ) -> Int32 = "(o, k) => o[k] || 1"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn textures_is_video_element(image : @core.JsValue) -> Bool = "(i) => (typeof HTMLVideoElement !== 'undefined') && (i instanceof HTMLVideoElement)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn textures_is_video_frame(image : @core.JsValue) -> Bool = "(i) => (typeof VideoFrame !== 'undefined') && (i instanceof VideoFrame)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn textures_has_key(object : @core.JsValue, key : String) -> Bool = "(o, k) => k in o"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn textures_canvas_prepare(
   canvas : @core.JsValue,
   image : @core.JsValue,
@@ -38,25 +38,25 @@ extern "js" fn textures_canvas_prepare(
   #|}
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn textures_canvas_on_paint(
   canvas : @core.JsValue,
   f : (@core.JsValue) -> Unit,
 ) -> Unit = "(canvas, f) => { canvas.onpaint = ( event ) => f( event && event.changedElements ); }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn textures_includes(
   array : @core.JsValue,
   value : @core.JsValue,
 ) -> Bool = "(a, v) => a.includes(v)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn textures_js_truthy(value : @core.JsValue) -> Bool = "(v) => !!v"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn textures_math_log2(x : Double) -> Double = "Math.log2"
 
 ///|

@@ -3,21 +3,22 @@
 
 ///|
 /// A JS `Worker`.
-#cfg(target = "js")
+#cfg(target="js")
 #external
 pub type Worker
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 pub struct Worker {
   handle : @core.JsValue
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn worker_pool_new_worker(url : String) -> Worker = "(url) => new Worker(url)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn worker_pool_post_message(
   worker : Worker,
   msg : JsValue,
@@ -25,7 +26,7 @@ extern "js" fn worker_pool_post_message(
 ) -> Unit = "(w, m, t) => w.postMessage(m, t)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn worker_pool_add_event_listener(
   worker : Worker,
   type_ : String,
@@ -33,7 +34,7 @@ extern "js" fn worker_pool_add_event_listener(
 ) -> Unit = "(w, t, f) => w.addEventListener(t, f)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn worker_pool_terminate(worker : Worker) -> Unit = "(w) => w.terminate()"
 
 ///|

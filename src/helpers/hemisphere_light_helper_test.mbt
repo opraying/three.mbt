@@ -1,8 +1,9 @@
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn helpers_test_fround(x : Double) -> Double = "Math.fround"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn helpers_test_fround(x : Double) -> Double {
   Float::from_double(x).to_double()
 }

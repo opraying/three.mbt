@@ -486,11 +486,11 @@ test "Material extension reaches every override" {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _material_test_extension_store : Array[MaterialTestExtension] = []
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 impl @core.JsBox for MaterialTestExtension with fn js_box(
   self : MaterialTestExtension,
 ) -> @core.JsValue {
@@ -507,19 +507,4 @@ impl @core.JsBox for MaterialTestExtension with fn js_box(
     (_material_test_extension_store.length() - 1).to_double(),
   )
   @core.JsValue::ObjV(m)
-}
-
-///|
-#cfg(target = "native")
-impl @core.JsUnbox for MaterialTestExtension with fn js_unbox(
-  v : @core.JsValue,
-) -> MaterialTestExtension {
-  match v {
-    @core.JsValue::ObjV(m) =>
-      match m.get("$tb") {
-        Some(@core.JsValue::NumV(n)) => _material_test_extension_store[n.to_int()]
-        _ => abort("MaterialTestExtension cast: missing $tb id")
-      }
-    _ => abort("MaterialTestExtension cast: expected object")
-  }
 }

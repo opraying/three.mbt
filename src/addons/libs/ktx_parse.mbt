@@ -238,17 +238,18 @@ pub(all) struct KTX2Container {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 #external
 priv type KtxParseDataView
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 priv struct KtxParseDataView {
   handle : @core.JsValue
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ktx_parse_data_view(
   t : @core.TypedArray,
   byte_offset : Double,
@@ -257,12 +258,12 @@ extern "js" fn ktx_parse_data_view(
   #|(t, e, n) => new DataView(t.buffer, t.byteOffset + e, n)
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ktx_parse_get_uint8(dv : KtxParseDataView, o : Int32) -> Int32 =
   #|(dv, o) => dv.getUint8(o)
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ktx_parse_get_uint16(
   dv : KtxParseDataView,
   o : Int32,
@@ -271,7 +272,7 @@ extern "js" fn ktx_parse_get_uint16(
   #|(dv, o, le) => dv.getUint16(o, le)
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ktx_parse_get_uint32_number(
   dv : KtxParseDataView,
   o : Int32,
@@ -280,7 +281,7 @@ extern "js" fn ktx_parse_get_uint32_number(
   #|(dv, o, le) => dv.getUint32(o, le)
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ktx_parse_get_int32(
   dv : KtxParseDataView,
   o : Int32,
@@ -290,7 +291,7 @@ extern "js" fn ktx_parse_get_int32(
 
 ///|
 /// `new Uint8Array( dv.buffer, dv.byteOffset + offset, length )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ktx_parse_view_bytes(
   dv : KtxParseDataView,
   offset : Int32,
@@ -300,7 +301,7 @@ extern "js" fn ktx_parse_view_bytes(
 
 ///|
 /// `new Uint8Array( t.buffer, t.byteOffset + offset, length )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ktx_parse_sub_bytes(
   t : @core.TypedArray,
   offset : Double,
@@ -309,27 +310,27 @@ extern "js" fn ktx_parse_sub_bytes(
   #|(t, o, n) => new Uint8Array(t.buffer, t.byteOffset + o, n)
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ktx_parse_double_to_int(x : Double) -> Int32 = "(x) => x | 0"
 
 ///|
 /// `Si`: `new TextDecoder().decode( t )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ktx_parse_si(t : @core.TypedArray) -> String =
   #|(t) => new TextDecoder().decode(t)
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ktx_parse_is_ktx_key(key : String) -> Bool =
   #|(i) => !!i.match(/^ktx/i)
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ktx_parse_strip_nul(t : String) -> String =
   #|(t) => t.substring(0, t.lastIndexOf("\0"))
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ktx_parse_throw_error(message : String) -> Unit =
   #|(m) => { throw new Error(m); }
 

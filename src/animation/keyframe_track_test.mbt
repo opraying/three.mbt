@@ -42,7 +42,7 @@ test "KeyframeTrack: shift" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "KeyframeTrack interpolants share samples and round default results to Float32" {
   let track = @animation.NumberKeyframeTrack::new(".value", [0, 1], [0, 1])
   let interpolant = track.create_interpolant()
@@ -142,7 +142,7 @@ test "KeyframeTrack: toJSON and parse" {
 /// (typed arrays cannot alias MoonBit `Array[Double]` views), so
 /// post-creation mutations are not observed — documented
 /// divergence from JS reference sharing.
-#cfg(target = "native")
+#cfg(target="native")
 test "KeyframeTrack interpolants (native: snapshot semantics, f64 results)" {
   let track = @animation.NumberKeyframeTrack::new(".value", [0, 1], [0, 1])
   let interpolant = track.create_interpolant()

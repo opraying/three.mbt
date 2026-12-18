@@ -297,13 +297,14 @@ fn is_gltf_cubic_spline(track : KeyframeTrack) -> Bool {
 ///|
 /// `resultBuffer.slice()`: the default result buffer of a numeric track is a
 /// `Float32Array`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_result_buffer_slice(
   buffer : @core.JsValue,
 ) -> @core.TypedArray =
   #|(b) => (ArrayBuffer.isView(b) ? b.slice() : new Float32Array(b))
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_result_buffer_slice(buffer : @core.JsValue) -> @core.TypedArray {
   @core.TypedArray::new_by_name("Float32Array", buffer)
 }

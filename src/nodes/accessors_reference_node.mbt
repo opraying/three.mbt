@@ -42,19 +42,19 @@ pub fn ReferenceObject::identity(self : ReferenceObject) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn reference_js_get(
   object : @core.JsValue,
   key : String,
 ) -> @core.JsValue = "(o, k) => (o === null || o === undefined) ? undefined : o[k]"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn reference_js_type_of(value : @core.JsValue) -> String = "(v) => v === null ? 'null' : Array.isArray(v) ? 'array' : typeof v"
 
 ///|
 /// `camelCase` -> `snake_case`, the MoonBit field name of an upstream property.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn reference_snake_case(key : String) -> String = "(k) => k.replace(/[A-Z]/g, (m) => '_' + m.toLowerCase())"
 
 ///|
@@ -646,6 +646,7 @@ pub fn reference_buffer(
 /// Properties that code assigns on one material or object outside its class
 /// (`material2.scale = new Vector2()`, `mesh2.color = ...` in LensflareMesh.js), keyed by
 /// the instance's JS identity: name -> getter.
+
 ///|
 /// A boxed reference-instance getter (closures cannot carry trait impls).
 pub struct TslThunk {
@@ -691,21 +692,17 @@ pub fn reference_instance_property(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let _tsl_thunk_box_store : Array[TslThunk] = []
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsBox for TslThunk with fn js_box(
-  self : TslThunk,
-) -> @core.JsValue {
+#cfg(target="native")
+pub impl @core.JsBox for TslThunk with fn js_box(self : TslThunk) -> @core.JsValue {
   @core.jsbox_wrap_value(_tsl_thunk_box_store, self)
 }
 
 ///|
-#cfg(target = "native")
-pub impl @core.JsUnbox for TslThunk with fn js_unbox(
-  v : @core.JsValue,
-) -> TslThunk {
+#cfg(target="native")
+pub impl @core.JsUnbox for TslThunk with fn js_unbox(v : @core.JsValue) -> TslThunk {
   @core.jsbox_unwrap_value(_tsl_thunk_box_store, v)
 }

@@ -248,7 +248,7 @@ let fflate_ec : Array[String?] = [
 ]
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn fflate_throw_error(
   message : @core.JsValue,
   code : Int32,

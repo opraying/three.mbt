@@ -200,67 +200,74 @@ fn hue2rgb(p : Double, q : Double, t : Double) -> Double {
 // `Math.max`/`Math.min` semantics (NaN, signed zero) differ from `@cmp`.
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn js_max(a : Double, b : Double) -> Double = "Math" "max"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_max(a : Double, b : Double) -> Double {
   js_max_semantics(a, b)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn js_min(a : Double, b : Double) -> Double = "Math" "min"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_min(a : Double, b : Double) -> Double {
   js_min_semantics(a, b)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn js_max3(a : Double, b : Double, c : Double) -> Double = "Math" "max"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_max3(a : Double, b : Double, c : Double) -> Double {
   js_max_semantics(js_max_semantics(a, b), c)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 fn js_min3(a : Double, b : Double, c : Double) -> Double = "Math" "min"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_min3(a : Double, b : Double, c : Double) -> Double {
   js_min_semantics(js_min_semantics(a, b), c)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_parse_int(string : String, radix : Int32) -> Double =
   #|(string, radix) => parseInt(string, radix)
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_parse_int(string : String, radix : Int32) -> Double {
   native_parse_int(string, radix)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_parse_float(string : String) -> Double =
   #|(string) => parseFloat(string)
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_parse_float(string : String) -> Double {
   native_parse_float(string)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_parse_hex_digit(hex : String, index : Int32) -> Double =
   #|(hex, index) => parseInt(hex.charAt(index), 16)
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_parse_hex_digit(hex : String, index : Int32) -> Double {
   let cs : Array[Char] = hex.iter().collect()
   if index < 0 || index >= cs.length() {
@@ -270,36 +277,39 @@ fn js_parse_hex_digit(hex : String, index : Int32) -> Double {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_number_to_string(x : Double) -> String =
   #|(x) => String(x)
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_number_to_string(x : Double) -> String {
   x.to_string()
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_to_fixed3(x : Double) -> String =
   #|(x) => x.toFixed(3)
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_to_fixed3(x : Double) -> String {
   native_to_fixed3(x)
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_to_lower_case(string : String) -> String =
   #|(string) => string.toLowerCase()
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_to_lower_case(string : String) -> String {
   let b = StringBuilder()
   for c in string.iter() {
     if c >= 'A' && c <= 'Z' {
-      b.write_char(Int::unsafe_to_char(c.to_int() + 32))
+      b.write_char(Int32::unsafe_to_char(c.to_int() + 32))
     } else {
       b.write_char(c)
     }
@@ -308,11 +318,12 @@ fn js_to_lower_case(string : String) -> String {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_hex_string(hex : Int32) -> String =
   #|(hex) => ('000000' + hex.toString(16)).slice(-6)
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn js_hex_string(hex : Int32) -> String {
   let mut v = hex & 0xFFFFFF
   let digits = "0123456789abcdef"
@@ -334,21 +345,23 @@ fn js_hex_string(hex : Int32) -> String {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 #external
 priv type ColorRegExp
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 priv struct ColorRegExp {
   kind : Int32
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ColorRegExp::new(source : String) -> ColorRegExp =
   #|(source) => new RegExp(source)
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn ColorRegExp::new(source : String) -> ColorRegExp {
   // Classify the handful of patterns this package compiles by
   // their distinguishing markers (see the `let _style_*` below).
@@ -368,7 +381,7 @@ fn ColorRegExp::new(source : String) -> ColorRegExp {
 
 ///|
 /// All groups of a match with unmatched ones as `""`, or `[]` on no match.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn ColorRegExp::exec(
   self : ColorRegExp,
   string : String,
@@ -378,11 +391,9 @@ extern "js" fn ColorRegExp::exec(
   #|  return m === null ? [] : Array.from(m, (group) => group === undefined ? "" : group);
   #|}
 
-#cfg(target = "native")
-fn ColorRegExp::exec(
-  self : ColorRegExp,
-  string : String,
-) -> FixedArray[String] {
+///|
+#cfg(target="native")
+fn ColorRegExp::exec(self : ColorRegExp, string : String) -> FixedArray[String] {
   native_regexp_exec(self.kind, string)
 }
 
@@ -923,7 +934,7 @@ pub fn Color::to_json(self : Color) -> Int32 {
 /// above. Prefix semantics follow ECMAScript: leading whitespace
 /// and sign are skipped, the longest valid numeric prefix wins,
 /// and no digit at all yields NaN.
-#cfg(target = "native")
+#cfg(target="native")
 fn digit_val_of(c : Char) -> Int32 {
   match c {
     '0' => 0
@@ -947,12 +958,12 @@ fn digit_val_of(c : Char) -> Int32 {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn native_parse_int(string : String, radix : Int32) -> Double {
   let cs : Array[Char] = string.iter().collect()
   let mut i = 0
   while i < cs.length() &&
-    (cs[i] == ' ' || cs[i] == '\t' || cs[i] == '\n' || cs[i] == '\r') {
+        (cs[i] == ' ' || cs[i] == '\t' || cs[i] == '\n' || cs[i] == '\r') {
     i += 1
   }
   let mut neg = false
@@ -960,7 +971,9 @@ fn native_parse_int(string : String, radix : Int32) -> Double {
     neg = cs[i] == '-'
     i += 1
   }
-  if radix == 16 && i + 1 < cs.length() && cs[i] == '0' &&
+  if radix == 16 &&
+    i + 1 < cs.length() &&
+    cs[i] == '0' &&
     (cs[i + 1] == 'x' || cs[i + 1] == 'X') {
     i += 2
   }
@@ -985,12 +998,12 @@ fn native_parse_int(string : String, radix : Int32) -> Double {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn native_parse_float(string : String) -> Double {
   let cs : Array[Char] = string.iter().collect()
   let mut i = 0
   while i < cs.length() &&
-    (cs[i] == ' ' || cs[i] == '\t' || cs[i] == '\n' || cs[i] == '\r') {
+        (cs[i] == ' ' || cs[i] == '\t' || cs[i] == '\n' || cs[i] == '\r') {
     i += 1
   }
   let start = i
@@ -1001,9 +1014,14 @@ fn native_parse_float(string : String) -> Double {
   }
   let rest = cs.length() - i
   if rest >= 8 &&
-    cs[i] == 'I' && cs[i + 1] == 'n' && cs[i + 2] == 'f' &&
-    cs[i + 3] == 'i' && cs[i + 4] == 'n' && cs[i + 5] == 'i' &&
-    cs[i + 6] == 't' && cs[i + 7] == 'y' {
+    cs[i] == 'I' &&
+    cs[i + 1] == 'n' &&
+    cs[i + 2] == 'f' &&
+    cs[i + 3] == 'i' &&
+    cs[i + 4] == 'n' &&
+    cs[i + 5] == 'i' &&
+    cs[i + 6] == 't' &&
+    cs[i + 7] == 'y' {
     return if neg { -1.0 / 0.0 } else { 1.0 / 0.0 }
   }
   let mut value = 0.0
@@ -1055,11 +1073,15 @@ fn native_parse_float(string : String) -> Double {
     }
   }
   ignore(start)
-  if neg { -value } else { value }
+  if neg {
+    -value
+  } else {
+    value
+  }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn native_to_fixed3(x : Double) -> String {
   if x != x {
     return "NaN"
@@ -1099,7 +1121,7 @@ fn native_to_fixed3(x : Double) -> String {
 // ---------------------------------------------------------------------------
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_sub(cs : Array[Char], lo : Int32, hi : Int32) -> String {
   let b = StringBuilder()
   for i in lo..<hi {
@@ -1109,7 +1131,7 @@ fn rx_sub(cs : Array[Char], lo : Int32, hi : Int32) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_ws(cs : Array[Char], pos : Ref[Int32]) -> Unit {
   while pos.val < cs.length() {
     let c = cs[pos.val]
@@ -1122,17 +1144,21 @@ fn rx_ws(cs : Array[Char], pos : Ref[Int32]) -> Unit {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_digits(cs : Array[Char], pos : Ref[Int32]) -> String? {
   let lo = pos.val
   while pos.val < cs.length() && cs[pos.val] >= '0' && cs[pos.val] <= '9' {
     pos.val += 1
   }
-  if pos.val == lo { None } else { Some(rx_sub(cs, lo, pos.val)) }
+  if pos.val == lo {
+    None
+  } else {
+    Some(rx_sub(cs, lo, pos.val))
+  }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_float(cs : Array[Char], pos : Ref[Int32]) -> String? {
   let lo = pos.val
   let mut any = false
@@ -1147,11 +1173,15 @@ fn rx_float(cs : Array[Char], pos : Ref[Int32]) -> String? {
       pos.val += 1
     }
   }
-  if any { Some(rx_sub(cs, lo, pos.val)) } else { None }
+  if any {
+    Some(rx_sub(cs, lo, pos.val))
+  } else {
+    None
+  }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_signed_float(cs : Array[Char], pos : Ref[Int32]) -> String? {
   let lo = pos.val
   if pos.val < cs.length() && (cs[pos.val] == '+' || cs[pos.val] == '-') {
@@ -1164,7 +1194,7 @@ fn rx_signed_float(cs : Array[Char], pos : Ref[Int32]) -> String? {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_expect(cs : Array[Char], pos : Ref[Int32], c : Char) -> Bool {
   if pos.val < cs.length() && cs[pos.val] == c {
     pos.val += 1
@@ -1175,19 +1205,19 @@ fn rx_expect(cs : Array[Char], pos : Ref[Int32], c : Char) -> Bool {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_done(groups : Array[String]) -> FixedArray[String] {
   FixedArray::makei(groups.length(), i => groups[i])
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn rx_none() -> FixedArray[String] {
   FixedArray::makei(0, _ => "")
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn native_regexp_exec(kind : Int32, string : String) -> FixedArray[String] {
   let cs : Array[Char] = string.iter().collect()
   let pos : Ref[Int32] = Ref(0)
@@ -1196,8 +1226,10 @@ fn native_regexp_exec(kind : Int32, string : String) -> FixedArray[String] {
     let lo = pos.val
     while pos.val < cs.length() {
       let c = cs[pos.val]
-      if (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
-        (c >= '0' && c <= '9') || c == '_' {
+      if (c >= 'a' && c <= 'z') ||
+        (c >= 'A' && c <= 'Z') ||
+        (c >= '0' && c <= '9') ||
+        c == '_' {
         pos.val += 1
       } else {
         break
@@ -1264,7 +1296,11 @@ fn native_regexp_exec(kind : Int32, string : String) -> FixedArray[String] {
             return rx_none()
           }
           rx_ws(cs, pos)
-          let g3 = if kind == 1 { rx_digits(cs, pos) } else { rx_float(cs, pos) }
+          let g3 = if kind == 1 {
+            rx_digits(cs, pos)
+          } else {
+            rx_float(cs, pos)
+          }
           match g3 {
             None => return rx_none()
             Some(v3) => {

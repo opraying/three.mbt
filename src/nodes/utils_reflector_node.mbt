@@ -63,11 +63,11 @@ let _reflector_default_rt_depth : Unit = _reflector_default_rt.set_depth_texture
 let _reflector_in_reflector : Ref[Bool] = Ref(false)
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn reflector_math_sign(x : Double) -> Double = "Math.sign"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn reflector_math_round(x : Double) -> Double = "Math.round"
 
 ///|

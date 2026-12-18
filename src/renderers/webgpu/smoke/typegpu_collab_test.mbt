@@ -49,20 +49,19 @@
 //     costs a GPU->CPU->GPU round-trip per frame and a pipeline stall.
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 test "native TypeGPU-style compute feeds three InstancedMesh (zero-copy)" {
-  let exec = try {
-    @WebGPUNative.WgpuExecutor::new()
-  } catch {
+  let exec = @WebGPUNative.WgpuExecutor::new() catch {
     _ => abort("smoke collab: no native GPU executor available")
   }
   defer exec.destroy()
   let api_device = @webgpu_api.GpuDevice::new(exec)
-  let canvas_context = try {
-    api_device.get_canvas_context(
-      0, width=64U, height=64U, format=@webgpu_api.BGRA8Unorm,
-    )
-  } catch {
+  let canvas_context = api_device.get_canvas_context(
+    0,
+    width=64U,
+    height=64U,
+    format=@webgpu_api.BGRA8Unorm,
+  ) catch {
     e => abort("smoke collab: cannot create a canvas context: " + e.message())
   }
   let canvas = @core.JsValue::object()
@@ -71,16 +70,12 @@ test "native TypeGPU-style compute feeds three InstancedMesh (zero-copy)" {
   canvas.set("style", @core.JsValue::object())
   let device = @gpu.GPUDevice::from_native(api_device)
   let renderer = @webgpu.WebGPURenderer::new(
-    canvas=canvas,
+    canvas~,
     context=@gpu.GPUCanvasContext::from_native(canvas_context),
-    device=device,
+    device~,
   )
   let init_error : Ref[String?] = Ref(Some("pending"))
-  renderer.init(
-    on_done=e => {
-      init_error.val = e
-    },
-  )
+  renderer.init(on_done=e => init_error.val = e)
   assert_eq(init_error.val, None)
 
   // --- External (TypeGPU-style) compute: wave-motion seeds -> instance matrices.
@@ -92,12 +87,13 @@ test "native TypeGPU-style compute feeds three InstancedMesh (zero-copy)" {
       usage=@gpu.GPU_BUFFER_USAGE_STORAGE | @gpu.GPU_BUFFER_USAGE_COPY_DST,
     ),
   )
-  device.queue().write_buffer(
-    seeds, 0,
+  device
+  .queue()
+  .write_buffer(
+    seeds,
+    0,
     @core.TypedArray::float32([
-      -0.35, -0.15, 0.0, 0.0,
-      0.35, -0.15, 0.0, 1.3,
-      0.0, 0.35, 0.0, 2.6,
+      -0.35, -0.15, 0.0, 0.0, 0.35, -0.15, 0.0, 1.3, 0.0, 0.35, 0.0, 2.6,
     ]),
     data_offset=0,
   )
@@ -136,9 +132,7 @@ test "native TypeGPU-style compute feeds three InstancedMesh (zero-copy)" {
     @gpu.GPUComputePipelineDescriptor::new(
       label="collab-wave",
       layout=@gpu.GPUPipelineLayoutOrAuto::Auto,
-      compute=@gpu.GPUProgrammableStage::new(
-        module_=shader, entry_point="main",
-      ),
+      compute=@gpu.GPUProgrammableStage::new(module_=shader, entry_point="main"),
     ),
   )
   let bind_group = device.create_bind_group(
@@ -189,7 +183,7 @@ test "native TypeGPU-style compute feeds three InstancedMesh (zero-copy)" {
     None => abort("smoke collab: material has no color")
   }
   let mesh = @core.InstancedMesh::new(
-    geometry=geometry,
+    geometry~,
     material=@core.MaterialSlot::Single(material),
     count,
   )
@@ -223,7 +217,10 @@ test "native TypeGPU-style compute feeds three InstancedMesh (zero-copy)" {
   ignore(scene.add(mesh))
 
   let camera = @core.PerspectiveCamera::new(
-    fov=60.0, aspect=1.0, near=0.1, far=100.0,
+    fov=60.0,
+    aspect=1.0,
+    near=0.1,
+    far=100.0,
   )
   camera.position.z = 3.0
   camera.look_at(@math.Vector3::new(0.0, 0.0, 0.0))
@@ -233,16 +230,9 @@ test "native TypeGPU-style compute feeds three InstancedMesh (zero-copy)" {
   renderer.render(scene, camera)
 
   let captured : Ref[@core.TypedArray?] = Ref(None)
-  renderer.read_render_target_pixels_async(
-    target,
-    0,
-    0,
-    64,
-    64,
-    ta => {
-      captured.val = ta
-    },
-  )
+  renderer.read_render_target_pixels_async(target, 0, 0, 64, 64, ta => {
+    captured.val = ta
+  })
   let pixels = match captured.val {
     Some(ta) => ta
     None => abort("smoke collab: no pixel readback")
@@ -252,7 +242,8 @@ test "native TypeGPU-style compute feeds three InstancedMesh (zero-copy)" {
   // matrices reached the render: the CPU instance array is all zeros.
   let mut red_count = 0
   for i = 0; i + 2 < pixels.length(); i = i + 4 {
-    if pixels.get(i) > 150.0 && pixels.get(i + 1) < 100.0 &&
+    if pixels.get(i) > 150.0 &&
+      pixels.get(i + 1) < 100.0 &&
       pixels.get(i + 2) < 100.0 {
       red_count += 1
     }

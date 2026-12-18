@@ -2,7 +2,7 @@
 // by tools/gen_module_node_ids.mjs; `module_nodes` in core_module_nodes.mbt).
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "module-level nodes are created as upstream creates them" {
   let status = @nodes.module_node_ids_status()
   let wrong = []
@@ -18,7 +18,7 @@ test "module-level nodes are created as upstream creates them" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "module-level nodes have upstream's ids" {
   inspect(@nodes.camera_view_matrix.id, content="184")
   inspect(@nodes.background_blurriness.id, content="497")
@@ -34,10 +34,10 @@ test "module-level nodes have upstream's ids" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "every module-level statement upstream creates nodes in is ported" {
-  // lets nothing else in this test program reads (unread lets are not linked)
   let _ = [
+    // lets nothing else in this test program reads (unread lets are not linked)
     @nodes.point_width, @nodes.subgroup_index, @nodes.invocation_subgroup_index,
     @nodes.projection_depth, @nodes.mx_fractal_noise_float_2d_impl,
   ]

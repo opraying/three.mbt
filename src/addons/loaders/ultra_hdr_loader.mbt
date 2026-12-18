@@ -54,17 +54,11 @@ pub fn UltraHDRLoader::set_data_type(
 // --- JS bindings ------------------------------------------------------------------
 
 ///|
-#cfg(target = "js")
 #external
 priv type UhdrDataView
 
-#cfg(target = "native")
-priv struct UhdrDataView {
-  handle : @core.JsValue
-}
-
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn UhdrDataView::new(
   buffer : @core.ArrayBuffer,
   offset : Int32,
@@ -72,7 +66,7 @@ extern "js" fn UhdrDataView::new(
 ) -> UhdrDataView = "(b, o, l) => new DataView(b, o, l)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn UhdrDataView::get_uint32(
   self : UhdrDataView,
   offset : Int32,
@@ -80,7 +74,7 @@ extern "js" fn UhdrDataView::get_uint32(
 ) -> Double = "(v, o, l) => v.getUint32(o, l)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn UhdrDataView::get_int32(
   self : UhdrDataView,
   offset : Int32,
@@ -88,7 +82,7 @@ extern "js" fn UhdrDataView::get_int32(
 ) -> Double = "(v, o, l) => v.getInt32(o, l)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn UhdrDataView::get_uint8(
   self : UhdrDataView,
   offset : Int32,
@@ -96,19 +90,19 @@ extern "js" fn UhdrDataView::get_uint8(
 
 ///|
 /// `dataView.getUint32( offset )`: big-endian, as upstream omits the flag.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn UhdrDataView::get_uint32_default(
   self : UhdrDataView,
   offset : Int32,
 ) -> Double = "(v, o) => v.getUint32(o)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_text_decode(bytes : @core.TypedArray) -> String = "(b) => new TextDecoder().decode(b)"
 
 ///|
 /// `new Uint8Array( buffer, offset, length )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_uint8_view(
   buffer : @core.JsValue,
   offset : Double,
@@ -116,53 +110,53 @@ extern "js" fn uhdr_uint8_view(
 ) -> @core.TypedArray = "(b, o, l) => new Uint8Array(b, o, l)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_new_uint8(buffer : @core.JsValue) -> @core.TypedArray = "(b) => new Uint8Array(b)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_throw_error(message : @core.JsValue) -> Unit = "(m) => { throw new Error(m); }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_console_error(error : @core.JsValue) -> Unit = "(e) => console.error(e)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_math_pow(x : Double, y : Double) -> Double = "Math.pow"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_math_log2(x : Double) -> Double = "Math.log2"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_math_min(x : Double, y : Double) -> Double = "Math.min"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_math_max(x : Double, y : Double) -> Double = "Math.max"
 
 ///|
 /// `value | 0`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_to_int32(value : Double) -> Int32 = "(v) => v | 0"
 
 ///|
 /// `xmpXml.getElementsByTagName( tag )[ 0 ]` of `DOMParser.parseFromString`, `undefined`
 /// when there is none.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_parse_xml(text : String) -> @core.JsValue = "(t) => new DOMParser().parseFromString(t.substring(t.indexOf('<'), t.lastIndexOf('>') + 1), 'text/xml')"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_first_element(
   doc : @core.JsValue,
   tag : String,
 ) -> @core.JsValue = "(d, t) => { const [ e ] = d.getElementsByTagName(t); return e; }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_get_attribute(
   node : @core.JsValue,
   name : String,
@@ -170,7 +164,7 @@ extern "js" fn uhdr_get_attribute(
 
 ///|
 /// `parseFloat( value || fallback )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_parse_float_or(
   value : @core.JsValue,
   fallback : Double,
@@ -178,22 +172,22 @@ extern "js" fn uhdr_parse_float_or(
 
 ///|
 /// `parseFloat( value / ( 1 / 64 ) )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_parse_float_offset(value : @core.JsValue) -> Double = "(v) => parseFloat(v / (1 / 64))"
 
 ///|
 /// A JS truthiness test.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_truthy(value : @core.JsValue) -> Bool = "(v) => !!v"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_is_string_true(value : @core.JsValue) -> Bool = "(v) => v === 'True'"
 
 ///|
 /// `Promise.all( [ decodeImage( a ), decodeImage( b ) ] ).then( f ).catch( g )`, with
 /// `decodeImage = ( data ) => createImageBitmap( new Blob( [ data ], { type: 'image/jpeg' } ) )`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_decode_images(
   a : @core.TypedArray,
   b : @core.TypedArray,
@@ -208,20 +202,20 @@ extern "js" fn uhdr_decode_images(
   #|}
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_number(o : @core.JsValue, key : String) -> Double = "(o, k) => o[k]"
 
 ///|
 /// `document.createElement( 'canvas' )` and its 2D context with upstream's options.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_create_canvas() -> @core.JsValue = "() => document.createElement('canvas')"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_get_context(canvas : @core.JsValue) -> @core.JsValue = "(c) => c.getContext('2d', { willReadFrequently: true, colorSpace: 'srgb' })"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_set_size(
   canvas : @core.JsValue,
   w : Double,
@@ -229,7 +223,7 @@ extern "js" fn uhdr_set_size(
 ) -> Unit = "(c, w, h) => { c.width = w; c.height = h; }"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_draw_image_scaled(
   ctx : @core.JsValue,
   image : @core.JsValue,
@@ -240,7 +234,7 @@ extern "js" fn uhdr_draw_image_scaled(
 ) -> Unit = "(ctx, i, sw, sh, dw, dh) => ctx.drawImage(i, 0, 0, sw, sh, 0, 0, dw, dh)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_draw_image(
   ctx : @core.JsValue,
   image : @core.JsValue,
@@ -248,7 +242,7 @@ extern "js" fn uhdr_draw_image(
 
 ///|
 /// `ctx.getImageData( 0, 0, w, h, { colorSpace: 'srgb' } ).data`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_get_image_data(
   ctx : @core.JsValue,
   w : Double,
@@ -643,7 +637,7 @@ pub fn UltraHDRLoader::load(
 
 ///|
 /// `try { f() } catch ( e ) { ... }`: the thrown value, or `undefined`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn uhdr_try(f : () -> Unit) -> @core.JsValue = "(f) => { try { f(); return undefined; } catch (e) { return e === undefined ? null : e; } }"
 
 ///|

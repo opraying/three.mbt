@@ -38,41 +38,45 @@ let _ln2 : Double = 0.6931471805599453
 
 ///|
 /// `Math.random`.
-#cfg(target = "js")
+#cfg(target="js")
 fn math_utils_random() -> Double = "Math" "random"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn math_utils_random() -> Double {
   native_random()
 }
 
 ///|
 /// `Math.max`: unlike `Double::max`, a NaN argument gives NaN.
-#cfg(target = "js")
+#cfg(target="js")
 fn math_utils_max(a : Double, b : Double) -> Double = "Math" "max"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn math_utils_max(a : Double, b : Double) -> Double {
   js_max_semantics(a, b)
 }
 
 ///|
 /// `Math.min`: unlike `Double::min`, a NaN argument gives NaN.
-#cfg(target = "js")
+#cfg(target="js")
 fn math_utils_min(a : Double, b : Double) -> Double = "Math" "min"
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn math_utils_min(a : Double, b : Double) -> Double {
   js_min_semantics(a, b)
 }
 
 ///|
 /// ECMAScript ToInt32 (`x | 0`): wraps, where `Double::to_int` saturates.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn math_utils_to_int32(x : Double) -> Int32 =
   #|(x) => x | 0
 
-#cfg(target = "native")
+///|
+#cfg(target="native")
 fn math_utils_to_int32(x : Double) -> Int32 {
   if x != x || x == 1.0 / 0.0 || x == -1.0 / 0.0 {
     return 0
@@ -366,7 +370,7 @@ pub fn normalize(value : Double, array : TypedArrayKind) -> Double {
 /// JS `Math.max` semantics for the native target: NaN propagates,
 /// +0 wins over -0. (Shared by the math package's native shims;
 /// the JS target keeps the real `Math.max` externs.)
-#cfg(target = "native")
+#cfg(target="native")
 pub fn js_max_semantics(a : Double, b : Double) -> Double {
   if a != a || b != b {
     return 0.0 / 0.0
@@ -376,7 +380,13 @@ pub fn js_max_semantics(a : Double, b : Double) -> Double {
   } else if b > a {
     b
   } else if a == 0.0 && b == 0.0 {
-    if (1.0 / a) > 0.0 { a } else if (1.0 / b) > 0.0 { b } else { a }
+    if 1.0 / a > 0.0 {
+      a
+    } else if 1.0 / b > 0.0 {
+      b
+    } else {
+      a
+    }
   } else {
     a
   }
@@ -385,7 +395,7 @@ pub fn js_max_semantics(a : Double, b : Double) -> Double {
 ///|
 /// JS `Math.min` semantics for the native target: NaN propagates,
 /// -0 wins over +0.
-#cfg(target = "native")
+#cfg(target="native")
 pub fn js_min_semantics(a : Double, b : Double) -> Double {
   if a != a || b != b {
     return 0.0 / 0.0
@@ -395,20 +405,26 @@ pub fn js_min_semantics(a : Double, b : Double) -> Double {
   } else if b < a {
     b
   } else if a == 0.0 && b == 0.0 {
-    if (1.0 / a) < 0.0 { a } else if (1.0 / b) < 0.0 { b } else { a }
+    if 1.0 / a < 0.0 {
+      a
+    } else if 1.0 / b < 0.0 {
+      b
+    } else {
+      a
+    }
   } else {
     a
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 let native_rand_state : Ref[UInt64] = Ref(0x9E3779B97F4A7C15UL)
 
 ///|
 /// Deterministic xorshift64* stand-in for `Math.random` on the
 /// native target (range [0, 1), like JS).
-#cfg(target = "native")
+#cfg(target="native")
 pub fn native_random() -> Double {
   let mut x = native_rand_state.val
   x = x ^ (x >> 12)
@@ -424,7 +440,7 @@ pub fn native_random() -> Double {
 /// tests replace `Math.random` with a seeded LCG; native tests
 /// seed the xorshift state instead — determinism is what the
 /// callers assert, not the exact sequence).
-#cfg(target = "native")
+#cfg(target="native")
 pub fn math_utils_seed_random(seed : UInt32) -> Unit {
   native_rand_state.val = seed.to_uint64() * 0x9E3779B97F4A7C15UL + 1UL
 }

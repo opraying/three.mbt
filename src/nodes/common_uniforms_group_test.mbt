@@ -2,7 +2,7 @@
 // full byte-level comparison is the g7diff scenarios).
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "UniformsGroup std140 layout" {
   let group = @nodes.NodeUniformsGroup::new("object", @nodes.object_group)
   let specs : Array[(String, &@nodes.IntoTsl)] = [
@@ -50,7 +50,7 @@ test "UniformsGroup std140 layout" {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 test "ChainMap and DataMap" {
   let map : @nodes.ChainMap[Int32] = @nodes.ChainMap::new()
   let a = @core.JsValue::object()

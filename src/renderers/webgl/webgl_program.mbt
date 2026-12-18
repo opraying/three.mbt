@@ -79,7 +79,7 @@ const WEBGL_PROGRAM_COMPLETION_STATUS_KHR : Int32 = 0x91B1
 let webgl_program_id_count : Ref[Int32] = { val: 0, }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn webgl_program_handle_source(
   string : String,
   error_line : Int32,
@@ -98,7 +98,7 @@ extern "js" fn webgl_program_handle_source(
 
 ///|
 /// `/ERROR: 0:(\d+)/.exec( errors )`: the line number, or -1 without a match.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn webgl_program_error_line(errors : String) -> Int32 =
   #|(errors) => {
   #|  const m = /ERROR: 0:(\d+)/.exec(errors);
@@ -106,11 +106,11 @@ extern "js" fn webgl_program_error_line(errors : String) -> Int32 =
   #|}
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn webgl_program_to_fixed4(x : Double) -> String = "(x) => x.toFixed(4)"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn webgl_program_trim(s : String) -> String = "(s) => s.trim()"
 
 ///|
@@ -263,7 +263,7 @@ fn webgl_program_generate_vertex_extensions(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn webgl_program_is_array_index(key : String) -> Bool =
   #|(k) => { const n = Number(k); return String(n >>> 0) === k && (n >>> 0) !== 4294967295; }
 
@@ -347,7 +347,7 @@ fn webgl_program_fetch_attribute_locations(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn webgl_program_replace_light_nums_js(
   string : String,
   nums : FixedArray[Int32],
@@ -396,7 +396,7 @@ fn webgl_program_replace_light_nums(
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn webgl_program_replace_clipping_plane_nums_js(
   string : String,
   num_clipping_planes : Int32,
@@ -422,7 +422,7 @@ fn webgl_program_replace_clipping_plane_nums(
 // Resolve Includes
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn webgl_program_resolve_includes_js(
   string : String,
   lookup : (String) -> String,
@@ -449,7 +449,7 @@ fn webgl_program_resolve_includes(string : String) -> String {
 // Unroll Loops
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn webgl_program_unroll_loops(string : String) -> String =
   #|(string) => {
   #|  const unrollLoopPattern = /#pragma unroll_loop_start\s+for\s*\(\s*int\s+i\s*=\s*(\d+)\s*;\s*i\s*<\s*(\d+)\s*;\s*i\s*\+\+\s*\)\s*{([\s\S]+?)}\s+#pragma unroll_loop_end/g;

@@ -899,7 +899,7 @@ fn Target::to_from_array(
 
 ///|
 /// Upstream's `_trackRe`, built from the same source strings.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_track_re_exec(track_name : String) -> @core.JsValue =
   #|(() => {
   #|  const _RESERVED_CHARS_RE = '\\[\\]\\.:\\/';
@@ -921,7 +921,7 @@ extern "js" fn js_track_re_exec(track_name : String) -> @core.JsValue =
   #|})()
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_match_group(matches : @core.JsValue, index : Int32) -> @core.JsValue {
   match matches {
     @core.JsValue::ArrV(a) =>
@@ -936,7 +936,7 @@ fn js_match_group(matches : @core.JsValue, index : Int32) -> @core.JsValue {
 
 ///|
 /// Upstream's `sanitizeNodeName` with its `_reservedRe`.
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_sanitize_node_name(name : String) -> String =
   #|(() => {
   #|  const _RESERVED_CHARS_RE = '\\[\\]\\.:\\/';
@@ -1014,7 +1014,7 @@ pub fn PropertyBinding::sanitize_node_name(name : String) -> String {
 }
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn js_match_group(
   matches : @core.JsValue,
   index : Int32,
@@ -1673,7 +1673,7 @@ pub fn PropertyBinding::target_object_kind(self : PropertyBinding) -> String? {
 /// with WC = word chars except `[ ] . : /`, WCOD additionally
 /// allowing `.`. Returns the match array as JsValue (full match
 /// followed by groups 1-6, `undefined` for unmatched), or null.
-#cfg(target = "native")
+#cfg(target="native")
 fn js_track_re_exec(track_name : String) -> @core.JsValue {
   let cs : Array[Char] = track_name.iter().collect()
   let n = cs.length()
@@ -1685,7 +1685,7 @@ fn js_track_re_exec(track_name : String) -> @core.JsValue {
   }
   // Directory: (WC+[/:])*
   let mut pos = 0
-  var dir_end = 0
+  let mut dir_end = 0
   dir_end = pos
   for ;; {
     let seg_lo = pos
@@ -1738,7 +1738,7 @@ fn js_track_re_exec(track_name : String) -> @core.JsValue {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn substring_range(cs : Array[Char], lo : Int32, hi : Int32) -> String {
   let b = StringBuilder()
   for i in lo..<hi {
@@ -1748,7 +1748,7 @@ fn substring_range(cs : Array[Char], lo : Int32, hi : Int32) -> String {
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn track_parse_property_part(
   cs : Array[Char],
   start : Int32,
@@ -1760,7 +1760,7 @@ fn track_parse_property_part(
   if start >= n || cs[start] != '.' {
     return None
   }
-  var pos = start + 1
+  let mut pos = start + 1
   let lo = pos
   while pos < n && is_word(cs[pos]) {
     pos += 1
@@ -1780,7 +1780,7 @@ fn track_parse_property_part(
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn track_try_object_property(
   cs : Array[Char],
   _node_start : Int32,
@@ -1793,7 +1793,7 @@ fn track_try_object_property(
   // With-object first (regex preference), index closers tried
   // from the last ']' backwards so the property part can match.
   if node_end < n && cs[node_end] == '.' {
-    var pos = node_end + 1
+    let mut pos = node_end + 1
     let lo = pos
     while pos < n && is_word(cs[pos]) {
       pos += 1
@@ -1806,12 +1806,14 @@ fn track_try_object_property(
           if cs[close] == ']' {
             match track_parse_property_part(cs, close + 1) {
               Some((prop_name, prop_index)) =>
-                return Some((
-                  @core.JsValue::StrV(obj_name),
-                  @core.JsValue::StrV(substring_range(cs, pos + 1, close)),
-                  @core.JsValue::StrV(prop_name),
-                  prop_index,
-                ))
+                return Some(
+                  (
+                    @core.JsValue::StrV(obj_name),
+                    @core.JsValue::StrV(substring_range(cs, pos + 1, close)),
+                    @core.JsValue::StrV(prop_name),
+                    prop_index,
+                  ),
+                )
               None => ()
             }
           }
@@ -1820,12 +1822,14 @@ fn track_try_object_property(
       } else {
         match track_parse_property_part(cs, pos) {
           Some((prop_name, prop_index)) =>
-            return Some((
-              @core.JsValue::StrV(obj_name),
-              @core.JsValue::Undefined,
-              @core.JsValue::StrV(prop_name),
-              prop_index,
-            ))
+            return Some(
+              (
+                @core.JsValue::StrV(obj_name),
+                @core.JsValue::Undefined,
+                @core.JsValue::StrV(prop_name),
+                prop_index,
+              ),
+            )
           None => ()
         }
       }
@@ -1834,26 +1838,32 @@ fn track_try_object_property(
   // Without the optional object part.
   match track_parse_property_part(cs, node_end) {
     Some((prop_name, prop_index)) =>
-      Some((
-        @core.JsValue::Undefined,
-        @core.JsValue::Undefined,
-        @core.JsValue::StrV(prop_name),
-        prop_index,
-      ))
+      Some(
+        (
+          @core.JsValue::Undefined,
+          @core.JsValue::Undefined,
+          @core.JsValue::StrV(prop_name),
+          prop_index,
+        ),
+      )
     None => None
   }
 }
 
 ///|
-#cfg(target = "native")
+#cfg(target="native")
 fn js_sanitize_node_name(name : String) -> String {
   let b = StringBuilder()
   for c in name.iter() {
     if c == '[' || c == ']' || c == '.' || c == ':' || c == '/' {
       continue
     }
-    if c == ' ' || c == '\t' || c == '\n' || c == '\r' ||
-      c == '\u{000C}' || c == '\u{000B}' {
+    if c == ' ' ||
+      c == '\t' ||
+      c == '\n' ||
+      c == '\r' ||
+      c == '\u{000C}' ||
+      c == '\u{000B}' {
       b.write_char('_')
     } else {
       b.write_char(c)

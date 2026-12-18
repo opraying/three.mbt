@@ -1,11 +1,11 @@
 // examples/jsm/tsl/display/DenoiseNode.js
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn denoise_node_math_cos(x : Double) -> Double = "Math.cos"
 
 ///|
-#cfg(target = "js")
+#cfg(target="js")
 extern "js" fn denoise_node_math_sin(x : Double) -> Double = "Math.sin"
 
 ///|
