@@ -10,8 +10,9 @@ import {
   "moonbitlang/core/math" @cmath,
 }
 
+pkgtype(kind: "executable")
+
 options(
-  "is-main": true,
   link: {
     "js": {
       "exports": [ "start", "set_assets", "resize", "pointer", "set_tilt", "set_viscosity", "particle_count" ],

@@ -3,6 +3,7 @@ import {
   "opraying/three/math",
 }
 
+pkgtype(kind: "executable")
+
 options(
-  "is-main": true,
 )

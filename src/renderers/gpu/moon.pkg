@@ -8,4 +8,6 @@ import {
 
 // some imports are only referenced by target-gated code
 
+supported_targets = "native+js"
+
 warnings = "-unused_package"

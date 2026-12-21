@@ -7,8 +7,9 @@ import {
   "opraying/three/addons/tsl",
 }
 
+pkgtype(kind: "executable")
+
 options(
-  "is-main": true,
   link: {
     "js": {
       "exports": [ "start", "set_assets", "resize", "set_bloom", "set_auto_rotate" ],

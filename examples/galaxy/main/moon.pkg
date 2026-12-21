@@ -3,8 +3,9 @@ import {
   "moonbitlang/core/math",
 }
 
+pkgtype(kind: "executable")
+
 options(
-  "is-main": true,
   link: {
     "js": {
       "exports": [ "start", "resize", "orbit", "zoom", "set_repel", "particle_count" ],

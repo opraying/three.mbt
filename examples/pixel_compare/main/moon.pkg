@@ -7,8 +7,9 @@ import {
   "opraying/three/addons/objects",
 }
 
+pkgtype(kind: "executable")
+
 options(
-  "is-main": true,
   link: {
     "js": {
       "exports": [ "scene_names", "render_scene", "release_scene" ],
