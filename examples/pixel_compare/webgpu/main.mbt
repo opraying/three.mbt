@@ -32,6 +32,7 @@ let names : Array[String] = [
 
 ///|
 /// The scene names, in page order.
+#export_name("scene_names")
 pub fn scene_names() -> Array[String] {
   names
 }
@@ -1044,11 +1045,12 @@ fn build_addon(name : String) -> View? {
 /// `done` with the pixels (a `Uint8Array`, bottom row first), or `null` for an unknown
 /// scene. The renderer is disposed afterwards. `force_webgl` selects the WebGL fallback
 /// backend, as upstream's `forceWebGL: true`.
+#export_name("render_scene")
 pub fn render_scene(
   name : String,
   canvas : @three.JsValue,
   done : (@three.JsValue) -> Unit,
-  force_webgl~ : Bool = false,
+  force_webgl : Bool,
 ) -> Unit {
   let built = if load_addons(name) { build_addon(name) } else { build(name) }
   match built {
@@ -1091,9 +1093,4 @@ pub fn render_scene(
       })
     }
   }
-}
-
-///|
-fn main {
-
 }

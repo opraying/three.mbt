@@ -911,6 +911,7 @@ fn skeleton() -> Unit {
 }
 
 ///|
+#export_name("run_mbt")
 pub fn run_mbt() -> Unit {
   axes()
   grid()
@@ -925,9 +926,4 @@ pub fn run_mbt() -> Unit {
   spot()
   plane()
   skeleton()
-}
-
-///|
-fn main {
-
 }

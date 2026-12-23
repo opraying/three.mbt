@@ -8,10 +8,11 @@ import {
   "moonbitlang/core/json",
 }
 
+pkgtype(kind: "foreign_library")
+
 options(
   link: {
     "js": {
-      "exports": [ "nonfinite", "fresh", "roundtrip" ],
       "format": "esm",
     },
   },

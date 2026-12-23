@@ -5,8 +5,10 @@ import {
   "opraying/three/geometries",
 }
 
+pkgtype(kind: "foreign_library")
+
 options(
   link: {
-    "js": { "exports": [ "run" ], "format": "esm" },
+    "js": { "format": "esm" },
   },
 )

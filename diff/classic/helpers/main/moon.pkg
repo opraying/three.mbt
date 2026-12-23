@@ -5,12 +5,11 @@ import {
   "opraying/three/math",
 }
 
-pkgtype(kind: "executable")
+pkgtype(kind: "foreign_library")
 
 options(
   link: {
     "js": {
-      "exports": [ "run_mbt" ],
       "format": "esm",
     },
   },

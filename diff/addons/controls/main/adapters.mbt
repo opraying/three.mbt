@@ -22,16 +22,19 @@ fn ids_of(events : Array[@core.JsValue]) -> @core.JsValue {
 // scene helpers
 
 ///|
+#export_name("scene")
 pub fn scene() -> @core.JsValue {
   @core.JsValue::of(@core.Scene::new())
 }
 
 ///|
+#export_name("group")
 pub fn group() -> @core.JsValue {
   @core.JsValue::of(@core.Group::new())
 }
 
 ///|
+#export_name("box_mesh")
 pub fn box_mesh(w : Double, h : Double, d : Double) -> @core.JsValue {
   @core.JsValue::of(
     @core.Mesh::new(

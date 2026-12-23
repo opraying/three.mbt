@@ -882,6 +882,7 @@ fn ref_of(
 }
 
 ///|
+#export_name("run_case")
 pub fn run_case(c : JsValue) -> JsValue {
   let bufs = build_buffers(c)
   match str(c, "op") {

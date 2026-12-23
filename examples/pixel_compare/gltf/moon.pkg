@@ -3,12 +3,11 @@ import {
   "opraying/three/addons/loaders" @gltf,
 }
 
-pkgtype(kind: "executable")
+pkgtype(kind: "foreign_library")
 
 options(
   link: {
     "js": {
-      "exports": [ "scene_names", "render_scene" ],
       "format": "esm",
     },
   },

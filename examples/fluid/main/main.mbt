@@ -12,6 +12,7 @@
 let assets_base : Ref[String] = { val: "../../.repos/three.js/examples/" }
 
 ///|
+#export_name("set_assets")
 pub fn set_assets(base : String) -> Unit {
   assets_base.val = base
 }
@@ -438,6 +439,7 @@ extern "js" fn required_limits() -> @core.JsValue =
   #|() => ({ maxStorageBuffersInVertexStage: 1 })
 
 ///|
+#export_name("start")
 pub fn start(
   canvas : @core.JsValue,
   width : Double,
@@ -589,6 +591,7 @@ pub fn start(
 }
 
 ///|
+#export_name("resize")
 pub fn resize(width : Double, height : Double) -> Unit {
   guard app.val is Some({ renderer, camera, }) else { return }
   renderer.set_size(width, height, update_style=false)
@@ -598,27 +601,26 @@ pub fn resize(width : Double, height : Double) -> Unit {
 
 ///|
 /// The pointer in normalized device coordinates (-1..1, y up).
+#export_name("pointer")
 pub fn pointer(x : Double, y : Double) -> Unit {
   pointer_ndc.val = Some((x, y))
 }
 
 ///|
 /// Tilt amplitude in degrees; 0 holds the tank level.
+#export_name("set_tilt")
 pub fn set_tilt(degrees : Double) -> Unit {
   tilt_amplitude.val = degrees * @cmath.PI / 180.0
 }
 
 ///|
+#export_name("set_viscosity")
 pub fn set_viscosity(value : Double) -> Unit {
   @nodes.InputNode::set_value(viscosity_u, Number(value))
 }
 
 ///|
+#export_name("particle_count")
 pub fn particle_count() -> Int32 {
   MAX_PARTICLES
-}
-
-///|
-fn main {
-
 }

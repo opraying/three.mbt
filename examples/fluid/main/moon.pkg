@@ -10,12 +10,11 @@ import {
   "moonbitlang/core/math" @cmath,
 }
 
-pkgtype(kind: "executable")
+pkgtype(kind: "foreign_library")
 
 options(
   link: {
     "js": {
-      "exports": [ "start", "set_assets", "resize", "pointer", "set_tilt", "set_viscosity", "particle_count" ],
       "format": "esm",
     },
   },

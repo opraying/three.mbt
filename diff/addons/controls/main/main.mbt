@@ -172,6 +172,7 @@ fn set_v3(target : @math.Vector3, v : @core.JsValue) -> Unit {
 // objects
 
 ///|
+#export_name("perspective")
 pub fn perspective(
   fov : Double,
   aspect : Double,
@@ -182,6 +183,7 @@ pub fn perspective(
 }
 
 ///|
+#export_name("ortho")
 pub fn ortho(
   left : Double,
   right : Double,
@@ -201,6 +203,7 @@ fn obj(v : @core.JsValue) -> @core.Object3D {
 }
 
 ///|
+#export_name("set_vec")
 pub fn set_vec(
   o : @core.JsValue,
   which : String,
@@ -219,26 +222,31 @@ pub fn set_vec(
 }
 
 ///|
+#export_name("look_at")
 pub fn look_at(o : @core.JsValue, x : Double, y : Double, z : Double) -> Unit {
   obj(o).look_at_xyz(x, y, z)
 }
 
 ///|
+#export_name("update_matrix_world")
 pub fn update_matrix_world(o : @core.JsValue) -> Unit {
   obj(o).update_matrix_world()
 }
 
 ///|
+#export_name("add_child")
 pub fn add_child(parent : @core.JsValue, child : @core.JsValue) -> Unit {
   ignore(obj(parent).add(obj(child)))
 }
 
 ///|
+#export_name("set_name")
 pub fn set_name(o : @core.JsValue, name : String) -> Unit {
   obj(o).name = name
 }
 
 ///|
+#export_name("obj_name")
 pub fn obj_name(o : @core.JsValue) -> String {
   obj(o).name
 }
@@ -250,6 +258,7 @@ extern "js" fn js_obj() -> @core.JsValue = "() => ({})"
 extern "js" fn js_set(o : @core.JsValue, k : String, v : @core.JsValue) -> Unit = "(o, k, v) => { o[k] = v; }"
 
 ///|
+#export_name("obj_state")
 pub fn obj_state(o : @core.JsValue) -> @core.JsValue {
   let o = obj(o)
   let out = js_obj()
@@ -298,6 +307,7 @@ fn listener(cb : (String, @core.JsValue) -> Unit) -> (@core.Event) -> Unit {
 // controls
 
 ///|
+#export_name("create")
 pub fn create(
   kind : String,
   camera : @core.JsValue,
@@ -340,6 +350,7 @@ pub fn create(
 }
 
 ///|
+#export_name("listen")
 pub fn listen(
   ctrl : @core.JsValue,
   kind : String,
@@ -363,6 +374,7 @@ pub fn listen(
 }
 
 ///|
+#export_name("set")
 pub fn set(
   ctrl : @core.JsValue,
   kind : String,
@@ -383,6 +395,7 @@ pub fn set(
 }
 
 ///|
+#export_name("call")
 pub fn call(
   ctrl : @core.JsValue,
   kind : String,
@@ -403,6 +416,7 @@ pub fn call(
 }
 
 ///|
+#export_name("get")
 pub fn get(ctrl : @core.JsValue, kind : String, path : String) -> @core.JsValue {
   match kind {
     "orbit" | "map" => orbit_get(ctrl.cast(), path)
@@ -638,9 +652,4 @@ fn opt_d(v : Int?) -> Double {
     Some(v) => v.to_double()
     None => -99.0
   }
-}
-
-///|
-fn main {
-
 }

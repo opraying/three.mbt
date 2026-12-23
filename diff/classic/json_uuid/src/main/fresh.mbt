@@ -263,6 +263,7 @@ fn build(name : String) -> Fresh {
 ///|
 /// `{ probes, json }` for a fresh `name`, with `Math.random` already reseeded by run.mjs
 /// after `base()` ran.
+#export_name("fresh")
 pub fn fresh(name : String) -> String {
   let b = base()
   reseed_hook()

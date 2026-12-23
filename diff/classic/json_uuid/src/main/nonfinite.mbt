@@ -627,6 +627,7 @@ fn nf_catmull() -> @core.Object3D {
 
 ///|
 /// `JSON.stringify( builder().toJSON() )` after `updateMatrixWorld( true )`.
+#export_name("nonfinite")
 pub fn nonfinite(name : String) -> String {
   let object = match name {
     "nf_object" => nf_object()
@@ -654,6 +655,7 @@ pub fn nonfinite(name : String) -> String {
 
 ///|
 /// `JSON.stringify( new ObjectLoader().parse( JSON.parse( text ) ).toJSON() )`.
+#export_name("roundtrip")
 pub fn roundtrip(text : String) -> String {
   let json = @json.parse(text) catch { e => abort("bad JSON: \{e}") }
   @loaders.ObjectLoader::new().parse(json).to_json().stringify()

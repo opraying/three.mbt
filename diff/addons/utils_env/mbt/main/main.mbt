@@ -62,6 +62,7 @@ fn describe_texture(t : @core.Texture) -> Array[@core.JsValue] {
 }
 
 ///|
+#export_name("run_scenario")
 pub fn run_scenario(
   name : String,
   env : @core.JsValue,
@@ -173,9 +174,4 @@ pub fn run_scenario(
     }
     _ => abort("unknown scenario \{name}")
   }
-}
-
-///|
-fn main {
-
 }

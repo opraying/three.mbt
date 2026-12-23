@@ -103,6 +103,7 @@ fn dfg(t : @core.Texture) -> @core.JsValue {
 }
 
 ///|
+#export_name("dump")
 pub fn dump() -> @core.JsValue {
   let chunks = []
   for k, v in @shaders.shader_chunk {

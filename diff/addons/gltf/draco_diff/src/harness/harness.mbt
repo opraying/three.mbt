@@ -2,16 +2,19 @@
 using @core {type JsValue}
 
 ///|
+#export_name("new_loader")
 pub fn new_loader() -> @aloaders.DRACOLoader {
   @aloaders.DRACOLoader::new()
 }
 
 ///|
+#export_name("set_decoder_path")
 pub fn set_decoder_path(l : @aloaders.DRACOLoader, path : String) -> Unit {
   l.set_decoder_path(path) |> ignore
 }
 
 ///|
+#export_name("set_decoder_path_gltf")
 pub fn set_decoder_path_gltf(
   l : @aloaders.DRACOLoader,
   js : String,
@@ -21,6 +24,7 @@ pub fn set_decoder_path_gltf(
 }
 
 ///|
+#export_name("gltf_config")
 pub fn gltf_config() -> JsValue {
   let o = JsValue::object()
   o.set("js", JsValue::of(@aloaders.draco_gltf_config.js))
@@ -29,21 +33,25 @@ pub fn gltf_config() -> JsValue {
 }
 
 ///|
+#export_name("set_decoder_config")
 pub fn set_decoder_config(l : @aloaders.DRACOLoader, config : JsValue) -> Unit {
   l.set_decoder_config(config) |> ignore
 }
 
 ///|
+#export_name("set_worker_limit")
 pub fn set_worker_limit(l : @aloaders.DRACOLoader, n : Int) -> Unit {
   l.set_worker_limit(n) |> ignore
 }
 
 ///|
+#export_name("preload")
 pub fn preload(l : @aloaders.DRACOLoader) -> Unit {
   l.preload() |> ignore
 }
 
 ///|
+#export_name("load")
 pub fn load(
   l : @aloaders.DRACOLoader,
   url : String,
@@ -54,6 +62,7 @@ pub fn load(
 }
 
 ///|
+#export_name("parse")
 pub fn parse(
   l : @aloaders.DRACOLoader,
   buffer : JsValue,
@@ -65,6 +74,7 @@ pub fn parse(
 
 ///|
 /// `ids` / `types`: JS arrays of [name, value] pairs, or null for the defaults.
+#export_name("decode")
 pub fn decode(
   l : @aloaders.DRACOLoader,
   buffer : JsValue,
@@ -109,17 +119,20 @@ pub fn decode(
 }
 
 ///|
+#export_name("dispose")
 pub fn dispose(l : @aloaders.DRACOLoader) -> Unit {
   l.dispose() |> ignore
 }
 
 ///|
+#export_name("debug")
 pub fn debug(l : @aloaders.DRACOLoader) -> Unit {
   l.debug()
 }
 
 ///|
 /// The geometry as plain data: attributes in order, index.
+#export_name("summary")
 pub fn summary(g : @core.BufferGeometry) -> JsValue {
   let attrs : Array[JsValue] = []
   for name, a in g.attributes {

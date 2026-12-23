@@ -23,6 +23,7 @@ let names : Array[String] = [
 
 ///|
 /// The scene names, in page order.
+#export_name("scene_names")
 pub fn scene_names() -> Array[String] {
   names
 }
@@ -127,12 +128,13 @@ fn build(s : Setup, gltf : @gltf.GLTFResult) -> (@three.Object3D, @three.Object3
 ///|
 /// Renders scene `name` into `canvas` and passes the pixels (or `null` for an unknown
 /// name) to `done`; `fail` receives a loading error.
+#export_name("render_scene")
 pub fn render_scene(
   name : String,
   canvas : @three.JsValue,
   done : (@three.JsValue) -> Unit,
   fail : (@three.JsValue) -> Unit,
-  force_webgl~ : Bool = false,
+  force_webgl : Bool,
 ) -> Unit {
   guard setup(name) is Some(s) else { done(@three.JsValue::null()) }
   let draco = @gltf.DRACOLoader::new()
@@ -170,9 +172,4 @@ pub fn render_scene(
       fail(e)
     },
   )
-}
-
-///|
-fn main {
-
 }

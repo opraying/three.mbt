@@ -9,10 +9,11 @@ import {
 
 warnings = "-1-2-3"
 
+pkgtype(kind: "foreign_library")
+
 options(
   link: {
     "js": {
-      "exports": [ "load_model", "dump_result" ],
       "format": "esm",
     },
   },

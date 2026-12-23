@@ -59,12 +59,14 @@ fn scenario(
 }
 
 ///|
+#export_name("scenario_names")
 pub fn scenario_names() -> Array[String] {
   register()
   scenarios.keys().collect()
 }
 
 ///|
+#export_name("run_scenario")
 pub fn run_scenario(
   name : String,
   env : @core.JsValue,
@@ -99,10 +101,6 @@ fn register() -> Unit {
   register_pass()
 }
 
-///|
-fn main {
-
-}
 
 ///|
 fn no_modules() -> Unit {

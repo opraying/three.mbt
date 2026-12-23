@@ -601,6 +601,7 @@ fn snapshot(g : @core.BufferGeometry) -> Any {
 
 ///|
 /// Everything measured about one case. Mutates nothing shared between the steps.
+#export_name("snapshot_case")
 pub fn snapshot_case(spec : Any) -> Any {
   last_shapes.clear()
   let name : String = from_any(obj_get(spec, "name"))
@@ -641,6 +642,7 @@ pub fn snapshot_case(spec : Any) -> Any {
 
 ///|
 /// Separate from `snapshot_case`, so a throw here cannot hide the other comparisons.
+#export_name("from_json_case")
 pub fn from_json_case(name : String, json_text : String) -> Any {
   match from_json(name, try! @json.parse(json_text)) {
     Some(restored) => snapshot(restored)

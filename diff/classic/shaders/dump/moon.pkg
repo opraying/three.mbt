@@ -4,6 +4,8 @@ import {
   "opraying/three/math",
 }
 
+pkgtype(kind: "foreign_library")
+
 options(
-  link: { "js": { "exports": [ "dump" ], "format": "esm" } },
+  link: { "js": { "format": "esm" } },
 )

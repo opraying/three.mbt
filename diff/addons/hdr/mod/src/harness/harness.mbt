@@ -1,11 +1,13 @@
 // MoonBit side of the a3_hdr differential harness; run.mjs calls these exports.
 
 ///|
+#export_name("unzlib")
 pub fn unzlib(data : @core.TypedArray) -> @core.TypedArray {
   @libs.unzlib_sync(data)
 }
 
 ///|
+#export_name("unzlib_opts")
 pub fn unzlib_opts(
   data : @core.TypedArray,
   out : @core.JsValue,
@@ -121,6 +123,7 @@ fn done_load(
 extern "js" fn error_js(e : @core.JsValue) -> @core.JsValue = "(e) => ({ error: String(e && e.message), name: e && e.name })"
 
 ///|
+#export_name("hdr_load")
 pub fn hdr_load(url : String, type_ : Int, use_setter : Bool, done : (@core.JsValue) -> Unit) -> Unit {
   let loader = @aloaders.HDRLoader::new()
   if use_setter {
@@ -132,6 +135,7 @@ pub fn hdr_load(url : String, type_ : Int, use_setter : Bool, done : (@core.JsVa
 }
 
 ///|
+#export_name("rgbe_load")
 pub fn rgbe_load(url : String, type_ : Int, done : (@core.JsValue) -> Unit) -> Unit {
   let loader = @aloaders.RGBELoader::new()
   loader.set_data_type(type_) |> ignore
@@ -139,12 +143,14 @@ pub fn rgbe_load(url : String, type_ : Int, done : (@core.JsValue) -> Unit) -> U
 }
 
 ///|
+#export_name("hdr_parse")
 pub fn hdr_parse(buffer : @core.JsValue, type_ : Int) -> @core.JsValue {
   let loader = @aloaders.HDRLoader::new().set_data_type(type_)
   tex_data_js(loader.parse(buffer))
 }
 
 ///|
+#export_name("exr_load")
 pub fn exr_load(
   url : String,
   type_ : Int,
@@ -160,6 +166,7 @@ pub fn exr_load(
 }
 
 ///|
+#export_name("exr_parse")
 pub fn exr_parse(
   buffer : @core.JsValue,
   type_ : Int,
@@ -174,6 +181,7 @@ pub fn exr_parse(
 }
 
 ///|
+#export_name("cube_load")
 pub fn cube_load(
   path : String,
   urls : FixedArray[String],
@@ -189,6 +197,7 @@ pub fn cube_load(
 }
 
 ///|
+#export_name("ultra_load")
 pub fn ultra_load(url : String, type_ : Int, done : (@core.JsValue) -> Unit) -> Unit {
   let loader = @aloaders.UltraHDRLoader::new().set_data_type(type_)
   loader.load(url, on_load=done_load(done), on_error=e => done(error_js(e))) |> ignore
@@ -206,6 +215,7 @@ extern "js" fn js_later(f : () -> Unit) -> Unit = "(f) => setTimeout(f, 50)"
 ///|
 /// Like the upstream side: resolves with `{ loaded, errs }` on load, or `{ errs }` once
 /// every corrupt face has reported its error.
+#export_name("cube_load_errors")
 pub fn cube_load_errors(
   path : String,
   urls : FixedArray[String],

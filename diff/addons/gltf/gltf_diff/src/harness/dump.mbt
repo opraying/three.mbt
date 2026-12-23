@@ -792,6 +792,7 @@ fn ref_dump(r : @gltf.GLTFReference?) -> JsValue {
 }
 
 ///|
+#export_name("dump_result")
 pub fn dump_result(gltf : @gltf.GLTFResult) -> JsValue {
   let ids = {}
   for k in ["obj", "geo", "mat", "tex", "attr", "ib", "skel", "src"] {
@@ -878,6 +879,7 @@ pub fn dump_result(gltf : @gltf.GLTFResult) -> JsValue {
 ///|
 /// Loads `url` with a fresh GLTFLoader (+ Draco, KTX2, meshopt from `opts`), resolving
 /// to the dump; rejects with the error.
+#export_name("load_model")
 pub fn load_model(url : String, opts : JsValue) -> JsValue {
   @utils.AddonPromise::new(fn(resolve, reject) {
     let draco = @gltf.DRACOLoader::new()

@@ -299,6 +299,7 @@ fn live(name : String) -> String {
 
 ///|
 /// `op|a|b`: what to do with geometries `a` (the target of `copy`) and `b`.
+#export_name("run")
 pub fn run(id : String) -> String {
   let parts = id.split("|").map(s => s.to_string()).collect()
   let a = parts.get(1).unwrap_or("")

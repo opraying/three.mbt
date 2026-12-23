@@ -144,6 +144,7 @@ fn make_shape(spec : JsValue) -> @extras.Shape {
 }
 
 ///|
+#export_name("build2")
 pub fn build2(spec : JsValue) -> Curve[Vector2] {
   let k : String = spec.get("k").cast()
   let v = () => arr(spec.get("v")).map(v2)
@@ -190,6 +191,7 @@ pub fn build2(spec : JsValue) -> Curve[Vector2] {
 }
 
 ///|
+#export_name("build3")
 pub fn build3(spec : JsValue) -> Curve[Vector3] {
   let k : String = spec.get("k").cast()
   let v = () => arr(spec.get("v")).map(v3)
@@ -387,11 +389,13 @@ fn[V : @extras.CurveVector] apply(
 }
 
 ///|
+#export_name("apply2")
 pub fn apply2(c : Curve[Vector2], o : JsValue, spec : JsValue) -> JsValue {
   apply(c, arr(o), _ => build_default2(spec))
 }
 
 ///|
+#export_name("apply3")
 pub fn apply3(c : Curve[Vector3], o : JsValue, spec : JsValue) -> JsValue {
   apply(c, arr(o), _ => build_default3(spec))
 }
@@ -429,16 +433,19 @@ fn build_default3(spec : JsValue) -> Curve[Vector3] {
 }
 
 ///|
+#export_name("earcut")
 pub fn earcut(data : FixedArray[Double], holes : FixedArray[Int], dim : Int) -> JsValue {
   JsValue::from_array(@extras.Earcut::triangulate(Array::from_fixed_array(data), Array::from_fixed_array(holes), dim~))
 }
 
 ///|
+#export_name("earcut_dev")
 pub fn earcut_dev(data : FixedArray[Double], holes : FixedArray[Int], dim : Int, tris : FixedArray[Int]) -> Double {
   @extras.earcut_deviation(Array::from_fixed_array(data), Array::from_fixed_array(holes), dim, Array::from_fixed_array(tris))
 }
 
 ///|
+#export_name("earcut_flat")
 pub fn earcut_flat(data : JsValue) -> JsValue {
   let rings = arr(data).map(ring => arr(ring).map(point => arr(point).map(d)))
   let r = @extras.earcut_flatten(rings)
@@ -446,16 +453,19 @@ pub fn earcut_flat(data : JsValue) -> JsValue {
 }
 
 ///|
+#export_name("shape_area")
 pub fn shape_area(p : JsValue) -> Double {
   @extras.ShapeUtils::area(arr(p).map(v2))
 }
 
 ///|
+#export_name("shape_cw")
 pub fn shape_cw(p : JsValue) -> Bool {
   @extras.ShapeUtils::is_clock_wise(arr(p).map(v2))
 }
 
 ///|
+#export_name("shape_tri")
 pub fn shape_tri(c : JsValue, h : JsValue) -> JsValue {
   let contour = arr(c).map(v2)
   let holes = arr(h).map(x => arr(x).map(v2))
@@ -479,6 +489,7 @@ fn mask_uuid(v : JsValue) -> JsValue {
 }
 
 ///|
+#export_name("to_shapes")
 pub fn to_shapes(spec : JsValue) -> JsValue {
   let sp = @extras.ShapePath::new()
   sp.user_data = spec.get("userData")
@@ -511,6 +522,7 @@ pub fn to_shapes(spec : JsValue) -> JsValue {
 }
 
 ///|
+#export_name("byte_length")
 pub fn byte_length(w : Int, h : Int, format : Int, type_ : Int) -> Double {
   @extras.TextureUtils::get_byte_length(w, h, format, type_)
 }
@@ -519,6 +531,7 @@ pub fn byte_length(w : Int, h : Int, format : Int, type_ : Int) -> Double {
 extern "js" fn make_dom_image(w : Double, h : Double) -> JsValue = "(w, h) => ({ width: w, height: h })"
 
 ///|
+#export_name("fit")
 pub fn fit(mode : Int, kind : Int, w : Double, h : Double, aspect : Double) -> FixedArray[Double] {
   let t = @core.Texture::new()
   match kind {
@@ -539,21 +552,25 @@ pub fn fit(mode : Int, kind : Int, w : Double, h : Double, aspect : Double) -> F
 }
 
 ///|
+#export_name("srgb")
 pub fn srgb(image : JsValue) -> JsValue {
   @extras.ImageUtils::srgb_to_linear(image)
 }
 
 ///|
+#export_name("half_to")
 pub fn half_to(x : Double) -> Double {
   @extras.DataUtils::to_half_float(x) + @extras.to_half_float(x) * 0.0
 }
 
 ///|
+#export_name("half_from")
 pub fn half_from(x : Double) -> Double {
   @extras.DataUtils::from_half_float(x)
 }
 
 ///|
+#export_name("interp")
 pub fn interp(a : FixedArray[Double]) -> FixedArray[Double] {
   [
     @extras.catmull_rom(a[0], a[1], a[2], a[3], a[4]),
@@ -563,6 +580,7 @@ pub fn interp(a : FixedArray[Double]) -> FixedArray[Double] {
 }
 
 ///|
+#export_name("text_roundtrip2")
 pub fn text_roundtrip2(c : Curve[Vector2], text : String, spec : JsValue) -> JsValue {
   ignore(c)
   let j = @json.parse(text) catch { _ => abort("parse") }
@@ -570,6 +588,7 @@ pub fn text_roundtrip2(c : Curve[Vector2], text : String, spec : JsValue) -> JsV
 }
 
 ///|
+#export_name("text_roundtrip3")
 pub fn text_roundtrip3(c : Curve[Vector3], text : String, spec : JsValue) -> JsValue {
   ignore(c)
   let j = @json.parse(text) catch { _ => abort("parse") }
@@ -577,6 +596,7 @@ pub fn text_roundtrip3(c : Curve[Vector3], text : String, spec : JsValue) -> JsV
 }
 
 ///|
+#export_name("panic_probe")
 pub fn panic_probe() -> Unit {
   abort("probe")
 }

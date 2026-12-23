@@ -145,6 +145,7 @@ fn config_of(config : JsValue) -> @addon_loaders.KTX2WorkerConfig? {
 }
 
 ///|
+#export_name("ktx2_new_loader")
 pub fn ktx2_new_loader(
   config : JsValue,
   transcoder_path : String,
@@ -158,6 +159,7 @@ pub fn ktx2_new_loader(
 }
 
 ///|
+#export_name("ktx2_set_config")
 pub fn ktx2_set_config(
   loader : @addon_loaders.KTX2Loader,
   config : JsValue,
@@ -173,6 +175,7 @@ fn texture_callback(
 }
 
 ///|
+#export_name("ktx2_load")
 pub fn ktx2_load(
   loader : @addon_loaders.KTX2Loader,
   url : String,
@@ -183,6 +186,7 @@ pub fn ktx2_load(
 }
 
 ///|
+#export_name("ktx2_parse")
 pub fn ktx2_parse(
   loader : @addon_loaders.KTX2Loader,
   buffer : JsValue,
@@ -193,21 +197,25 @@ pub fn ktx2_parse(
 }
 
 ///|
+#export_name("ktx2_set_worker_limit")
 pub fn ktx2_set_worker_limit(loader : @addon_loaders.KTX2Loader, n : Int) -> Bool {
   physical_equal(loader.set_worker_limit(n), loader)
 }
 
 ///|
+#export_name("ktx2_init")
 pub fn ktx2_init(loader : @addon_loaders.KTX2Loader) -> JsValue {
   loader.init().to_js()
 }
 
 ///|
+#export_name("ktx2_dispose")
 pub fn ktx2_dispose(loader : @addon_loaders.KTX2Loader) -> Unit {
   ignore(loader.dispose())
 }
 
 ///|
+#export_name("ktx2_loader_state")
 pub fn ktx2_loader_state(loader : @addon_loaders.KTX2Loader) -> JsValue {
   obj([
     ("transcoderPath", JsValue::of(loader.transcoder_path)),
@@ -226,6 +234,7 @@ pub fn ktx2_loader_state(loader : @addon_loaders.KTX2Loader) -> JsValue {
 }
 
 ///|
+#export_name("ktx_read")
 pub fn ktx_read(bytes : @core.TypedArray) -> JsValue {
   let c = @libs.read(bytes)
   let key_value = JsValue::object()
@@ -361,6 +370,7 @@ fn describe_space(s : @math.ColorSpaceDefinition) -> JsValue {
 }
 
 ///|
+#export_name("color_spaces_dump")
 pub fn color_spaces_dump() -> JsValue {
   let names = obj([
     ("DisplayP3ColorSpace", JsValue::of(@addon_math.DisplayP3ColorSpace)),
@@ -499,6 +509,7 @@ pub fn color_spaces_dump() -> JsValue {
 }
 
 ///|
+#export_name("worker_pool_new")
 pub fn worker_pool_new(url : String, limit : Int) -> @utils.WorkerPool {
   let pool = @utils.WorkerPool::new()
   if limit > 0 {
@@ -509,11 +520,13 @@ pub fn worker_pool_new(url : String, limit : Int) -> @utils.WorkerPool {
 }
 
 ///|
+#export_name("worker_pool_set_limit")
 pub fn worker_pool_set_limit(pool : @utils.WorkerPool, limit : Int) -> Unit {
   pool.set_worker_limit(limit)
 }
 
 ///|
+#export_name("worker_pool_post")
 pub fn worker_pool_post(
   pool : @utils.WorkerPool,
   msg : JsValue,
@@ -524,6 +537,7 @@ pub fn worker_pool_post(
 }
 
 ///|
+#export_name("worker_pool_state")
 pub fn worker_pool_state(pool : @utils.WorkerPool) -> JsValue {
   obj([
     ("pool", JsValue::of(pool.pool)),
@@ -539,11 +553,13 @@ pub fn worker_pool_state(pool : @utils.WorkerPool) -> JsValue {
 }
 
 ///|
+#export_name("worker_pool_dispose")
 pub fn worker_pool_dispose(pool : @utils.WorkerPool) -> Unit {
   pool.dispose()
 }
 
 ///|
+#export_name("ktx2_basis_worker_source")
 pub fn ktx2_basis_worker_source() -> String {
   @addon_loaders.ktx2_loader_basis_worker
 }
@@ -552,6 +568,7 @@ pub fn ktx2_basis_worker_source() -> String {
 extern "js" fn json_stringify(v : JsValue) -> String = "(v) => JSON.stringify(v)"
 
 ///|
+#export_name("ktx2_tables_json")
 pub fn ktx2_tables_json() -> JsValue {
   let tables = [
     @addon_loaders.ktx2_loader_basis_format,
@@ -571,6 +588,7 @@ pub fn ktx2_tables_json() -> JsValue {
 }
 
 ///|
+#export_name("ktx2_detect_support_webgl")
 pub fn ktx2_detect_support_webgl(gl : JsValue, canvas : JsValue) -> JsValue {
   let renderer = @webgl.WebGLRenderer::new(canvas=canvas.cast(), context=gl.cast())
   gl.get("__log").set("length", JsValue::of(0))
